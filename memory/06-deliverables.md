@@ -61,3 +61,6 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 - نفس رابط البروتوتايب. تُبنى بـ `python design/prototype/src-v22/build.py` من نسختي الأساس `base-*.html` (مسودة ٢١) + `v22.css` و`v22.js`. **لا تعدّل index.html يدوياً.**
 - قائمة «جرّب حالة المستخدم» بجانب الجوال. بيانات الأماكن تجريبية.
 - خادم المعاينة أضيف له `--protocol HTTP/1.1` في `.claude/launch.json` (كان يقطع الملفات).
+
+## مقترح تجربة المدن (2026-12-01)
+- https://claude.ai/artifact/B1osHSmmrsuaXeiu7bgdGC — المصدر `design/proposals/city-discovery.html` (الخطوط تُرفق من `design/prototype/fonts`).

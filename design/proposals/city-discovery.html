@@ -1,0 +1,228 @@
+<title>سهيل: تجربة المدن</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: عمود قراءة واحد بعرض ٧٢٠، أقسام مرقّمة لأنها تسلسل قرار حقيقي، ومخطط فلو أفقي قابل للتمرير */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{
+  --bg:#F4EFE6;--sheet:#FBF8F2;--fg:#1F1D1A;--muted:#5A564E;--line:#E2DACB;
+  --navy:#1D1F42;--indigo:#40458F;--gold:#B8801C;--goldsoft:#F2B544;--ok:#2F6B3D;--warn:#A4561F;
+  --body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14152B;--sheet:#1C1E3A;--fg:#F1ECE3;--muted:#B9B3A8;--line:#33355C;--navy:#E8E4F7;--indigo:#A9AEF0;--gold:#F2B544;--ok:#7CC48E;--warn:#E9A06A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14152B;--sheet:#1C1E3A;--fg:#F1ECE3;--muted:#B9B3A8;--line:#33355C;--navy:#E8E4F7;--indigo:#A9AEF0;--gold:#F2B544;--ok:#7CC48E;--warn:#E9A06A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.85;direction:rtl;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding-block:48px 96px;display:flex;flex-direction:column;gap:56px}
+h1{font-family:var(--display);font-size:clamp(34px,7vw,52px);line-height:1.35;margin:0;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--display);font-size:27px;line-height:1.5;margin:0 0 14px;color:var(--navy);display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--body);font-size:15px;color:var(--gold);font-weight:700}
+h3{font-size:18px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:65ch}
+.lede{font-size:19px;color:var(--muted)}
+.tag{display:inline-block;font-size:14px;font-weight:500;padding:2px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.rec{border-color:var(--gold);color:var(--gold)}
+ul{margin:0;padding-inline-start:22px}li{margin-bottom:6px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.warnbox{border-inline-start:4px solid var(--warn)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sheet);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.best{color:var(--ok);font-weight:700}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.dir{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.dir.on{border:2px solid var(--gold)}
+.dir h3{margin-top:4px}
+/* الفلو */
+.flow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
+.step{flex:0 0 172px;display:flex;flex-direction:column;gap:8px}
+.ph{height:300px;border-radius:26px;border:2px solid var(--navy);background:var(--sheet);position:relative;overflow:hidden;font-size:12.5px;line-height:1.5}
+.ph .lbl{position:absolute;inset-inline:10px;bottom:10px;text-align:center;font-weight:700}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#1D1F42,#2B2E5C)}
+.star{position:absolute;top:44%;left:50%;width:34px;height:34px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#F2B544,#40458F);border-radius:4px}
+.grid4{position:absolute;inset:92px 10px 46px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid4 i{border-radius:12px;display:flex;align-items:flex-end;padding:5px 8px;color:#fff;font-style:normal;font-weight:700;font-size:13px}
+.c1{background:linear-gradient(160deg,#7A6A55,#2E2A35)}.c2{background:linear-gradient(160deg,#3D7A8C,#1F3443)}.c3{background:linear-gradient(160deg,#6F7D4E,#2D3522)}.c4{background:linear-gradient(160deg,#9A6B45,#3A2A22)}
+.hero{position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(160deg,#3D7A8C,#1F3443)}
+.pill{position:absolute;top:30px;right:10px;background:rgba(255,255,255,.85);color:#1D1F42;border-radius:99px;padding:2px 10px;font-weight:700}
+.rows{position:absolute;top:46%;inset-inline:10px;display:flex;flex-direction:column;gap:6px}
+.rows b{height:16px;border-radius:6px;background:var(--line)}
+.sheetUI{position:absolute;inset:auto 0 0;height:58%;background:var(--bg);border-radius:20px 20px 0 0;border-top:2px solid var(--navy)}
+.sheetUI .grid4{inset:28px 10px 44px}
+.cap{font-size:14px;color:var(--muted)}
+.cap b{color:var(--fg)}
+.arrow{align-self:center;color:var(--gold);font-size:22px}
+.src li{font-size:15px}
+.src a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<main>
+<header>
+  <span class="tag">مقترح للاعتماد · لا تنفيذ قبل موافقتك</span>
+  <h1 style="margin-top:14px">تجربة اكتشاف المدن في سهيل</h1>
+  <p class="lede">من أول فتح إلى أول مكان في مدينتك بضغطتين، وصورة المدينة تبقى معك في رأس الرئيسية بدل ما تكون شاشة عرض وتختفي.</p>
+</header>
+
+<section>
+  <h2><span class="n">١</span>وش لقيت في البروتوتايب الحالي (المسودة ٢٢)</h2>
+  <ul>
+    <li>قبل الرئيسية <b>٤ شاشات</b>: الافتتاحية الكحلية ← «أهلاً، أنا سهيل» ← «سهيل يختار معك» ← «شاركني موقعك».</li>
+    <li><b>ما فيه اختيار مدينة إطلاقاً</b>: مكة مفترضة في كل مكان («نورت مكة»، «أبرز مكة»). هذي أكبر فجوة مع نطاق المدن الأربع.</li>
+    <li>إذن الموقع يُطلب في المقدمة قبل ما يشوف المستخدم أي فائدة منه.</li>
+    <li>شاشة «سهيل يختار معك» تشرح الميزة بدل ما تخلي المستخدم يجربها.</li>
+  </ul>
+  <p class="cap">ملاحظة: المتصفح الداخلي رفض فتح المعاينة المحلية، فاعتمدت على قراءة مصدر البروتوتايب ووصف شاشاته في الكود، لا على تشغيله.</p>
+</section>
+
+<section>
+  <h2><span class="n">٢</span>خلاصة البحث</h2>
+  <div class="box warnbox" style="margin-bottom:18px">
+    <p style="margin:0"><b>بصراحة عن حدود البحث:</b> حساب Mobbin عندك مجاني، والفلو الكاملة مقفولة خلف Pro، فشفت قائمة فلو Airbnb وأسماءها فقط لا الشاشات. Dribbble طلب تحقق «أنت إنسان» وما أتجاوزه. ما وصلت لـ Refero وPinterest وBehance و60fps في هذي الجولة. لو تبي بحثاً أعمق: فعّل Pro في Mobbin أو افتح Dribbble مرة في Chrome وحل التحقق، وأكمل منها.</p>
+  </div>
+  <h3>اللي استخرجته فعلاً</h3>
+  <ul>
+    <li><b>Apple HIG، صفحة Onboarding (قرأتها كاملة):</b> المقدمة «سريعة وممتعة واختيارية»، وتعليم بالتجربة لا بالشرح، وتلميحات في سياقها بدل رحلة تعريف طويلة، وطلب الإذن عند أول استخدام للميزة إلا إذا التطبيق ما يشتغل بدونه، والـ Splash «قصير بما يكفي ليُفهم بنظرة».</li>
+    <li><b>Apple HIG، الخصوصية والإطلاق (ملخص البحث):</b> اطلب أقل إعداد ممكن عند البداية، والرفض الأول في iOS يصعب الرجوع عنه، فتوقيت طلب الموقع حاسم.</li>
+    <li><b>Chrome: View Transitions:</b> العنصر المشترك (صورة البطاقة ← صورة الرأس) ينفذه المتصفح خارج الخيط الرئيسي تقريباً، والتوصية حصره في المحتوى الأساسي. شرطان عمليان: نفس <code>object-fit</code> في الطرفين، والصورة الهدف محمّلة بأبعادها قبل الانتقال. Safari على iOS 18 فما فوق يدعم الانتقال داخل الصفحة نفسها.</li>
+    <li><b>Mobbin: Airbnb:</b> ترتيب فلوهم يبدأ بالاستكشاف مباشرة ثم التسجيل عند الحاجة، ويؤكد مبدأ «المحتوى أولاً».</li>
+    <li><b>Klook (معرض شاشات اختيار المواقع):</b> اختيار المدينة نافذة سفلية فيها بحث وقائمة، نمط سريع ومناسب لتغيير المدينة لاحقاً.</li>
+    <li><b>صورك المرجعية الثلاث:</b> الصورة الكاملة مع عنوان كبير وزر واحد (الوجهة)، والبطاقات المتراكبة (نيوم)، ورأس الرئيسية بالمعلم مع منحنى يذوب في الخلفية العاجية. أخذت منها المبدأ لا التخطيط.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">٣</span>ثلاثة اتجاهات</h2>
+  <div class="dirs">
+    <div class="dir"><span class="tag">أ</span><h3>نافذة على السعودية</h3><p>كل مدينة صفحة بصورة كاملة، والمستخدم يسحب بينها ويضغط «استكشف».</p><p class="cap">أجمل انطباع، لكن الخيارات مخفية خلف السحب.</p></div>
+    <div class="dir"><span class="tag">ب</span><h3>بطاقات ثم بوابة</h3><p>شبكة مدن، ثم شاشة ترحيب مستقلة بالمدينة وزر «ادخل جدة»، ثم الرئيسية.</p><p class="cap">واضح، لكن شاشة الترحيب تأكيد ثانٍ بلا قيمة.</p></div>
+    <div class="dir on"><span class="tag rec">ج · الموصى به</span><h3>البطاقة تصير الرئيسية</h3><p>سهيل يرحّب ويعرض المدن الأربع في نفس الشاشة، والضغط على مدينة يمدد صورتها لتصير رأس الرئيسية مباشرة.</p><p class="cap">نفس إحساس «الدخول للمدينة» بلا خطوة زائدة.</p></div>
+  </div>
+  <div class="scroll" style="margin-top:18px">
+  <table>
+    <thead><tr><th>المعيار</th><th>أ نافذة</th><th>ب بوابة</th><th>ج البطاقة تصير الرئيسية</th></tr></thead>
+    <tbody>
+      <tr><td>الوضوح</td><td>المدن الأربع ما تنشاف مرة وحدة</td><td>عالٍ</td><td class="best">عالٍ: المدن الأربع ظاهرة بأسمائها</td></tr>
+      <tr><td>الجمال</td><td class="best">الأعلى</td><td>عالٍ</td><td>عالٍ، والذروة لحظة تمدد الصورة</td></tr>
+      <tr><td>الخطوات للمحتوى</td><td>٣ (سحب، اختيار، تأكيد)</td><td>٣</td><td class="best">٢ (ابدأ، اختر المدينة)</td></tr>
+      <tr><td>الأداء</td><td>٤ صور كاملة الدقة من البداية</td><td>متوسط</td><td class="best">صور صغيرة أولاً، والكبيرة تتحمّل عند اللمس</td></tr>
+      <tr><td>التوسع لمدن أكثر</td><td>ضعيف: صفحات بلا نهاية</td><td>جيد</td><td class="best">جيد: الشبكة تصير قائمة ببحث بعد ٦ مدن</td></tr>
+      <tr><td>تغيير المدينة لاحقاً</td><td>يكرر الرحلة</td><td>يكرر البوابة</td><td class="best">نافذة سفلية بنفس البطاقات</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">٤</span>الفلو كاملاً (الاتجاه ج)</h2>
+  <div class="flow" role="list" aria-label="مراحل الفلو">
+    <div class="step" role="listitem"><div class="ph"><div class="sky"></div><div class="star"></div><div class="lbl" style="color:#fff">سهيل</div></div><p class="cap"><b>١. الافتتاحية</b> · أول فتح فقط، ١٫٢ ثانية: النجمة تتكوّن ويظهر الاسم. اللمس يتخطاها.</p></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="step" role="listitem"><div class="ph"><div style="position:absolute;top:26px;inset-inline:12px;font-weight:700;font-size:15px">أهلاً، أنا سهيل<br><span style="font-weight:400;color:var(--muted)">وين مشوارك؟</span></div><div class="grid4"><i class="c1">مكة</i><i class="c2">جدة</i><i class="c3">المدينة</i><i class="c4">الرياض</i></div><div class="lbl" style="color:var(--muted);font-weight:400">ما أحتاج موقعك الحين</div></div><p class="cap"><b>٢. أهلاً + اختر مدينتك</b> · شاشة وحدة. النجمة تنتقل من الافتتاحية لجانب العنوان. لا زر «التالي».</p></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="step" role="listitem"><div class="ph"><div class="hero"></div><div class="pill">جدة ▾</div><div class="rows"><b></b><b style="width:70%"></b><b></b><b style="width:55%"></b></div></div><p class="cap"><b>٣. الرئيسية</b> · بطاقة جدة تتمدد وتصير الرأس (٤٢٪ من الشاشة)، والمحتوى يطلع تحتها. أول مكان يظهر بدون ضغطة.</p></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="step" role="listitem"><div class="ph"><div class="hero"></div><div class="sheetUI"><div style="padding:8px 12px;font-weight:700">أنت زائر ولا من أهلها؟</div></div></div><p class="cap"><b>٤. نافذة «زائر ولا من أهلها؟»</b> · بعد ثانيتين من أول وصول، مرة وحدة، وتُتخطى (تنفيذ بند هـ).</p></div>
+    <div class="arrow" aria-hidden="true">←</div>
+    <div class="step" role="listitem"><div class="ph"><div class="hero"></div><div class="sheetUI"><div class="grid4"><i class="c1">مكة</i><i class="c2">جدة ✓</i><i class="c3">المدينة</i><i class="c4">الرياض</i></div></div></div><p class="cap"><b>٥. تغيير المدينة</b> · الضغط على «جدة ▾» يفتح نافذة سفلية بنفس البطاقات. الاختيار يبدّل الصورة والمحتوى بلا إعادة المقدمة.</p></div>
+  </div>
+  <h3>الحالات</h3>
+  <ul>
+    <li><b>عائد:</b> لا افتتاحية ولا اختيار؛ يفتح على آخر مدينة مباشرة.</li>
+    <li><b>الموقع:</b> يُطلب أول ما يضغط «قريب منك» أو «دلّني»، مع بديل «حدّد حيّك أو فندقك». قبلها القسم الأول «مفتوحة الحين في جدة» بلا مسافات.</li>
+    <li><b>موقعه في مدينة غير المختارة:</b> لا نغيّر المدينة تلقائياً؛ نعرض سطراً: «أنت في الرياض الحين، تبي تشوفها؟».</li>
+    <li><b>تغيير المدينة ونقطة الانطلاق قديمة:</b> تُلغى النقطة مع تنبيه، والمحفوظات والمشاوير تبقى.</li>
+    <li><b>فشل الصورة أو بطء الشبكة:</b> لون المدينة المستخرج من صورتها يظهر فوراً (placeholder بنفس الألوان)، والاسم مقروء دائماً.</li>
+    <li><b>تقليل الحركة:</b> التمدد يصير تلاشٍ سريعاً (٢٠٠ms)، والافتتاحية تظهر ثابتة.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">٥</span>الحركة بين الشاشات</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>اللحظة</th><th>الحركة</th><th>المدة والمنحنى</th><th>التقنية</th></tr></thead>
+    <tbody>
+      <tr><td>الافتتاحية ← الترحيب</td><td>النجمة تبقى وتصغر وتنتقل لجانب العنوان، والخلفية الكحلية تنفتح دائرة عاجية منها</td><td>٥٠٠ms، spring بلا ارتداد</td><td>clip-path + transform</td></tr>
+      <tr><td>اختيار مدينة</td><td>البطاقة تتمدد لتصير الرأس (عنصر مشترك)، والاسم ينتقل لزر المدينة، والمحتوى يطلع من تحت متدرجاً</td><td>٤٥٠ms، ease-out قوي؛ المحتوى يتأخر ٦٠ms</td><td>View Transitions، وبديل FLIP يدوي للمتصفحات القديمة</td></tr>
+      <tr><td>التمرير في الرئيسية</td><td>الرأس ينكمش لشريط صغير فيه اسم المدينة، والصورة تذوب في العاجي</td><td>مربوط بالتمرير</td><td>scroll-driven animation، transform وopacity فقط</td></tr>
+      <tr><td>تغيير المدينة</td><td>النافذة تنزل، والصورة القديمة تتلاشى في الجديدة، والبطاقات هياكل ثم المحتوى</td><td>٣٠٠ms تلاشٍ متقاطع</td><td>opacity على طبقتين</td></tr>
+      <tr><td>النوافذ السفلية</td><td>تتبع الإصبع وتنسحب للإغلاق وتُقاطع في أي لحظة</td><td>spring بسرعة الإصبع</td><td>Pointer Events + transform</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="margin-top:10px">كل حركة قابلة للمقاطعة، ولا ننتظر نهايتها لنسمح باللمس. لا مكتبة ثقيلة: CSS وواجهات المتصفح الأصلية تكفي، وأقيس الإطارات في المتصفح بعد البناء.</p>
+</section>
+
+<section>
+  <h2><span class="n">٦</span>مكان صورة المدينة ولماذا</h2>
+  <ul>
+    <li><b>شاشة الاختيار:</b> صورة صغيرة لكل مدينة تساعد على التعرف عليها. الأحجام متساوية حتى لا تبدو مدينة موصى بها.</li>
+    <li><b>رأس الرئيسية:</b> هنا تعيش الصورة كل يوم. ٤٢٪ من الشاشة عند الفتح ثم تنكمش، فيظهر حقل سهيل وأول قسم في أول نظرة على iPhone 17.</li>
+    <li><b>ليست في الافتتاحية:</b> المدينة غير معروفة بعد، والافتتاحية للنجمة وحدها.</li>
+    <li><b>لا شاشة ترحيب مستقلة:</b> لحظة التمدد تعطي إحساس الدخول للمدينة بدون ضغطة إضافية.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">٧</span>ما يُحذف ويُدمج ويُنقل من المقدمة الحالية</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الشاشة الحالية</th><th>القرار</th><th>السبب</th></tr></thead>
+    <tbody>
+      <tr><td>الافتتاحية الكحلية</td><td>تبقى، أقصر (١٫٢ ثانية)، أول فتح فقط</td><td>هوية سهيل، وApple توصي بقصرها</td></tr>
+      <tr><td>أهلاً، أنا سهيل</td><td>تُدمج مع اختيار المدينة</td><td>التعريف جملة وحدة، والاختيار هو التفاعل الأول</td></tr>
+      <tr><td>سهيل يختار معك</td><td>تُحذف، وتصير تلميحاً داخل حقل سهيل («صف لي مكانك») أول مرة</td><td>التعليم بالتجربة أقوى من الشرح</td></tr>
+      <tr><td>شاركني موقعك</td><td>تنتقل إلى أول استخدام لـ«قريب منك» أو «دلّني»</td><td>الإذن عند الحاجة يرفع نسبة القبول ولا يحرق الرفض</td></tr>
+      <tr><td>زائر ولا من أهلها</td><td>نافذة منبثقة مرة وحدة في الرئيسية</td><td>حسب بند هـ، وبعد ما يشوف المحتوى</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="margin-top:10px">النتيجة: من ٤ شاشات إلى شاشتين، والمدن الأربع صارت جزءاً من المنتج.</p>
+</section>
+
+<section>
+  <h2><span class="n">٨</span>الأصول المطلوبة ومصادرها</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الأصل</th><th>الموضوع المقترح</th><th>المصدر والترخيص</th></tr></thead>
+    <tbody>
+      <tr><td>مكة</td><td>أفق مكة والجبال وأبراج البيت من بعيد، بلا لقطات قريبة للمصلين</td><td rowspan="4">١. Wikimedia Commons (CC BY / BY-SA، مع الإسناد) ٢. Unsplash (ترخيص Unsplash، استخدام تجاري مجاني) ٣. صور VisitSaudi الرسمية للبروتوتايب فقط، لأن حقوق إعادة استخدامها غير واضحة</td></tr>
+      <tr><td>جدة</td><td>رواشين البلد التاريخية أو الواجهة البحرية</td></tr>
+      <tr><td>المدينة</td><td>النخيل والعمارة المحلية، والمسجد النبوي من بعيد</td></tr>
+      <tr><td>الرياض</td><td>الطريف في الدرعية أو الأفق مع برج المملكة</td></tr>
+      <tr><td>النجمة</td><td>الموجودة (<code>suhail-star.png</code>)</td><td>أصل المشروع</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="margin-top:10px">ما اخترت ملفات بعينها بعد. عند الاعتماد أختار صورتين لكل مدينة وأتحقق من ترخيص كل ملف في صفحته، وأسجّل المصدر والمصوّر في <code>memory/</code>. لكل صورة قصّتان: مربعة للبطاقة، وعريضة للرأس بنقطة تركيز لا تقطع المعلم.</p>
+</section>
+
+<section>
+  <h2><span class="n">٩</span>بقية تعديلات الدفعة (أ–ط) في نفس البناء</h2>
+  <ul>
+    <li><b>أ</b> قص كلمات التصنيفات وظهور «اليوم/أمس» في خطاك، وملاحظات impeccable (التباين والنص الأقل من 11px) في ملفات التصميم الفعلية.</li>
+    <li><b>ب</b> صفحة تصنيف كاملة لكل فئة، مرتبة بالأعلى تقييماً مع فلترة.</li>
+    <li><b>ج</b> شريط سهيل يرد في نفس الصفحة ببطاقات الأنسب والأقرب والأوفر، ونصه يتغير حسب الصفحة.</li>
+    <li><b>د</b> بطاقات «قريب منك» زجاجية بتمرير سلس، وتوحيد المسافات بالتوكنز.</li>
+    <li><b>هـ</b> «زائر ولا من أهلها» نافذة منبثقة (في الفلو أعلاه).</li>
+    <li><b>و</b> إعادة توزيع صفحة المكان: إجراءات بارزة، المشاركة بجانب الحفظ، الخصائص أعلى.</li>
+    <li><b>ز</b> خطاك ببطاقات متراكبة.</li>
+    <li><b>ح</b> صور المدن الأربع (هذا المقترح).</li>
+    <li><b>ط</b> commit وpush بعد كل إنجاز.</li>
+  </ul>
+  <p>بعد الاعتماد: أبني فوق المسودة ٢٢ عبر ملفات المصدر، وأختبر في المتصفح (webapp-testing وbreak-ui) وأقيس الحركة، ثم أنشر على نفس رابط البروتوتايب بإطار iPhone 17.</p>
+</section>
+
+<section>
+  <h2><span class="n">١٠</span>المصادر</h2>
+  <ul class="src">
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/onboarding">Apple HIG: Onboarding</a> (مقروءة كاملة)</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/privacy">Apple HIG: Privacy</a> و<a href="https://developer.apple.com/design/human-interface-guidelines/launching">Launching</a> (عبر ملخص البحث)</li>
+    <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document">Chrome: Same-document view transitions</a> و<a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using">MDN</a></li>
+    <li><a href="https://screensdesign.com/explore/screens/location-selection/">ScreensDesign: شاشات اختيار الموقع</a></li>
+    <li>Mobbin: صفحة Airbnb iOS (قائمة الفلو فقط، الشاشات مقفولة بـ Pro)</li>
+    <li><a href="https://commons.wikimedia.org/wiki/Category:Jeddah">Wikimedia Commons: Jeddah</a></li>
+    <li>صورك المرجعية في <code>references/</code></li>
+  </ul>
+</section>
+</main>

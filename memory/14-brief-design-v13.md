@@ -20,6 +20,7 @@
 - تحسين شكل بطاقات «قريب منك» + **لمسة زجاجية** + تنقل سلس بين البطاقات بحركة/تأثيرات.
 - **بحث إلزامي في مكتبات الحركة والانتقالات** المستخدمة في التطبيقات الرسمية (مثل: أنماط Apple/SwiftUI springs، Motion/Framer Motion، GSAP، Lottie، View Transitions API، Embla/Swiper للكاروسيل) وتطبيق المناسب **في كل التطبيق**، ولا حركة بلا غرض.
 - تحسين أسلوب البطاقات وطريقة عرض التفاصيل عموماً.
+- **إلزامي:** استعمال المهارات المثبتة المناسبة لهذي النقطة، مثل: design-taste-frontend (tasteskill)، impeccable، better-motion وanimation-performance وgestures، apple-design، better-layout وbetter-ui، make-interfaces-feel-better، emil-design-eng، break-ui، webapp-testing (اختبار فعلي في المتصفح).
 - **حل الفراغات والمسافات المزعجة** وعدم التناسق: تشخيص السبب (الخلفية؟ الهوامش؟ الحاويات؟) وتوحيده عبر توكنز المسافات.
 
 ## هـ. الترحيب
