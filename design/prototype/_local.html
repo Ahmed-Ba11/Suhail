@@ -688,6 +688,68 @@ button{font-family:inherit;color:inherit}
 #plSim .pc-why{white-space:normal}
 .attr+.link,.card .link{min-height:44px!important}
 
+/* ===== v23: welcome flow (splash → welcome → home) ===== */
+[data-view=welcome]{background:#2a2622;color:#fff}
+.wl-stack{position:absolute;inset:0;background:#2a2622;overflow:hidden}
+.wl-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .45s var(--ease);will-change:opacity}
+/* one shared grade for all cities: dark aubergine bridge from the navy splash, warm mist rising from the bottom */
+.wl-grade{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(180deg,rgba(24,20,40,.66) 0,rgba(24,20,40,.56) 12%,rgba(24,20,40,0) 30%),
+ linear-gradient(0deg,rgba(27,21,36,.96) 0,rgba(27,21,36,.86) 24%,rgba(36,26,32,.56) 46%,rgba(44,30,26,.14) 66%,rgba(44,30,26,0) 78%)}
+.wl-grade::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.34;background:radial-gradient(110% 46% at 50% 100%,#F2B544,rgba(242,181,68,0) 72%),linear-gradient(180deg,#E8B070,#E8B070)}
+.wl-brand{position:absolute;top:64px;right:26px;display:flex;align-items:center;gap:8px;font-family:"Thmanyah Serif",serif;font-size:24px;font-weight:700;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.wl-brand img{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(242,181,68,.45))}
+.wl-g{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(10,8,20,.3);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.wl-prev{position:absolute;top:66px;left:26px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;color:#fff;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.wl-prev{background:linear-gradient(180deg,rgba(20,16,32,.5),rgba(20,16,32,.36))}
+.wl-prev.gone{opacity:0;transform:scale(.9);pointer-events:none}
+.wl-h{position:absolute;right:26px;left:26px;bottom:196px;margin:0;font-size:60px;line-height:1.12;text-align:right;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.wl-h .ln{display:block}
+.wl-h .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .12em .26em;margin:-.2em -.12em -.26em}
+.wl-h .wd>i{display:inline-block;font-style:normal;transform:translateY(118%);opacity:0}
+.wl-h em{font-style:normal;color:#F2B544}
+.wl-play .wd>i{animation:wlUp .6s var(--ease) both;animation-delay:calc(var(--d,0)*80ms)}
+@keyframes wlUp{from{transform:translateY(118%);opacity:0}to{transform:none;opacity:1}}
+.wl-city,.wl-cta{border:0;cursor:pointer;color:#fff;font:inherit;display:flex;align-items:center;transition:transform .16s var(--ease)}
+.wl-city{position:absolute;right:26px;bottom:122px;gap:8px;height:48px;padding:0 16px 0 14px;border-radius:99px;font-size:17px;font-weight:500;max-width:calc(100% - 52px)}
+.wl-cta{position:absolute;right:26px;left:26px;bottom:44px;height:58px;border-radius:99px;justify-content:center;gap:8px;font-size:19px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14))}
+.wl-city:active,.wl-cta:active{transform:scale(.97)}
+.wl-city:focus-visible,.wl-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wl-cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wl-cta .wl-cn{max-width:calc(100% - 120px)}
+[data-view=splash] .reveal{display:none}
+/* city sheet */
+.cty .rrow{min-height:64px;font-size:17px;gap:var(--s3)}
+.cty .cth{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;background:#d9cfbd}
+.cty .rrow+.rrow{border-top:1px solid var(--line)}
+.cty-soon{margin:var(--s3) var(--s1) 0}
+.cty-wrap{padding-bottom:var(--s6)}
+/* home: city chip + staggered entrance */
+[data-view=home] header .row:has(#cityChip){justify-content:space-between}
+.hchip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:99px;border:0;cursor:pointer;font-size:14px;font-weight:500;color:var(--navy)}
+.home-in .page>*,.home-in #homeBody>*{animation:wlHome .5s var(--ease) both;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes wlHome{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* iOS-style location alert (two buttons, like the web reference) */
+.sa-card{border-radius:32px;padding:22px 20px 16px}
+.sa-t{font-size:17px;line-height:1.4;font-weight:700}
+.sa-d{font-size:15px;line-height:1.5;color:rgba(255,255,255,.78)}
+.sa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sa-b.strong{background:rgba(255,255,255,.26);font-weight:700}
+.sa-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* privacy + about sheets */
+.pv{display:flex;flex-direction:column;gap:var(--s4);padding-bottom:var(--s6)}
+.pv h3{margin:0;font-size:16px}
+.pv p{margin:0;font-size:15px;line-height:1.65;color:var(--subtle)}
+.pv .three{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);border-radius:var(--r-m);background:#fff}
+.pv .three b{display:block;color:var(--ink);font-size:15px}
+.pv .three span{font-size:14px;color:var(--subtle);line-height:1.55}
+.pv .vow{font-family:"Thmanyah Serif",serif;font-size:18px;color:var(--navy);text-align:center;margin-top:var(--s2)}
+@media (prefers-reduced-motion:reduce){
+ .wl-h .wd>i{transform:none;opacity:1;animation:none!important}
+ .wl-ph,.wl-prev,.wl-city,.wl-cta{transition:none}
+ .home-in .page>*,.home-in #homeBody>*{animation:none}
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -737,6 +799,7 @@ button{font-family:inherit;color:inherit}
 <h2>أثناء المشوار: تمشي مطمّن</h2><ol id="g3"></ol>
 <h2>بعد المشوار: سهيل يتذكر</h2><ol id="g4"></ol>
 <h2>جرّب حالة المستخدم</h2><div class="states"><button type="button" data-state-demo="new" aria-pressed="true">جديد</button><button type="button" data-state-demo="noloc" aria-pressed="false">رفض الموقع</button><button type="button" data-state-demo="filtered" aria-pressed="false">صفّى</button><button type="button" data-state-demo="asked" aria-pressed="false">سأل سهيل</button><button type="button" data-state-demo="back" aria-pressed="false">عائد</button><button type="button" data-state-demo="loading" aria-pressed="false">تحميل</button><button type="button" data-state-demo="empty" aria-pressed="false">لا نتائج</button><button type="button" data-state-demo="offline" aria-pressed="false">بدون إنترنت</button><button type="button" data-state-demo="stress" aria-pressed="false">اسم طويل</button><button type="button" data-state-demo="reset" aria-pressed="false">من جديد</button></div>
+<h2>الترحيب</h2><div class="states"><button type="button" data-wl-demo="first">أول فتح</button><button type="button" data-wl-demo="back">مستخدم عائد</button><button type="button" data-wl-demo="long" aria-pressed="false">اسم مدينة طويل</button></div>
 </aside>
 
 <div class="phone-wrap">
@@ -760,61 +823,15 @@ button{font-family:inherit;color:inherit}
 <span class="reveal" id="spReveal"></span>
 </section>
 
-<!-- ONBOARDING 1 -->
-<section class="view" data-view="onb1">
-<div class="stack g4" style="position:absolute;inset:0;align-items:center;justify-content:center;padding:62px 32px 160px;text-align:center">
-<div class="form" id="formStar" style="position:relative;width:176px;height:176px;display:flex;align-items:center;justify-content:center">
-<span class="f-halo"></span>
-<svg class="f-trace" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 C 55 36 64 45 97 50 C 64 55 55 64 50 97 C 45 64 36 55 3 50 C 36 45 45 36 50 3 Z" pathLength="1"/></svg>
-<img src="img/suhail-star.png" alt="نجمة سهيل" class="f-star" id="heroStar">
-<span class="f-sheen" aria-hidden="true"></span><span class="f-core"></span>
-</div>
-<h1 class="t-title sw f-in" style="font-size:34px;margin-top:var(--s2)">أهلاً، أنا سهيل</h1>
-<p class="t-sub f-in f-in2 muted" style="font-weight:400;line-height:1.7;max-width:310px"><b class="navy" style="font-weight:500">رفيق مشوارك في مدينتك</b>، أدلّك على أحلى أماكنها وأرتّب معك مشوارك من أوله لآخره.</p>
-</div>
-<div class="stack g4" style="position:absolute;right:var(--m);left:var(--m);bottom:44px;align-items:center">
-<div class="row" style="gap:6px" aria-hidden="true"><span style="width:18px;height:6px;border-radius:var(--pill);background:var(--navy)"></span><span style="width:6px;height:6px;border-radius:var(--pill);background:rgba(29,31,66,.2)"></span><span style="width:6px;height:6px;border-radius:var(--pill);background:rgba(29,31,66,.2)"></span></div>
-<button class="bp" style="width:100%" id="startBtn">ابدأ</button>
-</div>
-</section>
-
-<!-- ONBOARDING 2: one tilted map, three steps (Pinterest M5/M7 plane, P2/P3 glass pin, P4 dashed route) -->
-<section class="view" data-view="onb2">
-<div class="iso s1" id="iso" aria-hidden="true">
-<span class="glow"></span><img class="skystar" src="img/suhail-star.png" alt=""><span class="beam2"></span>
-<div class="plane"><svg viewBox="0 0 300 300" width="300" height="300"><rect width="300" height="300" rx="28" fill="#EFE8DB"/><rect x="186" y="34" width="78" height="62" rx="14" fill="#DCE5D2"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 120 L310 100" stroke-width="16"/><path d="M130 -10 L150 310" stroke-width="16"/><path d="M-10 230 L310 214" stroke-width="9"/><path d="M60 -10 L72 310" stroke-width="9"/><path d="M236 -10 L246 310" stroke-width="9"/></g></svg></div>
-<svg class="route" viewBox="0 0 402 300" width="402" height="300"><defs><mask id="routeMask" maskUnits="userSpaceOnUse"><path class="rmask" d="M96 262 C 120 238 150 214 170 196 C 186 182 194 170 201 152" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" pathLength="1"/></mask></defs><path id="routePath" mask="url(#routeMask)" d="M96 262 C 120 238 150 214 170 196 C 186 182 194 170 201 152" fill="none" stroke="#1D1F42" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 8"/></svg>
-<span class="gpin g1" style="right:274px;top:240px"><i></i></span>
-<span class="gpin g4 far" style="right:300px;top:170px"><i></i></span><span class="gpin g5 far" style="right:150px;top:262px"><i></i></span>
-<span class="you" aria-hidden="true"></span><span class="youlbl">موقعك</span><span class="drop" aria-hidden="true"></span>
-<span class="gpin g2 hero" style="right:201px;top:190px"><i></i><img src="img/suhail-star.png" alt=""></span>
-<span class="gpin g3" style="right:112px;top:128px"><i></i></span>
-<span class="tagp t1">الأقرب</span><span class="tagp t3">الأوفر</span>
-<div class="best"><span class="tagp t2">الأنسب لك</span><span class="tagp tgo"><svg class="ic f s16"><use href="#i-go"/></svg>دلّني</span></div>
-</div>
-<div class="stack g3" style="position:absolute;right:var(--m);left:var(--m);top:470px;text-align:center;align-items:center">
-<h1 class="t-title sw" id="isoT">سهيل يختار معك</h1>
-<p class="t-body muted" id="isoD" style="max-width:300px">قل لي وش تبي، أطلع لك الأنسب والأقرب والأوفر، وأدلّك على اللي تختاره.</p>
-</div>
-<div class="stack g4" style="position:absolute;right:var(--m);left:var(--m);bottom:44px;align-items:center">
-<div class="row" style="gap:6px" aria-hidden="true"><span class="dt"></span><span class="dt on"></span><span class="dt"></span></div>
-<button class="bp" style="width:100%" id="isoNext">التالي</button>
-</div>
-</section>
-
-<!-- ONBOARDING 3: location + smart visitor/local -->
-<section class="view" data-view="onb3">
-<div class="page g4" style="padding-top:128px;align-items:center;text-align:center">
-<span class="glass rim rise" style="width:88px;height:88px;border-radius:var(--r-l);display:flex;align-items:center;justify-content:center;color:var(--navy)"><svg class="ic f" style="width:36px;height:36px"><use href="#i-go"/></svg></span>
-<h1 class="t-title sw rise d1" style="margin-top:var(--s2)">شاركني موقعك</h1>
-<p class="t-body muted rise d2" style="max-width:300px">أستخدم موقعك عشان أرتّب الأماكن حسب قربها منك ووقت وصولك.</p>
-<span class="row g2 t-cap muted rise d3" style="margin-top:var(--s2)"><svg class="ic s16"><use href="#i-lock"/></svg>موقعك ما ينحفظ، ونستخدمه بس وأنت فاتح التطبيق</span>
-</div>
-<div class="stack g4" style="position:absolute;right:var(--m);left:var(--m);bottom:44px;align-items:center">
-<div class="row" style="gap:6px" aria-hidden="true"><span style="width:6px;height:6px;border-radius:var(--pill);background:rgba(29,31,66,.2)"></span><span style="width:6px;height:6px;border-radius:var(--pill);background:rgba(29,31,66,.2)"></span><span style="width:18px;height:6px;border-radius:var(--pill);background:var(--navy)"></span></div>
-<button class="bp" style="width:100%" id="askLoc">اسمح بالموقع</button>
-<button class="bs" style="width:100%;margin-top:calc(var(--s4) * -1 + var(--s3))" data-sheet="origin" data-manual>أحدد مكاني بنفسي</button>
-</div>
+<!-- WELCOME (v23): photo + shared grade, words reveal, city sheet, explore -->
+<section class="view" data-view="welcome" data-status="light" aria-label="الترحيب">
+<div class="wl-stack" id="wlStack" aria-live="off"></div>
+<div class="wl-grade" aria-hidden="true"></div>
+<div class="wl-brand"><img src="img/suhail-star.png" alt="">سهيل</div>
+<span class="wl-prev wl-g" id="wlPrev">معاينة</span>
+<h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا."><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:0">مشوارك</i></span></span><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:1">يبدأ</i></span> <span class="wd" aria-hidden="true"><i style="--d:2"><em>هنا.</em></i></span></span></h1>
+<button class="wl-city wl-g" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
+<button class="wl-cta wl-g" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
 </section>
 
 <!-- HOME -->
@@ -823,7 +840,7 @@ button{font-family:inherit;color:inherit}
 <header class="stack g1">
 <h1 class="t-title" id="greet">أهلاً، <span class="sw">نورت مكة</span></h1>
 <div class="row" style="min-height:44px"><button id="originBtn" data-sheet="origin" class="row g1" style="border:none;background:none;padding:0;height:44px;cursor:pointer;font-size:14px;color:var(--muted)"><svg class="ic s16"><use href="#i-pin"/></svg><span id="originLbl">العزيزية</span><span id="whoPart" hidden><span aria-hidden="true"> · </span><span id="whoLbl">زائر</span></span><svg class="ic s16"><use href="#i-down"/></svg></button>
-<span id="whoAsk" hidden></span></div>
+<button class="hchip glass rim press" id="cityChip" data-sheet="city" aria-label="تغيير المدينة"><svg class="ic s16"><use href="#i-pin"/></svg><span id="chipName">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button><span id="whoAsk" hidden></span></div>
 </header>
 <div class="row g2" style="margin-top:var(--s2)"><button class="ask glass rim" data-go="chat" style="flex:1;min-width:0"><span class="mark"><img src="img/suhail-star.png" alt=""></span><span style="flex:1">اوصف لي طلعتك، وأنا أدلّك</span></button><button class="ib lg glass rim press" data-sheet="filter" aria-label="الترتيب والتصفية"><svg class="ic"><use href="#i-filter"/></svg></button></div>
 <span class="sortLbl sortLbl-src" hidden>الأقرب</span>
@@ -939,14 +956,40 @@ button{font-family:inherit;color:inherit}
 <div class="card row g3" style="padding:var(--s4)"><img src="img/suhail-star.png" alt="" style="width:40px;height:40px;flex:none"><div class="stack g1" style="flex:1"><b class="t-sub">احفظ ملفك</b><span class="t-cap muted" style="font-size:13px">عشان ما تضيع خطاك لو غيّرت جوالك.</span></div><button class="chip on" data-toast="سجّل بـ Apple أو Google أو رقم جوالك">احفظ</button></div>
 <div class="list">
 <button class="rrow" data-toast="محفوظاتك: 3 أماكن"><svg class="ic s20"><use href="#i-save"/></svg><span style="flex:1">المحفوظات</span><span class="muted num">3</span></button>
-<button class="rrow" data-sheet="origin"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">أنا في مكة</span><span class="muted" id="whoRow">زائر · العزيزية</span></button>
+<button class="rrow" data-sheet="city"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">المدينة</span><span class="muted" id="pfCity">الرياض</span></button>
+<button class="rrow" data-sheet="origin"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">مكاني</span><span class="muted" id="whoRow">زائر · العزيزية</span></button>
 <button class="rrow" data-sheet="maps"><svg class="ic s20"><use href="#i-map"/></svg><span style="flex:1">تطبيق الخرائط</span><span class="muted">خرائط Google</span></button></div>
 <div class="list">
-<button class="rrow" data-toast="أحفظ محفوظاتك وخطاك بس. موقعك ما ينحفظ."><svg class="ic s20"><use href="#i-lock"/></svg><span style="flex:1">وش يحفظ سهيل عني؟</span></button>
+<button class="rrow" data-sheet="privacy"><svg class="ic s20"><use href="#i-lock"/></svg><span style="flex:1">وش يحفظ سهيل عني؟</span></button>
+<button class="rrow" data-sheet="about"><svg class="ic s20"><use href="#i-star"/></svg><span style="flex:1">عن سهيل</span></button>
 <button class="rrow" style="color:#A0442A" data-toast="في البروتوتايب ما نمسح شي"><svg class="ic s20" style="color:#A0442A"><use href="#i-trash"/></svg><span style="flex:1">امسح بياناتي</span></button></div>
 </div></div>
 <div class="fade"></div>
 </section>
+
+<!-- SHEET: city -->
+<div class="sheet-layer" data-sheetname="city"><div class="scrim" data-close></div><div class="sheet cty"><div class="grab"></div>
+<div class="sh-head"><h2 class="t-head sw">وين مشوارك؟</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
+<div class="sh-body cty-wrap"><div class="list" id="cityList" role="radiogroup" aria-label="المدن"></div><p class="t-cap muted cty-soon">مدن أكثر قريباً.</p></div></div></div>
+
+<!-- SHEET: privacy -->
+<div class="sheet-layer" data-sheetname="privacy"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>
+<div class="sh-head"><h2 class="t-head sw">خصوصيتك</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
+<div class="sh-body"><div class="pv">
+<div class="three"><div><b>ما أحفظ موقعك.</b><span>أستخدمه لحظتها وأنساه.</span></div><div><b>ما أتابعك وأنت مقفل التطبيق.</b><span>أشوف موقعك بس وأنت فاتح سهيل.</span></div><div><b>بياناتك بيدك.</b><span>تشوف وش محفوظ عنك، وتمسحه كله بضغطة.</span></div></div>
+<h3>وش يعرف سهيل عني؟</h3><p>بس اللي تعطيني إياه بنفسك: مدينتك، وفندقك لو حبيت، وميزانيتك لو حددتها، والأماكن اللي سجلتها في «خطاك» وكم دفعت فيها. ما أطلب اسمك ولا رقمك ولا إيميلك، إلا لو قررت تحفظ ملفك بحساب.</p>
+<h3>ووقوقل؟</h3><p>عشان أجيب لك الكافيهات والمطاعم القريبة، أسأل قوقل ماب عن منطقتك التقريبية (بحدود ١٠٠ متر، مو موقعك بالضبط)، وما أرسل له أي شي ثاني عنك.</p>
+<h3>لو رفضت الموقع؟</h3><p>تكمل عادي بدون أوقات وصول، وتحدد حيّك أو فندقك بنفسك متى ما بغيت.</p>
+<p class="vow">أنا دليلك، مو رقيب عليك.</p>
+</div></div></div>
+
+<!-- SHEET: about -->
+<div class="sheet-layer" data-sheetname="about"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>
+<div class="sh-head"><h2 class="t-head sw">عن سهيل</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
+<div class="sh-body"><div class="pv"><p>سهيل رفيق مشوارك في مدينتك: يدلّك على الكافيهات والمطاعم والفعاليات، ويكمّل معك مشوارك.</p>
+<h3>صور الترحيب</h3>
+<p>الرياض: برج الفيصلية، Abdullah AlQasabi · جدة: رواشين البلد، Yasser Mutwakil · مكة: قمة برج الساعة، Ibnu Ciptas. الصور من Unsplash وبرخصتها.</p>
+<h3>الخرائط والأماكن</h3><p>بيانات الأماكن وخرائطها من Google. الفعاليات من VisitSaudi.</p></div></div></div>
 
 <!-- SHEET: sort & filter -->
 <div class="sheet-layer" data-sheetname="filter"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>
@@ -1026,14 +1069,10 @@ button{font-family:inherit;color:inherit}
 <button class="t-cap muted" data-who-dlg="later" style="border:none;background:none;min-height:44px;cursor:pointer">أحدده بعدين</button>
 </div></div>
 
-<div class="sysalert" id="sysAlert" role="alertdialog" aria-label="إذن الموقع"><div class="sa-card">
-<span class="sa-icon"><svg class="ic f" style="width:30px;height:30px;color:#fff"><use href="#i-go"/></svg></span>
-<b class="sa-t">السماح لـ «سهيل» باستخدام موقعك؟</b>
-<p class="sa-d">يستخدم سهيل موقعك ليرتّب الأماكن حسب قربها منك ويحسب وقت وصولك.</p>
-<div class="sa-map"><span class="sa-precise"><svg class="ic f s16"><use href="#i-go"/></svg>دقيق: تشغيل</span><span class="sa-ring"></span></div>
-<button class="sa-b" data-loc="once">السماح مرة واحدة</button>
-<button class="sa-b" data-loc="while">السماح أثناء استخدام التطبيق</button>
-<button class="sa-b" data-loc="deny">عدم السماح</button>
+<div class="sysalert" id="sysAlert" role="alertdialog" aria-labelledby="saT" aria-describedby="saD"><div class="sa-card">
+<b class="sa-t" id="saT">«سهيل» يرغب باستخدام موقعك الحالي.</b>
+<p class="sa-d" id="saD">سيستخدم سهيل موقعك الدقيق وأنت فاتح التطبيق فقط، ليرتّب لك الأماكن حسب قربها ويحسب وقت وصولك. لا نحفظ موقعك.</p>
+<div class="sa-row"><button class="sa-b" data-loc="deny">عدم السماح</button><button class="sa-b strong" data-loc="while">السماح</button></div>
 </div></div>
 
 <div class="toast glass rim" id="toast" role="status"></div>
@@ -1046,10 +1085,8 @@ button{font-family:inherit;color:inherit}
 <script>
 (function(){
 const screens={
- splash:['البداية','الافتتاحية الكحلية','أول فتح فقط: خيط ضوء يرسم النجمة على الكحلي فتتكوّن ويظهر «سهيل»، ثم تنفتح دائرة كريمية من النجمة وتكشف «أهلاً، أنا سهيل» والنجمة ثابتة مكانها. الضغط يتخطاها.'],
- onb1:['البداية','أهلاً، أنا سهيل','خيط ضوء يرسم النجمة، ثم تتكوّن وتلمع نواتها مرة، ويظهر التعريف. «ابدأ» تنقل النجمة نفسها للمشهد التالي.'],
- onb2:['البداية','سهيل يختار معك','اكتشف: دبابيس تنزل · اختر: سهيل يضيء الأنسب ويخفت الباقي · روح: مسار قصير ودلّني. الثلاثة بدائل، مو محطات.'],
- onb3:['البداية','شاركني موقعك','«اسمح بالموقع» يفتح نافذة iOS الرسمية. «أحدد مكاني بنفسي»: فندق أو حي ببحث ذكي في كل أحياء مكة.'],
+ splash:['البداية','الافتتاحية الكحلية','أول فتح فقط: النجمة على الكحلي أقل من ثانيتين ثم تتلاشى عن صورة الترحيب. الكحلي ما يرجع بعدها. الضغط يتخطاها.'],
+ welcome:['البداية','الترحيب واختيار المدينة','«مشوارك يبدأ هنا.» بكشف الكلمات، وصورة الرياض معاينة. زر المدينة يفتح ورقة بالمدن الثلاث وتتبدل الصورة بنعومة. «استكشف» تفتح الرئيسية ثم تطلع نافذة الموقع.'],
  home:['قبل','الرئيسية','ممتلئة من أول ثانية: التصنيفات، القريب المفتوح، أبرز مكة. بدّل حالة المستخدم من القائمة. (صفحة التصنيف في الدفعة ٢، فالضغط عليها يفتح الخريطة أو القسم.)'],
  chat:['قبل','سهيل','حالات بأسماء (يفهم · يدوّر · يقرا · جاهز · ما لقى) ثم بطاقة زجاجية للأنسب وبديلين، وتعديل الطلب يوضح وش تغيّر.'],
  plan:['قبل','سهيل يرتّب المشوار','من جملة وحدة: محطات بالترتيب والأوقات والمسار، ولكل محطة بدائل.'],
@@ -1060,11 +1097,11 @@ const screens={
  khutak:['بعد','خطاك','بطاقة لكل يوم بكلمة كبيرة مقصوصة على الصورة، تنفتح على أماكن اليوم ومبالغها.'],
  profile:['بعد','ملفي','الحساب اختياري، والخصوصية واضحة.']
 };
-const groups={g1:['splash','onb1','onb2','onb3'],g2:['home','chat','plan','map','section','place'],g3:['journey'],g4:['khutak','profile']};
+const groups={g1:['splash','welcome'],g2:['home','chat','plan','map','section','place'],g3:['journey'],g4:['khutak','profile']};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const views={};$$('.view').forEach(v=>views[v.dataset.view]=v);
 const nav=$('#nav'),ind=$('#navInd'),status=$('#status'),cap=$('#caption');
-let current='onb1';const hist=[];
+let current='splash';const hist=[];
 const state={who:null,origin:'العزيزية'};
 for(const [g,ids] of Object.entries(groups)){const ol=$('#'+g);ids.forEach(id=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.dataset.jump=id;b.innerHTML=screens[id][1]+'<span>'+screens[id][0]+'</span>';li.appendChild(b);ol.appendChild(li);});}
 function placeInd(t){const tabs=nav.querySelectorAll('.tab');const el=tabs[t];if(!el||t===2){ind.style.opacity=0;return;}const nr=nav.getBoundingClientRect(),er=el.getBoundingClientRect();ind.style.opacity=1;ind.style.right=(nr.right-er.right+(er.width-64)/2)+'px';}
@@ -1077,8 +1114,6 @@ var show=function(id,push=true){if(!views[id])return;closeSheets();if(push&&curr
  try{history.replaceState(null,'','#'+id)}catch(e){}
  const sc=v.querySelector('.scroll');if(sc&&id!=='chat')sc.scrollTop=0;
  if(id==='home')refreshWho();
- if(id==='onb2')isoGo(travelling);
- if(id==='onb1'){const f=$('#formStar');if(seen.onb1)f.classList.add('done');seen.onb1=true;}
  if(id==='chat'&&!$('#chatLog').children.length){$('#chatIntro').hidden=false;adapt();}}
 function openSheet(n){closeSheets();const s=$('[data-sheetname="'+n+'"]');if(!s)return;if(n==='visit')visitStep(0);s.classList.add('on');}
 function closeSheets(){$$('.sheet-layer.on').forEach(s=>s.classList.remove('on'));}
@@ -1111,11 +1146,11 @@ const cats=['قهوة وحلا','مطاعم','فعاليات','معالم'];cons
 $$('#mapChips .chip:not([data-sheet])').forEach(c=>c.addEventListener('click',()=>{const isCat=cats.includes(c.textContent.trim());if(isCat){$$('#mapChips .chip').forEach(x=>{if(cats.includes(x.textContent.trim()))setChip(x,x===c);});}else setChip(c,!c.classList.contains('on'));}));
 $$('#priceChips .chip').forEach(c=>c.addEventListener('click',()=>{$('#priceCustom').hidden=!$('#customBtn').classList.contains('on');}));
 $('#clearAll').addEventListener('click',()=>{$$('#priceChips .chip,#timeChips .chip').forEach(x=>x.classList.remove('on'));$('#sortList .rrow').click();toast('مسحنا التصفية');});
-function pickOrigin(b){$$('[data-origin]').forEach(r=>r.classList.remove('on'));b.classList.add('on');state.origin=b.dataset.origin;$('#originLbl').textContent=b.dataset.origin;if(b.dataset.who!=='ask')setWho(b.dataset.who);else refreshWho();setTimeout(()=>{closeSheets();if(current==='onb3'){show('home');}else toast('حدّثنا أوقات الوصول');},300);}
+function pickOrigin(b){$$('[data-origin]').forEach(r=>r.classList.remove('on'));b.classList.add('on');state.origin=b.dataset.origin;$('#originLbl').textContent=b.dataset.origin;if(b.dataset.who!=='ask')setWho(b.dataset.who);else refreshWho();setTimeout(()=>{closeSheets();toast('حدّثنا أوقات الوصول');},300);}
 $$('[data-origin]').forEach(b=>b.addEventListener('click',()=>pickOrigin(b)));
 $$('#placeSeg button').forEach(b=>b.addEventListener('click',()=>{$('#paneHotel').hidden=b.dataset.pane!=='hotel';$('#paneHood').hidden=b.dataset.pane!=='hood';$('#hoodMenu').hidden=true;}));
 $('#hotelQ').addEventListener('input',e=>{const q=e.target.value.trim();let n=0;$$('#hotelList .rrow').forEach(r=>{const ok=!q||r.textContent.includes(q);r.hidden=!ok;if(ok)n++;});$('#hotelNone').hidden=n>0;});
-function pickHood(name){$('#hoodQ').value=name;state.origin=name;$('#originLbl').textContent=name;refreshWho();setTimeout(()=>{closeSheets();if(current==='onb3')show('home');else toast('حدّثنا أوقات الوصول');},350);}
+function pickHood(name){$('#hoodQ').value=name;state.origin=name;$('#originLbl').textContent=name;refreshWho();setTimeout(()=>{closeSheets();toast('حدّثنا أوقات الوصول');},350);}
 const pt=$('#placeTop'),ps=views.place.querySelector('.scroll');ps.addEventListener('scroll',()=>{const solid=ps.scrollTop>300;pt.classList.toggle('solid',solid);status.classList.toggle('light',!solid&&current==='place');},{passive:true});
 function adapt(){const local=state.who==='local';const s=$('#sugg');s.innerHTML=(local?
  [['i-sparkles','مكان جديد ما جربته',3],['i-cup','قهوة تقفل متأخر',0],['i-ticket','وش الفعاليات الليلة؟',2],['i-dish','عشا يناسب العايلة',1]]:
@@ -1135,23 +1170,11 @@ function visitStep(n){const body=$('#visitBody'),t=$('#visitTitle');
  if(n===2){t.textContent='السعر مثل ما توقعت؟';body.innerHTML='<div class="row g2"><button class="chip" data-v="3">إيه</button><button class="chip" data-v="3">أغلى</button><button class="chip" data-v="3">أرخص</button></div>';}
  if(n===3){t.textContent='شكراً لك';body.innerHTML='<div class="row g3"><img src="img/suhail-star.png" alt="" class="star sure" style="width:40px;height:40px"><p class="t-body">سجّلتها في خطاك، وصرت أدق في أسعار بينيدكت.</p></div><button class="bp" data-close>تم</button>';}
  body.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>visitStep(+b.dataset.v)));}
-let splashT,splashT2;const _show=show;
-function leaveSplash(){clearTimeout(splashT);clearTimeout(splashT2);if(current!=='splash')return;const v=views.splash,r=$('#spReveal');v.classList.add('leaving');r.classList.add('go');
- splashT2=setTimeout(()=>{if(current!=='splash')return;seen.onb1=true;const f=$('#formStar');f.classList.add('settled');const sc=$('#screen');sc.classList.add('instant');_show('onb1',false);requestAnimationFrame(()=>requestAnimationFrame(()=>{sc.classList.remove('instant');v.classList.remove('leaving');r.classList.remove('go');}));},680);}
-show=function(id,push){_show(id,push);clearTimeout(splashT);clearTimeout(splashT2);if(id==='splash'){$('#spReveal').classList.remove('go');splashT=setTimeout(leaveSplash,matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);}};
-views.splash.addEventListener('click',leaveSplash);
 $$('[data-who-dlg]').forEach(b=>b.addEventListener('click',()=>{const w=b.dataset.whoDlg;$('#whoDlg').classList.remove('on');if(w!=='later'){setWho(w);toast(w==='local'?'أبشر، أقترح لك الجديد قبل المشهور':'أبشر، أبدأ لك بأشهر أماكن مكة');}}));
 $$('[data-viewer]').forEach(b=>b.addEventListener('click',()=>{$('#viewer').classList.add('on');$('#vstrip').scrollLeft=0;$('#vcount').textContent='1 / 3';}));
 $('[data-viewer-close]').addEventListener('click',()=>$('#viewer').classList.remove('on'));
 $('#vstrip').addEventListener('scroll',e=>{const st=e.target;$('#vcount').textContent=(Math.round(Math.abs(st.scrollLeft)/st.clientWidth)+1)+' / 3';},{passive:true});
 $$('.fc').forEach(c=>c.addEventListener('click',()=>{$$('.fc').forEach(x=>x.classList.toggle('lift',false));}));
-let isoTs=[];function isoGo(fromStart){const st=$('#iso');isoTs.forEach(clearTimeout);isoTs=[];const all='iso v2 a1 a2 a3 a4 a5 a6 a7';
- if(seen.onb2||matchMedia('(prefers-reduced-motion: reduce)').matches){st.className=all;return;}seen.onb2=true;st.className='iso v2';
- if(fromStart)st.classList.add('land','hold');const d=fromStart?560:0;const steps=[['a1',60+d],['a2',800+d],['a3',1150+d],['a4',1500+d],['a5',2150+d],['a6',2350+d],['a7',3150+d]];
- steps.forEach(([c,t])=>isoTs.push(setTimeout(()=>st.classList.add(c),t)));}
-$('#isoNext').addEventListener('click',()=>{isoTs.forEach(clearTimeout);isoTs=[];show('onb3');});
-$('#askLoc').addEventListener('click',()=>$('#sysAlert').classList.add('on'));
-$$('[data-loc]').forEach(b=>b.addEventListener('click',()=>{$('#sysAlert').classList.remove('on');state.who=null;if(b.dataset.loc==='deny'){state.origin='مكة';$('#originLbl').textContent='مكة';setTimeout(()=>{show('home');toast('تقدر تحدد مكانك من فوق متى ما بغيت');},250);}else setTimeout(()=>show('home'),250);}));
 $$('[data-sheet="origin"]').forEach(b=>b.addEventListener('click',()=>{const manual=b.hasAttribute('data-manual');$('#gpsWrap').hidden=manual;$('#originTitle').textContent=manual?'حدّد مكانك':'وين أنت؟';},true));
 const HOODS=['العزيزية','الشوقية','النسيم','الزاهر','العوالي','الرصيفة','الكعكية','بطحاء قريش','الشرائع','العتيبية','جرول','المسفلة','الهجرة','الحمراء','الروضة','الزايدي','العدل','الخالدية','النوارية','الجعرانة','الشبيكة','المعابدة','الجميزة','الحجون','العمرة','التنعيم','الملاوي','الكاكية','النزهة','الششة','أجياد','الحرازات','الفيحاء','النكاسة','الهنداوية','العسيلة','ريع ذاخر','الخنساء','الطندباوي','الزهراء','ولي العهد','السليمانية','الرصيفة الجديدة','حي البحيرات','الشوقية الجديدة','المرسلات','الحسينية','جبل النور'];
 const norm=t=>t.replace(/^حي\s+/,'').replace(/^ال/,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
@@ -1161,21 +1184,6 @@ function renderHoods(q){const n=norm(q||'');const list=$('#hoodList');const hits
  if(!n)html='<div class="rrow t-cap muted" style="min-height:36px;cursor:default">أحياء قريبة · اكتب للبحث في كل أحياء مكة</div>'+html;
  list.innerHTML=html;list.querySelectorAll('[data-pick-hood]').forEach(b=>b.addEventListener('click',()=>pickHood(b.dataset.pickHood)));}
 $('#hoodQ').addEventListener('input',e=>renderHoods(e.target.value));renderHoods('');
-/* scene 1 → scene 2 shared element */
-let travelling=false;
-function travelStar(){if(travelling)return;const from=$('#heroStar');if(matchMedia('(prefers-reduced-motion: reduce)').matches){show('onb2');return;}
- travelling=true;const scr=$('#screen').getBoundingClientRect(),a=from.getBoundingClientRect();
- const t=document.createElement('img');t.src=from.src;t.className='travel';t.alt='';Object.assign(t.style,{left:(a.left-scr.left)+'px',top:(a.top-scr.top)+'px',width:a.width+'px',height:a.height+'px'});$('#screen').appendChild(t);from.style.visibility='hidden';
- show('onb2');const to=views.onb2.querySelector('.skystar');const b=to.getBoundingClientRect();
- const ax=a.left+a.width/2,ay=a.top+a.height/2,bx=b.left+b.width/2,by=b.top+b.height/2,k=b.width/a.width,dx=bx-ax,dy=by-ay;
- const anim=t.animate([
-  {transform:'translate(0,0) scale(1) rotate(0)'},
-  {transform:'translate('+(dx*.55)+'px,'+(dy-70)+'px) scale('+(k*1.25)+') rotate(-14deg)',offset:.62,easing:'cubic-bezier(.3,0,.2,1)'},
-  {transform:'translate('+dx+'px,'+dy+'px) scale('+k+') rotate(0)'}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
- anim.onfinish=()=>{$('#iso').classList.remove('hold');t.remove();from.style.visibility='';travelling=false;};}
-$('#startBtn').addEventListener('click',travelStar);
-const seen={onb1:false,onb2:false};
-$$('.f-star').forEach(im=>im.addEventListener('animationend',e=>{if(e.animationName==='body3d')im.classList.add('formed');}));
 {/* ===== agent ===== */
 const AGP={benedict:{n:'بينيدكت',img:'benedict-bar',type:'فطور وقهوة · العزيزية',t:7,p:45,open:'يقفل 12:00 م',conf:'مؤكد'},ratio:{n:'ريشيو',img:'ratio-latte',type:'قهوة مختصة',t:9,p:18,open:'يقفل 2:00 ص',conf:'مؤكد'},creamery:{n:'كريمري رافلز',img:'creamery-terrace',type:'حلا وقهوة · جلسات برا',t:6,p:30,open:'يقفل 1:00 ص',conf:'تقديري'},christo:{n:'خريستو',img:'christo-corner',type:'أكل شرقي · ركن عايلي',t:3,p:60,open:'يقفل 1:00 ص',conf:'مؤكد'},bfood:{n:'بيت الفطور',img:'benedict-food',type:'مطعم · فطور وعشا',t:11,p:40,open:'يقفل 12:30 ص',conf:'تقديري'},hira:{n:'حي حراء الثقافي',img:'hira-district',type:'وجهة ثقافية',t:14,p:0,open:'يقفل 1:00 ص',conf:'مؤكد'},rev:{n:'معرض الوحي',img:'revelation-exhibition',type:'معرض · حي حراء',t:14,p:25,open:'يقفل 11:30 م',conf:'مؤكد'},zub:{n:'عين زبيدة',img:'ain-zubaida',type:'معلم تاريخي',t:18,p:0,open:'مفتوح دائماً',conf:'تقديري'},clock:{n:'متحف برج الساعة',img:'clock-five',type:'متحف',t:12,p:150,open:'يقفل 11:30 م',conf:'مؤكد'}};
 const INT={
@@ -1379,8 +1387,80 @@ $$('[data-loc]').forEach(b=>b.addEventListener('click',()=>{HOME.state=b.dataset
 $('#screen').addEventListener('click',e=>{if(e.target.closest('[data-origin],[data-pick-hood]')){if(HOME.state==='noloc')HOME.state='new';setTimeout(()=>{if(current==='home')renderHome();},450);}});
 window.SUHAIL={setHome,openPlace,ask};
 renderHome();renderPlace('benedict');
+/* ===== v23: welcome flow ===== */
+const wlRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CITIES=[
+ {id:'riyadh',n:'الرياض',img:'img/W-RUH.webp',alt:'برج الفيصلية في الرياض',pos:'50% 40%',hood:'العليا'},
+ {id:'jeddah',n:'جدة',img:'img/W-JED.webp',alt:'رواشين البلد في جدة',pos:'50% 50%',hood:'الحمراء'},
+ {id:'makkah',n:'مكة',img:'img/W-MAK.webp',alt:'قمة برج الساعة في مكة',pos:'50% 30%',hood:'العزيزية'}];
+const WL={ci:0,picked:false,seq:0,ctx:'welcome',askAfter:false,long:false};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const cname=i=>WL.long&&i===0?'المدينة المنورة وضواحيها الشمالية':CITIES[i].n;
+function wlPreload(){CITIES.forEach(c=>{if(c._p)return;const im=new Image();im.src=c.img;c._p=im;if(im.decode)im.decode().catch(()=>{});});}
+function wlRows(){$('#cityList').innerHTML=CITIES.map((c,i)=>'<button class="rrow'+(i===WL.ci?' on':'')+'" role="radio" aria-checked="'+(i===WL.ci)+'" data-city="'+i+'"><img class="cth" src="'+c.img+'" alt=""><span style="flex:1;font-weight:500;min-width:0">'+esc(cname(i))+'</span><span class="check"></span></button>').join('');}
+function applyCity(){const n=cname(WL.ci);
+ $$('.wl-cn').forEach(e=>e.textContent=n);$('#chipName').textContent=n;
+ const g=$('#greet');if(g&&state.who!=='local')g.innerHTML='أهلاً، <span class="sw">نورت '+esc(n)+'</span>';
+ const w=document.createTreeWalker($('[data-view=home]'),NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){if(x.nodeValue.includes('مكة'))x.nodeValue=x.nodeValue.replace(/مكة/g,CITIES[WL.ci].n);}
+ state.origin=CITIES[WL.ci].hood;const ol=$('#originLbl');if(ol)ol.textContent=state.origin;const wr=$('#whoRow');if(wr)wr.textContent=(state.who==='local'?'من أهلها':'زائر')+' · '+state.origin;
+ const pc=$('#pfCity');if(pc)pc.textContent=n;
+ $$('#cityList .rrow').forEach(r=>{const on=+r.dataset.city===WL.ci;r.classList.toggle('on',on);r.setAttribute('aria-checked',on)});}
+const _rh=renderHome;renderHome=function(){_rh();applyCity();};
+const _sw=setWho;setWho=function(w){_sw(w);applyCity();};
+function wlEnter(){WL.seq++;WL.ci=0;WL.picked=false;const c=CITIES[0],st=$('#wlStack');
+ st.innerHTML='';const im=new Image();im.className='wl-ph cur';im.alt=c.alt;im.style.objectPosition=c.pos;im.src=c.img;st.appendChild(im);
+ $('#wlPrev').classList.remove('gone');views.welcome.classList.remove('wl-play');applyCity();}
+function wlPlay(){const v=views.welcome;v.classList.remove('wl-play');void v.offsetWidth;v.classList.add('wl-play');}
+function wlSwap(i,my){const c=CITIES[i],st=$('#wlStack');const old=st.querySelector('.wl-ph.cur');
+ const nu=new Image();nu.className='wl-ph';nu.alt=c.alt;nu.style.objectPosition=c.pos;nu.style.opacity=0;nu.src=c.img;
+ const ok=()=>{if(my!==WL.seq)return;st.appendChild(nu);nu.classList.add('cur');if(old)old.classList.remove('cur');void nu.offsetWidth;nu.style.opacity=1;
+  setTimeout(()=>{if(my!==WL.seq)return;st.querySelectorAll('.wl-ph:not(.cur)').forEach(e=>e.remove())},wlRM()?0:520);};
+ const bad=()=>{if(my!==WL.seq)return;if(old){old.classList.remove('cur');old.style.opacity=0;}};/* failed image: neutral warm ground, never a wrong photo */
+ if(nu.decode)nu.decode().then(ok,bad);else{nu.onload=ok;nu.onerror=bad;}}
+function wlPick(i){const my=++WL.seq;WL.ci=i;applyCity();
+ if(WL.ctx==='welcome'){WL.picked=true;$('#wlPrev').classList.add('gone');wlSwap(i,my);}
+ else{store.set('suhail.city',CITIES[i].id);toast('صار مشوارك في '+CITIES[i].n);const s=views.home.querySelector('.scroll');if(s)s.scrollTo({top:0,behavior:wlRM()?'auto':'smooth'});renderHome();}
+ setTimeout(closeSheets,200);}
+/* crossfade one view over another with no dip: the incoming view is opaque underneath, the outgoing fades on top */
+function wlFade(fromId,toId,ms,done){const f=views[fromId],t=views[toId];
+ t.style.transition='none';_show(toId,false);
+ f.style.transition='none';f.style.opacity=1;f.style.zIndex=6;f.style.pointerEvents='none';f.classList.add('on');void f.offsetWidth;
+ const d=wlRM()?0:ms;f.style.transition='opacity '+d+'ms var(--ease)';f.style.opacity=0;
+ setTimeout(()=>{f.classList.remove('on');['transition','opacity','zIndex','pointerEvents'].forEach(k=>f.style[k]='');t.style.transition='';if(done)done();},d+40);}
+const _show=show;let wlT;
+show=function(id,push){clearTimeout(wlT);
+ if(id==='splash'){wlEnter();_show('splash',false);wlT=setTimeout(wlLeaveSplash,wlRM()?300:1700);return;}
+ if(id==='welcome'){wlEnter();_show('welcome',false);wlPlay();wlPreload();return;}
+ _show(id,push);};
+function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);status.classList.add('light');wlFade('splash','welcome',450);setTimeout(()=>{wlPlay();wlPreload();},wlRM()?0:160);}
+views.splash.addEventListener('click',wlLeaveSplash);
+function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);WL.askAfter=true;applyCity();renderHome();
+ status.classList.add('light');setTimeout(()=>status.classList.remove('light'),wlRM()?0:230);
+ const h=views.home;h.querySelector('.scroll').scrollTop=0;
+ const kids=[...h.querySelectorAll('.page>*'),...h.querySelectorAll('#homeBody>*')];kids.forEach((k,i)=>k.style.setProperty('--i',Math.min(i,9)));
+ h.classList.add('home-in');
+ wlFade('welcome','home',500,()=>{setTimeout(()=>h.classList.remove('home-in'),700);if(WL.askAfter){WL.askAfter=false;setTimeout(()=>{if(current!=='home')return;$('#sysAlert').classList.add('on');const b=$('#sysAlert .sa-b.strong');if(b)b.focus({preventScroll:true});},wlRM()?0:500);}});}
+$('#wlGo').addEventListener('click',wlGo);
+$$('[data-sheet="city"]').forEach(b=>b.addEventListener('click',()=>{WL.ctx=current==='welcome'?'welcome':'app';},true));
+$('#cityList').addEventListener('click',e=>{const r=e.target.closest('[data-city]');if(r)wlPick(+r.dataset.city);});
+$$('[data-loc]').forEach(b=>b.addEventListener('click',()=>{$('#sysAlert').classList.remove('on');state.who=null;
+ if(b.dataset.loc==='deny'){setHome('noloc');toast('تكمل بلا أوقات وصول. حدّد حيّك متى ما بغيت');}else setHome('new');}));
+/* drag the city sheet down to close */
+{const sh=$('[data-sheetname="city"] .sheet');let y0=null;
+ sh.addEventListener('pointerdown',e=>{if(e.target.closest('.rrow,[data-close]'))return;y0=e.clientY;sh.style.transition='none';sh.setPointerCapture(e.pointerId);});
+ sh.addEventListener('pointermove',e=>{if(y0!==null)sh.style.transform='translateY('+Math.max(0,e.clientY-y0)+'px)';});
+ const end=e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;sh.style.transition='';sh.style.transform='';if(d>80)closeSheets();};
+ sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);}
+/* demo controls beside the phone */
+$$('[data-wl-demo]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.wlDemo;
+ if(k==='first'){store.del('suhail.city');WL.long=false;wlRows();show('splash');}
+ if(k==='back'){const id=store.get('suhail.city')||'jeddah';WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===id));applyCity();renderHome();show('home',false);toast('رجعت لـ '+CITIES[WL.ci].n);}
+ if(k==='long'){WL.long=!WL.long;b.setAttribute('aria-pressed',String(WL.long));wlRows();applyCity();}}));
+wlRows();applyCity();
+const savedCity=store.get('suhail.city');window.__wlRet=false;
+if(!location.hash.slice(1)&&savedCity){window.__wlRet=true;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===savedCity));applyCity();renderHome();show('home',false);}
 }
-const start=(location.hash||'').slice(1);show(screens[start]?start:'splash',false);
+const start=(location.hash||'').slice(1);if(!window.__wlRet)show(screens[start]?start:'splash',false);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(screens[h]&&h!==current)show(h,false);});
 })();
 </script>
