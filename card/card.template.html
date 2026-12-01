@@ -1,0 +1,145 @@
+<title>بطاقة مشكلة سهيل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one calm sheet like the Namkn example — header, then a 3×2 grid read right-to-left; the transformation box carries the one visual moment. */
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_REGULAR}}) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_MEDIUM}}) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url(data:font/woff2;base64,{{SERIF_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Single approved look: dark night sky. Change these tokens later to apply the final brand identity. */
+:root {
+  --bg: #0B1220;          /* night sky */
+  --sheet: #111A2C;
+  --box: #17223A;
+  --ink: #E9EDF4;
+  --ink-soft: #A7B1C5;
+  --label: #7FB8BF;       /* dusk teal */
+  --star: #E3BF6C;        /* Suhail gold */
+  --line: #26324C;
+  --risk: #E39A8A;
+  --font-display: "Thmanyah Serif Display", "Thmanyah Sans", "Noto Naskh Arabic", serif;
+  --font-body: "Thmanyah Sans", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  direction: rtl; line-height: 1.85; font-size: 16px;
+  padding-block: 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  max-width: 1120px; margin: 0 auto; background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(22px, 4vw, 48px);
+  display: grid; gap: 36px;
+}
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.brand { display: grid; gap: 6px; min-width: 0; }
+.eyebrow { font-size: 14px; color: var(--ink-soft); letter-spacing: .01em; }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1.15; display: flex; align-items: center; gap: 14px;
+  text-wrap: balance;
+}
+h1 svg { width: .6em; height: .6em; flex: none; color: var(--star); }
+.tagline { margin: 0; font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft); }
+.level {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--box);
+  font-size: 15px; color: var(--ink-soft); white-space: nowrap;
+}
+.level b { color: var(--ink); font-weight: 700; }
+.level i { width: 10px; height: 10px; border-radius: 50%; background: var(--star); box-shadow: 0 0 0 4px color-mix(in srgb, var(--star) 22%, transparent); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.box {
+  background: var(--box); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px 26px 26px; display: grid; align-content: start; gap: 10px; min-width: 0;
+}
+.box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--label); }
+.box p { margin: 0; font-size: 16.5px; color: var(--ink); text-wrap: pretty; }
+.box .note { font-size: 14px; color: var(--ink-soft); }
+.box.risk h2 { color: var(--risk); }
+.box.risk .fix { font-size: 15px; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 10px; }
+
+.shift { display: grid; gap: 8px; }
+.shift .state { font-size: 17px; font-weight: 500; }
+.shift .from { color: var(--ink-soft); }
+.shift .to { font-weight: 700; color: var(--ink); }
+.shift .arrow { display: flex; align-items: center; gap: 10px; color: var(--star); font-size: 14px; }
+.shift .arrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to left, var(--star), transparent); }
+
+footer {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+  font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 18px;
+}
+footer span { min-width: 0; }
+
+@media (max-width: 880px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  body { padding-block: 16px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .sheet { gap: 26px; border-radius: 18px; }
+}
+</style>
+
+<main class="sheet">
+  <header>
+    <div class="brand">
+      <span class="eyebrow">بطاقة المشكلة · هاكاثون نمكّن للذكاء الاصطناعي ٢٠٢٦</span>
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>
+        سهيل
+      </h1>
+      <p class="tagline">دليلك في مدينة ما تعرفها</p>
+    </div>
+    <span class="level"><i aria-hidden="true"></i>المستوى: <b>كبير</b></span>
+  </header>
+
+  <section class="grid" aria-label="خانات البطاقة">
+    <article class="box">
+      <h2>المشكلة</h2>
+      <p>السائح يطلع في مدينة ما يعرفها وهو مو مطمّن: هل المكان يناسب طلعته وميزانيته؟ قريب منه ومفتوح؟ وكثير يكتشف أحلى أماكنها وفعالياتها بعد ما يرجع.</p>
+    </article>
+
+    <article class="box">
+      <h2>الناس</h2>
+      <p>السائح الداخلي: نازل مدينة سعودية غير مدينته لأيام، ويدوّر وين يتقهوى ويتعشى ووش أبرز فعالياتها.</p>
+      <p class="note">٩٣٫٣ مليون رحلة سياحية داخلية في ٢٠٢٥، والأكل والمشروبات أكبر بند في إنفاقها بنسبة ٣٢٪.</p>
+    </article>
+
+    <article class="box">
+      <h2>من ← إلى</h2>
+      <div class="shift">
+        <span class="state from">من غريب يخمّن</span>
+        <span class="arrow" aria-hidden="true">إلى</span>
+        <span class="state to">زائر يطلع بثقة ابن المدينة</span>
+      </div>
+    </article>
+
+    <article class="box">
+      <h2>أول نسخة</h2>
+      <p>تطبيق يبدأ بمكة ببيانات راجعها ساكن فيها: كافيهات ومطاعم مصنّفة حسب نوع طلعتك، بسعرها ووقت الوصول لها، وسهيل يرشّح لك المكان و«وش بعده؟» على ذوقك وميزانيتك.</p>
+    </article>
+
+    <article class="box">
+      <h2>نجحت إذا</h2>
+      <p>٧ من كل ١٠ سياح استخدموا سهيل اختاروا مكانهم خلال دقيقتين، وكمّلوا مشوارهم معه لمكان ثاني.</p>
+    </article>
+
+    <article class="box risk">
+      <h2>ممكن يخرّبها</h2>
+      <p>معلومة غلط وحدة، في السعر أو الدوام، تهزّ الثقة ويرجع السائح يبحث بنفسه.</p>
+      <p class="fix">علاجنا: نوضّح مصدر كل معلومة، ويأكّدها الزوار بضغطة، ونجهّز بديلاً قريباً من نفس النوع.</p>
+    </article>
+  </section>
+
+  <footer>
+    <span>كان نجم سهيل يدلّ المسافرين في الليل، وسهيل اليوم يدلّك في المدينة.</span>
+    <span>نبدأ بمكة، ثم جدة والرياض والمدينة وأبها</span>
+  </footer>
+</main>

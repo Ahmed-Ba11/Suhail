@@ -1,0 +1,46 @@
+# أسرار ومفاتيح
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.claude/settings.local.json
+
+# اعتماديات ومخرجات
+node_modules/
+__pycache__/
+*.log
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# مهارات خارجية مثبتة محلياً (ملك أصحابها)
+.claude/skills/
+
+# المستودع عام: خط ثمانية لا يُرفع (ترخيص)
+خطوط-ثمانية.zip
+assets/fonts/
+*.woff
+*.woff2
+*.ttf
+*.otf
+# ملفات مبنية فيها الخط مدمج (مصادرها مرفوعة)
+card/problem-card.html
+brief/mvp-brief.html
+prd/prd.html
+design/intro-ideas/index.html
+design/prototype/index.html
+
+# المستودع عام: صور ومراجع ملك آخرين
+references/**/*.[jJ][pP][gG]
+references/**/*.[jJ][pP][eE][gG]
+references/**/*.[pP][nN][gG]
+references/**/*.[wW][eE][bB][pP]
+design/photos/
+design/prototype/img/*
+!design/prototype/img/suhail-star.png

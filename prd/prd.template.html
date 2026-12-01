@@ -1,0 +1,149 @@
+<title>وثيقة منتج سهيل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one page, same family as the card and brief — seven stacked sections like the Namkn PRD example, with features and out-of-scope side by side. */
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_REGULAR}}) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_MEDIUM}}) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url(data:font/woff2;base64,{{SERIF_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Single look, same tokens as the approved problem card. */
+:root {
+  --bg: #0B1220;
+  --sheet: #111A2C;
+  --box: #17223A;
+  --ink: #E9EDF4;
+  --ink-soft: #A7B1C5;
+  --label: #7FB8BF;
+  --star: #E3BF6C;
+  --line: #26324C;
+  --font-display: "Thmanyah Serif Display", "Thmanyah Sans", "Noto Naskh Arabic", serif;
+  --font-body: "Thmanyah Sans", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  direction: rtl; line-height: 1.85; font-size: 16px;
+  padding-block: 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  max-width: 980px; margin: 0 auto; background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(22px, 4vw, 48px); display: grid; gap: 28px;
+}
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.brand { display: grid; gap: 4px; min-width: 0; }
+.eyebrow { font-size: 14px; color: var(--ink-soft); }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(36px, 5.4vw, 54px); line-height: 1.2; display: flex; align-items: center; gap: 14px; text-wrap: balance;
+}
+h1 svg { width: .55em; height: .55em; flex: none; color: var(--star); }
+h1 small { font-family: var(--font-body); font-size: .4em; font-weight: 500; color: var(--ink-soft); }
+.lede { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+.rows { display: grid; gap: 14px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; }
+.box {
+  background: var(--box); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px 24px 22px; display: grid; gap: 8px; min-width: 0;
+}
+.box h2 { margin: 0; font-size: 18.5px; font-weight: 700; color: var(--label); display: flex; gap: 10px; align-items: baseline; }
+.box h2 span { color: var(--star); }
+.box h2 em { font-style: normal; font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.box p { margin: 0; text-wrap: pretty; }
+.metric { font-size: 17.5px; font-weight: 500; }
+.metric b { color: var(--star); font-weight: 700; }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+li { position: relative; padding-inline-start: 16px; text-wrap: pretty; }
+li::before { content: ""; position: absolute; inset-inline-start: 0; top: .78em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-soft); }
+li b { font-weight: 700; }
+.after { font-size: 14.5px; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 10px; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+.steps span { background: color-mix(in srgb, var(--label) 12%, transparent); border-radius: 8px; padding: 2px 10px; }
+.steps i { font-style: normal; color: var(--star); }
+footer { font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 720px) {
+  body { padding-block: 16px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .sheet { gap: 22px; border-radius: 18px; }
+}
+</style>
+
+<main class="sheet">
+  <header>
+    <div class="brand">
+      <span class="eyebrow">هاكاثون نمكّن للذكاء الاصطناعي ٢٠٢٦</span>
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>
+        سهيل <small>وثيقة المنتج PRD</small>
+      </h1>
+    </div>
+    <p class="lede">رفيق مشوار ذكي يدلّ السائح على أماكن المدينة ويكمّل معه مشواره.</p>
+  </header>
+
+  <div class="rows">
+    <section class="box">
+      <h2><span>١</span>المشكلة <em>Problem</em></h2>
+      <p>السائح الداخلي يضيّع وقته يبحث وين يتقهوى ويتعشى في مدينة ما يعرفها، لأن المعلومات متفرقة. والتطبيقات الحالية ترتّب بالتقييم، وما توضّح طبيعة المكان وأسعاره وقربه.</p>
+    </section>
+
+    <section class="box">
+      <h2><span>٢</span>المستخدم المستهدف <em>Target User</em></h2>
+      <p>سائح داخلي بين ٢٠ و٤٠، نازل مدينة جديدة لأيام، يدوّر كافيهات ومطاعم وفعاليات تناسبه، ويضايقه البحث الطويل.</p>
+    </section>
+
+    <section class="box">
+      <h2><span>٣</span>الهدف ومؤشر النجاح <em>Goal &amp; Metric</em></h2>
+      <p class="metric">نعتبر نجحنا إذا <b>٧ من كل ١٠</b> سياح استخدموا سهيل اختاروا مكانهم <b>خلال دقيقتين</b>، وكمّلوا مشوارهم معه لمكان ثاني.</p>
+    </section>
+
+    <div class="pair">
+      <section class="box">
+        <h2><span>٤</span>المزايا الأساسية <em>Features</em></h2>
+        <ul>
+          <li><b>بطاقات الأماكن الذكية:</b> طبيعة المكان، أسعاره، وقت الوصول، الدوام، ومصدر كل معلومة</li>
+          <li><b>كمّل مشوارك:</b> المكان التالي القريب من نفس اللي تبيه، ومعه بديل جاهز</li>
+          <li><b>سهيل المساعد:</b> يعرف ذوقك وميزانيتك، ويقترح لك الأنسب والأرخص</li>
+        </ul>
+        <p class="after">بعد الأساسي: شبيه مكانك · مشوار الليلة · أبرز الفعاليات · مختارات سهيل</p>
+      </section>
+
+      <section class="box">
+        <h2><span>٦</span>خارج النطاق <em>Out of Scope</em></h2>
+        <ul>
+          <li>تطبيق في المتاجر (نبدأ بتطبيق ويب للجوال)</li>
+          <li>التنبيه بالمكان وأنت تتجول</li>
+          <li>الحجز والدفع من داخل التطبيق</li>
+          <li>الزحمة اللحظية (نعرض توقعاً ذكياً بدلها)</li>
+          <li>الجلسات والفعاليات الصغيرة</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="box">
+      <h2><span>٥</span>رحلة المستخدم <em>User Flow</em></h2>
+      <div class="steps">
+        <span>يفتح سهيل</span><i>←</i><span>يحدد مدينته وسكنه</span><i>←</i><span>يختار نوع طلعته</span><i>←</i><span>يفتح بطاقة المكان ويروح</span><i>←</i><span>«كمّل مشوارك» يقترح التالي</span><i>←</i><span>يكمّل مشواره</span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span>٧</span>الأدوات والقيود <em>Tech &amp; Constraints</em></h2>
+      <ul>
+        <li><b>الأدوات:</b> Claude Code للبناء (الإطار يتحدد لاحقاً)، وGoogle Places مع Gemini لبيانات الأماكن وإثرائها، وVisitSaudi للفعاليات، وClaude أو Gemini لسهيل.</li>
+        <li><b>البيانات:</b> مكة أولاً ويراجعها ساكن فيها، ثم جدة والرياض والمدينة وأبها بنفس الطريقة آلياً.</li>
+        <li><b>القيود:</b> مشروع فردي، ١٠ أيام للبناء، وتكلفة شبه صفرية. الحساب اختياري بعد التجربة.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>كان نجم سهيل يدلّ المسافرين في الليل، وسهيل اليوم يدلّك في المدينة.</span>
+    <span>صفحة واحدة، وتتحدث مع البناء</span>
+  </footer>
+</main>

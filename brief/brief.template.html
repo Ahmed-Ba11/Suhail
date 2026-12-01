@@ -1,0 +1,210 @@
+<title>بريف سهيل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one sheet in the same family as the problem card — header, then eight numbered sections flowing in three columns (right to left). */
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_REGULAR}}) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_MEDIUM}}) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url(data:font/woff2;base64,{{SANS_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url(data:font/woff2;base64,{{SERIF_BOLD}}) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Single look, same tokens as the approved problem card. Change here to apply the final brand identity. */
+:root {
+  --bg: #0B1220;
+  --sheet: #111A2C;
+  --box: #17223A;
+  --ink: #E9EDF4;
+  --ink-soft: #A7B1C5;
+  --label: #7FB8BF;
+  --star: #E3BF6C;
+  --line: #26324C;
+  --must: #8FCB9B;
+  --nice: #E3BF6C;
+  --later: #8E99B0;
+  --font-display: "Thmanyah Serif Display", "Thmanyah Sans", "Noto Naskh Arabic", serif;
+  --font-body: "Thmanyah Sans", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  direction: rtl; line-height: 1.8; font-size: 15.5px;
+  padding-block: 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  max-width: 1180px; margin: 0 auto; background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(22px, 4vw, 48px); display: grid; gap: 32px;
+}
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px; }
+.brand { display: grid; gap: 4px; min-width: 0; }
+.eyebrow { font-size: 14px; color: var(--ink-soft); }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(36px, 5.4vw, 56px); line-height: 1.2; display: flex; align-items: center; gap: 14px; text-wrap: balance;
+}
+h1 svg { width: .55em; height: .55em; flex: none; color: var(--star); }
+h1 small { font-family: var(--font-body); font-size: .42em; font-weight: 500; color: var(--ink-soft); }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--box);
+  font-size: 14.5px; color: var(--ink-soft); white-space: nowrap;
+}
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--star); }
+
+.flow-cols { column-count: 3; column-gap: 18px; }
+.box {
+  break-inside: avoid; margin-bottom: 18px;
+  background: var(--box); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px 24px 24px; display: grid; gap: 10px; min-width: 0;
+}
+.box h2 { margin: 0; font-size: 19px; font-weight: 700; color: var(--label); display: flex; gap: 10px; align-items: baseline; }
+.box h2 span { color: var(--star); font-variant-numeric: tabular-nums; }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+li { position: relative; padding-inline-start: 16px; text-wrap: pretty; }
+li::before { content: ""; position: absolute; inset-inline-start: 0; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-soft); }
+li b { font-weight: 700; }
+q { quotes: "«" "»"; color: var(--ink); }
+
+.tier { display: grid; gap: 6px; }
+.tier + .tier { border-top: 1px dashed var(--line); padding-top: 10px; }
+.tier h3 { margin: 0; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tier h3::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.tier.must h3 { color: var(--must); }
+.tier.nice h3 { color: var(--nice); }
+.tier.later h3 { color: var(--later); }
+.tier p { margin: 0; color: var(--ink); }
+.tier.later p { color: var(--ink-soft); }
+
+.steps { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
+.steps span { background: color-mix(in srgb, var(--label) 12%, transparent); border-radius: 8px; padding: 2px 10px; }
+.steps em { font-style: normal; color: var(--star); }
+
+ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+ol li { counter-increment: s; padding-inline-start: 28px; }
+ol li::before { content: counter(s, arabic-indic); width: 20px; height: 20px; top: .25em; border-radius: 6px; background: var(--line); color: var(--ink); font-size: 12px; display: grid; place-items: center; }
+
+footer { font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 980px) { .flow-cols { column-count: 2; } }
+@media (max-width: 620px) {
+  body { padding-block: 16px; }
+  .flow-cols { column-count: 1; }
+  .sheet { gap: 24px; border-radius: 18px; }
+}
+</style>
+
+<main class="sheet">
+  <header>
+    <div class="brand">
+      <span class="eyebrow">هاكاثون نمكّن للذكاء الاصطناعي ٢٠٢٦</span>
+      <h1>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg>
+        سهيل <small>بريف الـ MVP</small>
+      </h1>
+    </div>
+    <span class="pill"><i aria-hidden="true"></i>نسخة مبدئية وقابلة للتغيير أثناء البناء</span>
+  </header>
+
+  <div class="flow-cols">
+    <section class="box">
+      <h2><span>١</span>الأساس</h2>
+      <ul>
+        <li><b>المشكلة:</b> السائح يطلع في مدينة ما يعرفها وهو مو مطمّن: هل المكان يناسب طلعته وميزانيته؟ قريب منه ومفتوح؟ وكثير يكتشف أحلى أماكنها بعد ما يرجع.</li>
+        <li><b>الفكرة:</b> رفيق مشوار يعرض لك أماكن المدينة ببطاقات واضحة، ويكمّل معك مشوارك من مكان لمكان.</li>
+        <li><b>المستخدم:</b> السائح الداخلي النازل مدينة غير مدينته.</li>
+        <li><b>الهدف:</b> <q>أختار مكاني الجاي وأنا أعرف طبيعته وأسعاره وكم يبعد عني</q></li>
+        <li><b>المنصة:</b> تطبيق ويب للجوال (PWA)، يبدأ بمكة ثم جدة والرياض والمدينة وأبها قبل التسليم.</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2><span>٢</span>الميزات</h2>
+      <div class="tier must">
+        <h3>لازم في الـ MVP</h3>
+        <ul>
+          <li><b>بطاقات الأماكن الذكية:</b> الطبيعة، الأسعار، وقت الوصول من موقعك أو سكنك، الدوام، ومصدر كل معلومة</li>
+          <li><b>كمّل مشوارك:</b> المكان التالي القريب، ومعه بديل جاهز</li>
+          <li><b>سهيل المساعد:</b> يعرف ذوقك وميزانيتك، ويقترح الأنسب والأرخص من نفس النوع</li>
+        </ul>
+      </div>
+      <div class="tier nice">
+        <h3>حلو لو (بعد الأساسي)</h3>
+        <p>شبيه مكانك · مشوار الليلة · أبرز الفعاليات · مختارات سهيل · تأكيد الزوار · قصة المعلم</p>
+      </div>
+      <div class="tier later">
+        <h3>مو الحين</h3>
+        <p>تطبيق في المتاجر · التنبيه بالمكان · الحجز والدفع · الزحمة اللحظية · الجلسات الصغيرة</p>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span>٣</span>الفلو</h2>
+      <div class="steps">
+        <span>يفتح</span><em>←</em><span>سهيل يعرّف بنفسه</span><em>←</em><span>المدينة والسكن</span><em>←</em><span>مكانه المفضل وميزانيته (اختياري)</span><em>←</em><span>نوع طلعته</span><em>←</em><span>بطاقة المكان</span><em>←</em><span>سهيل يراجع الميزانية</span><em>←</em><span>يروح</span><em>←</em><span>كمّل مشوارك</span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span>٤</span>الشاشات</h2>
+      <ol>
+        <li><b>الترحيب:</b> سهيل يعرّف بنفسه، ثم المدينة والسكن، ثم مكانك المفضل وميزانيتك</li>
+        <li><b>الرئيسية:</b> نقطة الانطلاق، أنواع الطلعات، مشوار الليلة، مختارات سهيل، أبرز الفعاليات</li>
+        <li><b>صفحة المكان:</b> طبيعته، أسعاره، وقت الوصول، الدوام، أهدأ وقت، ومصدر كل معلومة</li>
+        <li><b>مشوار الليلة:</b> محطات متتابعة، ولكل محطة بديل</li>
+        <li><b>شبيه مكانك:</b> تكتب مكانك المفضل، فيعرض لك الأشبه له وسبب الشبه</li>
+        <li><b>سهيل:</b> لوحة تنبثق من أي شاشة، ويعرف وين أنت ووش تشوف</li>
+      </ol>
+    </section>
+
+    <section class="box">
+      <h2><span>٥</span>الحالات</h2>
+      <ul>
+        <li><b>رفض الموقع:</b> <q>ما أعرف وينك الحين. اختر حيّك أو فندقك وأدلّك من هناك</q></li>
+        <li><b>ما فيه نتائج:</b> <q>ما لقيت شي يناسب ميزانيتك قريب منك. أوسّع البحث شوي؟</q></li>
+        <li><b>قرب الإغلاق:</b> <q>يقفل بعد ٢٠ دقيقة، وهذا بديل قريب مفتوح لين ١ الليل</q></li>
+        <li><b>معلومة تقديرية:</b> علامة «تقديري من آراء الزوار» بجانبها</li>
+        <li><b>بعد الزيارة:</b> <q>كيف كان؟ الأسعار مثل ما قلت لك؟</q></li>
+        <li><b>نهاية مشوار الليلة:</b> <q>خلص مشوارك. نوّرت مكة الليلة</q></li>
+        <li><b>بدون إنترنت:</b> آخر البطاقات اللي شفتها تبقى متاحة</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2><span>٦</span>الإحساس</h2>
+      <ul>
+        <li>هادي — واضح — قريب منك مثل ابن المدينة الخبير — مو دليل إعلانات مزدحم</li>
+        <li><b>ألوان:</b> هادئة ومريحة، بلمسة ذهبية من نجم سهيل (مؤقتة لين دليل الهوية)</li>
+        <li>خط ثمانية، مسافات واسعة، بطاقات واضحة، أيقونات بسيطة</li>
+        <li><b>إلهام:</b> أدلة Apple Maps وبطاقات Airbnb، مو زحمة تطبيقات التوصيل</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2><span>٧</span>البيانات</h2>
+      <ul>
+        <li><b>المكان:</b> الاسم، المدينة والحي، الموقع، النوع والصنف، طبيعته، نطاق الأسعار وأمثلة منها، الدوام، يقبل حجز، أهدأ وقت، بصمة الشبه، ومصدر كل معلومة وتاريخها، وشارة «موثّق من سهيل»</li>
+        <li><b>الفعالية:</b> الاسم، المدينة والمكان، التاريخ والوقت، الرابط الرسمي</li>
+        <li><b>ملفك:</b> المدينة، السكن، مكانك المفضل، ميزانيتك المعتادة، مشاويرك وتقييماتك</li>
+        <li><b>التخزين:</b> الأماكن في قاعدة بيانات سحابية، وملفك على جهازك، وموقعك ما يتخزّن</li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <h2><span>٨</span>متى نقول نجح؟</h2>
+      <ul>
+        <li>٧ من كل ١٠ يختارون أول مكان خلال دقيقتين من فتح التطبيق</li>
+        <li>يفهم الشاشة الرئيسية من أول نظرة، بدون شرح</li>
+        <li>٧ من كل ١٠ يكمّلون مشوارهم مع سهيل لمكان ثاني</li>
+        <li>٨ من كل ١٠ تأكيدات بعد الزيارة تقول إن المكان كان مثل ما وصفه سهيل</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>كان نجم سهيل يدلّ المسافرين في الليل، وسهيل اليوم يدلّك في المدينة.</span>
+    <span>الحساب اختياري بعد التجربة</span>
+  </footer>
+</main>

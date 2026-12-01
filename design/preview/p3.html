@@ -1,0 +1,152 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=390, initial-scale=1"><style>@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Serif";src:url("../photos/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42;text-decoration:none}
+.app{width:390px;height:844px;position:relative;overflow:hidden;background:#F4EFE6;font-family:'Thmanyah Sans',system-ui,sans-serif;color:#1F1D1A}
+.serif{font-family:'Thmanyah Serif',serif;font-weight:700}
+.muted{color:#6E6A62}.subtle{color:#5A564E}.faint{color:#8A857C}.navy{color:#1D1F42}
+.num{font-variant-numeric:tabular-nums}
+.scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.glass{position:relative;background-color:rgba(255,255,255,.44);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.25)}
+.glass-photo{position:relative;color:#FFFFFF;background-color:rgba(255,255,255,.16);background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(10px) saturate(170%) brightness(1.08);backdrop-filter:blur(10px) saturate(170%) brightness(1.08);box-shadow:0 4px 14px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.55)}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.cr .lens40{backdrop-filter:blur(4px) saturate(180%) brightness(1.06) url(#lens40)}
+.cr .lens-bar{backdrop-filter:blur(5px) saturate(185%) brightness(1.05) url(#lensBar)}
+.cr .lens-bubble{backdrop-filter:blur(2px) saturate(180%) brightness(1.08) url(#lensBubble)}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.97)}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.btn-icon.lg{width:50px;height:50px}.btn-icon.sm{width:32px;height:32px}
+.btn-primary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;color:#FFFFFF;background:linear-gradient(180deg,#2B2E5C 0%,#17193A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px rgba(23,25,58,.28);transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s ease}
+.btn-primary:hover,.btn-primary:active,.btn-primary:visited{color:#FFFFFF}.btn-primary:active{transform:scale(.97);filter:brightness(1.18)}
+.btn-secondary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;color:#1D1F42;background:rgba(29,31,66,.07)}
+.btn-secondary[disabled]{color:#B3AEA5;background:rgba(31,29,26,.05);cursor:default}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,29,26,.09);background:rgba(255,255,255,.8);color:#1F1D1A;font-family:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(.3,.7,.4,1)}
+.chip:active{transform:scale(.96)}
+.chip.on{background:#1D1F42;border-color:#1D1F42;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(23,25,58,.2)}
+.tag{height:24px;padding:0 10px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;font-size:12px;white-space:nowrap}
+.tag-tint{background:rgba(29,31,66,.07);color:#1D1F42;font-weight:500}
+.tag-ok{background:rgba(63,154,85,.12);color:#2F6B3D;font-weight:500}
+.seg{position:relative;display:grid;padding:3px;border-radius:999px;background:rgba(29,31,66,.06);box-shadow:inset 0 1px 2px rgba(29,31,66,.06)}
+.seg-thumb{position:absolute;top:3px;bottom:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.08),0 4px 12px rgba(31,29,26,.08),inset 0 1px 0 #FFFFFF;transition:right .45s cubic-bezier(.34,1.42,.55,1)}
+.seg-opt{position:relative;height:34px;border:none;background:none;font-family:inherit;font-size:14px;cursor:pointer;color:#5A564E;transition:color .2s ease}
+.seg-opt.on{color:#1D1F42;font-weight:700}
+.card{border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.05),0 8px 24px rgba(31,29,26,.06)}
+.label{margin:0;font-size:13px;font-weight:700;color:#1D1F42}
+.h-sec{margin:0;font-size:17px;font-weight:700}
+.sheet{position:absolute;right:0;left:0;bottom:0;border-radius:32px 32px 0 0;background:#F7F3EC;box-shadow:0 -16px 40px rgba(20,18,30,.18),inset 0 1px 0 #FFFFFF;display:flex;flex-direction:column}
+.grab{align-self:center;margin-top:8px;width:36px;height:5px;border-radius:999px;background:rgba(31,29,26,.16)}
+.scrim{position:absolute;inset:0;background:rgba(20,18,30,.3)}
+.radio{width:22px;height:22px;border-radius:999px;border:1.6px solid #8A857C;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease}
+.radio.on{border-color:#1D1F42}.radio.on::after{content:"";width:12px;height:12px;border-radius:999px;background:#1D1F42}
+.field{height:48px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(31,29,26,.12);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.tab{border:none;background:none;padding:0;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:1.2;color:#5A564E;font-weight:500}
+.tab.on{color:#1D1F42;font-weight:700}
+.pcard{flex:none;position:relative;width:318px;height:400px;border-radius:32px;overflow:hidden;color:#FFFFFF;isolation:isolate;scroll-snap-align:start;box-shadow:0 22px 44px rgba(31,29,26,.2),0 2px 6px rgba(31,29,26,.08)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.03)}
+.melt{position:absolute;left:-40px;right:-40px;bottom:-40px;height:74%;width:calc(100% + 80px);object-fit:cover;object-position:50% 100%;filter:blur(28px) saturate(1.35) brightness(.76);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.24) 0%,rgba(12,10,8,0) 22%,rgba(12,10,8,0) 50%,rgba(12,10,8,.34) 100%)}
+.edge{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.cta{height:46px;flex:1;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;background:#FFFFFF;color:#1D1F42;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.price{height:46px;padding:0 14px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.price small{font-size:10px;font-weight:500;opacity:.85}
+.rail{display:flex;gap:12px;margin:0 -20px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.voice{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.55}
+.voice img{flex:none;width:18px;height:18px;margin-top:1px}
+.star{display:block;animation:starFloat 7s ease-in-out infinite}
+.star-sure{filter:drop-shadow(0 0 6px rgba(242,181,68,.45)) drop-shadow(0 3px 4px rgba(23,25,58,.28))}
+.star-unsure{opacity:.55;filter:saturate(.6) drop-shadow(0 3px 4px rgba(23,25,58,.2))}
+.star-think{position:relative}
+.star-think::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1.5px solid rgba(242,181,68,.0);border-top-color:rgba(242,181,68,.7);animation:spin 1.6s linear infinite}
+@keyframes starFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-1.5px) rotate(2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s cubic-bezier(.3,.7,.4,1) both}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+body{margin:0}
+.row{display:flex;align-items:center;gap:12px;height:46px;border:none;background:none;padding:0;font-family:inherit;font-size:15px;color:#1F1D1A;cursor:pointer;width:100%;text-align:right}
+.dual{position:relative;height:28px}
+.dual .trk{position:absolute;top:11px;right:0;left:0;height:6px;border-radius:999px;background:rgba(120,116,108,.36)}
+.dual .rng{position:absolute;top:11px;height:6px;border-radius:999px;background:#1D1F42}
+.dual .kn{position:absolute;top:2px;width:36px;height:24px;margin-right:-18px;border-radius:999px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.16)}
+body{margin:0;background:#ddd;direction:ltr}</style></head><body>
+<div dir="rtl" class="app">
+<div aria-hidden="true" style="position: absolute; inset: 0; padding: 60px 20px; filter: blur(2px); opacity: 0.7">
+<div class="serif" style="font-size: 26px; margin-top: 50px">مساء الخير</div>
+<div style="height: 52px; margin-top: 70px; border-radius: 999px; background: rgba(255,255,255,0.6)"></div>
+<div style="height: 300px; margin-top: 90px; border-radius: 32px; overflow: hidden"><img src="../photos/benedict-bar.webp" alt="" style="width: 100%; height: 100%; object-fit: cover"></div>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+
+<section role="dialog" aria-label="الترتيب والتصفية" class="sheet" style="top: 70px">
+<div class="grab"></div>
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 0">
+<h1 class="serif" style="margin: 0; font-size: 22px">الترتيب والتصفية</h1>
+<a href="Main.dc.html" aria-label="إغلاق" class="btn-icon sm glass rim press"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+
+<div class="noscroll" style="flex: 1; overflow-y: auto; padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 22px">
+
+<section aria-labelledby="sortL">
+<p id="sortL" class="h-sec" style="font-size: 15px; margin-bottom: 4px">الترتيب حسب</p>
+<div role="radiogroup" aria-labelledby="sortL">
+<button role="radio" aria-checked="" class="row"><img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="width: 20px; height: 20px"><span style="flex: 1; font-weight: 500; color: #1D1F42">الأنسب لك</span><span class="radio on"></span></button>
+<button role="radio" aria-checked="" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span style="flex: 1">الأقرب</span><span class="radio "></span></button>
+<button role="radio" aria-checked="" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18V6M5 9l3-3 3 3M14 8h6M14 12h4.5M14 16h3"></path></svg><span style="flex: 1">السعر: من الأقل</span><span class="radio "></span></button>
+<button role="radio" aria-checked="" class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"></path></svg><span style="flex: 1">الأعلى تقييماً</span><span class="radio "></span></button>
+</div>
+</section>
+
+<section aria-labelledby="priceL" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p id="priceL" class="h-sec" style="font-size: 15px">السعر للشخص</p>
+<button style="border: none; background: none; padding: 0; font-family: inherit; font-size: 13px; color: #1D1F42; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 4px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"></path></svg>نطاق مخصص</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button aria-pressed="" class="chip num on">أقل من ٣٠ ر.س</button>
+<button aria-pressed="" class="chip num ">٣٠–٦٠</button>
+<button aria-pressed="" class="chip num ">٦٠–١٠٠</button>
+<button aria-pressed="" class="chip num ">أكثر من ١٠٠</button>
+</div>
+
+
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E6A62">الأدنى<span class="field">٢٠ <span class="muted" style="font-size: 13px; font-weight: 400">ر.س</span></span></label>
+<span class="muted" style="padding-bottom: 14px">–</span>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #6E6A62">الأعلى<span class="field">٨٠ <span class="muted" style="font-size: 13px; font-weight: 400">ر.س</span></span></label>
+</div>
+<div class="dual" aria-hidden="true"><span class="trk"></span><span class="rng" style="right: 10%; left: 60%"></span><span class="kn" style="right: 10%"></span><span class="kn" style="right: 40%"></span></div>
+<div class="muted num" style="display: flex; justify-content: space-between; font-size: 11px; margin-top: -6px"><span>٠</span><span>+٢٠٠</span></div>
+
+</section>
+
+<section aria-labelledby="arrL" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p id="arrL" class="h-sec" style="font-size: 15px">وقت الوصول</p>
+<div role="radiogroup" aria-label="طريقة الوصول" class="seg" style="width: 160px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 77px; right: 2px"></span>
+<button role="radio" aria-checked="" class="seg-opt on" style="height: 30px; font-size: 13px">بالسيارة</button>
+<button role="radio" aria-checked="" class="seg-opt " style="height: 30px; font-size: 13px">مشياً</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button aria-pressed="" class="chip num ">حتى ١٠ دقائق</button>
+<button aria-pressed="" class="chip num ">حتى ٢٠ دقيقة</button>
+<button aria-pressed="" class="chip num ">حتى ٣٠ دقيقة</button>
+</div>
+</section>
+
+</div>
+
+<footer style="padding: 12px 20px 26px; display: flex; gap: 10px; border-top: 1px solid rgba(31,29,26,0.07)">
+<a href="Main.dc.html" class="btn-primary" style="flex: 1.3">عرض النتائج (٢٢)</a>
+<button class="btn-secondary" style="flex: 1" disabled="">مسح الكل</button>
+</footer>
+</section>
+</div>
+</body></html>

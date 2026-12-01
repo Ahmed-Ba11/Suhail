@@ -1,0 +1,542 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42;text-decoration:none}
+.btn-primary:hover,.btn-primary:active,.btn-primary:visited{color:#FFFFFF}
+.btn-primary{transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s ease}.btn-primary:active{transform:scale(.97);filter:brightness(1.18)}
+.glass{position:relative;background-color:rgba(255,255,255,.44);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.25)}
+.glass-photo{position:relative;background-color:rgba(255,255,255,.14);background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(8px) saturate(170%) brightness(1.08);backdrop-filter:blur(8px) saturate(170%) brightness(1.08);box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55);color:#FFFFFF}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.cr .lens40{backdrop-filter:blur(4px) saturate(180%) brightness(1.06) url(#lens40)}
+.cr .lens-bar{backdrop-filter:blur(5px) saturate(185%) brightness(1.05) url(#lensBar)}
+.cr .lens-bubble{backdrop-filter:blur(2px) saturate(180%) brightness(1.08) url(#lensBubble)}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,29,26,.09);background:rgba(255,255,255,.75);color:#1F1D1A;font-family:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip.on{background:#1D1F42;border-color:#1D1F42;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(23,25,58,.2)}
+.seg{position:relative;display:grid;padding:3px;border-radius:999px;background:rgba(29,31,66,.06);box-shadow:inset 0 1px 2px rgba(29,31,66,.06)}
+.seg-thumb{position:absolute;top:3px;bottom:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.08),0 4px 12px rgba(31,29,26,.08),inset 0 1px 0 #FFFFFF;transition:right .45s cubic-bezier(.34,1.42,.55,1)}
+.seg-opt{position:relative;height:34px;border:none;background:none;font-family:inherit;font-size:14px;cursor:pointer;color:#5A564E;transition:color .2s ease}
+.seg-opt.on{color:#1D1F42;font-weight:700}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.96)}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+.tab{border:none;background:none;padding:0;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;transition:color .2s ease}
+.tab-label{overflow:hidden;line-height:1.2;transition:max-height .3s ease,opacity .2s ease}
+@keyframes starBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-1.5px) rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42;text-decoration:none}
+.btn-primary:hover,.btn-primary:active,.btn-primary:visited{color:#FFFFFF}
+.btn-primary{transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s ease}.btn-primary:active{transform:scale(.97);filter:brightness(1.18)}
+.glass{position:relative;background-color:rgba(255,255,255,.44);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.25)}
+.glass-photo{position:relative;background-color:rgba(255,255,255,.14);background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(8px) saturate(170%) brightness(1.08);backdrop-filter:blur(8px) saturate(170%) brightness(1.08);box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55);color:#FFFFFF}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.cr .lens40{backdrop-filter:blur(4px) saturate(180%) brightness(1.08) url(#lens40)}
+.cr .lens50{backdrop-filter:blur(4px) saturate(180%) brightness(1.06) url(#lens50)}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.btn-icon.lg{width:50px;height:50px}
+.btn-primary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#2B2E5C 0%,#17193A 100%);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px rgba(23,25,58,.28)}
+.card{border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.05),0 8px 24px rgba(31,29,26,.06)}
+.label{margin:0;font-size:13px;font-weight:700;color:#1D1F42}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42;text-decoration:none}
+.btn-primary:hover,.btn-primary:active,.btn-primary:visited{color:#FFFFFF}
+.btn-primary{transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s ease}.btn-primary:active{transform:scale(.97);filter:brightness(1.18)}
+.glass{position:relative;background-color:rgba(255,255,255,.44);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.25)}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.card{border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.05),0 8px 24px rgba(31,29,26,.06)}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.cr .lens40{backdrop-filter:blur(4px) saturate(180%) brightness(1.06) url(#lens40)}
+.btn-primary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#2B2E5C 0%,#17193A 100%);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px rgba(23,25,58,.28)}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.96)}
+@keyframes routeFlow{to{stroke-dashoffset:-28}}
+@keyframes pinPulse{0%{transform:scale(.85);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("../photos/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42;text-decoration:none}
+.glass{position:relative;background-color:rgba(255,255,255,.5);background-image:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 16px rgba(255,255,255,.3)}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.btn-icon.sm{width:32px;height:32px}
+.btn-primary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;color:#FFFFFF;background:linear-gradient(180deg,#2B2E5C 0%,#17193A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px rgba(23,25,58,.28);transition:transform .18s cubic-bezier(.3,.7,.4,1),filter .18s ease}
+.btn-primary:hover,.btn-primary:active,.btn-primary:visited{color:#FFFFFF}
+.btn-primary:active{transform:scale(.97);filter:brightness(1.18)}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,29,26,.09);background:rgba(255,255,255,.8);color:#1F1D1A;font-family:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .18s cubic-bezier(.3,.7,.4,1)}
+.chip:active{transform:scale(.96)}
+.chip.on{background:#1D1F42;border-color:#1D1F42;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(23,25,58,.2)}
+.seg{position:relative;display:grid;padding:2px;border-radius:999px;background:rgba(120,116,108,.16)}
+.seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:999px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.08);transition:right .42s linear(0,.028 2.5%,.098 5%,.194 7.5%,.302 10%,.415 12.5%,.523 15%,.624 17.5%,.713 20%,.79 22.5%,.855 25%,.908 27.5%,.949 30%,.98 32.5%,1.003 35%,1.019 37.5%,1.028 40%,1.031 42.5%,1.03 45%,1.026 47.5%,1.02 50%,1.007 55%,.998 60%,.995 65%,.997 75%,1 100%)}
+.seg-opt{position:relative;height:32px;border:none;background:none;font-family:inherit;font-size:14px;cursor:pointer;color:#5A564E;transition:color .2s ease}
+.seg-opt.on{color:#1F1D1A;font-weight:500}
+.switch{position:relative;width:63px;height:28px;border-radius:999px;border:none;padding:2px;cursor:pointer;background:rgba(120,116,108,.22);transition:background-color .2s ease;flex:none}
+.switch.on{background:#1D1F42}
+.knob{position:absolute;top:2px;right:2px;width:38px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.16);transition:right .3s linear(0,.028 2.5%,.098 5%,.194 7.5%,.302 10%,.415 12.5%,.523 15%,.624 17.5%,.713 20%,.79 22.5%,.855 25%,.908 27.5%,.949 30%,.98 32.5%,1.003 35%,1.019 37.5%,1.028 40%,1.031 42.5%,1.03 45%,1.026 47.5%,1.02 50%,1.007 55%,.998 60%,.995 65%,.997 75%,1 100%),width .2s ease}
+.switch:active .knob{width:44px}
+.switch.on .knob{right:23px}
+.switch.on:active .knob{right:17px}
+.stepper{display:flex;align-items:stretch;height:32px;width:92px;border-radius:999px;background:rgba(120,116,108,.16);overflow:hidden}
+.stepper button{flex:1;border:none;background:none;font-family:inherit;font-size:18px;color:#1F1D1A;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.stepper button:active{background:rgba(120,116,108,.18)}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;direction:rtl}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--track)}
+.range::-moz-range-track{height:6px;border-radius:999px;background:var(--track)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:24px;margin-top:-9px;border-radius:999px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.16);transition:transform .2s ease}
+.range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.range::-moz-range-thumb{width:36px;height:24px;border:none;border-radius:999px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.16)}
+.label{margin:0;font-size:15px;font-weight:500;color:#1F1D1A}
+.hint{margin:0;font-size:13px;color:#6E6A62;font-variant-numeric:tabular-nums}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.96)}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+body{background:#ddd;display:flex;gap:30px;padding:20px;align-items:flex-start;direction:ltr;margin:0}</style></head><body><div style="flex:none;border-radius:44px;overflow:hidden">
+<div dir="rtl" class="" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4EFE6; font-family: 'Thmanyah Sans', system-ui, sans-serif; color: #1F1D1A">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<filter id="lensBar" x="0" y="0" width="362" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-bar.png" width="362" height="66" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+<filter id="lensBubble" x="0" y="0" width="54" height="54" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-bubble.png" width="54" height="54" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+<filter id="lens40" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-btn40.png" width="40" height="40" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</svg>
+
+<div class="noscroll" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
+<div style="padding: 56px 20px 128px; display: flex; flex-direction: column">
+
+<header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<button class="press" aria-label="غيّر نقطة الانطلاق: العزيزية، مكة" style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0; border: none; background: none; font-family: inherit; color: #1F1D1A; cursor: pointer; text-align: right">
+<span style="font-size: 12px; color: #6E6A62; line-height: 1.3">مساء الخير</span>
+<span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700; line-height: 1.3">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#1D1F42" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg>العزيزية، مكة
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6E6A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+</button>
+<button aria-label="ابحث عن مكان" class="btn-icon glass rim lens40 press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+</button>
+</header>
+
+<h1 style="margin: 18px 0 0; font-weight: 500; font-size: 27px; line-height: 1.3; letter-spacing: -0.02em">وين طلعتك الليلة؟</h1>
+
+<div role="tablist" aria-label="نوع المكان" class="seg" style="margin-top: 16px; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 86px; right: 3px"></span>
+<button role="tab" aria-selected="true" class="seg-opt on">قهوة</button>
+<button role="tab" aria-selected="false" class="seg-opt ">مطاعم</button>
+<button role="tab" aria-selected="false" class="seg-opt ">حلا</button>
+<button role="tab" aria-selected="false" class="seg-opt ">فعاليات</button>
+</div>
+
+<div role="group" aria-label="فلترة سريعة" class="noscroll" style="display: flex; gap: 8px; margin: 12px -20px 0; padding: 0 20px; overflow-x: auto">
+<a href="Prefs.dc.html" class="chip press" style="text-decoration: none; padding: 0 12px 0 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>فلترة<span aria-label="٣ فلاتر مفعّلة" style="min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #1D1F42; color: #FFFFFF; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center">٣</span></a>
+<button aria-pressed="true" class="chip press on">هادي</button>
+<button aria-pressed="false" class="chip press ">للمذاكرة</button>
+<button aria-pressed="false" class="chip press ">للعائلة</button>
+<button aria-pressed="false" class="chip press ">للأصحاب</button>
+<button aria-pressed="false" class="chip press ">جلسات خارجية</button>
+</div>
+
+<h2 style="margin: 22px 0 0; font-size: 17px; font-weight: 700">ثلاث خيارات قريبة منك</h2>
+
+<a href="Place.dc.html" class="press" style="display: block; position: relative; height: 318px; margin-top: 12px; border-radius: 28px; overflow: hidden; text-decoration: none; color: #FFFFFF; box-shadow: 0 20px 44px rgba(31,29,26,0.2), 0 2px 6px rgba(31,29,26,0.08); flex: none; isolation: isolate">
+<img src="../photos/benedict-bar.webp" alt="الكاونتر الأخضر في مقهى بينيدكت" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08) contrast(1.04)">
+<img src="../photos/benedict-bar.webp" alt="" aria-hidden="true" style="position: absolute; left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(22px) saturate(1.25) brightness(0.92); -webkit-mask-image: linear-gradient(180deg, transparent 50%, #000 76%); mask-image: linear-gradient(180deg, transparent 50%, #000 76%)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,12,8,0.3) 0%, rgba(16,12,8,0) 24%, rgba(16,12,8,0) 48%, rgba(16,12,8,0.55) 100%)"></div>
+<div style="position: absolute; inset: 0; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12)"></div>
+<div style="position: absolute; top: 14px; right: 14px; left: 14px; display: flex; justify-content: space-between; align-items: center">
+<span class="glass-photo rim" style="height: 28px; padding: 0 12px; display: flex; align-items: center; border-radius: 999px; font-size: 12px; font-weight: 500">الأنسب الحين</span>
+<span class="glass-photo rim" style="height: 28px; padding: 0 10px 0 8px; display: flex; align-items: center; gap: 4px; border-radius: 999px; font-size: 12px; font-weight: 500">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="width: 18px; height: 18px">مؤكد</span>
+</div>
+<div style="position: absolute; right: 18px; left: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 6px; text-shadow: 0 1px 12px rgba(0,0,0,0.25)">
+<span style="font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em">بينيدكت</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums">فطور وقهوة<span style="width: 3px; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.7)"></span>٧ د بالسيارة<span style="width: 3px; height: 3px; border-radius: 999px; background: rgba(255,255,255,0.7)"></span>٤٥ ر.س للشخص</span>
+<span style="font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.9)">يمدحون فطوره وهدوءه الصبح</span>
+</div>
+</a>
+
+<div style="margin-top: 12px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(31,29,26,0.05), 0 8px 24px rgba(31,29,26,0.06); padding: 0 14px; flex: none">
+<a href="Place.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; text-decoration: none; color: #1F1D1A; border-bottom: 1px solid rgba(31,29,26,0.07)">
+<img src="../photos/christo-corner.webp" alt="ركن مطعم خريستو" style="flex: none; width: 52px; height: 52px; border-radius: 14px; object-fit: cover; outline: 1px solid rgba(0,0,0,0.08); outline-offset: -1px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">خريستو</span>
+<span style="font-size: 12px; color: #6E6A62; font-variant-numeric: tabular-nums">شرقي · ٣ د · مفتوح لين ١ ص</span>
+</span>
+<span style="height: 24px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; background: rgba(29,31,66,0.07); color: #1D1F42; font-size: 12px; font-weight: 500">الأقرب</span>
+</a>
+<a href="Place.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; text-decoration: none; color: #1F1D1A">
+<img src="../photos/ratio-latte.webp" alt="أكواب لاتيه مثلج من ريشيو" style="flex: none; width: 52px; height: 52px; border-radius: 14px; object-fit: cover; outline: 1px solid rgba(0,0,0,0.08); outline-offset: -1px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">ريشيو</span>
+<span style="font-size: 12px; color: #6E6A62; font-variant-numeric: tabular-nums">قهوة مختصة · ٩ د · ١٨ ر.س</span>
+</span>
+<span style="height: 24px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; background: rgba(29,31,66,0.07); color: #1D1F42; font-size: 12px; font-weight: 500">الأوفر</span>
+</a>
+</div>
+<a href="#" class="press" style="align-self: center; margin-top: 12px; height: 36px; padding: 0 16px; display: flex; align-items: center; gap: 6px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 500; color: #1D1F42">كل الأماكن القريبة (٢٤)
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a>
+
+<h2 style="margin: 22px 0 0; font-size: 17px; font-weight: 700">أبرز مكة</h2>
+<div role="tablist" aria-label="أبرز مكة" style="display: flex; gap: 18px; margin-top: 8px; font-size: 14px">
+<button role="tab" aria-selected="true" style="border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 14px; font-weight: 700; color: #1D1F42; border-bottom: 2px solid #1D1F42; cursor: pointer">لا تفوتك</button>
+<button role="tab" aria-selected="false" style="border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 14px; color: #6E6A62; border-bottom: 2px solid transparent; cursor: pointer">فعاليات</button>
+<button role="tab" aria-selected="false" style="border: none; background: none; padding: 4px 0; font-family: inherit; font-size: 14px; color: #6E6A62; border-bottom: 2px solid transparent; cursor: pointer">جديد</button>
+</div>
+<div class="noscroll" style="display: flex; gap: 12px; margin: 12px -20px 0; padding: 0 20px; overflow-x: auto">
+<a href="Place.dc.html" class="press" style="flex: none; position: relative; width: 200px; height: 248px; border-radius: 24px; overflow: hidden; color: #FFFFFF; text-decoration: none; box-shadow: 0 12px 28px rgba(31,29,26,0.16)">
+<img src="../photos/creamery-terrace.webp" alt="جلسات كريمري رافلز الخارجية" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08)">
+<img src="../photos/creamery-terrace.webp" alt="" aria-hidden="true" style="position: absolute; left: -20px; top: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) saturate(1.2) brightness(0.9); -webkit-mask-image: linear-gradient(180deg, transparent 55%, #000 80%); mask-image: linear-gradient(180deg, transparent 55%, #000 80%)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,12,8,0) 50%, rgba(16,12,8,0.5) 100%)"></div>
+<span style="position: absolute; right: 14px; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">كريمري رافلز</span><span style="font-size: 12px; opacity: 0.88">جلسة خارجية بإطلالة</span></span>
+</a>
+<a href="Place.dc.html" class="press" style="flex: none; position: relative; width: 200px; height: 248px; border-radius: 24px; overflow: hidden; color: #FFFFFF; text-decoration: none; box-shadow: 0 12px 28px rgba(31,29,26,0.16)">
+<img src="../photos/awal-night.webp" alt="واجهة مطعم أول وتالي ليلاً" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.08)">
+<img src="../photos/awal-night.webp" alt="" aria-hidden="true" style="position: absolute; left: -20px; top: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; filter: blur(18px) saturate(1.2) brightness(0.9); -webkit-mask-image: linear-gradient(180deg, transparent 55%, #000 80%); mask-image: linear-gradient(180deg, transparent 55%, #000 80%)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,12,8,0) 50%, rgba(16,12,8,0.5) 100%)"></div>
+<span style="position: absolute; right: 14px; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">أول وتالي</span><span style="font-size: 12px; opacity: 0.88">أكل سعودي</span></span>
+</a>
+</div>
+
+</div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; right: 0; left: 0; bottom: 0; height: 110px; background: linear-gradient(180deg, rgba(244,239,230,0) 0%, rgba(244,239,230,0.7) 75%); pointer-events: none"></div>
+
+<nav aria-label="التنقل الرئيسي" class="glass rim lens-bar" style="position: absolute; right: 14px; left: 14px; bottom: 22px; height: 62px; border-radius: 999px; transition: height .35s cubic-bezier(.3,1.2,.5,1)">
+<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; right: 10px; width: 62px; border-radius: 999px; background: rgba(255,255,255,0.72); box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -1px 2px rgba(29,31,66,0.06), 0 2px 8px rgba(29,31,66,0.08); transition: right .5s cubic-bezier(.34,1.42,.55,1)"></span>
+<div style="position: relative; height: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px">
+<button aria-current="page" class="tab" style="color: #1D1F42; font-weight: 700">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg>
+<span class="tab-label" style="max-height: 14px; opacity: 1">الرئيسية</span></button>
+<button aria-current="false" class="tab" style="color: #5A564E; font-weight: 500">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.8v12.7L9 17.2l6 2.3 5.5-2.3V4.5L15 6.8z"></path><path d="M9 4.5v12.7M15 6.8v12.7"></path></svg>
+<span class="tab-label" style="max-height: 14px; opacity: 1">الخريطة</span></button>
+<button aria-label="اسأل سهيل" class="tab press" style="position: relative; justify-content: flex-end; color: #1D1F42; font-weight: 700">
+<span class="glass rim lens-bubble" style="position: absolute; top: -18px; left: 50%; margin-left: -27px; width: 54px; height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background-color: rgba(255,255,255,0.3); background-image: radial-gradient(circle at 32% 22%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 30%, rgba(255,255,255,0.06) 62%, rgba(255,255,255,0.28) 100%); box-shadow: 0 10px 22px rgba(23,25,58,0.22), 0 2px 5px rgba(23,25,58,0.1), inset 0 -6px 12px rgba(29,31,66,0.12), inset 0 2px 1px rgba(255,255,255,0.95); transform: scale(1); transition: top .35s cubic-bezier(.3,1.2,.5,1), transform .35s cubic-bezier(.3,1.2,.5,1)">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="width: 38px; height: 38px; filter: drop-shadow(0 3px 4px rgba(23,25,58,0.32)); animation: starBob 6s ease-in-out infinite">
+<span aria-hidden="true" style="position: absolute; top: 6px; left: 13px; width: 18px; height: 8px; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(255,255,255,0.95), rgba(255,255,255,0) 70%); transform: rotate(-20deg)"></span>
+</span>
+<span class="tab-label" style="max-height: 14px; opacity: 1; padding-bottom: 9px">سهيل</span>
+</button>
+<button aria-current="false" class="tab" style="color: #5A564E; font-weight: 500">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><path d="m9.4 10 1.9 1.9 3.4-3.6"></path></svg>
+<span class="tab-label" style="max-height: 14px; opacity: 1">خطاك</span></button>
+<button aria-current="false" class="tab" style="color: #5A564E; font-weight: 500">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"></path></svg>
+<span class="tab-label" style="max-height: 14px; opacity: 1">ملفي</span></button>
+</div>
+</nav>
+
+</div>
+</div><div style="flex:none;border-radius:44px;overflow:hidden">
+<div dir="rtl" class="" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4EFE6; font-family: 'Thmanyah Sans', system-ui, sans-serif; color: #1F1D1A">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<filter id="lens40" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-btn40.png" width="40" height="40" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+<filter id="lens50" x="0" y="0" width="50" height="50" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-btn50.png" width="50" height="50" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</svg>
+
+<div style="position: absolute; top: 0; right: 0; left: 0; height: 430px; overflow: hidden">
+<img src="../photos/benedict-bar.webp" alt="الكاونتر الأخضر في مقهى بينيدكت" style="width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.08) contrast(1.04)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,12,8,0.38) 0%, rgba(16,12,8,0) 26%, rgba(16,12,8,0) 70%, rgba(16,12,8,0.3) 100%)"></div>
+</div>
+
+<div style="position: absolute; top: 54px; right: 16px; left: 16px; display: flex; justify-content: space-between">
+<a href="Main.dc.html" aria-label="رجوع" class="btn-icon glass-photo rim lens40 press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+</a>
+<div style="display: flex; gap: 8px">
+<button aria-label="احفظ المكان" class="btn-icon glass-photo rim lens40 press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"></path></svg>
+</button>
+<button aria-label="أرسل المكان لأصحابك" class="btn-icon glass-photo rim lens40 press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.5M7.5 8 12 3.5 16.5 8M5.5 12.5v6a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-6"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="position: absolute; top: 352px; right: 16px; left: 16px; display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 10px; color: rgba(255,255,255,0.85); text-shadow: 0 1px 6px rgba(0,0,0,0.4)">الصورة: Discover Makkah</span>
+<span class="glass-photo rim" style="height: 24px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums">١ / ٦</span>
+</div>
+
+<div style="position: absolute; top: 392px; right: 0; left: 0; bottom: 0; border-radius: 30px 30px 0 0; background: #F4EFE6; padding: 22px 20px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 -8px 24px rgba(31,29,26,0.08)">
+
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em">بينيدكت</h1>
+<p style="margin: 0; font-size: 13px; color: #6E6A62">فطور وقهوة · العزيزية</p>
+</div>
+<span class="card" style="flex: none; margin-top: 4px; height: 28px; padding: 0 10px 0 8px; display: flex; align-items: center; gap: 4px; border-radius: 999px; font-size: 12px; font-weight: 500">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="width: 18px; height: 18px">مؤكد</span>
+</div>
+
+<section aria-label="قبل ما تطلع" class="card" style="padding: 14px 4px; display: flex; flex-direction: column; gap: 10px">
+<p class="label" style="padding: 0 14px">قبل ما تطلع</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center">
+<span style="font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums">لين ١٢ م</span>
+<span style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #2F6B3D"><span style="width: 6px; height: 6px; border-radius: 999px; background: #3F9A55"></span>مفتوح الحين</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; border-right: 1px solid rgba(31,29,26,0.08); border-left: 1px solid rgba(31,29,26,0.08)">
+<span style="font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums">٧ دقايق</span>
+<span style="font-size: 11px; color: #6E6A62">بالسيارة من موقعك</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center">
+<span style="font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums">٤٥ ر.س</span>
+<span style="font-size: 11px; color: #6E6A62">متوسط الشخص</span>
+</div>
+</div>
+</section>
+
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; padding: 0 2px">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="flex: none; width: 20px; height: 20px; margin-top: 2px">
+<span><b style="font-weight: 700">ليش لك؟</b> هادي الصبح، وجلساته تكفي أصحابك.</span>
+</p>
+
+<section aria-label="وش يقولون الناس" class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 9px">
+<p class="label">وش يقولون الناس</p>
+<span style="display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.5"><span style="flex: none; width: 6px; height: 6px; border-radius: 999px; background: #3F9A55; transform: translateY(-2px)"></span><span><b style="font-weight: 500">يمدحون</b> البيض بنديكت والهدوء الصبح</span></span>
+<span style="display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.5"><span style="flex: none; width: 6px; height: 6px; border-radius: 999px; background: #C8783A; transform: translateY(-2px)"></span><span><b style="font-weight: 500">ينتقدون</b> الانتظار وقت الزحمة</span></span>
+<span style="font-size: 11px; color: #6E6A62">ملخص ذكي من ١٢٠ مراجعة في Google Maps · آخرها قبل ٣ أيام</span>
+</section>
+
+</div>
+
+<div aria-hidden="true" style="position: absolute; right: 0; left: 0; bottom: 0; height: 110px; background: linear-gradient(180deg, rgba(244,239,230,0) 0%, rgba(244,239,230,0.92) 60%); pointer-events: none"></div>
+
+<div style="position: absolute; right: 16px; left: 16px; bottom: 26px; display: flex; gap: 10px; align-items: center">
+<a href="Journey.dc.html" class="btn-primary press" style="flex: 1">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg>
+دلّنـي</a>
+<button aria-label="المنيو" class="btn-icon lg glass rim lens50 press">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L18 7v13.5H6z"></path><path d="M9 11h6M9 14.5h6M9 18h3.5"></path></svg>
+</button>
+<button aria-label="اتصل بالمكان" class="btn-icon lg glass rim lens50 press">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"></path></svg>
+</button>
+</div>
+
+</div>
+</div><div style="flex:none;border-radius:44px;overflow:hidden">
+<div dir="rtl" class="" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3EFE7; font-family: 'Thmanyah Sans', system-ui, sans-serif; color: #1F1D1A">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<filter id="lens40" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="../assets/lens-btn40.png" width="40" height="40" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</svg>
+
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0">
+<rect x="0" y="0" width="390" height="844" fill="#F3EFE7"></rect>
+<rect x="20" y="300" width="120" height="92" rx="24" fill="#DDE7D4"></rect>
+<rect x="250" y="70" width="104" height="70" rx="18" fill="#E9E4DA"></rect>
+<rect x="30" y="150" width="100" height="54" rx="16" fill="#E9E4DA"></rect>
+<rect x="250" y="270" width="100" height="62" rx="16" fill="#E9E4DA"></rect>
+<g stroke-linecap="round" fill="none">
+<path d="M-20 262 L410 232" stroke="#E1DACC" stroke-width="19"></path>
+<path d="M190 -20 L214 520" stroke="#E1DACC" stroke-width="19"></path>
+<path d="M-20 262 L410 232" stroke="#FFFFFF" stroke-width="16"></path>
+<path d="M190 -20 L214 520" stroke="#FFFFFF" stroke-width="16"></path>
+<path d="M-20 120 L410 100" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M66 -20 L84 520" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M340 -20 L360 520" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M-20 380 L410 356" stroke="#FFFFFF" stroke-width="7"></path>
+</g>
+<text x="36" y="252" font-family="Thmanyah Sans, sans-serif" font-size="10" fill="#9A9488" transform="rotate(-4 36 252)">طريق الملك فهد</text>
+<text x="40" y="352" font-family="Thmanyah Sans, sans-serif" font-size="10" fill="#7E9A74">حديقة الحي</text>
+<path d="M292 350 C 270 300 240 270 210 250 C 180 230 150 214 128 196" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"></path>
+<path d="M292 350 C 270 300 240 270 210 250 C 180 230 150 214 128 196" fill="none" stroke="#1D1F42" stroke-width="5.5" stroke-linecap="round"></path>
+<path d="M292 350 C 270 300 240 270 210 250 C 180 230 150 214 128 196" fill="none" stroke="#9DA1E6" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 12" style="animation: routeFlow 1.4s linear infinite"></path>
+<path d="M292 350 C 300 290 306 220 304 160" fill="none" stroke="#9A958B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"></path>
+<circle cx="128" cy="170" r="34" fill="#1D1F42" opacity="0.14" style="transform-origin: 128px 170px; animation: pinPulse 2.4s ease-out infinite"></circle>
+</svg>
+
+<div style="position: absolute; top: 318px; left: 272px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="position: relative; width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; padding: 2.5px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(31,29,26,0.2)">
+<img src="../photos/benedict-food.webp" alt="" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 9.5px; object-fit: cover; filter: saturate(0.7)">
+<span style="position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 999px; background: #1D1F42; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+</span>
+<span style="font-size: 11px; font-weight: 500; color: #5A564E; text-shadow: 0 0 3px #F3EFE7, 0 0 3px #F3EFE7">بينيدكت</span>
+</div>
+
+<div style="position: absolute; top: 132px; left: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="position: relative; width: 64px; height: 64px; border-radius: 18px; background: #FFFFFF; padding: 3px; box-sizing: border-box; box-shadow: 0 12px 26px rgba(23,25,58,0.28)">
+<img src="../photos/ratio-latte.webp" alt="" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 15px; object-fit: cover">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 3px 4px rgba(23,25,58,0.35))">
+<span style="position: absolute; bottom: -7px; left: 50%; margin-left: -7px; width: 14px; height: 14px; background: #FFFFFF; transform: rotate(45deg); border-radius: 3px; z-index: -1"></span>
+</span>
+<span style="height: 24px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; background: #1D1F42; color: #FFFFFF; font-size: 12px; font-weight: 700; white-space: nowrap; margin-top: 4px">ريشيو · ٤ د</span>
+</div>
+
+<div style="position: absolute; top: 120px; left: 284px; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0.9">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: #FFFFFF; padding: 2.5px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(31,29,26,0.18)">
+<img src="../photos/creamery-lounge.webp" alt="" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 9.5px; object-fit: cover">
+</span>
+<span style="font-size: 11px; color: #5A564E; text-shadow: 0 0 3px #F3EFE7, 0 0 3px #F3EFE7">البديل · ٦ د</span>
+</div>
+
+<div style="position: absolute; top: 54px; right: 16px; left: 16px; display: flex; gap: 8px; align-items: center">
+<a href="Place.dc.html" aria-label="رجوع" class="btn-icon glass rim lens40 press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+</a>
+<div class="glass rim" style="flex: 1; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px">
+<span style="font-weight: 700">مشوارك اليوم</span>
+<span style="color: #5A564E; font-variant-numeric: tabular-nums">محطة ١ من ٢</span>
+</div>
+</div>
+
+<span style="position: absolute; bottom: 382px; left: 16px; font-size: 11px; font-weight: 500; color: #6E6A62">Google</span>
+
+<section aria-label="كمّل مشوارك" style="position: absolute; right: 0; left: 0; bottom: 0; height: 372px; border-radius: 30px 30px 0 0; padding: 8px 20px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(180deg, rgba(250,247,241,0.88), rgba(246,242,234,0.96)); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 1px 0 #FFFFFF, 0 -12px 36px rgba(31,29,26,0.12)">
+<div style="align-self: center; width: 36px; height: 5px; border-radius: 999px; background: rgba(31,29,26,0.16)"></div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em">كمّـل مشوارك</h1>
+<p style="margin: 0; font-size: 13px; color: #6E6A62">بعد الفطور، قهوة على بعد ٤ دقايق مشي.</p>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="position: absolute; top: 12px; bottom: 16px; right: 11px; width: 2px; background: linear-gradient(180deg, #1D1F42 0%, #1D1F42 40%, rgba(29,31,66,0.18) 70%)"></span>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; padding-right: 36px; min-height: 26px">
+<span style="position: absolute; right: 0; width: 24px; height: 24px; border-radius: 999px; background: #1D1F42; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; font-size: 14px; color: #5A564E">بينيدكت · فطور</span>
+<span style="font-size: 12px; color: #8A857C; font-variant-numeric: tabular-nums">٩:٣٠ ص</span>
+</li>
+<li style="position: relative; padding-right: 36px">
+<span style="position: absolute; right: 0; top: 30px; width: 24px; height: 24px; border-radius: 999px; background: #FFFFFF; border: 2px solid #1D1F42; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 999px; background: #1D1F42"></span></span>
+<a href="Place.dc.html" class="card press" style="display: flex; gap: 12px; align-items: center; padding: 10px; text-decoration: none; color: #1F1D1A">
+<img src="../photos/ratio-1.webp" alt="كوب قهوة من ريشيو" style="flex: none; width: 60px; height: 60px; border-radius: 14px; object-fit: cover; outline: 1px solid rgba(0,0,0,0.08); outline-offset: -1px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 700">ريشيو<img src="../assets/suhail-star.png" alt="مؤكد" style="width: 18px; height: 18px"></span>
+<span style="font-size: 12px; color: #6E6A62">قهوة مختصة · ٤ دقايق مشي</span>
+<span style="font-size: 12px; font-variant-numeric: tabular-nums">مفتوح لين ٢ ص · ١٨–٢٥ ر.س</span>
+</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A857C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg>
+</a>
+<span style="display: flex; justify-content: space-between; margin-top: 6px; padding: 0 4px; font-size: 12px; color: #5A564E">البديل الجاهز: كريمري رافلز · ٦ د<a href="#" style="font-weight: 700; color: #1D1F42; text-decoration: none">بدّل</a></span>
+</li>
+<li style="position: relative; display: flex; align-items: center; gap: 12px; padding-right: 36px; min-height: 26px">
+<span style="position: absolute; right: 0; width: 24px; height: 24px; border-radius: 999px; border: 2px dashed rgba(29,31,66,0.35); box-sizing: border-box"></span>
+<span style="flex: 1; font-size: 14px; color: #8A857C">وش بعد القهوة؟</span>
+<a href="#" style="font-size: 13px; font-weight: 700; color: #1D1F42; text-decoration: none">جهّز مشواري كامل</a>
+</li>
+</ol>
+
+<a href="Place.dc.html" class="btn-primary press">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg>
+دلّني على ريشيو</a>
+</section>
+
+</div>
+</div><div style="flex:none;border-radius:44px;overflow:hidden">
+<div dir="rtl" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #E9E4DA; font-family: 'Thmanyah Sans', system-ui, sans-serif; color: #1F1D1A">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(20,18,30,0.28)"></div>
+
+<section role="dialog" aria-label="فلترة" style="position: absolute; right: 0; left: 0; bottom: 0; top: 46px; border-radius: 32px 32px 0 0; background: #F7F3EC; box-shadow: 0 -16px 40px rgba(20,18,30,0.18), inset 0 1px 0 #FFFFFF; display: flex; flex-direction: column">
+<div style="align-self: center; margin-top: 8px; width: 36px; height: 5px; border-radius: 999px; background: rgba(31,29,26,0.16)"></div>
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 0">
+<h1 style="margin: 0; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em">فلترة</h1>
+<a href="Main.dc.html" aria-label="إغلاق بدون تطبيق" class="btn-icon sm glass rim press">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</header>
+
+<div class="noscroll" style="flex: 1; overflow-y: auto; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 26px">
+
+<section aria-labelledby="whenL" style="display: flex; flex-direction: column; gap: 10px">
+<p id="whenL" class="label">متى بتطلع؟</p>
+<div role="radiogroup" aria-labelledby="whenL" class="seg" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 115px; right: px"></span>
+<button role="radio" aria-checked="" class="seg-opt ">الحين</button>
+<button role="radio" aria-checked="" class="seg-opt ">بعد ساعة</button>
+<button role="radio" aria-checked="" class="seg-opt ">وقت ثاني</button>
+</div>
+<p class="hint"></p>
+</section>
+
+<section aria-labelledby="budL" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p id="budL" class="label">الميزانية</p>
+<div role="radiogroup" aria-label="طريقة حساب الميزانية" class="seg" style="width: 180px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 88px; right: px"></span>
+<button role="radio" aria-checked="" class="seg-opt " style="font-size: 13px">للشخص</button>
+<button role="radio" aria-checked="" class="seg-opt " style="font-size: 13px">للطلعة كلها</button>
+</div>
+</div>
+<sc-if value="" hint-placeholder-val="">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 14px">عددكم</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 16px; font-weight: 500; min-width: 56px; text-align: center; font-variant-numeric: tabular-nums"></span>
+<div class="stepper" role="group" aria-label="عدد الأشخاص"><button aria-label="زيادة">+</button><button aria-label="نقص">−</button></div>
+</div>
+</div>
+</sc-if>
+<div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 40px; padding: 0 18px">
+<sc-for list="" as="b" hint-placeholder-count="20"><span style="flex: 1; border-radius: 3px 3px 1px 1px; height: px; background: ; transition: background-color .2s ease"></span></sc-for>
+</div>
+<input type="range" class="range" min="10" max="200" step="5" value="" onInput="" aria-label="الحد الأعلى للسعر للشخص" style="--track: ; margin-top: -6px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p class="hint" style="color: #1F1D1A; font-size: 14px"></p>
+<p class="hint"></p>
+</div>
+<button class="glass rim press" style="align-self: flex-start; height: 36px; padding: 0 12px 0 14px; border: none; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; color: #1F1D1A; cursor: pointer">
+<img src="../assets/suhail-star.png" alt="" aria-hidden="true" style="width: 18px; height: 18px">باقي من ميزانية رحلتك ٤٢٠ ر.س — استخدمها</button>
+</section>
+
+<section aria-labelledby="arrL" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p id="arrL" class="label">توصل له خلال</p>
+<div role="radiogroup" aria-label="طريقة الوصول" class="seg" style="width: 180px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 88px; right: px"></span>
+<button role="radio" aria-checked="" class="seg-opt " style="font-size: 13px">بالسيارة</button>
+<button role="radio" aria-checked="" class="seg-opt " style="font-size: 13px">مشي</button>
+</div>
+</div>
+<input type="range" class="range" min="5" max="" step="5" value="" onInput="" aria-label="أقصى وقت للوصول بالدقائق" style="--track: ">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<p class="hint" style="color: #1F1D1A; font-size: 14px"></p>
+<button class="press" style="border: none; background: none; padding: 0; font-family: inherit; font-size: 13px; color: #6E6A62; display: flex; align-items: center; gap: 4px; cursor: pointer">من موقعك الحالي
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</section>
+
+<section aria-labelledby="xL" style="display: flex; flex-direction: column; gap: 12px">
+<p id="xL" class="label">تفاصيل تهمك</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button aria-pressed="" class="chip ">مواقف سهلة</button>
+<button aria-pressed="" class="chip ">يقبل الحجز</button>
+<button aria-pressed="" class="chip ">يفتح بعد ١٢ الليل</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">اخفِ الأماكن اللي جربتها</span><span class="hint" style="font-size: 12px">من سجل خطاك</span></span>
+<button role="switch" aria-checked="" aria-label="اخفِ الأماكن اللي جربتها" class="switch "><span class="knob"></span></button>
+</div>
+</section>
+
+</div>
+
+<footer style="padding: 12px 20px 26px; display: flex; gap: 8px; align-items: center; border-top: 1px solid rgba(31,29,26,0.07); background: rgba(247,243,236,0.92)">
+<sc-if value="" hint-placeholder-val="">
+<button class="press" style="flex: none; height: 50px; padding: 0 14px; border: none; background: none; font-family: inherit; font-size: 15px; color: #5A564E; cursor: pointer; font-variant-numeric: tabular-nums">مسح ()</button>
+</sc-if>
+<a href="Main.dc.html" class="btn-primary" style="flex: 1">اعرض ٢٤ مكان</a>
+</footer>
+</section>
+
+</div>
+</div></body></html>

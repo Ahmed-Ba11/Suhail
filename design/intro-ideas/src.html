@@ -1,0 +1,134 @@
+<meta charset="utf-8">
+<title>سهيل — ثلاث أفكار للمقدمة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--nt:#2B2E5C;--nb:#17193A;--spring:cubic-bezier(.34,1.42,.55,1);--ease:cubic-bezier(.3,.7,.4,1)}
+*{box-sizing:border-box}body{margin:0;background:#E8E2D6;color:var(--ink);font-family:"Thmanyah Sans",system-ui,sans-serif;direction:rtl;padding:28px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font-family:"Thmanyah Serif",serif;font-size:30px;margin:0 0 4px;text-align:center;font-feature-settings:"swsh"}
+.lead{text-align:center;color:var(--muted);margin:0 0 28px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:32px;justify-content:center}
+.idea{display:flex;flex-direction:column;align-items:center;gap:12px;width:300px}
+.idea h2{margin:0;font-size:18px}.idea p{margin:0;font-size:13px;color:var(--muted);text-align:center;line-height:1.6;min-height:62px}
+.tag{font-size:12px;font-weight:700;color:var(--navy);background:rgba(29,31,66,.08);padding:3px 10px;border-radius:999px}
+.ph{position:relative;width:300px;height:640px;border-radius:52px;padding:9px;background:linear-gradient(145deg,#cfd2d8,#8e939b 30%,#d9dce1 55%,#7f848c 80%,#c4c7cd);box-shadow:0 30px 60px rgba(31,29,26,.22)}
+.sc{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg)}
+.isl{position:absolute;top:9px;left:50%;margin-left:-46px;width:92px;height:27px;border-radius:99px;background:#000;z-index:9}
+.replay{border:none;background:var(--navy);color:#fff;border-radius:99px;height:36px;padding:0 16px;font:inherit;font-size:13px;cursor:pointer}
+.serif{font-family:"Thmanyah Serif",serif;font-feature-settings:"swsh"}
+.btn{position:absolute;right:20px;left:20px;bottom:30px;height:46px;border-radius:99px;border:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(180deg,var(--nt),var(--nb));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* ---------- Idea 1: Suhail rises in the evening sky ---------- */
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#0E1030 0%,#1D1F42 38%,#5B4A6E 66%,#D9A37A 86%,#F1D2A8 100%)}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s ease-in-out infinite}
+.dune{position:absolute;left:-10%;right:-10%;bottom:0;height:190px;background:#2A2238;border-radius:60% 40% 0 0/100% 100% 0 0}
+.dune.b{height:150px;background:#1A1528;border-radius:40% 60% 0 0/100% 100% 0 0;left:-30%}
+.town{position:absolute;bottom:120px;left:0;right:0;height:30px}
+.town i{position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:#F2B544;box-shadow:0 0 6px #F2B544;opacity:.8}
+.su{position:absolute;left:50%;top:210px;width:64px;height:64px;margin-left:-32px;opacity:0;filter:drop-shadow(0 0 16px rgba(242,181,68,.8))}
+.on1 .su{animation:rise1 2.2s var(--ease) .3s forwards}
+.beam{position:absolute;left:50%;top:270px;width:2px;height:0;margin-left:-1px;background:linear-gradient(180deg,rgba(242,181,68,.9),rgba(242,181,68,0));}
+.on1 .beam{animation:beam 1.2s var(--ease) 2.1s forwards}
+.spot{position:absolute;left:50%;bottom:150px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#F2B544;box-shadow:0 0 0 0 rgba(242,181,68,.6);opacity:0}
+.on1 .spot{animation:spot 1.6s var(--ease) 3s forwards,ping 2s ease-out 3.4s infinite}
+.t1{position:absolute;right:24px;left:24px;top:64px;color:#fff;text-align:center;opacity:0}
+.on1 .t1{animation:fade .8s var(--ease) 3.3s forwards}
+.t1 .serif{font-size:30px;display:block}.t1 span{font-size:13px;opacity:.8;line-height:1.6;display:block;margin-top:6px}
+.i1 .btn{background:#fff;color:var(--navy);opacity:0}.on1 .btn{animation:fade .6s 3.8s forwards}
+@keyframes rise1{0%{opacity:0;transform:translateY(120px) scale(.6)}60%{opacity:1}100%{opacity:1;transform:translateY(-6px) scale(1)}}
+@keyframes beam{to{height:290px}}
+@keyframes spot{to{opacity:1}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,181,68,.6)}100%{box-shadow:0 0 0 22px rgba(242,181,68,0)}}
+@keyframes tw{50%{opacity:.2}}
+@keyframes fade{to{opacity:1}}
+/* ---------- Idea 2: try it now, live preview behind ---------- */
+.i2 .q{position:absolute;top:52px;right:20px;left:20px}
+.i2 .q b{font-family:"Thmanyah Serif",serif;font-size:24px;display:block;font-feature-settings:"swsh"}
+.i2 .q span{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(31,29,26,.1);background:#fff;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .25s}
+.chip.on{background:linear-gradient(180deg,var(--nt),var(--nb));color:#fff;border-color:transparent;animation:pop .45s var(--spring)}
+.prev{position:absolute;top:220px;right:16px;left:16px;height:330px;border-radius:26px;background:rgba(255,255,255,.55);border:1px solid #fff;box-shadow:0 10px 30px rgba(31,29,26,.08);padding:14px;overflow:hidden}
+.prev .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.prev .hd img{width:18px;height:18px}
+.card{position:absolute;right:14px;left:14px;height:76px;border-radius:18px;background:#fff;display:flex;align-items:center;gap:12px;padding:10px;box-shadow:0 4px 14px rgba(31,29,26,.06);transition:transform .6s var(--spring),opacity .4s}
+.card .ic{width:56px;height:56px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.card b{font-size:14px;display:block}.card small{font-size:11px;color:var(--muted)}
+.card .pr{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--navy)}
+.lbl{position:absolute;top:-8px;right:12px;font-size:10px;font-weight:700;background:var(--navy);color:#fff;padding:2px 8px;border-radius:99px}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+/* ---------- Idea 3: card deck ---------- */
+.i3 .tt{position:absolute;top:56px;right:0;left:0;text-align:center}
+.i3 .tt b{font-family:"Thmanyah Serif",serif;font-size:26px;display:block;font-feature-settings:"swsh"}.i3 .tt span{font-size:13px;color:var(--muted)}
+.deck{position:absolute;top:150px;left:50%;width:210px;height:300px;margin-left:-105px}
+.dk{position:absolute;inset:0;border-radius:28px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 36px rgba(23,25,58,.25);transition:transform .55s var(--spring),opacity .4s;cursor:grab;overflow:hidden}
+.dk .art{position:absolute;inset:0}
+.dk b{position:relative;font-family:"Thmanyah Serif",serif;font-size:26px;font-feature-settings:"swsh"}.dk small{position:relative;font-size:12px;opacity:.85}
+.dk[data-p="0"]{transform:none;z-index:4}.dk[data-p="1"]{transform:translateY(-18px) scale(.93);z-index:3;opacity:.9}.dk[data-p="2"]{transform:translateY(-34px) scale(.86);z-index:2;opacity:.75}.dk[data-p="3"]{transform:translateY(-48px) scale(.8);z-index:1;opacity:.55}
+.dk.out{transform:translateX(-260px) rotate(-18deg)!important;opacity:0!important}
+.pickrow{position:absolute;bottom:92px;right:0;left:0;display:flex;justify-content:center;gap:14px}
+.rb{width:52px;height:52px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:20px;background:#fff;box-shadow:0 6px 16px rgba(31,29,26,.12)}
+.rb.yes{background:linear-gradient(180deg,var(--nt),var(--nb));color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.su,.t1,.spot,.i1 .btn{opacity:1}.beam{height:290px}}
+</style>
+
+<h1>ثلاث أفكار للمقدمة</h1>
+<p class="lead">كل فكرة تشتغل داخل الجوال. جرّبها، واختر اللي يعجبك وأطبّقها في البروتوتايب.</p>
+<div class="row">
+
+<div class="idea">
+<span class="tag">الفكرة ١</span><h2>نجمة سهيل تدلّك</h2>
+<p>من قصة الاسم: سهيل نجم يدل المسافر. تطلع النجمة في سماء المغرب، وينزل منها خيط ضوء يدل على مكان يلمع في المدينة.</p>
+<div class="ph"><div class="sc i1 on1" id="s1"><span class="isl"></span>
+<div class="sky"></div><div class="stars" id="stars"></div>
+<div class="town"><i style="right:30%"></i><i style="right:42%;bottom:6px"></i><i style="right:58%"></i><i style="right:66%;bottom:8px"></i><i style="right:24%;bottom:4px"></i></div>
+<div class="dune"></div><div class="dune b"></div>
+<span class="beam"></span><span class="spot"></span>
+<img class="su" src="star.png" alt="نجمة سهيل">
+<div class="t1"><span class="serif">سهيل يدلّك</span><span>مثل ما دلّ النجم المسافرين، أدلّك على أحلى أماكن مدينتك.</span></div>
+<button class="btn">ابدأ</button>
+</div></div>
+<button class="replay" onclick="re1()">أعد الحركة</button>
+</div>
+
+<div class="idea">
+<span class="tag">الفكرة ٢</span><h2>جرّبها الحين</h2>
+<p>المقدمة هي أول استخدام: تختار وش في بالك، والرئيسية وراها تترتب على اختيارك فوراً (مثل Notion)، وتدخلها جاهزة.</p>
+<div class="ph"><div class="sc i2"><span class="isl"></span>
+<div class="q"><b>وش في بالك الحين؟</b><span>اختر وحدة، وشوف كيف أرتّب لك.</span>
+<div class="chips" id="ch"><button class="chip on" data-k="0">☕ قهوة</button><button class="chip" data-k="1">🍽 عشا</button><button class="chip" data-k="2">🎟 فعالية</button><button class="chip" data-k="3">✦ مشوار كامل</button></div></div>
+<div class="prev"><div class="hd"><img src="star.png" alt="">معاينة رئيسيتك</div>
+<div class="card" id="c0" style="top:44px"><span class="lbl">الأنسب لك</span><span class="ic" style="background:#2B2E5C">☕</span><span><b>قهوة هادية</b><small>7 د · يقفل 12 م</small></span><span class="pr">≈ 45</span></div>
+<div class="card" id="c1" style="top:136px"><span class="ic" style="background:#8A6E52">☕</span><span><b>قهوة مختصة</b><small>4 د مشي</small></span><span class="pr">≈ 18</span></div>
+<div class="card" id="c2" style="top:228px"><span class="ic" style="background:#6E8A6A">☕</span><span><b>جلسة خارجية</b><small>9 د · هادي</small></span><span class="pr">≈ 30</span></div>
+</div>
+<button class="btn">ادخل</button>
+</div></div>
+<button class="replay" onclick="document.querySelector('#ch [data-k=\'3\']').click()">جرّب «مشوار كامل»</button>
+</div>
+
+<div class="idea">
+<span class="tag">الفكرة ٣</span><h2>اختر طلعتك</h2>
+<p>مثل الشاشة الوسطى في صورتك: كومة بطايق مرسومة (قهوة، مطاعم، فعاليات، معالم). تقلّبها، وتختار وحدة تفتح الرئيسية عليها.</p>
+<div class="ph"><div class="sc i3"><span class="isl"></span>
+<div class="tt"><b>وش طلعتك الليلة؟</b><span>قلّب واختر، وأبدأ لك منها.</span></div>
+<div class="deck" id="deck">
+<div class="dk" data-p="0"><svg class="art" viewBox="0 0 210 300"><rect width="210" height="300" fill="#2B2E5C"/><circle cx="150" cy="80" r="46" fill="#3A3E78"/><path d="M66 110h62v36a31 31 0 0 1-62 0z" fill="#F4EFE6"/><path d="M128 118h11a13 13 0 0 1 0 26h-11" fill="none" stroke="#F4EFE6" stroke-width="7"/></svg><b>قهوة وحلا</b><small>12 مكان مفتوح حولك</small></div>
+<div class="dk" data-p="1"><svg class="art" viewBox="0 0 210 300"><rect width="210" height="300" fill="#8A6E52"/><circle cx="60" cy="70" r="40" fill="#9E8263"/><ellipse cx="105" cy="200" rx="62" ry="14" fill="#F4EFE6"/><path d="M50 196a55 55 0 0 1 110 0z" fill="#F4EFE6"/></svg><b>مطاعم</b><small>عشا قريب منك</small></div>
+<div class="dk" data-p="2"><svg class="art" viewBox="0 0 210 300"><rect width="210" height="300" fill="#5B4A6E"/><rect x="50" y="150" width="110" height="64" rx="10" fill="#F4EFE6"/><circle cx="105" cy="182" r="14" fill="#5B4A6E"/></svg><b>فعاليات</b><small>3 الليلة</small></div>
+<div class="dk" data-p="3"><svg class="art" viewBox="0 0 210 300"><rect width="210" height="300" fill="#6E8A6A"/><path d="M40 230l40-80 30 50 25-30 35 60z" fill="#F4EFE6"/></svg><b>معالم</b><small>تاريخ وتراث</small></div>
+</div>
+<div class="pickrow"><button class="rb" onclick="nextCard()" aria-label="التالية">↺</button><button class="rb yes" aria-label="اختر هذي">✓</button></div>
+<button class="btn">ابدأ من هنا</button>
+</div></div>
+<button class="replay" onclick="nextCard()">قلّب البطاقة</button>
+</div>
+
+</div>
+
+<script>
+(function(){const st=document.getElementById('stars');for(let i=0;i<40;i++){const s=document.createElement('i');s.style.right=Math.random()*100+'%';s.style.top=Math.random()*55+'%';s.style.animationDelay=(Math.random()*3)+'s';st.appendChild(s);}})();
+function re1(){const s=document.getElementById('s1');s.classList.remove('on1');void s.offsetWidth;s.classList.add('on1');}
+const sets=[[['قهوة هادية','7 د · يقفل 12 م','≈ 45','#2B2E5C','☕'],['قهوة مختصة','4 د مشي','≈ 18','#8A6E52','☕'],['جلسة خارجية','9 د · هادي','≈ 30','#6E8A6A','☕']],[['عشا عائلي','6 د · يقفل 1 ص','≈ 60','#2B2E5C','🍽'],['مشويات','10 د','≈ 55','#8A6E52','🍽'],['أكل شعبي','5 د مشي','≈ 25','#6E8A6A','🍽']],[['معرض الليلة','12 د · بتذكرة','≈ 25','#2B2E5C','🎟'],['حي ثقافي','بدون تذكرة','مجاناً','#5B4A6E','🎟'],['سوق ليلي','8 د','مجاناً','#6E8A6A','🎟']],[['1 · معلم تراثي','4:30 م','مجاناً','#2B2E5C','1'],['2 · قهوة بعده','6:15 م · 4 د مشي','≈ 18','#8A6E52','2'],['3 · عشا قريب','8:00 م · قرب فندقك','≈ 60','#6E8A6A','3']]];
+document.querySelectorAll('#ch .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#ch .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const set=sets[+c.dataset.k];[0,1,2].forEach(i=>{const el=document.getElementById('c'+i);el.style.transform='translateX(-30px)';el.style.opacity=0;setTimeout(()=>{const d=set[i];el.querySelector('b').textContent=d[0];el.querySelector('small').textContent=d[1];el.querySelector('.pr').textContent=d[2];const ic=el.querySelector('.ic');ic.style.background=d[3];ic.textContent=d[4];el.style.transform='none';el.style.opacity=1;},180+i*90);});}));
+function nextCard(){const cards=[...document.querySelectorAll('#deck .dk')];const top=cards.find(c=>c.dataset.p==='0');top.classList.add('out');setTimeout(()=>{cards.forEach(c=>{c.dataset.p=String((+c.dataset.p+3)%4)});top.classList.remove('out');},380);}
+</script>

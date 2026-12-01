@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سهيل — الرئيسية</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./suhail.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ask{height:52px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 6px 0 16px}
+.send{width:40px;height:40px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2B2E5C,#17193A);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px rgba(23,25,58,.25);flex:none}
+.sect{position:relative;display:block;border-radius:24px;overflow:hidden;color:#FFFFFF;isolation:isolate;box-shadow:0 12px 28px rgba(31,29,26,.14)}
+.sect .shade2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,0) 35%,rgba(12,10,8,.62) 100%)}
+</style>
+</helmet>
+<div dir="rtl" class="app {{eng}}">
+
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<filter id="lensBar" x="0" y="0" width="362" height="66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="/_blob/d9f5287bec05cef19dba4d3d873b9171" width="362" height="66" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+<filter id="lensBubble" x="0" y="0" width="54" height="54" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="/_blob/ced8e7fc440f5c6ef6061d04a3b2892c" width="54" height="54" preserveAspectRatio="none" result="lens"></feImage><feDisplacementMap in="SourceGraphic" in2="lens" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+</svg>
+
+<div class="scroll noscroll">
+<div style="padding: 54px 20px 124px; display: flex; flex-direction: column">
+
+<div style="display: flex; justify-content: space-between; align-items: center; height: 36px">
+<button class="glass rim press" aria-label="غيّر نقطة الانطلاق" style="height: 34px; padding: 0 12px 0 10px; border: none; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 700; color: #1F1D1A; cursor: pointer">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="#1D1F42" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg>العزيزية، مكة
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6A62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<span class="muted" style="font-size: 12px">٢٤° · مساء صافٍ</span>
+</div>
+
+<section aria-label="سهيل" style="display: flex; gap: 12px; align-items: flex-start; margin-top: 16px">
+<img src="/_blob/681cdaf367112da002f58b640d412c36" alt="" aria-hidden="true" class="star star-sure" style="flex: none; width: 46px; height: 46px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 class="serif" style="margin: 0; font-size: 26px; line-height: 1.25; letter-spacing: -0.01em">مساء الخير</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">ثلاثة أماكن هادئة قريبة منك، وكلها تبقى مفتوحة بعد وصولك بوقت كافٍ.</p>
+</div>
+</section>
+
+<label class="ask glass rim" style="margin-top: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E6A62" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+<span class="muted" style="flex: 1; font-size: 15px">وش في بالك؟ مثلاً: قهوة هادئة للمذاكرة</span>
+<span class="send" aria-label="أرسل لسهيل"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg></span>
+</label>
+
+<div role="tablist" aria-label="نوع المكان" class="seg" style="margin-top: 16px; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<span class="seg-thumb" aria-hidden="true" style="width: 86px; right: {{segR}}px"></span>
+<button role="tab" aria-selected="{{s0.sel}}" onClick="{{s0.pick}}" class="seg-opt {{s0.cls}}">قهوة</button>
+<button role="tab" aria-selected="{{s1.sel}}" onClick="{{s1.pick}}" class="seg-opt {{s1.cls}}">مطاعم</button>
+<button role="tab" aria-selected="{{s2.sel}}" onClick="{{s2.pick}}" class="seg-opt {{s2.cls}}">حلا</button>
+<button role="tab" aria-selected="{{s3.sel}}" onClick="{{s3.pick}}" class="seg-opt {{s3.cls}}">فعاليات</button>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px">
+<a href="Prefs.dc.html" class="press" style="display: flex; align-items: center; gap: 4px; font-size: 13px; color: #5A564E">مرتبة حسب: <b style="color: #1D1F42">الأنسب لك</b>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D1F42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+<a href="Prefs.dc.html" class="chip press" style="height: 32px; padding: 0 12px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>تصفية</a>
+</div>
+
+<div class="rail noscroll" role="list" aria-label="ثلاثة أماكن مقترحة" style="margin-top: 12px">
+<a href="Place.dc.html" role="listitem" class="pcard press">
+<img src="/_blob/fbffa6247dcab2f86b4d647212f1adba" alt="الكاونتر الأخضر في مقهى بينيدكت" class="photo">
+<img src="/_blob/fbffa6247dcab2f86b4d647212f1adba" alt="" aria-hidden="true" class="melt">
+<div class="shade"></div><div class="edge"></div>
+<div style="position: absolute; top: 14px; right: 14px; left: 14px; display: flex; justify-content: space-between">
+<span class="tag glass-photo rim" style="height: 28px; padding: 0 12px; font-size: 13px; font-weight: 500">الأنسب لك</span>
+<span class="tag glass-photo rim" style="height: 28px">ضمن ميزانيتك</span>
+</div>
+<div style="position: absolute; right: 18px; left: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 9px">
+<span class="serif" style="font-size: 28px; line-height: 1.2">بينيدكت</span>
+<span class="voice" style="color: rgba(255,255,255,0.92)"><img src="/_blob/681cdaf367112da002f58b640d412c36" alt="سهيل">تصل ١٠:١٠ م، ويبقى مفتوحاً حتى ١٢:٠٠ م.</span>
+<span style="display: flex; gap: 6px"><span class="tag glass-photo">هادئ</span><span class="tag glass-photo">فطور وقهوة</span><span class="tag glass-photo">٧ د بالسيارة</span></span>
+<span style="display: flex; gap: 8px; margin-top: 2px"><span class="price glass-photo rim">≈ ٤٥ ر.س<small>للشخص</small></span><span class="cta"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"></path></svg>دلّني</span></span>
+</div>
+</a>
+<a href="Place.dc.html" role="listitem" class="pcard press">
+<img src="/_blob/85f34d45940948848cffd23051e63ce9" alt="أطباق مطعم خريستو" class="photo">
+<img src="/_blob/85f34d45940948848cffd23051e63ce9" alt="" aria-hidden="true" class="melt">
+<div class="shade"></div><div class="edge"></div>
+<div style="position: absolute; top: 14px; right: 14px"><span class="tag glass-photo rim" style="height: 28px; padding: 0 12px; font-size: 13px; font-weight: 500">الأقرب</span></div>
+<div style="position: absolute; right: 18px; left: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 9px">
+<span class="serif" style="font-size: 28px; line-height: 1.2">خريستو</span>
+<span class="voice" style="color: rgba(255,255,255,0.92)"><img src="/_blob/681cdaf367112da002f58b640d412c36" alt="سهيل">على بعد ٣ دقائق، والزحمة تخف عادة بعد ٩:٣٠ م.</span>
+<span style="display: flex; gap: 6px"><span class="tag glass-photo">للعائلة</span><span class="tag glass-photo">أكل شرقي</span></span>
+<span style="display: flex; gap: 8px; margin-top: 2px"><span class="price glass-photo rim">≈ ٦٠ ر.س<small>للشخص</small></span><span class="cta">دلّني</span></span>
+</div>
+</a>
+</div>
+
+<a href="Explore.dc.html" class="glass rim press" style="margin-top: 14px; height: 50px; border-radius: 18px; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #1F1D1A">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1F42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.8v12.7L9 17.2l6 2.3 5.5-2.3V4.5L15 6.8z"></path><path d="M9 4.5v12.7M15 6.8v12.7"></path></svg>
+<span style="flex: 1; font-size: 15px; font-weight: 500">كل الأماكن القريبة على الخريطة</span>
+<span class="muted num" style="font-size: 13px">٢٤</span></a>
+
+<h2 class="serif" style="margin: 30px 0 0; font-size: 22px; line-height: 1.3">أبرز مكـة</h2>
+<p class="muted" style="margin: 2px 0 0; font-size: 13px">اختر قسماً، ويعرض لك سهيل أماكنه بالترتيب الأنسب.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 150px 150px; gap: 10px; margin-top: 12px">
+<a href="#" class="sect press" style="grid-row: span 2">
+<img src="/_blob/604c2779bb49201c4a758b6e9147e1f2" alt="معرض الوحي" class="photo">
+<div class="shade2"></div>
+<span style="position: absolute; right: 14px; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 3px"><span class="serif" style="font-size: 20px; line-height: 1.25">فعاليات ومعارض</span><span style="font-size: 12px; opacity: 0.9">معرض الوحي · حي حراء الثقافي · ٦ أماكن</span></span>
+</a>
+<a href="#" class="sect press">
+<img src="/_blob/b897e62b0cb023924b45cda4bcbff7cd" alt="عين زبيدة" class="photo">
+<div class="shade2"></div>
+<span style="position: absolute; right: 12px; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 2px"><span class="serif" style="font-size: 16px">مزارات تاريخية</span><span style="font-size: 11px; opacity: 0.9">عين زبيدة · ٤ أماكن</span></span>
+</a>
+<a href="#" class="sect press" style="background: linear-gradient(160deg, #2B2E5C, #17193A)">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; top: 14px; left: 14px"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>
+<span style="position: absolute; right: 12px; left: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 2px"><span class="serif" style="font-size: 16px">تسوق</span><span style="font-size: 11px; opacity: 0.9">سوق الجعفرية · المولات</span></span>
+</a>
+</div>
+
+</div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; right: 0; left: 0; bottom: 0; height: 110px; background: linear-gradient(180deg, rgba(244,239,230,0) 0%, rgba(244,239,230,0.7) 75%); pointer-events: none"></div>
+
+<nav aria-label="التنقل الرئيسي" class="glass rim lens-bar" style="position: absolute; right: 14px; left: 14px; bottom: 22px; height: 62px; border-radius: 999px">
+<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; right: 10px; width: 62px; border-radius: 999px; background: rgba(255,255,255,0.72); box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 8px rgba(29,31,66,0.08)"></span>
+<div style="position: relative; height: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px">
+<a href="Main.dc.html" aria-current="page" class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4 12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"></path></svg>الرئيسية</a>
+<a href="Explore.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.8v12.7L9 17.2l6 2.3 5.5-2.3V4.5L15 6.8z"></path><path d="M9 4.5v12.7M15 6.8v12.7"></path></svg>الخريطة</a>
+<button aria-label="اسأل سهيل" class="tab on press" style="position: relative; justify-content: flex-end; padding-bottom: 9px">
+<span class="glass rim lens-bubble" style="position: absolute; top: -18px; left: 50%; margin-left: -27px; width: 54px; height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background-color: rgba(255,255,255,0.3); background-image: radial-gradient(circle at 32% 22%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 30%, rgba(255,255,255,0.06) 62%, rgba(255,255,255,0.28) 100%); box-shadow: 0 10px 22px rgba(23,25,58,0.22), inset 0 -6px 12px rgba(29,31,66,0.12), inset 0 2px 1px rgba(255,255,255,0.95)">
+<img src="/_blob/681cdaf367112da002f58b640d412c36" alt="" aria-hidden="true" class="star" style="width: 38px; height: 38px; filter: drop-shadow(0 3px 4px rgba(23,25,58,0.32))"></span>سهيل</button>
+<a href="#" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><path d="m9.4 10 1.9 1.9 3.4-3.6"></path></svg>خطاك</a>
+<a href="#" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"></path></svg>ملفي</a>
+</div>
+</nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const seg = s.seg ?? 0;
+const segs = [0, 1, 2, 3].map((i) => ({ sel: seg === i ? 'true' : 'false', cls: seg === i ? 'on' : '', pick: () => this.setState({ seg: i }) }));
+return {
+eng: (typeof window !== 'undefined' && window.chrome) ? 'cr' : '',
+segR: 3 + seg * 86,
+s0: segs[0], s1: segs[1], s2: segs[2], s3: segs[3]
+};
+}
+}
+</script>
+</body>
+</html>

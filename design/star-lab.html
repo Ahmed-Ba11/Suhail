@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>star lab</title>
+<style>body{margin:0;background:#F4EFE6;display:flex;gap:40px;align-items:center;justify-content:center;height:100vh}
+.s{animation:fl 6s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(3deg)}}
+</style></head><body>
+<svg class="s" width="320" height="320" viewBox="0 0 200 200">
+<defs>
+<radialGradient id="body" cx="38%" cy="32%" r="80%">
+<stop offset="0" stop-color="#6C70C4"/><stop offset=".45" stop-color="#40458F"/><stop offset="1" stop-color="#23265E"/>
+</radialGradient>
+<radialGradient id="core" cx="40%" cy="35%" r="75%">
+<stop offset="0" stop-color="#FFF1C8"/><stop offset=".45" stop-color="#F7C25A"/><stop offset="1" stop-color="#D9871F"/>
+</radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#C98524"/><stop offset=".5" stop-color="#FFE3A3"/><stop offset="1" stop-color="#C98524"/>
+</linearGradient>
+<filter id="puff" x="-20%" y="-20%" width="140%" height="140%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/>
+<feSpecularLighting in="b" surfaceScale="9" specularConstant="0.75" specularExponent="18" lighting-color="#E6E8FF" result="sp"><fePointLight x="40" y="20" z="140"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+<feDiffuseLighting in="b" surfaceScale="9" diffuseConstant="1.05" lighting-color="#ffffff" result="df"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+<feComposite in="df" in2="SourceAlpha" operator="in" result="dfi"/>
+<feBlend in="SourceGraphic" in2="dfi" mode="multiply" result="sh"/>
+<feComposite in="spi" in2="sh" operator="arithmetic" k1="0" k2="0.55" k3="1" k4="0"/>
+</filter>
+<filter id="corel" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+<feSpecularLighting in="b" surfaceScale="4" specularConstant="1.1" specularExponent="25" lighting-color="#FFFBEA" result="sp"><fePointLight x="88" y="80" z="60"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+<feComposite in="spi" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.7" k3="1" k4="0"/>
+</filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="back"><rect x="-20" y="-20" width="240" height="120"/></clipPath>
+<clipPath id="front"><rect x="-20" y="100" width="240" height="120"/></clipPath>
+</defs>
+<ellipse cx="104" cy="186" rx="46" ry="6" fill="#3B2E1A" opacity=".16" filter="url(#shadow)"/>
+<g transform="rotate(-18 100 100)">
+<ellipse cx="100" cy="100" rx="94" ry="22" fill="none" stroke="url(#ring)" stroke-width="2" clip-path="url(#back)" opacity=".85"/>
+</g>
+<g transform="rotate(-12 100 98)">
+<path d="M100 12 C113 60 140 84 184 98 C140 112 113 136 100 184 C87 136 60 112 16 98 C60 84 87 60 100 12 Z" fill="url(#body)" stroke="url(#body)" stroke-width="10" stroke-linejoin="round" filter="url(#puff)"/>
+<path d="M100 78 L120 98 L100 118 L80 98 Z" fill="#F7B843" filter="url(#glow)" opacity=".75"/>
+<path d="M100 84 L114 98 L100 112 L86 98 Z" fill="url(#core)" stroke="url(#core)" stroke-width="7" stroke-linejoin="round" filter="url(#corel)"/>
+</g>
+<g transform="rotate(-18 100 100)">
+<ellipse cx="100" cy="100" rx="94" ry="22" fill="none" stroke="url(#ring)" stroke-width="2" clip-path="url(#front)"/>
+</g>
+</svg>
+
+</body></html>

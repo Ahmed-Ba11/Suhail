@@ -1,0 +1,26 @@
+@font-face{font-family:"Thmanyah Sans";src:url("/_blob/95d5ca93d610ae9d749d941bb07f6794") format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("/_blob/c8b8b6db1d06eff1fbd9f585a6ecdeeb") format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url("/_blob/9a6d686454688928ba19939f88f7ec61") format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Serif";src:url("/_blob/8499860a8367e16e52929f727aae39e1") format("woff2");font-weight:700}
+body{margin:0}
+a{color:#1D1F42}a:hover{color:#17193A}
+.glass{position:relative;background-color:rgba(255,255,255,.44);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 16px rgba(255,255,255,.25)}
+.glass-photo{position:relative;background-color:rgba(255,255,255,.14);background-image:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(8px) saturate(170%) brightness(1.08);backdrop-filter:blur(8px) saturate(170%) brightness(1.08);box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55);color:#FFFFFF}
+.rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from 215deg,rgba(255,255,255,.95),rgba(255,255,255,0) 22%,rgba(20,18,30,.16) 50%,rgba(255,255,255,0) 78%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.lens40{backdrop-filter:blur(4px) saturate(180%) brightness(1.06) url(#lens40)}
+.btn-icon{width:40px;height:40px;border-radius:999px;border:none;padding:0;display:flex;align-items:center;justify-content:center;color:#1F1D1A;cursor:pointer;flex:none}
+.btn-icon.sm{width:32px;height:32px}
+.btn-primary{height:50px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#2B2E5C 0%,#17193A 100%);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 10px 24px rgba(23,25,58,.28)}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(31,29,26,.09);background:rgba(255,255,255,.75);color:#1F1D1A;font-family:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip.on{background:#1D1F42;border-color:#1D1F42;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(23,25,58,.2)}
+.seg{position:relative;display:grid;padding:3px;border-radius:999px;background:rgba(29,31,66,.06);box-shadow:inset 0 1px 2px rgba(29,31,66,.06)}
+.seg-thumb{position:absolute;top:3px;bottom:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(31,29,26,.08),0 4px 12px rgba(31,29,26,.08),inset 0 1px 0 #FFFFFF;transition:right .45s cubic-bezier(.34,1.42,.55,1)}
+.seg-opt{position:relative;height:34px;border:none;background:none;font-family:inherit;font-size:14px;cursor:pointer;color:#5A564E;transition:color .2s ease}
+.seg-opt.on{color:#1D1F42;font-weight:700}
+.switch{position:relative;width:51px;height:31px;border-radius:999px;border:none;padding:0;cursor:pointer;background:rgba(31,29,26,.14);transition:background-color .25s ease;flex:none}
+.switch.on{background:#1D1F42}
+.switch-knob{position:absolute;top:2px;right:2px;width:27px;height:27px;border-radius:999px;background:linear-gradient(160deg,#FFFFFF,#F1EEE8);box-shadow:0 2px 5px rgba(0,0,0,.2),inset 0 1px 0 #FFFFFF;transition:right .4s cubic-bezier(.34,1.42,.55,1)}
+.switch.on .switch-knob{right:22px}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1)}.press:active{transform:scale(.96)}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
