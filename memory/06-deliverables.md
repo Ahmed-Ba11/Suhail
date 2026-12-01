@@ -64,3 +64,6 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 
 ## مقترح تجربة المدن (2026-12-01)
 - https://claude.ai/artifact/B1osHSmmrsuaXeiu7bgdGC — المصدر `design/proposals/city-discovery.html` (الخطوط تُرفق من `design/prototype/fonts`).
+
+## عروض المدن الثلاثة (2026-12-01)
+- https://claude.ai/artifact/2Jnn4aZBQXpM7rvQX1qdHY — المصدر `design/city-demos/index.html` + `img/` (صور VisitSaudi للعرض فقط: مكة k2 جوية ليلية، جدة بيت بالرواشين، المدينة مآذن الغروب، الرياض المركز المالي ليلاً؛ بديل الرياض: الطريف). ⏳ ينتظر اختيار المستخدم.

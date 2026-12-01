@@ -1,0 +1,313 @@
+<title>سهيل: ثلاث تجارب للمدن</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: عمود تحكم (العنوان والأفكار) بجانب جوال iPhone 17 بمقاسه الحقيقي ٣٩٣×٨٥٢، ويتكدسان على الجوال */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --page:#ECE6DA;--ink:#1D1F42;--muted:#5A564E;--line:#D9D0BF;
+  --ivory:#F4EFE6;--night:#0E0F22;--gold:#F2B544;--goldInk:#8A5A0B;--indigo:#40458F;
+  --body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif;
+  --ease:cubic-bezier(.22,.9,.24,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121326;--ink:#ECE8F8;--muted:#B5B0C4;--line:#2E3056;--goldInk:#F2B544;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#121326;--ink:#ECE8F8;--muted:#B5B0C4;--line:#2E3056;--goldInk:#F2B544;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);direction:rtl;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;justify-items:center}}
+.ctl{display:flex;flex-direction:column;gap:18px;min-width:0;max-width:440px}
+.ctl h1{font-family:var(--display);font-size:40px;line-height:1.35;margin:0;text-wrap:balance}
+.ctl p{margin:0;color:var(--muted);line-height:1.8;font-size:16px}
+.ideas{display:flex;flex-direction:column;gap:10px}
+.idea{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);transition:border-color .2s,background .2s}
+.idea b{font-size:18px}
+.idea span{font-size:14.5px;color:var(--muted);line-height:1.7}
+.idea[aria-pressed="true"]{border:2px solid var(--goldInk);background:color-mix(in oklab,var(--goldInk) 8%,transparent)}
+.idea:focus-visible,.btn:focus-visible{outline:3px solid var(--goldInk);outline-offset:3px}
+.btn{all:unset;cursor:pointer;align-self:flex-start;padding:10px 18px;border-radius:99px;border:1px solid var(--line);font-weight:500}
+.note{font-size:13.5px!important}
+/* الجوال */
+.stage{position:relative}
+.phone{width:393px;height:852px;border-radius:56px;padding:0;background:#000;box-shadow:0 0 0 11px #1b1b1f,0 0 0 12px #3a3a40,0 40px 80px -20px rgba(0,0,0,.45);position:relative;transform-origin:top center}
+.screen{position:absolute;inset:0;border-radius:56px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;font-family:var(--body)}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;background:#000;border-radius:20px;z-index:50}
+.status{position:absolute;top:0;inset-inline:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 34px;font-size:16px;font-weight:700;z-index:49;color:#fff;pointer-events:none;direction:ltr}
+.status.dark{color:#1F1D1A}
+.view{position:absolute;inset:0}
+/* زجاج */
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.45)}
+.glass-dark{background:rgba(14,15,34,.42);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade-b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,24,.35) 0%,rgba(8,9,24,0) 28%,rgba(8,9,24,0) 45%,rgba(8,9,24,.88) 100%)}
+.disp{font-family:var(--display);font-weight:700;letter-spacing:0}
+button{font-family:inherit}
+.tap{all:unset;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tap:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.press{transition:transform .18s var(--ease)}
+.press:active{transform:scale(.97)}
+
+/* ١: شبكة المدن */
+.pick{padding:68px 20px 24px;display:flex;flex-direction:column;height:100%;background:radial-gradient(120% 60% at 50% 0%,#2B2E5C 0%,#14152E 55%,#0B0C1C 100%)}
+.pick .hi{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;color:rgba(255,255,255,.82)}
+.pick h2{font-family:var(--display);font-size:46px;line-height:1.25;margin:6px 0 18px}
+.pick h2 em{font-style:normal;color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.card{position:relative;border-radius:26px;overflow:hidden;display:block}
+.card .nm{position:absolute;bottom:14px;right:16px;font-family:var(--display);font-size:34px;line-height:1.1;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.card .ln{position:absolute;bottom:56px;right:16px;font-size:12.5px;opacity:.85}
+.hint{margin-top:14px;text-align:center;font-size:14px;color:rgba(255,255,255,.7)}
+.star{width:26px;height:26px;flex:none}
+
+/* ٢: النافذة */
+.pager{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;overflow:hidden}
+.slide .img{transform:scale(1.08);transition:transform 9s linear}
+.slide.on .img{transform:scale(1)}
+.slide .txt{position:absolute;inset-inline:24px;bottom:236px}
+.kick{font-size:17px;font-weight:500;opacity:.9}
+.huge{font-family:var(--display);font-size:84px;line-height:1.05;margin:4px 0 10px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.slide .ln{font-size:17px;max-width:280px;line-height:1.7;opacity:.92}
+.dock{position:absolute;inset-inline:16px;bottom:34px;border-radius:30px;padding:10px;display:flex;flex-direction:column;gap:10px;z-index:5}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:relative}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:10px 0;font-size:16px;font-weight:700;border-radius:18px;color:rgba(255,255,255,.75);position:relative;z-index:1;transition:color .25s}
+.seg button[aria-selected="true"]{color:#1D1F42}
+.seg .thumb{position:absolute;top:0;bottom:0;width:calc(25% - 3px);border-radius:18px;background:rgba(255,255,255,.92);transition:transform .38s var(--ease);right:0}
+.cta{all:unset;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;height:56px;border-radius:22px;background:var(--gold);color:#1D1F42;font-size:19px;font-weight:700}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.brand{position:absolute;top:62px;right:22px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;z-index:5;padding:8px 14px 8px 12px;border-radius:99px}
+
+/* ٣: سؤال سهيل */
+.ask{position:absolute;inset:0;overflow:hidden}
+.ask .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.2);transition:opacity .6s}
+.ask .top{position:absolute;top:66px;inset-inline:22px;z-index:3}
+.ask h2{font-family:var(--display);font-size:52px;line-height:1.2;margin:8px 0 0}
+.ask h2 em{font-style:normal;color:var(--gold)}
+.stack{position:absolute;top:262px;left:50%;width:258px;height:340px;margin-left:-129px;z-index:3;touch-action:pan-y}
+.sc{position:absolute;inset:0;border-radius:30px;overflow:hidden;transition:transform .5s var(--ease),opacity .5s;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);will-change:transform}
+.sc .nm{position:absolute;bottom:18px;right:20px;font-family:var(--display);font-size:46px;line-height:1.1;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.sc .ln{position:absolute;bottom:76px;right:20px;inset-inline-start:20px;font-size:14px;opacity:.9}
+.sc .badge{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.chips{position:absolute;inset-inline:16px;bottom:118px;display:flex;justify-content:center;gap:8px;z-index:3}
+.chip{all:unset;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:15.5px;font-weight:700;color:rgba(255,255,255,.85);transition:background .25s,color .25s}
+.chip[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#1D1F42}
+.ask .cta{position:absolute;inset-inline:16px;bottom:38px;z-index:3}
+
+/* الرئيسية */
+.home{position:absolute;inset:0;overflow-y:auto;background:var(--ivory);color:#1F1D1A;scrollbar-width:none;overscroll-behavior:contain}
+.home::-webkit-scrollbar{display:none}
+.hero{position:relative;height:452px;overflow:hidden;color:#fff}
+.hero .img{transform-origin:center top;will-change:transform}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,24,.45) 0%,rgba(8,9,24,.05) 30%,rgba(8,9,24,.25) 62%,rgba(8,9,24,.8) 100%)}
+.hrow{position:absolute;top:58px;inset-inline:16px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.pill{display:flex;align-items:center;gap:6px;padding:9px 16px 9px 12px;border-radius:99px;font-size:16px;font-weight:700;color:#fff}
+.icn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.htxt{position:absolute;inset-inline:20px;bottom:150px;z-index:2}
+.htxt .gr{font-size:18px;font-weight:500;opacity:.92}
+.htxt .city{font-family:var(--display);font-size:64px;line-height:1.1;margin-top:2px;text-shadow:0 4px 28px rgba(0,0,0,.35)}
+.search{position:absolute;inset-inline:16px;bottom:82px;height:56px;border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 16px;z-index:2;font-size:17px;color:rgba(255,255,255,.92)}
+.cats{position:absolute;inset-inline:16px;bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;z-index:2}
+.cat{display:flex;align-items:center;justify-content:center;height:50px;border-radius:18px;font-size:14.5px;font-weight:700;color:#fff;text-align:center;line-height:1.3}
+.body{padding:22px 0 120px;display:flex;flex-direction:column;gap:22px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px}
+.sh h3{margin:0;font-size:22px;font-weight:700;font-family:var(--display)}
+.sh a{font-size:15px;color:#7A4E08;font-weight:500}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 20px}
+.row::-webkit-scrollbar{display:none}
+.pc{flex:0 0 230px;scroll-snap-align:start;border-radius:24px;overflow:hidden;position:relative;height:290px;color:#fff}
+.pc .info{position:absolute;inset-inline:10px;bottom:10px;border-radius:18px;padding:10px 14px}
+.pc .info b{display:block;font-size:18px}
+.pc .info span{font-size:14px;opacity:.92}
+.pc .open{position:absolute;top:12px;right:12px;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:700}
+.loc{margin:0 16px;padding:14px 16px;border-radius:22px;background:#fff;border:1px solid #E6DECF;display:flex;flex-direction:column;gap:12px}
+.loc b{display:block;font-size:17px;color:#1D1F42}
+.loc span{font-size:14.5px;color:#5A564E;line-height:1.7}
+.loc i{font-style:normal;font-weight:700;color:#1D1F42}
+.lb{display:flex;gap:8px}
+.lbtn{flex:1;text-align:center;padding:11px 0;border-radius:14px;background:#1D1F42;color:#fff;font-weight:700;font-size:15px}
+.lbtn.alt{background:#EFE8DA;color:#1D1F42}
+.demo-flag{text-align:center;font-size:13px;color:#5A564E}
+.compact{position:absolute;top:0;inset-inline:0;height:104px;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;opacity:0;pointer-events:none;transition:opacity .2s;background:rgba(244,239,230,.72);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(0,0,0,.06);color:#1D1F42}
+.compact.on{opacity:1;pointer-events:auto}
+.compact .tap{font-size:18px;font-weight:700;display:flex;gap:6px;align-items:center}
+.homein .body>*{animation:up .55s var(--ease) both}
+.homein .body>*:nth-child(2){animation-delay:.06s}.homein .body>*:nth-child(3){animation-delay:.12s}
+.homein .htxt,.homein .search,.homein .cats,.homein .hrow{animation:fadeup .5s var(--ease) both}
+.homein .search{animation-delay:.08s}.homein .cats{animation-delay:.14s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}}
+
+/* ورقة تغيير المدينة */
+.scrim{position:absolute;inset:0;background:rgba(8,9,24,.35);opacity:0;transition:opacity .3s;z-index:60}
+.sheet{position:absolute;inset-inline:8px;bottom:8px;border-radius:40px;padding:12px 16px 26px;z-index:61;transform:translateY(105%);transition:transform .45s var(--ease);color:#fff;touch-action:none}
+.sheet.on{transform:none}.scrim.on{opacity:1}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin:0 auto 12px}
+.sheet h4{margin:0 4px 14px;font-size:22px;font-family:var(--display)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sgrid .card{height:128px;border-radius:22px}
+.sgrid .card .nm{font-size:26px;bottom:10px;right:12px}
+.sgrid .card[aria-current="true"]{outline:3px solid var(--gold);outline-offset:-3px}
+.sgrid .ok{position:absolute;top:10px;left:10px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1D1F42;display:grid;place-items:center;font-weight:700;font-size:15px}
+.xfer{position:absolute;z-index:40;overflow:hidden;pointer-events:none}
+.xold{position:absolute;inset:0;z-index:1;transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<div class="wrap">
+  <section class="ctl" aria-label="التحكم">
+    <h1>ثلاث تجارب لاختيار المدينة</h1>
+    <p>كل تجربة تبدأ من أول فتح وتنتهي بالرئيسية. جرّبها في الجوال، ثم اختر الأقرب لك وأبنيها في البروتوتايب.</p>
+    <div class="ideas" role="group" aria-label="التجارب">
+      <button class="idea" data-d="1" aria-pressed="true"><b>١ · البطاقة تصير الرئيسية</b><span>المدن الأربع ظاهرة مرة وحدة، والبطاقة اللي تختارها تتمدد وتصير رأس الرئيسية.</span></button>
+      <button class="idea" data-d="2" aria-pressed="false"><b>٢ · نافذة على السعودية</b><span>كل مدينة تملأ الشاشة باسم ضخم، وتتنقل بالسحب أو من شريط زجاجي ثابت فيه الأسماء الأربعة.</span></button>
+      <button class="idea" data-d="3" aria-pressed="false"><b>٣ · سؤال سهيل</b><span>«وين مشوارك؟» مع بطاقات متراكبة تسحبها، والخلفية تتلوّن بصورة المدينة اللي قدامك.</span></button>
+    </div>
+    <button class="btn" id="restart">ابدأ التجربة من جديد</button>
+    <p class="note">في الرئيسية: مرّر لتشوف الرأس ينكمش، واضغط اسم المدينة فوق لتغييرها. الصور من VisitSaudi للعرض فقط، والأماكن تجريبية.</p>
+  </section>
+  <div class="stage"><div class="phone" id="phone"><div class="screen" id="scr"><div class="island"></div><div class="status" id="st"><span>9:41</span><span>●●● ▮</span></div></div></div></div>
+</div>
+
+<script>
+(function(){
+const C=[
+ {id:'makkah',ar:'مكة',ln:'أضواء بين الجبال ما تنام',pos:'48% 45%'},
+ {id:'jeddah',ar:'جدة',ln:'رواشين البلد وسهرة على البحر',pos:'45% 50%'},
+ {id:'madinah',ar:'المدينة',ln:'مساء هادي ونخيل وحارات قديمة',pos:'24% 50%'},
+ {id:'riyadh',ar:'الرياض',ln:'أبراج تلمع ومقاهٍ ما تهدأ',pos:'62% 40%'}
+];
+const P=[['ratio-latte','قهوة الركن','قهوة مختصة · ٤٫٧'],['benedict-food','فطور الحارة','فطور · ٤٫٦'],['creamery-terrace','تراس الكريمة','حلا · ٤٫٨'],['christo-corner','زاوية كريستو','مطعم · ٤٫٥']];
+const src=id=>'img/'+id+'-w.jpg';
+const scr=document.getElementById('scr'),st=document.getElementById('st');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B544"/><stop offset="1" stop-color="#8C91E8"/></linearGradient></defs><path fill="url(#sg)" d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg>';
+const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+let demo=1,view=null;
+const h=(html)=>{const d=document.createElement('div');d.className='view';d.innerHTML=html;return d};
+function mount(el){if(view)view.remove();view=el;scr.insertBefore(el,st);}
+function imgTag(c,extra=''){return `<img class="img" src="${src(c.id)}" alt="" style="object-position:${c.pos}" ${extra}>`}
+
+/* ———— الرئيسية ———— */
+function homeHTML(c){return `
+<div class="home" id="home">
+ <div class="compact" id="compact"><button class="tap" data-open>${c.ar} ${CHEV}</button></div>
+ <div class="hero" id="hero">${imgTag(c,'id="himg"')}<div class="fade"></div>
+  <div class="hrow"><button class="tap pill glass press" data-open aria-label="المدينة الحالية ${c.ar}، غيّرها"><span id="pillName">${c.ar}</span>${CHEV}</button><span class="icn glass" aria-hidden="true">${STAR}</span></div>
+  <div class="htxt"><div class="gr">مساء الخير، نوّرت</div><div class="city" id="cityName">${c.ar}</div></div>
+  <div class="search glass">${STAR}<span>صف لي مكانك…</span></div>
+  <div class="cats"><span class="cat glass">قهوة وحلا</span><span class="cat glass">مطاعم</span><span class="cat glass">فعاليات</span><span class="cat glass">تسوّق</span></div>
+ </div>
+ <div class="body">
+  <div class="loc" id="loc"><div><b>تبي أحسب لك وقت الوصول؟</b><span>أحتاج موقعك داخل <i id="locCity">${c.ar}</i>، أو حدّد حيّك أو فندقك.</span></div><div class="lb"><button class="tap lbtn" data-loc="gps">شارك موقعي</button><button class="tap lbtn alt" data-loc="hood">حدّد حيّي</button></div></div>
+  <div class="sh"><h3 id="secT">مفتوحة الحين في ${c.ar}</h3><a>عرض الكل</a></div>
+  <div class="row">${P.map(p=>`<div class="pc"><img class="img" src="img/${p[0]}.jpg" alt=""><span class="open glass">مفتوح</span><div class="info glass-dark"><b>${p[1]}</b><span>${p[2]}</span></div></div>`).join('')}</div>
+  <div class="sh"><h3>أبرز ${c.ar}</h3><a>عرض الكل</a></div>
+  <div class="row">${P.slice().reverse().map(p=>`<div class="pc" style="height:200px;flex-basis:180px"><img class="img" src="img/${p[0]}.jpg" alt=""><div class="info glass-dark"><b>${p[1]}</b></div></div>`).join('')}</div>
+  <p class="demo-flag">أماكن تجريبية للعرض</p>
+ </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet glass-dark" id="sheet" role="dialog" aria-label="غيّر المدينة"><div class="grab"></div><h4>وين مشوارك؟</h4><div class="sgrid">${C.map(x=>`<button class="tap card press" data-city="${x.id}" aria-current="${x.id===c.id}">${imgTag(x,'loading="lazy"')}<div class="shade-b"></div><span class="nm">${x.ar}</span>${x.id===c.id?'<span class="ok">✓</span>':''}</button>`).join('')}</div></div>`}
+function showHome(c,animate){
+ const v=h(homeHTML(c));if(animate)v.classList.add('homein');mount(v);st.classList.remove('dark');
+ const home=v.querySelector('#home'),himg=v.querySelector('#himg'),compact=v.querySelector('#compact');
+ let tick=false;
+ home.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=home.scrollTop;
+   himg.style.transform=`translateY(${y*.45}px) scale(${1+Math.min(y,300)/1500})`;
+   compact.classList.toggle('on',y>300);st.classList.toggle('dark',y>300);tick=false;})},{passive:true});
+ const sheet=v.querySelector('#sheet'),scrim=v.querySelector('#scrim');
+ const open=()=>{sheet.classList.add('on');scrim.classList.add('on')},close=()=>{sheet.classList.remove('on');scrim.classList.remove('on')};
+ v.querySelectorAll('[data-open]').forEach(b=>b.onclick=open);scrim.onclick=close;
+ v.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>{const L=v.querySelector('#loc');L.innerHTML=b.dataset.loc==='gps'?'<div><b>تمام، أحسب الأوقات من موقعك</b><span>هنا تطلع نافذة iOS الرسمية لإذن الموقع. لو رفضت، تكمل عادي بدون أوقات.</span></div>':'<div><b>اكتب اسم حيّك أو فندقك</b><span>بحث في أحياء المدينة المختارة فقط، والأوقات تُحسب منه.</span></div>'});
+ // سحب الورقة للإغلاق
+ let y0=null;sheet.addEventListener('pointerdown',e=>{if(e.target.closest('[data-city]'))return;y0=e.clientY;sheet.style.transition='none';sheet.setPointerCapture(e.pointerId)});
+ sheet.addEventListener('pointermove',e=>{if(y0==null)return;sheet.style.transform=`translateY(${Math.max(0,e.clientY-y0)}px)`});
+ sheet.addEventListener('pointerup',e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;sheet.style.transition='';sheet.style.transform='';if(d>90)close()});
+ v.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{const n=C.find(x=>x.id===b.dataset.city);close();if(n.id===c.id)return;switchCity(v,c,n);c=n;});
+}
+function switchCity(v,old,n){
+ const hero=v.querySelector('#hero');const ov=document.createElement('img');ov.className='img';ov.src=src(n.id);ov.style.objectPosition=n.pos;ov.alt='';ov.style.opacity=0;ov.style.transition='opacity .5s';
+ hero.insertBefore(ov,hero.querySelector('.fade'));
+ const go=()=>{requestAnimationFrame(()=>{ov.style.opacity=1});setTimeout(()=>{const o=v.querySelector('#himg');o.remove();ov.id='himg';},520)};
+ ov.decode?ov.decode().then(go,go):go();
+ const nm=v.querySelector('#cityName');nm.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],{duration:180,fill:'forwards'}).onfinish=()=>{nm.textContent=n.ar;nm.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,.9,.24,1)',fill:'forwards'})};
+ v.querySelector('#pillName').textContent=n.ar;v.querySelector('#compact .tap').innerHTML=n.ar+' '+CHEV;v.querySelector('#secT').textContent='مفتوحة الحين في '+n.ar;
+ v.querySelectorAll('.sh h3')[1].textContent='أبرز '+n.ar;const lc=v.querySelector('#locCity');if(lc)lc.textContent=n.ar;
+ v.querySelectorAll('[data-city]').forEach(b=>{const on=b.dataset.city===n.id;b.setAttribute('aria-current',on);const ok=b.querySelector('.ok');if(on&&!ok)b.insertAdjacentHTML('beforeend','<span class="ok">✓</span>');if(!on&&ok)ok.remove();});
+ v.querySelector('#home').scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}
+/* انتقال العنصر المشترك: من مستطيل البطاقة إلى رأس الرئيسية */
+function expandTo(c,fromEl,radius){
+ const sr=scr.getBoundingClientRect(),r=fromEl.getBoundingClientRect(),k=sr.width/393;
+ const box={l:(r.left-sr.left)/k,t:(r.top-sr.top)/k,w:r.width/k,h:r.height/k};
+ const x=document.createElement('div');x.className='xfer';x.innerHTML=imgTag(c);
+ Object.assign(x.style,{left:box.l+'px',top:box.t+'px',width:box.w+'px',height:box.h+'px',borderRadius:radius+'px'});
+ const old=view;old.classList.add('xold');
+ scr.appendChild(x);
+ if(RM){x.remove();showHome(c,false);return}
+ const a=x.animate([{left:box.l+'px',top:box.t+'px',width:box.w+'px',height:box.h+'px',borderRadius:radius+'px'},{left:'0px',top:'0px',width:'393px',height:'452px',borderRadius:'0px'}],{duration:520,easing:'cubic-bezier(.22,.9,.24,1)',fill:'forwards'});
+ old.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'});
+ a.onfinish=()=>{showHome(c,true);x.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).onfinish=()=>x.remove();};
+}
+
+/* ———— ١ ———— */
+function demo1(){
+ const v=h(`<div class="pick"><div class="hi">${STAR}<span>أهلاً، أنا سهيل</span></div><h2>وين <em>مشوارك</em><br>اليوم؟</h2>
+ <div class="grid">${C.map(c=>`<button class="tap card press" data-c="${c.id}" aria-label="${c.ar}">${imgTag(c)}<div class="shade-b"></div><span class="ln">${c.ln}</span><span class="nm">${c.ar}</span></button>`).join('')}</div>
+ <p class="hint">تقدر تغيّرها بعدين من أعلى الرئيسية</p></div>`);
+ mount(v);st.classList.remove('dark');
+ v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>expandTo(C.find(c=>c.id===b.dataset.c),b,26));
+}
+/* ———— ٢ ———— */
+function demo2(){
+ const v=h(`<div class="pager" id="pg">${C.map((c,i)=>`<section class="slide${i===0?' on':''}" data-i="${i}" aria-label="${c.ar}">${imgTag(c)}<div class="shade-b"></div><div class="txt"><div class="kick">اكتشف</div><div class="huge">${c.ar}</div><div class="ln">${c.ln}</div></div></section>`).join('')}</div>
+ <div class="brand glass">${STAR}<span>سهيل</span></div>
+ <div class="dock glass"><div class="seg" role="tablist" aria-label="المدن"><span class="thumb" id="th"></span>${C.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${c.ar}</button>`).join('')}</div>
+ <button class="cta press" id="go">ادخل ${C[0].ar} <span aria-hidden="true">←</span></button></div>`);
+ mount(v);st.classList.remove('dark');
+ const pg=v.querySelector('#pg'),th=v.querySelector('#th'),tabs=[...v.querySelectorAll('[role=tab]')],slides=[...v.querySelectorAll('.slide')],go=v.querySelector('#go');let cur=0;
+ const set=i=>{if(i===cur)return;cur=i;tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));th.style.transform=`translateX(${-i*100}%) translateX(${-i*4}px)`;slides.forEach((s,j)=>s.classList.toggle('on',j===i));go.innerHTML=`ادخل ${C[i].ar} <span aria-hidden="true">←</span>`};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)set(+e.target.dataset.i)}),{root:pg,threshold:[.6]});slides.forEach(s=>io.observe(s));
+ tabs.forEach(t=>t.onclick=()=>slides[+t.dataset.i].scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'}));
+ go.onclick=()=>{io.disconnect();expandTo(C[cur],slides[cur],56)};
+}
+/* ———— ٣ ———— */
+function demo3(){
+ let order=C.map((_,i)=>i);
+ const v=h(`<div class="ask"><div class="bg" id="bg"></div>
+ <div class="top"><div class="hi" style="display:flex;gap:10px;align-items:center;font-size:20px;font-weight:500;color:rgba(255,255,255,.85)">${STAR}<span>أهلاً، أنا سهيل</span></div><h2>وين <em>مشوارك</em>؟</h2></div>
+ <div class="stack" id="stk">${C.map((c,i)=>`<div class="sc" data-i="${i}">${imgTag(c)}<div class="shade-b"></div><span class="badge glass">اسحب للتالي</span><span class="ln">${c.ln}</span><span class="nm">${c.ar}</span></div>`).join('')}</div>
+ <div class="chips glass" style="padding:6px;border-radius:99px;inset-inline:auto;left:50%;transform:translateX(-50%)">${C.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${c.ar}</button>`).join('')}</div>
+ <button class="cta press" id="go"></button></div>`);
+ mount(v);st.classList.remove('dark');
+ const cards=[...v.querySelectorAll('.sc')],chips=[...v.querySelectorAll('.chip')],bg=v.querySelector('#bg'),go=v.querySelector('#go'),stk=v.querySelector('#stk');
+ function layout(){order.forEach((ci,pos)=>{const el=cards[ci];el.style.zIndex=10-pos;const rot=[0,-6,5,-3][pos],tx=[0,-26,24,0][pos],sc=[1,.94,.9,.86][pos];el.style.transform=`translateX(${tx}px) rotate(${rot}deg) scale(${sc})`;el.style.opacity=pos>2?0:1;el.querySelector('.badge').style.opacity=pos===0?1:0});
+  const top=C[order[0]];bg.style.backgroundImage=`url(${src(top.id)})`;chips.forEach(ch=>ch.setAttribute('aria-pressed',+ch.dataset.i===order[0]));go.innerHTML=`مشواري في ${top.ar} <span aria-hidden="true">←</span>`}
+ const bringTo=i=>{while(order[0]!==i)order.push(order.shift());layout()};
+ layout();
+ chips.forEach(ch=>ch.onclick=()=>bringTo(+ch.dataset.i));
+ // سحب البطاقة العليا: تتبع الإصبع ١:١ وترمي للخلف
+ let sx=null,dx=0,el=null,moved=false;
+ stk.addEventListener('pointerdown',e=>{el=cards[order[0]];if(!e.target.closest('.sc')||e.target.closest('.sc')!==el)return;sx=e.clientX;dx=0;moved=false;el.style.transition='none';stk.setPointerCapture(e.pointerId)});
+ stk.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`});
+ stk.addEventListener('pointerup',()=>{if(sx==null)return;sx=null;el.style.transition='';
+   if(Math.abs(dx)>80){const out=dx>0?420:-420;el.style.transform=`translateX(${out}px) rotate(${out/18}deg)`;setTimeout(()=>{order.push(order.shift());layout()},200)}
+   else if(!moved){expandTo(C[order[0]],el,30)}else layout()});
+ go.onclick=()=>expandTo(C[order[0]],cards[order[0]],30);
+}
+const D={1:demo1,2:demo2,3:demo3};
+function start(){[...scr.querySelectorAll('.xfer')].forEach(x=>x.remove());D[demo]()}
+document.querySelectorAll('.idea').forEach(b=>b.onclick=()=>{demo=+b.dataset.d;document.querySelectorAll('.idea').forEach(x=>x.setAttribute('aria-pressed',x===b));start()});
+document.getElementById('restart').onclick=start;
+// ملاءمة الجوال للشاشة
+const ph=document.getElementById('phone'),stg=ph.parentElement;
+function fit(){const avail=Math.min(window.innerHeight-56,(document.documentElement.clientWidth-40)*852/393);const k=Math.min(1,avail/852);ph.style.transform=`scale(${k})`;stg.style.width=393*k+'px';stg.style.height=852*k+'px';}
+addEventListener('resize',fit);fit();
+C.forEach(c=>{const i=new Image();i.src=src(c.id)});
+start();
+})();
+</script>
