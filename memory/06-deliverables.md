@@ -71,3 +71,4 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 ## لوحة صور المدن V4 (2026-12-02)
 - https://claude.ai/artifact/1JCmDJFcpqhyCu5htLDqhs — المصدر `design/city-photos/index.html` + `board/` (قصوص) + `cand/manifest.json` (المصوّر والترخيص ورابط Commons). عروض المدن السابقة (2Jnn4aZBQXpM7rvQX1qdHY) **مرفوضة**. ⏳ ينتظر اختيار المستخدم للأرقام.
 - 2026-12-02: نموذج «أجواء المدينة» لرأس الرئيسية: https://claude.ai/artifact/Jks3PMjA1d4XR2FS63Kws6 — المصدر `design/city-photos/home-atmosphere.html` + `atm/` (أصول 4K من Commons). ⏳ ينتظر رأي المستخدم، ثم نعود لاعتماد صور الترحيب.
+- 2026-12-02: «أجواء المدينة» (صورة لكل مدينة) **رفضها المستخدم**. البديل: خلفية موحدة للرئيسية (جبال وضباب) https://claude.ai/artifact/4RfjHobtKadjDv9dXhg5Cp — المصدر `design/city-photos/home-unified.html` + `uni/`. صورتا المستخدم المرجعيتان للمعاينة فقط (الترخيص غير معروف). ⏳ ينتظر رأيه ومصدر الصورتين.

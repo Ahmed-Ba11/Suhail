@@ -1,0 +1,94 @@
+<title>سهيل: خلفية الرئيسية الموحدة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: شرح الفكرة، ثم ثلاث رئيسيات بنفس تصميم الرئيسية المعتمدة (عاجي، نجمة، شريط زجاجي) والفرق الصورة فقط */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--page:#E9E3D7;--fg:#1F1D1A;--muted:#5A564E;--line:#D9D0BF;--navy:#1D1F42;--amber:#8A5A0B;--ivory:#F4EFE6;
+--body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font-family:var(--body);direction:rtl;line-height:1.85;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1320px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:32px}
+.intro{max-width:780px;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-size:clamp(32px,5vw,46px);line-height:1.35;margin:0;color:var(--navy)}
+p{margin:0}
+ul{margin:0;padding-inline-start:22px}li{margin-bottom:4px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;justify-items:center}
+.cell{display:flex;flex-direction:column;gap:8px;align-items:center;max-width:340px;text-align:center}
+.cell b{font-size:17px}
+.cell span{font-size:14px;color:var(--muted)}
+.tag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;border:1px solid currentColor}
+.lic{color:#2F6B3D}.nolic{color:#A13D2D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lic{color:#7CC48E}:root:not([data-theme="light"]) .nolic{color:#F08F7E}}
+/* شاشة الرئيسية */
+.phone{width:390px;height:844px;border-radius:52px;overflow:hidden;position:relative;background:var(--ivory);box-shadow:0 0 0 10px #1b1b1f,0 30px 60px -24px rgba(0,0,0,.4);zoom:.8;color:#1F1D1A;font-family:var(--body);isolation:isolate}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:9}
+.sb{position:absolute;top:0;inset-inline:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-weight:700;z-index:8;direction:ltr;font-size:15px}
+/* الصورة: طبقة حادة في الوسط، وطبقة مغبشة فوقها عند السماء، وتذوب للعاجي من تحت */
+.sky{position:absolute;inset:0 0 auto;height:430px;z-index:0;overflow:hidden}
+.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sky .blur{filter:blur(14px) saturate(1.05);transform:scale(1.08);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 55%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 55%)}
+.sky::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(244,239,230,.55) 0%,rgba(244,239,230,.15) 34%,rgba(244,239,230,0) 52%,rgba(244,239,230,.55) 78%,#F4EFE6 100%)}
+.wrap{position:relative;z-index:2;padding:54px 20px 0;display:flex;flex-direction:column}
+.loc{align-self:flex-start;height:34px;padding:0 12px 0 10px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1F1D1A}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.34));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(29,31,66,.10)}
+.hello{display:flex;gap:12px;align-items:flex-start;margin-top:26px}
+.hello img{width:52px;height:52px;flex:none;filter:drop-shadow(0 6px 10px rgba(29,31,66,.25))}
+.hello h2{font-family:var(--display);font-size:38px;line-height:1.2;margin:0;color:#1D1F42}
+.hello p{font-size:16px;line-height:1.6;margin-top:6px;color:#2A2840;max-width:290px}
+.ask{margin-top:24px;height:56px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 16px 0 6px;font-size:15px;color:#3F3B35;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.66))!important}
+.send{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(180deg,#2B2E5C,#17193A);flex:none;margin-inline-start:auto}
+.seg{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(29,31,66,.06);border-radius:14px;padding:3px}
+.seg span{text-align:center;padding:8px 0;font-size:14px;font-weight:700;border-radius:11px;color:#5A564E}
+.seg .on{background:#fff;color:#1D1F42;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rail{display:flex;gap:12px;margin-top:16px}
+.pc{flex:0 0 280px;height:300px;border-radius:26px;overflow:hidden;position:relative;color:#fff}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(12,10,8,.7))}
+.pc b{position:absolute;right:18px;bottom:46px;font-family:var(--display);font-size:28px}
+.pc i{position:absolute;right:18px;bottom:18px;font-style:normal;font-size:13px;opacity:.92}
+</style>
+
+<main>
+<section class="intro">
+  <h1>خلفية موحدة لرئيسية سهيل</h1>
+  <p><b>الفكرة:</b> صورة وحدة لكل المدن، فيها طبقات جبال سعودية وضباب خفيف وضوء ناعم. تصير بصمة ثابتة لسهيل في الرئيسية الحالية بدون ما نغيّر تصميمها: الخلفية العاجية، والنجمة مع «مساء الخير»، وشريط «وش في بالك؟» الزجاجي، والتصنيفات، والبطاقات.</p>
+  <ul>
+    <li><b>السماء خلف التحية:</b> مغبشة وفاتحة، فيبقى النص الكحلي الكبير واضحاً بلا ظلال ولا تعتيم.</li>
+    <li><b>الجبال خلف شريط سهيل:</b> واضحة، فيبان الزجاج حقيقياً لأن وراه تفاصيل يعكسها.</li>
+    <li><b>تحت الشريط:</b> الصورة تذوب في العاجي قبل التصنيفات، فما يبين أي حد ولا كأنها بانر.</li>
+    <li><b>شرط الصورة:</b> سماء فاتحة دافئة فوق، وطبقات جبال تحت. الصور الغامقة مثل مرجع TripGlide ما تناسب رئيسية عاجية بنص كحلي، لأنها تجبرنا نقلب لون النص.</li>
+  </ul>
+</section>
+
+<section class="phones" id="phones"></section>
+
+<section class="intro">
+  <p><b>بخصوص الترخيص:</b> صورتاك اللتان أرسلتهما أقرب شي للفكرة، لكني ما أعرف مصدرهما ولا ترخيصهما، فهي هنا للمعاينة فقط. أفضل صورة مفتوحة لقيتها بدقة 4K (جبال السروات في عسير، Richard Mortel، CC BY 2.0، بدقة 4032×2818) أبرد وأكثر رمادية. إذا تعرف مصدر صورتيك، أتحقق من ترخيصهما. وإلا أكمل البحث في Unsplash وPexels عن جبال عسير والباحة وقت الشروق.</p>
+</section>
+</main>
+
+<script>
+const V=[
+ {img:'img/ref-pink.jpg',pos:'50% 62%',t:'مرجعك ١: ضباب وردي',s:'أنسب شي للعاجي: السماء فاتحة دافئة، والطبقات واضحة.',lic:false},
+ {img:'img/ref-peach.jpg',pos:'50% 70%',t:'مرجعك ٢: سماء خوخية وجبال زرقاء',s:'تباين أعلى، والأزرق يقترب من النيلي في الهوية.',lic:false},
+ {img:'img/lic-asir.jpg',pos:'50% 60%',t:'صورة مرخّصة: ضباب عسير',s:'مفتوحة المصدر ودقتها 4K، لكنها أبرد وأقل طبقات.',lic:true}
+];
+const STAR='<svg width="13" height="13" viewBox="0 0 24 24" fill="#1D1F42" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"/></svg>';
+const SEND='<svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20.3 3.7a.8.8 0 0 0-.9-.2L3.9 10a.8.8 0 0 0 .1 1.5l6.3 1.9 1.9 6.3a.8.8 0 0 0 1.5.1l6.5-15.5a.8.8 0 0 0-.1-.6z"/></svg>';
+document.getElementById('phones').innerHTML=V.map(v=>`<div class="cell"><div class="phone" aria-label="${v.t}"><div class="island"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+<div class="sky"><img src="${v.img}" alt="" style="object-position:${v.pos}"><img class="blur" src="${v.img}" alt="" style="object-position:${v.pos}"></div>
+<div class="wrap">
+<span class="loc glass">${STAR}العزيزية، مكة ⌄</span>
+<div class="hello"><img src="img/suhail-star.png" alt=""><div><h2>مساء الخير</h2><p>ثلاثة أماكن هادئة قريبة منك، وكلها تبقى مفتوحة بعد وصولك بوقت كافٍ.</p></div></div>
+<div class="ask glass"><span>وش في بالك؟ مثلاً: قهوة هادئة للمذاكرة</span><span class="send">${SEND}</span></div>
+<div class="seg"><span class="on">قهوة</span><span>مطاعم</span><span>حلا</span><span>فعاليات</span></div>
+<div class="rail"><div class="pc"><img src="img/benedict-bar.jpg" alt=""><div class="sh"></div><b>بينيدكت</b><i>تصل ١٠:١٠ م · ≈ ٤٥ ر.س</i></div><div class="pc"><img src="img/christo-corner.jpg" alt=""><div class="sh"></div><b>خريستو</b><i>٣ دقائق</i></div></div>
+</div></div>
+<b>${v.t}</b><span>${v.s}</span><span class="tag ${v.lic?'lic':'nolic'}">${v.lic?'مرخّصة: CC BY 2.0':'للمعاينة فقط: الترخيص غير معروف'}</span></div>`).join('');
+</script>
