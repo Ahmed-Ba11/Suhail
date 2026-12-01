@@ -60,3 +60,7 @@
  .wl-ph,.wl-prev,.wl-city,.wl-cta{transition:none}
  .home-in .page>*,.home-in #homeBody>*{animation:none}
 }
+/* review mode: phone only */
+.solo .index,.solo .caption{display:none}
+.solo body{padding:0;background:transparent}
+.solo .stage{padding:0;min-height:0;gap:0}

@@ -23,17 +23,17 @@ WELCOME = '''<!-- WELCOME (v23): photo + shared grade, words reveal, city sheet,
 <div class="wl-stack" id="wlStack" aria-live="off"></div>
 <div class="wl-grade" aria-hidden="true"></div>
 <div class="wl-brand"><img src="img/suhail-star.png" alt="">سهيل</div>
-<span class="wl-prev wl-g" id="wlPrev">معاينة</span>
+<span class="wl-prev wl-g rim" id="wlPrev">معاينة</span>
 <h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا.">''' + line([('مشوارك', False)], 0) + line([('يبدأ', False), ('هنا.', True)], 1) + '''</h1>
-<button class="wl-city wl-g" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
-<button class="wl-cta wl-g" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
+<button class="wl-city wl-g rim" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
+<button class="wl-cta wl-g rim" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
 </section>
 
 '''
 
-CITY_SHEET = '''<!-- SHEET: city -->
+CITY_SHEET_T = '''<!-- SHEET: city -->
 <div class="sheet-layer" data-sheetname="city"><div class="scrim" data-close></div><div class="sheet cty"><div class="grab"></div>
-<div class="sh-head"><h2 class="t-head sw">وين مشوارك؟</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
+<div class="sh-head"><h2 class="t-head sw">{CITYT}</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
 <div class="sh-body cty-wrap"><div class="list" id="cityList" role="radiogroup" aria-label="المدن"></div><p class="t-cap muted cty-soon">مدن أكثر قريباً.</p></div></div></div>
 
 <!-- SHEET: privacy -->
@@ -67,11 +67,16 @@ SYSALERT = '''<div class="sysalert" id="sysAlert" role="alertdialog" aria-labell
 
 DEMO2 = '''<h2>الترحيب</h2><div class="states"><button type="button" data-wl-demo="first">أول فتح</button><button type="button" data-wl-demo="back">مستخدم عائد</button><button type="button" data-wl-demo="long" aria-pressed="false">اسم مدينة طويل</button></div>\n</aside>'''
 
-css = (here / 'v23.css').read_text(encoding='utf-8')
+css0 = (here / 'v23.css').read_text(encoding='utf-8')
+cssb = (here / 'v23b.css').read_text(encoding='utf-8')
+css = css0 + cssb
 js = (here / 'v23.js').read_text(encoding='utf-8')
 
-for name in ('_local', 'index'):
-    s = (here / f'base-{name}.html').read_text(encoding='utf-8').replace('\r\n', '\n')
+for name, before in (('_local', False), ('index', False), ('_beforeA', True)):
+    CITY_SHEET = CITY_SHEET_T.replace('{CITYT}', 'وين مشوارك؟' if before else 'اختر مدينة')
+    css = css0 if before else css0 + cssb
+    src = '_local' if name == '_beforeA' else name
+    s = (here / f'base-{src}.html').read_text(encoding='utf-8').replace('\r\n', '\n')
     s = sub(s, '\n</style>', css + '\n</style>')
     # views
     s = block(s, '<!-- ONBOARDING 1 -->', '<!-- HOME -->', WELCOME)
@@ -100,5 +105,6 @@ for name in ('_local', 'index'):
     s = block(s, '/* scene 1 → scene 2 shared element */', '{/* ===== agent ===== */', '')
     s = sub(s, "}\nconst start=(location.hash||'').slice(1);show(screens[start]?start:'splash',false);",
             js + "const savedCity=store.get('suhail.city');window.__wlRet=false;\nif(!location.hash.slice(1)&&savedCity){window.__wlRet=true;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===savedCity));applyCity();renderHome();show('home',false);}\n}\nconst start=(location.hash||'').slice(1);if(!window.__wlRet)show(screens[start]?start:'splash',false);")
+    if name == '_beforeA': s = s.replace('<span class="wl-prev wl-g rim"','<span class="wl-prev wl-g"').replace('wl-city wl-g rim','wl-city wl-g').replace('wl-cta wl-g rim','wl-cta wl-g')
     (root / f'{name}.html').write_text(s, encoding='utf-8', newline='\n')
     print(name, len(s))

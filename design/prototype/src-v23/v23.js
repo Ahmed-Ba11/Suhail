@@ -68,3 +68,5 @@ $$('[data-wl-demo]').forEach(b=>b.addEventListener('click',()=>{const k=b.datase
  if(k==='back'){const id=store.get('suhail.city')||'jeddah';WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===id));applyCity();renderHome();show('home',false);toast('رجعت لـ '+CITIES[WL.ci].n);}
  if(k==='long'){WL.long=!WL.long;b.setAttribute('aria-pressed',String(WL.long));wlRows();applyCity();}}));
 wlRows();applyCity();
+if(location.search.includes('solo'))document.documentElement.classList.add('solo');
+if(location.search.includes('open=city'))setTimeout(()=>{if(current==='welcome'){WL.ctx='welcome';openSheet('city')}},2600);
