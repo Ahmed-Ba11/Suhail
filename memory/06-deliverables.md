@@ -7,9 +7,9 @@
 | وثيقة المنتج PRD | https://claude.ai/artifact/7PTr1wFNnzRr2kJtYvw61M | prd/prd.template.html | prd/prd.html |
 
 ## GitHub (2026-12-01)
-- المستودع (**عام**)، الفرع `main`: https://github.com/Ahmed-Ba11/Suhail
-- مستثنى بـ`.gitignore` ويبقى محلياً فقط: خطوط ثمانية (`assets/fonts/`، الـzip، كل `woff2`)، والملفات المبنية بخط مدمج (`card/problem-card.html`، `brief/mvp-brief.html`، `prd/prd.html`، `design/prototype/index.html`، `design/intro-ideas/index.html`)، وصور `references/` و`design/photos/` و`design/prototype/img/` (عدا النجمة)، و`.claude/skills/`.
-- **تنبيه:** `design/prototype/index.html` غير محفوظ في GitHub؛ المرفوع `_local.html` (الخطوط من ملفات). أي تعديل على البروتوتايب يُنقل إليه ليُحفظ.
+- المستودع (**خاص** — حوّله المستخدم 2026-12-01)، الفرع `main`: https://github.com/Ahmed-Ba11/Suhail
+- مرفوع كل شي: الخطوط و`references/` و`design/` كاملاً والملفات المبنية. المستثنى بـ`.gitignore`: الأسرار، `node_modules`، ملفات النظام والذاكرة المؤقتة (`.impeccable/`)، و`.claude/skills/`.
+- **لا يُحوَّل إلى عام** قبل حذف الخطوط وصور الآخرين من الملفات ومن سجل git.
 
 ## البناء بعد أي تعديل
 القوالب تحتوي خانات `{{SANS_REGULAR}}` وأخواتها، والسكربت يدمج خطوط ثمانية:
@@ -56,3 +56,8 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 ## صفحة أفكار المقدمة (2026-11-30)
 - https://claude.ai/artifact/WQZQ24Xca3BrPyDMXSWYNH — المصدر design/intro-ideas/src.html (الخطوط تُدمج من البروتوتايب إلى index.html). ثلاث أفكار: ١ نجمة سهيل تدلّك (سماء المغرب وخيط ضوء) · ٢ جرّبها الحين (سؤال + معاينة حية للرئيسية مثل Notion) · ٣ اختر طلعتك (كومة بطايق مرسومة). مقدمة الخريطة في البروتوتايب صارت شاشة وحدة (Version 9) ومعتمدة مبدئياً.
 
+
+## المسودة ٢٢ (2026-12-01، Version 17)
+- نفس رابط البروتوتايب. تُبنى بـ `python design/prototype/src-v22/build.py` من نسختي الأساس `base-*.html` (مسودة ٢١) + `v22.css` و`v22.js`. **لا تعدّل index.html يدوياً.**
+- قائمة «جرّب حالة المستخدم» بجانب الجوال. بيانات الأماكن تجريبية.
+- خادم المعاينة أضيف له `--protocol HTTP/1.1` في `.claude/launch.json` (كان يقطع الملفات).

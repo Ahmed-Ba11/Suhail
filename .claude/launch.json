@@ -4,7 +4,7 @@
     {
       "name": "design-preview",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "design"],
+      "runtimeArgs": ["-m", "http.server", "8765", "--protocol", "HTTP/1.1", "--bind", "127.0.0.1", "--directory", "design"],
       "port": 8765
     }
   ]
