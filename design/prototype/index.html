@@ -769,6 +769,10 @@ button{font-family:inherit;color:inherit}
  .wl-g{background:rgba(44,34,52,.9);border:1px solid rgba(255,255,255,.4)}
 }
 @media (prefers-reduced-motion:reduce){.wl-city,.wl-cta{transition:none}}
+/* consistency + impeccable fixes */
+:root{--faint:#757067}
+.pv h3{margin-top:var(--s3)}
+.pv p{text-wrap:pretty}
 
 </style>
 
@@ -859,7 +863,7 @@ button{font-family:inherit;color:inherit}
 <div class="scroll"><div class="page">
 <header class="stack g1">
 <h1 class="t-title" id="greet">أهلاً، <span class="sw">نورت مكة</span></h1>
-<div class="row" style="min-height:44px"><button id="originBtn" data-sheet="origin" class="row g1" style="border:none;background:none;padding:0;height:44px;cursor:pointer;font-size:14px;color:var(--muted)"><svg class="ic s16"><use href="#i-pin"/></svg><span id="originLbl">العزيزية</span><span id="whoPart" hidden><span aria-hidden="true"> · </span><span id="whoLbl">زائر</span></span><svg class="ic s16"><use href="#i-down"/></svg></button>
+<div class="row" style="min-height:44px"><button id="originBtn" data-sheet="origin" class="row g1" style="border:none;background:none;padding:0;height:44px;cursor:pointer;font-size:14px;color:var(--muted)"><svg class="ic s16"><use href="#i-near"/></svg><span id="originLbl">العزيزية</span><span id="whoPart" hidden><span aria-hidden="true"> · </span><span id="whoLbl">زائر</span></span><svg class="ic s16"><use href="#i-down"/></svg></button>
 <button class="hchip glass rim press" id="cityChip" data-sheet="city" aria-label="تغيير المدينة"><svg class="ic s16"><use href="#i-pin"/></svg><span id="chipName">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button><span id="whoAsk" hidden></span></div>
 </header>
 <div class="row g2" style="margin-top:var(--s2)"><button class="ask glass rim" data-go="chat" style="flex:1;min-width:0"><span class="mark"><img src="img/suhail-star.png" alt=""></span><span style="flex:1">اوصف لي طلعتك، وأنا أدلّك</span></button><button class="ib lg glass rim press" data-sheet="filter" aria-label="الترتيب والتصفية"><svg class="ic"><use href="#i-filter"/></svg></button></div>

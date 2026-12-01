@@ -14,3 +14,7 @@
  .wl-g{background:rgba(44,34,52,.9);border:1px solid rgba(255,255,255,.4)}
 }
 @media (prefers-reduced-motion:reduce){.wl-city,.wl-cta{transition:none}}
+/* consistency + impeccable fixes */
+:root{--faint:#757067}
+.pv h3{margin-top:var(--s3)}
+.pv p{text-wrap:pretty}

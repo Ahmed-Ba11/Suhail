@@ -85,6 +85,8 @@ for name, before in (('_local', False), ('index', False), ('_beforeA', True)):
     s = sub(s, '</aside>', DEMO2)
     # home header: city chip
     s = sub(s, '<span id="whoAsk" hidden></span>', '<button class="hchip glass rim press" id="cityChip" data-sheet="city" aria-label="تغيير المدينة"><svg class="ic s16"><use href="#i-pin"/></svg><span id="chipName">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button><span id="whoAsk" hidden></span>')
+    if not before:
+        s = sub(s, '<svg class="ic s16"><use href="#i-pin"/></svg><span id="originLbl">', '<svg class="ic s16"><use href="#i-near"/></svg><span id="originLbl">')
     # profile: city row, privacy sheet, about
     s = sub(s, '<span style="flex:1">أنا في مكة</span>', '<span style="flex:1">مكاني</span>')
     s = sub(s, '<button class="rrow" data-sheet="origin"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">مكاني</span>',
