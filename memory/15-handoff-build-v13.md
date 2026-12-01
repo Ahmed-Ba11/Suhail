@@ -73,3 +73,7 @@ better-colors · impeccable · apple-design · better-motion · animation-perfor
 ## ٩. بعد البناء
 - انشر على نفس رابط البروتوتايب، وحدّث `01-progress.md` و`06-deliverables.md`، وcommit وpush.
 - قائمة الإسناد للصور الثلاث في صفحة «عن سهيل».
+
+## إضافة من المنسّق (2026-12-02) — إلزامي
+- **ملاحظات impeccable:** عالج الـ١٤ ملاحظة المرصودة (تباين النص < WCAG AA، والنص < 11px، والهوامش الضيقة) في كل ما يُبنى أو يُنقل للتطبيق، وشغّل `/impeccable audit` على الشاشات الجديدة قبل النشر حتى تكون نظيفة. الاستثناء المسموح فقط: محاكاة شريط حالة الآيفون، بـ ignore-value موثّق السبب.
+- **مهارات التصميم إلزامية أثناء البناء** (وليست اختيارية): impeccable، better-colors، apple-design، better-motion، animation-performance، design-taste-frontend، better-typography، better-layout، better-ui، make-interfaces-feel-better، better-accessibility، webapp-testing، break-ui. اذكر في تقريرك أي مهارة استُخدمت وأين.
