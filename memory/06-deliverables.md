@@ -74,3 +74,10 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 - 2026-12-02: «أجواء المدينة» (صورة لكل مدينة) **رفضها المستخدم**. البديل: خلفية موحدة للرئيسية (جبال وضباب) https://claude.ai/artifact/4RfjHobtKadjDv9dXhg5Cp — المصدر `design/city-photos/home-unified.html` + `uni/`. صورتا المستخدم المرجعيتان للمعاينة فقط (الترخيص غير معروف). ⏳ ينتظر رأيه ومصدر الصورتين.
 - 2026-12-02: فكرة صورة الرئيسية **أُلغيت مبدئياً** (قرار المستخدم). لوحة صور الترحيب الجديدة بأسلوب «عنصر واحد وسماء هادئة»: https://claude.ai/artifact/F2WvmKULmwTUbxvB3QudQZ — المصدر `design/city-photos/welcome-board.html` + `wel/` (Unsplash أساساً). ⏳ ينتظر اختيار W-IDs.
 - 2026-12-02: نموذج الفلو (سبلاش ← ترحيب «مشوارك يبدأ هنا.» ← قائمة المدن الثلاث ← الرئيسية) للاعتماد: https://claude.ai/artifact/9ZrYfUG6GsddR7uWUuzXF6 — `design/city-photos/flow.html`. ⏳ بعد الاعتماد: ملف التسليم `memory/15-handoff-build-v13.md` (لا بناء في هذه الجلسة).
+
+
+## المسودة ٢٣: شاشات الترحيب (2026-12-02، Version 18)
+- نفس رابط البروتوتايب. المصدر `design/prototype/src-v23/` (`base-*.html` = ناتج v22 المجمّد + `v23.css` + `v23.js`)، والبناء `python design/prototype/src-v23/build.py`. لا تعدّل index.html يدوياً.
+- الصور (Unsplash، تجارية مجانية): `img/W-RUH.webp` (برج الفيصلية، Abdullah AlQasabi) · `W-JED.webp` (رواشين البلد، Yasser Mutwakil) · `W-MAK.webp` (قمة برج الساعة، Ibnu Ciptas). الإسناد في «عن سهيل».
+- البحث: حركة النص العربي بقناع clip بالكلمة (لا تفكيك حروف: GSAP SplitText لا يدعم الاتصال/RTL، وقناع النص السليم هو الأسلم)؛ تبديل الصور بـ decode() وعداد تسلسل (View Transitions لا تنتظر فك الصور).
+- أزرار جانبية: أول فتح · مستخدم عائد · اسم مدينة طويل. المدينة تُحفظ في localStorage (`suhail.city`) للعائد.
