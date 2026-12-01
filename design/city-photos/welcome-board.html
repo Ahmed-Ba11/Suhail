@@ -1,0 +1,75 @@
+<title>سهيل: صور الترحيب</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: معيار الاختيار ثم شبكة شاشات ترحيب حقيقية المقاس، مجمّعة حسب المدينة، وتحت كل وحدة رقمها ومصدرها */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--page:#ECE6DA;--fg:#1F1D1A;--muted:#5A564E;--line:#D9D0BF;--navy:#1D1F42;--amber:#8A5A0B;--warn:#A13D2D;
+--body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--warn:#F08F7E;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--warn:#F08F7E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font-family:var(--body);direction:rtl;line-height:1.85;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1320px;margin:0 auto;padding-block:40px 90px;display:flex;flex-direction:column;gap:40px}
+.intro{max-width:800px;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-size:clamp(32px,5vw,46px);line-height:1.35;margin:0;color:var(--navy)}
+h2{font-family:var(--display);font-size:30px;margin:0 0 16px;color:var(--navy)}
+p{margin:0}
+ul{margin:0;padding-inline-start:22px}li{margin-bottom:4px}
+.ask{border:2px solid var(--amber);border-radius:18px;padding:16px 20px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.cell{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;min-width:0}
+.id{font-size:19px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.meta{font-size:13.5px;color:var(--muted);line-height:1.6}
+.flag{font-size:13px;font-weight:700;color:var(--warn);border:1px solid currentColor;border-radius:99px;padding:2px 10px}
+.why{font-size:14px;line-height:1.6}
+/* شاشة الترحيب 393×852 مصغرة */
+.ph{width:393px;height:852px;zoom:.6;border-radius:54px;overflow:hidden;position:relative;background:#222;box-shadow:0 0 0 10px #1b1b1f,0 24px 50px -20px rgba(0,0,0,.45);color:#fff;font-family:var(--body)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,24,.28) 0%,rgba(10,10,24,0) 22%,rgba(10,10,24,0) 52%,rgba(10,10,24,.78) 100%)}
+.ph .isl{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.ph .tx{position:absolute;inset-inline:26px;bottom:176px}
+.ph .k{font-size:19px;opacity:.95}
+.ph h3{font-family:var(--display);font-size:62px;line-height:1.15;margin:2px 0 0}
+.ph .chip{position:absolute;inset-inline-start:26px;bottom:108px;display:flex;gap:8px;align-items:center;padding:10px 18px;border-radius:99px;font-size:17px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.4)}
+.ph .cta{position:absolute;inset-inline:26px;bottom:36px;height:58px;border-radius:20px;background:#F4EFE6;color:#1D1F42;display:grid;place-items:center;font-size:19px;font-weight:700}
+</style>
+
+<main>
+<section class="intro">
+  <h1>صور شاشات الترحيب</h1>
+  <p>اخترت الصور على أسلوب مراجعك: صورة طولية، وفيها عنصر واحد، وسماء واسعة هادئة، ولقطة من زاوية منخفضة، وجودة عالية. كل صورة معروضة داخل شاشة ترحيب حقيقية المقاس (393×852) بنفس النص والزر، عشان تحكم عليها في مكانها.</p>
+  <ul>
+    <li>كل الصور طولية في الأصل، فما تحتاج قصاً قاسياً، والمعلم كامل فيها.</li>
+    <li>أغلبها من Unsplash (ترخيص Unsplash: استخدام تجاري مجاني، والإسناد اختياري ونذكره). وصورتان من Wikimedia Commons.</li>
+    <li>استبعدت الحرم والمسجد النبوي، والصور اللي فيها سيارات أو زحام.</li>
+  </ul>
+  <div class="ask"><p><b>اختر رقماً لكل مدينة</b>، مثل: <span class="id">W-JED-1</span>. الصور اللي عليها علامة حمراء تحتاج موافقتك أولاً.</p></div>
+</section>
+<div id="board"></div>
+</main>
+
+<script>
+const D={
+'الرياض':[
+ ['W-RUH-1','برج المملكة من الأسفل','Arwa M · Unsplash','3024×4032','الأهدأ: زجاج البرج يذوب في السماء، وألوانه قريبة من العاجي.',''],
+ ['W-RUH-2','برج الفيصلية','Abdullah AlQasabi · Unsplash','4000×6000','خطوط حادة وسماء صافية، ودقتها 6000 بكسل.',''],
+ ['W-RUH-3','الفيصلية مع النخيل','Omar Al-Ghosson · Unsplash','3922×5883','فيها نخيل الشارع، فتعطي إحساساً بالمدينة أكثر من البرج وحده.','']],
+'جدة':[
+ ['W-JED-1','نافورة الملك فهد فوق البحر','Mubashir Shoukat · Unsplash','3939×5901','أهدأ صورة في اللوحة: بحر وسماء ونافورة.',''],
+ ['W-JED-2','رواشين البلد','Yasser Mutwakil · Unsplash','4000×6000','خشب دافئ قريب من الكهرماني، ومن زاوية منخفضة.',''],
+ ['W-JED-3','بيت أبيض برواشين','fatma H · Unsplash','2174×3864','سماء زرقاء وجدار أبيض، ودقتها أقل من البقية.',''],
+ ['W-JED-4','رواشين متتالية','Yasser Mutwakil · Unsplash','4000×6000','نفس المصوّر، وفيها تفاصيل أكثر.','']],
+'مكة':[
+ ['W-MAK-1','قمة برج الساعة','Ibnu Ciptas · Unsplash','3120×4160','مثل مرجعك تماماً: سماء زرقاء والقمة وحدها.','فيها لفظ الجلالة والهلال، والبرج ملاصق للحرم'],
+ ['W-MAK-2','برج الساعة مع سحب','Muneeb Muhamed · Unsplash','3246×4329','سماء درامية، والبرج في الثلث السفلي.','فيها لفظ الجلالة والهلال، والبرج ملاصق للحرم'],
+ ['W-MAK-3','قمة جبل النور','Richard Mortel · Commons · CC BY 2.0','4032×3024','بديل بدون أي رمز ديني، لكن السماء رمادية.','']],
+'المدينة المنورة':[
+ ['W-MED-1','مسجد قباء','Bo Mar · Unsplash','2917×3930','قريبة من مرجعك: أبيض وأزرق وهادئة.','مسجد، وهذا يقترب من التأطير الديني اللي نتجنبه'],
+ ['W-MED-2','محطة سكة حديد الحجاز','Commons · CC BY 2.0','4032×2268','البديل المدني الوحيد بجودة مقبولة، لكنها مقصوصة من صورة عريضة.','']]
+};
+const city={'الرياض':'الرياض','جدة':'جدة','مكة':'مكة','المدينة المنورة':'المدينة'};
+document.getElementById('board').innerHTML=Object.entries(D).map(([c,arr])=>`<section style="margin-bottom:40px"><h2>${c}</h2><div class="row">${arr.map(x=>`<div class="cell"><div class="ph" aria-label="${x[1]}"><img src="img/${x[0]}.jpg" alt="${x[1]}"><div class="g"></div><div class="isl"></div><div class="tx"><div class="k">خلّنا نكتشفها سوا</div><h3>${city[c]}</h3></div><span class="chip">${city[c]} ⌄</span><span class="cta">استكشف ${city[c]}</span></div>
+<span class="id">${x[0]}</span><b>${x[1]}</b><span class="why">${x[4]}</span><span class="meta">${x[2]} · ${x[3]}</span>${x[5]?`<span class="flag">${x[5]}</span>`:''}</div>`).join('')}</div></section>`).join('');
+</script>
