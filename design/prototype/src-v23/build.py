@@ -18,15 +18,18 @@ def line(parts, start):
         out.append(f'<span class="wd" aria-hidden="true"><i style="--d:{start + n}">{inner}</i></span>')
     return '<span class="ln">' + ' '.join(out) + '</span>'
 
-WELCOME = '''<!-- WELCOME (v23): photo + shared grade, words reveal, city sheet, explore -->
+WELCOME = '''<!-- WELCOME (v23): photo + shared grade; Suhail introduces himself, words reveal, live ask demo, city sheet, explore -->
 <section class="view" data-view="welcome" data-status="light" aria-label="الترحيب">
 <div class="wl-stack" id="wlStack" aria-live="off"></div>
 <div class="wl-grade" aria-hidden="true"></div>
-<div class="wl-brand"><img src="img/suhail-star.png" alt="">سهيل</div>
 <span class="wl-prev wl-g rim" id="wlPrev">معاينة</span>
-<h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا.">''' + line([('مشوارك', False)], 0) + line([('يبدأ', False), ('هنا.', True)], 1) + '''</h1>
-<button class="wl-city wl-g rim" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
-<button class="wl-cta wl-g rim" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
+<div class="wl-col">
+<div class="wl-intro"><img id="wlStar" class="wl-star" src="img/suhail-star.png" alt=""><div><h2 class="wl-hi sw" aria-label="أنا سهيل">''' + line([('أنا', False), ('سهيل', False)], 0) + '''</h2><p class="wl-sub" aria-label="رفيقك في المشوار">''' + line([('رفيقك', False), ('في', False), ('المشوار', False)], 2) + '''</p></div></div>
+<h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا.">''' + line([('مشوارك', False)], 5) + line([('يبدأ', False), ('هنا.', True)], 6) + '''</h1>
+<div class="wl-ask wl-g rim wl-late" style="--ld:1.5s" aria-hidden="true"><img src="img/suhail-star.png" alt=""><span class="wl-at" id="wlAskT">قهوة هادية للمذاكرة؟</span></div>
+</div>
+<button class="wl-city wl-g rim wl-late" style="--ld:1.65s" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
+<button class="wl-cta wl-g rim wl-late" style="--ld:1.8s" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
 </section>
 
 '''

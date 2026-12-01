@@ -14,12 +14,13 @@
 .wl-prev{position:absolute;top:66px;left:26px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;color:#fff;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .wl-prev{background:linear-gradient(180deg,rgba(20,16,32,.5),rgba(20,16,32,.36))}
 .wl-prev.gone{opacity:0;transform:scale(.9);pointer-events:none}
-.wl-h{position:absolute;right:26px;left:26px;bottom:196px;margin:0;font-size:60px;line-height:1.12;text-align:right;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.wl-col{position:absolute;right:26px;left:26px;bottom:184px;display:flex;flex-direction:column;gap:18px}
+.wl-h{margin:0;font-size:60px;line-height:1.12;text-align:right;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)}
 .wl-h .ln{display:block}
 .wl-h .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .12em .26em;margin:-.2em -.12em -.26em}
 .wl-h .wd>i{display:inline-block;font-style:normal;transform:translateY(118%);opacity:0}
 .wl-h em{font-style:normal;color:#F2B544}
-.wl-play .wd>i{animation:wlUp .6s var(--ease) both;animation-delay:calc(var(--d,0)*80ms)}
+.wl-play .wd>i{animation:wlUp .6s var(--ease) both;animation-delay:calc(var(--d,0)*90ms + 450ms)}
 @keyframes wlUp{from{transform:translateY(118%);opacity:0}to{transform:none;opacity:1}}
 .wl-city,.wl-cta{border:0;cursor:pointer;color:#fff;font:inherit;display:flex;align-items:center;transition:transform .16s var(--ease)}
 .wl-city{position:absolute;right:26px;bottom:122px;gap:8px;height:48px;padding:0 16px 0 14px;border-radius:99px;font-size:17px;font-weight:500;max-width:calc(100% - 52px)}
@@ -64,3 +65,20 @@
 .solo .index,.solo .caption{display:none}
 .solo body{padding:0;background:transparent}
 .solo .stage{padding:0;min-height:0;gap:0}
+
+/* Suhail's presence: star + greeting + live ask demo */
+.wl-intro{display:flex;align-items:center;gap:14px}
+.wl-star{width:76px;height:76px;flex:none;opacity:0;filter:drop-shadow(0 0 14px rgba(242,181,68,.5))}
+.wl-pop.wl-play .wl-star{animation:wlPop .7s var(--spring) .15s both}
+.wl-landed .wl-star{opacity:1;animation:twinkle 5s var(--ease) 1.2s infinite}
+@keyframes wlPop{from{opacity:0;transform:scale(.6) rotate(-20deg)}to{opacity:1;transform:none}}
+.wl-hi{margin:0;font-family:"Thmanyah Serif",serif;font-weight:700;font-size:34px;line-height:1.2;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.wl-sub{margin:2px 0 0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.92)}
+.wl-hi .wd,.wl-sub .wd{padding:.2em .12em .26em;margin:-.2em -.12em -.26em}
+.wl-ask{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px 0 18px;border-radius:99px;color:#fff;font-size:16px;pointer-events:none;overflow:hidden}
+.wl-ask img{width:24px;height:24px;flex:none;animation:twinkle 5s var(--ease) infinite}
+.wl-at{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .28s,transform .28s var(--ease)}
+.wl-at.out{opacity:0;transform:translateY(-6px)}
+.view:not(.wl-play) .wl-late{opacity:0}
+.wl-play .wl-late{animation:wlHome .6s var(--ease) backwards;animation-delay:var(--ld,1.5s)}
+@media (prefers-reduced-motion:reduce){.wl-star{opacity:1;animation:none!important}.wl-late{animation:none!important;opacity:1!important}.wl-at{transition:none}}

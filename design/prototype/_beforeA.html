@@ -703,12 +703,13 @@ button{font-family:inherit;color:inherit}
 .wl-prev{position:absolute;top:66px;left:26px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;color:#fff;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .wl-prev{background:linear-gradient(180deg,rgba(20,16,32,.5),rgba(20,16,32,.36))}
 .wl-prev.gone{opacity:0;transform:scale(.9);pointer-events:none}
-.wl-h{position:absolute;right:26px;left:26px;bottom:196px;margin:0;font-size:60px;line-height:1.12;text-align:right;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.wl-col{position:absolute;right:26px;left:26px;bottom:184px;display:flex;flex-direction:column;gap:18px}
+.wl-h{margin:0;font-size:60px;line-height:1.12;text-align:right;color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.35)}
 .wl-h .ln{display:block}
 .wl-h .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.2em .12em .26em;margin:-.2em -.12em -.26em}
 .wl-h .wd>i{display:inline-block;font-style:normal;transform:translateY(118%);opacity:0}
 .wl-h em{font-style:normal;color:#F2B544}
-.wl-play .wd>i{animation:wlUp .6s var(--ease) both;animation-delay:calc(var(--d,0)*80ms)}
+.wl-play .wd>i{animation:wlUp .6s var(--ease) both;animation-delay:calc(var(--d,0)*90ms + 450ms)}
 @keyframes wlUp{from{transform:translateY(118%);opacity:0}to{transform:none;opacity:1}}
 .wl-city,.wl-cta{border:0;cursor:pointer;color:#fff;font:inherit;display:flex;align-items:center;transition:transform .16s var(--ease)}
 .wl-city{position:absolute;right:26px;bottom:122px;gap:8px;height:48px;padding:0 16px 0 14px;border-radius:99px;font-size:17px;font-weight:500;max-width:calc(100% - 52px)}
@@ -753,6 +754,23 @@ button{font-family:inherit;color:inherit}
 .solo .index,.solo .caption{display:none}
 .solo body{padding:0;background:transparent}
 .solo .stage{padding:0;min-height:0;gap:0}
+
+/* Suhail's presence: star + greeting + live ask demo */
+.wl-intro{display:flex;align-items:center;gap:14px}
+.wl-star{width:76px;height:76px;flex:none;opacity:0;filter:drop-shadow(0 0 14px rgba(242,181,68,.5))}
+.wl-pop.wl-play .wl-star{animation:wlPop .7s var(--spring) .15s both}
+.wl-landed .wl-star{opacity:1;animation:twinkle 5s var(--ease) 1.2s infinite}
+@keyframes wlPop{from{opacity:0;transform:scale(.6) rotate(-20deg)}to{opacity:1;transform:none}}
+.wl-hi{margin:0;font-family:"Thmanyah Serif",serif;font-weight:700;font-size:34px;line-height:1.2;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.wl-sub{margin:2px 0 0;font-size:17px;line-height:1.5;color:rgba(255,255,255,.92)}
+.wl-hi .wd,.wl-sub .wd{padding:.2em .12em .26em;margin:-.2em -.12em -.26em}
+.wl-ask{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px 0 18px;border-radius:99px;color:#fff;font-size:16px;pointer-events:none;overflow:hidden}
+.wl-ask img{width:24px;height:24px;flex:none;animation:twinkle 5s var(--ease) infinite}
+.wl-at{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .28s,transform .28s var(--ease)}
+.wl-at.out{opacity:0;transform:translateY(-6px)}
+.view:not(.wl-play) .wl-late{opacity:0}
+.wl-play .wl-late{animation:wlHome .6s var(--ease) backwards;animation-delay:var(--ld,1.5s)}
+@media (prefers-reduced-motion:reduce){.wl-star{opacity:1;animation:none!important}.wl-late{animation:none!important;opacity:1!important}.wl-at{transition:none}}
 
 </style>
 
@@ -827,15 +845,18 @@ button{font-family:inherit;color:inherit}
 <span class="reveal" id="spReveal"></span>
 </section>
 
-<!-- WELCOME (v23): photo + shared grade, words reveal, city sheet, explore -->
+<!-- WELCOME (v23): photo + shared grade; Suhail introduces himself, words reveal, live ask demo, city sheet, explore -->
 <section class="view" data-view="welcome" data-status="light" aria-label="الترحيب">
 <div class="wl-stack" id="wlStack" aria-live="off"></div>
 <div class="wl-grade" aria-hidden="true"></div>
-<div class="wl-brand"><img src="img/suhail-star.png" alt="">سهيل</div>
 <span class="wl-prev wl-g" id="wlPrev">معاينة</span>
-<h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا."><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:0">مشوارك</i></span></span><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:1">يبدأ</i></span> <span class="wd" aria-hidden="true"><i style="--d:2"><em>هنا.</em></i></span></span></h1>
-<button class="wl-city wl-g" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
-<button class="wl-cta wl-g" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
+<div class="wl-col">
+<div class="wl-intro"><img id="wlStar" class="wl-star" src="img/suhail-star.png" alt=""><div><h2 class="wl-hi sw" aria-label="أنا سهيل"><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:0">أنا</i></span> <span class="wd" aria-hidden="true"><i style="--d:1">سهيل</i></span></span></h2><p class="wl-sub" aria-label="رفيقك في المشوار"><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:2">رفيقك</i></span> <span class="wd" aria-hidden="true"><i style="--d:3">في</i></span> <span class="wd" aria-hidden="true"><i style="--d:4">المشوار</i></span></span></p></div></div>
+<h1 class="wl-h t-title sw" aria-label="مشوارك يبدأ هنا."><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:5">مشوارك</i></span></span><span class="ln"><span class="wd" aria-hidden="true"><i style="--d:6">يبدأ</i></span> <span class="wd" aria-hidden="true"><i style="--d:7"><em>هنا.</em></i></span></span></h1>
+<div class="wl-ask wl-g rim wl-late" style="--ld:1.5s" aria-hidden="true"><img src="img/suhail-star.png" alt=""><span class="wl-at" id="wlAskT">قهوة هادية للمذاكرة؟</span></div>
+</div>
+<button class="wl-city wl-g wl-late" style="--ld:1.65s" data-sheet="city" aria-haspopup="dialog"><svg class="ic s20"><use href="#i-pin"/></svg><span class="wl-cn">الرياض</span><svg class="ic s16"><use href="#i-down"/></svg></button>
+<button class="wl-cta wl-g wl-late" style="--ld:1.8s" id="wlGo"><span>استكشف</span><span class="wl-cn">الرياض</span><span aria-hidden="true">←</span></button>
 </section>
 
 <!-- HOME -->
@@ -1414,7 +1435,18 @@ const _sw=setWho;setWho=function(w){_sw(w);applyCity();};
 function wlEnter(){WL.seq++;WL.ci=0;WL.picked=false;const c=CITIES[0],st=$('#wlStack');
  st.innerHTML='';const im=new Image();im.className='wl-ph cur';im.alt=c.alt;im.style.objectPosition=c.pos;im.src=c.img;st.appendChild(im);
  $('#wlPrev').classList.remove('gone');views.welcome.classList.remove('wl-play');applyCity();}
-function wlPlay(){const v=views.welcome;v.classList.remove('wl-play');void v.offsetWidth;v.classList.add('wl-play');}
+function wlPlay(fly){const v=views.welcome;v.classList.remove('wl-play','wl-landed','wl-pop');if(!fly)v.classList.add('wl-pop');void v.offsetWidth;v.classList.add('wl-play');
+ if(!fly)setTimeout(()=>{if(current==='welcome')v.classList.add('wl-landed')},900);
+ wlAskLoop();}
+const ASKS=['قهوة هادية للمذاكرة؟','عشا يناسب العايلة قريب منك؟','وش الفعاليات الليلة؟'];let wlAT;
+function wlAskLoop(){clearInterval(wlAT);const t=$('#wlAskT');t.textContent=ASKS[0];t.classList.remove('out');if(wlRM())return;let i=0;
+ setTimeout(()=>{wlAT=setInterval(()=>{if(current!=='welcome'){clearInterval(wlAT);return}t.classList.add('out');setTimeout(()=>{i=(i+1)%ASKS.length;t.textContent=ASKS[i];t.classList.remove('out')},300)},2800)},2200);}
+/* the splash star flies to its place beside "أنا سهيل" (shared element) */
+function wlFlyStar(){const src=document.querySelector('#spForm .f-star'),tgt=$('#wlStar');if(!src||!tgt)return;
+ const sc=$('#screen').getBoundingClientRect(),a=src.getBoundingClientRect(),b=tgt.getBoundingClientRect();
+ const f=document.createElement('img');f.src=tgt.src;f.alt='';f.className='travel';Object.assign(f.style,{left:(a.left-sc.left)+'px',top:(a.top-sc.top)+'px',width:a.width+'px',height:a.height+'px',zIndex:60});$('#screen').appendChild(f);src.style.visibility='hidden';
+ const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),k=b.width/a.width;
+ f.animate([{transform:'none'},{transform:'translate('+dx*.5+'px,'+(dy*.5-50)+'px) scale('+(k+(1-k)*.45)+') rotate(-10deg)',offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale('+k+')'}],{duration:950,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=()=>{views.welcome.classList.add('wl-landed');f.remove();};}
 function wlSwap(i,my){const c=CITIES[i],st=$('#wlStack');const old=st.querySelector('.wl-ph.cur');
  const nu=new Image();nu.className='wl-ph';nu.alt=c.alt;nu.style.objectPosition=c.pos;nu.style.opacity=0;nu.src=c.img;
  const ok=()=>{if(my!==WL.seq)return;st.appendChild(nu);nu.classList.add('cur');if(old)old.classList.remove('cur');void nu.offsetWidth;nu.style.opacity=1;
@@ -1433,10 +1465,10 @@ function wlFade(fromId,toId,ms,done){const f=views[fromId],t=views[toId];
  setTimeout(()=>{f.classList.remove('on');['transition','opacity','zIndex','pointerEvents'].forEach(k=>f.style[k]='');t.style.transition='';if(done)done();},d+40);}
 const _show=show;let wlT;
 show=function(id,push){clearTimeout(wlT);
- if(id==='splash'){wlEnter();_show('splash',false);wlT=setTimeout(wlLeaveSplash,wlRM()?300:1700);return;}
+ if(id==='splash'){const sf=document.querySelector('#spForm .f-star');if(sf)sf.style.visibility='';wlEnter();_show('splash',false);wlT=setTimeout(wlLeaveSplash,wlRM()?300:1700);return;}
  if(id==='welcome'){wlEnter();_show('welcome',false);wlPlay();wlPreload();return;}
  _show(id,push);};
-function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);status.classList.add('light');wlFade('splash','welcome',450);setTimeout(()=>{wlPlay();wlPreload();},wlRM()?0:160);}
+function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);status.classList.add('light');wlFade('splash','welcome',450);if(wlRM()){wlPlay();wlPreload();return;}wlPlay(true);wlFlyStar();wlPreload();}
 views.splash.addEventListener('click',wlLeaveSplash);
 function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);WL.askAfter=true;applyCity();renderHome();
  status.classList.add('light');setTimeout(()=>status.classList.remove('light'),wlRM()?0:230);
