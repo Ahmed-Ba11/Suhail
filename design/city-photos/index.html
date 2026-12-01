@@ -1,0 +1,179 @@
+<title>سهيل: لوحة صور المدن</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: عمود قراءة للقرار، ثم بطاقة لكل مرشحة فيها الأصلية بحدود القص بجانب قص الترحيب وقص الرئيسية */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#F4EFE6;--card:#FFFFFF;--fg:#1F1D1A;--muted:#5A564E;--line:#E2DACB;--navy:#1D1F42;--amber:#8A5A0B;--k1:#E0A43A;--k2:#5C62C9;--good:#2F6B3D;--ok:#8A5A0B;--weak:#A13D2D;
+--body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162B;--card:#1D1F3A;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--good:#7CC48E;--ok:#F2B544;--weak:#F08F7E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15162B;--card:#1D1F3A;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--good:#7CC48E;--ok:#F2B544;--weak:#F08F7E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);direction:rtl;line-height:1.85;font-size:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1080px;margin:0 auto;padding-block:40px 96px;display:flex;flex-direction:column;gap:48px}
+h1{font-family:var(--display);font-size:clamp(32px,6vw,48px);line-height:1.35;margin:0;color:var(--navy)}
+h2{font-family:var(--display);font-size:30px;margin:0 0 14px;color:var(--navy)}
+h3{margin:0;font-size:19px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{font-size:18px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.ask{border:2px solid var(--amber)}
+ul{margin:0;padding-inline-start:22px}li{margin-bottom:6px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;background:var(--card)}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+tr:last-child td{border-bottom:0}
+.city{display:flex;flex-direction:column;gap:18px}
+.warn{background:var(--card);border:1px solid var(--weak);border-radius:14px;padding:12px 16px;max-width:none}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.cand header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.id{font-size:20px;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.rate{font-size:13.5px;font-weight:700;padding:3px 12px;border-radius:99px;border:1px solid currentColor}
+.good{color:var(--good)}.ok{color:var(--ok)}.weak{color:var(--weak)}
+.shots{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.62fr) minmax(0,1.1fr);gap:12px;align-items:start}
+@media (max-width:760px){.shots{grid-template-columns:1fr 1fr}.orig{grid-column:1/-1}}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;background:var(--line)}
+.ph img{aspect-ratio:393/852;object-fit:cover;border-radius:18px}
+.hr img{aspect-ratio:393/330;object-fit:cover}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.k1,.k2{display:inline-block;width:14px;height:10px;border:3px solid var(--k1);border-radius:3px;vertical-align:middle}
+.k2{border-color:var(--k2)}
+dl{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
+dl div{display:flex;gap:6px}
+dt{color:var(--muted)}dd{margin:0;font-weight:700}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+a{color:var(--k2)}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.flow.rec{border:2px solid var(--amber)}
+.steps{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0;font-size:15px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+</style>
+<main>
+<header>
+  <h1>لوحة صور المدن</h1>
+  <p class="lede">المرحلة A من توجيه V4. اختر رقم صورة لكل مدينة ولكل سياق (الترحيب والرئيسية)، وما أبني أي شاشة قبل اختيارك.</p>
+</header>
+
+<section class="box ask">
+  <h2>المطلوب منك</h2>
+  <p>اكتب لي الأرقام بهالشكل: <b>جدة: الترحيب JED-02، الرئيسية JED-06</b>، وهكذا لكل مدينة. إذا ما عجبتك صور مدينة، قل لي وأبحث في مصدر ثاني.</p>
+  <p>كل الصور بلا الحرم ولا المسجد النبوي، وبإضاءة نهارية أو ذهبية، ومن Wikimedia Commons بتراخيص مفتوحة. شرط CC BY وCC BY-SA: نذكر اسم المصوّر والترخيص في صفحة «عن سهيل».</p>
+</section>
+
+<section>
+  <h2>طريقة القراءة</h2>
+  <ul>
+    <li>الصورة الأصلية عليها مستطيلان: <i class="k1"></i> قص الترحيب الطولي (393×852)، و<i class="k2"></i> قص رأس الرئيسية (393×330). كل قص مستقل ومحسوب على معلم الصورة، لا تصغير لنفس الصورة.</li>
+    <li>المعاينة هنا بدقة 1x. الملفات الأصلية بين 3000 و6000 بكسل، فتكفي لنسخ @2x بدون تكبير. أما @3x فتكفيها صور العرض الكبير فقط، وأذكر ذلك عند الاعتماد.</li>
+    <li>التقييم رأيي (قوي، مقبول، ضعيف)، والقرار لك.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>توزيع الصور: خياران</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الخيار</th><th>متى يناسب</th><th>الحجم المتوقع</th></tr></thead>
+    <tbody>
+      <tr><td><b>صورتان لكل مدينة</b>: وحدة طولية للترحيب ووحدة عريضة للرئيسية</td><td>أفضل جودة، لأن نسب الشاشتين مختلفة جداً. أوصي فيه.</td><td>نحو 180 كيلوبايت للترحيب و90 للرئيسية لكل مدينة (WebP @2x)</td></tr>
+      <tr><td><b>صورة واحدة بقصين</b></td><td>إذا كانت الصورة عريضة وعالية الدقة والمعلم في الوسط، مثل RUH-07 وJED-06</td><td>نحو 220 كيلوبايت لكل مدينة</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>مسودة الفلو (بدون بناء)</h2>
+  <p>اختيار المدينة قائمة بسيطة، لا بطاقات ولا شبكة. والموقع يُطلب فقط عند حساب وقت الوصول.</p>
+  <div class="flows">
+    <div class="flow rec"><b>A · المعاينة أولاً (أوصي فيه)</b><ol class="steps"><li>السبلاش: النجمة على الكحلي، أقل من ثانية</li><li>ترحيب واحد: صورة مدينة افتراضية + جملة كبيرة + زر المدينة «الرياض ⌄»</li><li>زر المدينة يفتح قائمة سفلية بالمدن الأربع وعلامة ✓</li><li>«استكشف الرياض» ← الرئيسية</li></ol><p>خطوتان إلزاميتان. المدينة الافتراضية مكتوب عليها «معاينة» عشان ما يحسها المستخدم اختياراً مفروضاً.</p></div>
+    <div class="flow"><b>B · الاختيار أولاً</b><ol class="steps"><li>السبلاش</li><li>قائمة المدن على سطح عاجي مع تعريف سطر واحد بسهيل</li><li>الرئيسية مباشرة، وصورة المدينة في رأسها</li></ol><p>أسرع، لكن أول انطباع بدون صورة.</p></div>
+    <div class="flow"><b>C · السعودية أولاً</b><ol class="steps"><li>السبلاش</li><li>مشهد عام محايد ودعوة لاختيار المدينة</li><li>القائمة، ثم تظهر صورة المدينة في الترحيب نفسه</li><li>الرئيسية</li></ol><p>ما فيه افتراض، لكنه أطول بخطوة.</p></div>
+  </div>
+  <p style="margin-top:12px">أدوار الألوان: الكحلي للسبلاش فقط. الترحيب يأخذ ألوان صورة المدينة الطبيعية مع سطح عاجي. والكحلي يبقى حبراً للنصوص ولوناً للأزرار.</p>
+</section>
+
+<section>
+  <h2>البحث باختصار</h2>
+  <ul>
+    <li><b>Unsplash (المصدر الأول):</b> الصور السعودية فيه محدودة. صور المصمك فيه تبدو مولّدة بالذكاء الاصطناعي، فاستبعدتها، وما لقيت فيه شي لجبل النور أو أحد.</li>
+    <li><b>Wikimedia Commons:</b> راجعت فوق ١٥٠ ملفاً بالمصوّر والترخيص. استبعدت أي صورة فيها الحرم، أو زحام، أو أشخاص بارزين، أو لقطة ليلية، أو علامة مائية، أو دقتها أقل من 1800 بكسل.</li>
+    <li><b>صور VisitSaudi:</b> مستبعدة كأصل نهائي، لأن حقوق إعادة استخدامها غير واضحة.</li>
+    <li>بعد اختيارك أعرض نماذج الترحيب واختيار المدينة والرئيسية، مع الحركة. ولا بناء في البروتوتايب قبل اعتمادك.</li>
+  </ul>
+</section>
+<h2 style="font-family:var(--display);font-size:34px;margin:0;color:var(--navy)">المرشحات</h2>
+<section class="city"><h2>مكة</h2><article class="cand" id="MAK-02"><header><b class="id">MAK-02</b><span class="rate good">قوي</span><h3>جبل النور (قمته)</h3></header>
+<div class="shots"><figure class="orig"><img src="board/MAK-02-orig.jpg" alt="الصورة الأصلية جبل النور (قمته) مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/MAK-02-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/MAK-02-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>قمة الجبل واضحة وكاملة، والسماء الفاتحة تعطي مساحة نظيفة للعنوان. لا يظهر أي مسجد.</p>
+<dl><div><dt>لا يُقص</dt><dd>قمة الجبل</dd></div><div><dt>المصوّر</dt><dd>Richard Mortel</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">4032×3024</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Jabal_al-Nur,_Mecca,_Saudi_Arabia_(2).jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="MAK-07"><header><b class="id">MAK-07</b><span class="rate ok">مقبول</span><h3>جبل النور من الجنوب</h3></header>
+<div class="shots"><figure class="orig"><img src="board/MAK-07-orig.jpg" alt="الصورة الأصلية جبل النور من الجنوب مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/MAK-07-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/MAK-07-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>إضاءة دافئة طبيعية وكتلة الجبل كاملة، لكن الصخر يملأ الإطار فيصعب وضع نص فوقه.</p>
+<dl><div><dt>لا يُقص</dt><dd>حافة القمة</dd></div><div><dt>المصوّر</dt><dd>Wal N.</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">2048×1536</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Jabbal_An-Nour_-_Makkah_(2241558560).jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="MAK-05"><header><b class="id">MAK-05</b><span class="rate weak">ضعيف</span><h3>جبل النور</h3></header>
+<div class="shots"><figure class="orig"><img src="board/MAK-05-orig.jpg" alt="الصورة الأصلية جبل النور مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/MAK-05-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/MAK-05-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>الكتلة واضحة، لكن الإضاءة رمادية مسطحة والسماء باهتة.</p>
+<dl><div><dt>لا يُقص</dt><dd>حافة القمة</dd></div><div><dt>المصوّر</dt><dd>Selami Akceylan</dd></div><div><dt>الترخيص</dt><dd>CC BY 3.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">3072×2304</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:HAC_2010_MEKKE_NUR_DAGINA_BAKIS_-_panoramio_(1).jpg">Wikimedia Commons</a></dd></div></dl></article></section><section class="city"><h2>جدة</h2><article class="cand" id="JED-02"><header><b class="id">JED-02</b><span class="rate good">قوي</span><h3>رواشين خضراء في البلد</h3></header>
+<div class="shots"><figure class="orig"><img src="board/JED-02-orig.jpg" alt="الصورة الأصلية رواشين خضراء في البلد مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/JED-02-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/JED-02-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>أقوى صورة لجدة: الرواشين الخضراء علامة فارقة، والإطار طولي بطبيعته.</p>
+<dl><div><dt>لا يُقص</dt><dd>الروشان الأوسط</dd></div><div><dt>المصوّر</dt><dd>Francisco Anzola</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">5926×4024</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Green_woodwork_in_old_Jeddah_(Al_Balad)_October_8_2021.jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="JED-06"><header><b class="id">JED-06</b><span class="rate good">قوي</span><h3>رواشين البلد (بنّي وفيروزي)</h3></header>
+<div class="shots"><figure class="orig"><img src="board/JED-06-orig.jpg" alt="الصورة الأصلية رواشين البلد (بنّي وفيروزي) مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/JED-06-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/JED-06-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>ألوان دافئة قريبة من الكهرماني، وتفاصيل خشبية غنية مع نخلة.</p>
+<dl><div><dt>لا يُقص</dt><dd>الروشان البنّي</dd></div><div><dt>المصوّر</dt><dd>Francisco Anzola</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">2048×1365</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="JED-03"><header><b class="id">JED-03</b><span class="rate ok">مقبول</span><h3>بيوت البلد المرجانية</h3></header>
+<div class="shots"><figure class="orig"><img src="board/JED-03-orig.jpg" alt="الصورة الأصلية بيوت البلد المرجانية مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/JED-03-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/JED-03-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>تعطي إحساس الحارة القديمة، لكن الجدار الإسمنتي أسفلها يحتاج قص.</p>
+<dl><div><dt>لا يُقص</dt><dd>الرواشين العلوية</dd></div><div><dt>المصوّر</dt><dd>User:Jpatokal</dd></div><div><dt>الترخيص</dt><dd>CC BY-SA 4.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">3008×2000</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:AlBalad_CoralHouses.JPG">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="JED-01"><header><b class="id">JED-01</b><span class="rate weak">ضعيف</span><h3>ساحة في البلد</h3></header>
+<div class="shots"><figure class="orig"><img src="board/JED-01-orig.jpg" alt="الصورة الأصلية ساحة في البلد مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/JED-01-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/JED-01-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>مبانٍ جميلة، لكن فيها أشخاص جالسين أسفل الإطار.</p>
+<dl><div><dt>لا يُقص</dt><dd>الرواشين</dd></div><div><dt>المصوّر</dt><dd>Anne and David</dd></div><div><dt>الترخيص</dt><dd>Public domain</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">6000×4000</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Old_Jeddah_(Al_Balad),_Saudi_Arabia_in_November_2022.jpg">Wikimedia Commons</a></dd></div></dl></article></section><section class="city"><h2>المدينة المنورة</h2><p class="warn">صور المدينة في Commons قليلة الجودة: أغلب صور جبل أحد فيها زحام أو إضاءة ليلية. عندي مرشحة قوية وحدة فقط. إذا تبي خيارات أكثر، أبحث في Arabsstock (يحتاج شراء ترخيص) أو أطلب إذناً من هيئة التراث.</p><article class="cand" id="MED-05"><header><b class="id">MED-05</b><span class="rate good">قوي</span><h3>محطة سكة حديد الحجاز التاريخية</h3></header>
+<div class="shots"><figure class="orig"><img src="board/MED-05-orig.jpg" alt="الصورة الأصلية محطة سكة حديد الحجاز التاريخية مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/MED-05-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/MED-05-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>معلم مدني واضح ومميز للمدينة، والإضاءة نهارية، وأقواس الواجهة تعطي إيقاعاً جميلاً.</p>
+<dl><div><dt>لا يُقص</dt><dd>البرج الأوسط والساعة</dd></div><div><dt>المصوّر</dt><dd>Richard Mortel</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">4032×2268</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Hijaz_Railway_Station_2020.jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="MED-02"><header><b class="id">MED-02</b><span class="rate ok">مقبول للرئيسية فقط</span><h3>جبل أحد مع الخضرة</h3></header>
+<div class="shots"><figure class="orig"><img src="board/MED-02-orig.jpg" alt="الصورة الأصلية جبل أحد مع الخضرة مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/MED-02-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/MED-02-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>ألوان الجبل الحمراء جميلة، لكن المعلم صغير في الإطار، وفي القص الطولي تغلب الأرض.</p>
+<dl><div><dt>لا يُقص</dt><dd>خط الجبل</dd></div><div><dt>المصوّر</dt><dd>Ahmed Abdulbasit (Pakistan)</dd></div><div><dt>الترخيص</dt><dd>CC BY-SA 4.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">3968×2976</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Mount_Uhud_Green.jpg">Wikimedia Commons</a></dd></div></dl></article></section><section class="city"><h2>الرياض</h2><article class="cand" id="RUH-06"><header><b class="id">RUH-06</b><span class="rate good">قوي</span><h3>حي الطريف، الدرعية</h3></header>
+<div class="shots"><figure class="orig"><img src="board/RUH-06-orig.jpg" alt="الصورة الأصلية حي الطريف، الدرعية مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/RUH-06-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/RUH-06-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>عمارة نجدية أصيلة بإضاءة نهارية وظلال عميقة. أنسب صورة للهوية.</p>
+<dl><div><dt>لا يُقص</dt><dd>الشرفات العلوية</dd></div><div><dt>المصوّر</dt><dd>xiquinhosilva</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">3000×2000</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:At-Turaif_District.jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="RUH-07"><header><b class="id">RUH-07</b><span class="rate good">قوي</span><h3>أفق الرياض وبرج المملكة</h3></header>
+<div class="shots"><figure class="orig"><img src="board/RUH-07-orig.jpg" alt="الصورة الأصلية أفق الرياض وبرج المملكة مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/RUH-07-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/RUH-07-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>برج المملكة كامل وواضح، والسماء الذهبية تعطي مساحة للنص. فيها ضباب خفيف.</p>
+<dl><div><dt>لا يُقص</dt><dd>فتحة البرج العلوية</dd></div><div><dt>المصوّر</dt><dd>B.alotaby</dd></div><div><dt>الترخيص</dt><dd>CC BY-SA 4.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">6000×4000</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Riyadh_Skyline_showing_the_King_Abdullah_Financial_District_(KAFD)_and_the_famous_Kingdom_Tower_.jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="RUH-01"><header><b class="id">RUH-01</b><span class="rate good">قوي</span><h3>قصر المصمك</h3></header>
+<div class="shots"><figure class="orig"><img src="board/RUH-01-orig.jpg" alt="الصورة الأصلية قصر المصمك مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/RUH-01-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/RUH-01-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>البرج كامل، وسماء زرقاء صافية. اللوحة الإرشادية في الأسفل تُقص في الرئيسية.</p>
+<dl><div><dt>لا يُقص</dt><dd>أعلى البرج والشرفات</dd></div><div><dt>المصوّر</dt><dd>Francisco Anzola</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">6016×4000</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Masmak_Fort_(12753717253).jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="RUH-02"><header><b class="id">RUH-02</b><span class="rate weak">ضعيف</span><h3>قصر المصمك من الساحة</h3></header>
+<div class="shots"><figure class="orig"><img src="board/RUH-02-orig.jpg" alt="الصورة الأصلية قصر المصمك من الساحة مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/RUH-02-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/RUH-02-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>الواجهة كاملة، لكن سعف النخل في الحافة يشتت، والمعلم صغير في القص الطولي.</p>
+<dl><div><dt>لا يُقص</dt><dd>الواجهة</dd></div><div><dt>المصوّر</dt><dd>Sammy Six</dd></div><div><dt>الترخيص</dt><dd>CC BY 2.0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">4608×3072</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Masmak_Fortress_(6329473680).jpg">Wikimedia Commons</a></dd></div></dl></article><article class="cand" id="RUH-04"><header><b class="id">RUH-04</b><span class="rate weak">ضعيف</span><h3>الطريف من الجسر</h3></header>
+<div class="shots"><figure class="orig"><img src="board/RUH-04-orig.jpg" alt="الصورة الأصلية الطريف من الجسر مع حدود القص" loading="lazy"><figcaption>الأصلية · <i class="k1"></i> قص الترحيب · <i class="k2"></i> قص الرئيسية</figcaption></figure>
+<figure class="ph"><img src="board/RUH-04-welcome.jpg" alt="قص الترحيب 393×852" loading="lazy"><figcaption>الترحيب 393×852</figcaption></figure>
+<figure class="hr"><img src="board/RUH-04-hero.jpg" alt="قص الرئيسية 393×330" loading="lazy"><figcaption>رأس الرئيسية 393×330</figcaption></figure></div>
+<p>زاوية عامة، والجسر والطريق يغلبان على المعلم.</p>
+<dl><div><dt>لا يُقص</dt><dd>المباني</dd></div><div><dt>المصوّر</dt><dd>ほっきー</dd></div><div><dt>الترخيص</dt><dd>CC0</dd></div><div><dt>الأبعاد الأصلية</dt><dd class="num">5712×4284</dd></div><div><dt>المصدر</dt><dd><a href="https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_2025.jpg">Wikimedia Commons</a></dd></div></dl></article></section></main>

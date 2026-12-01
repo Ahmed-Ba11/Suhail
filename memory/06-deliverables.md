@@ -67,3 +67,6 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 
 ## عروض المدن الثلاثة (2026-12-01)
 - https://claude.ai/artifact/2Jnn4aZBQXpM7rvQX1qdHY — المصدر `design/city-demos/index.html` + `img/` (صور VisitSaudi للعرض فقط: مكة k2 جوية ليلية، جدة بيت بالرواشين، المدينة مآذن الغروب، الرياض المركز المالي ليلاً؛ بديل الرياض: الطريف). ⏳ ينتظر اختيار المستخدم.
+
+## لوحة صور المدن V4 (2026-12-02)
+- https://claude.ai/artifact/1JCmDJFcpqhyCu5htLDqhs — المصدر `design/city-photos/index.html` + `board/` (قصوص) + `cand/manifest.json` (المصوّر والترخيص ورابط Commons). عروض المدن السابقة (2Jnn4aZBQXpM7rvQX1qdHY) **مرفوضة**. ⏳ ينتظر اختيار المستخدم للأرقام.
