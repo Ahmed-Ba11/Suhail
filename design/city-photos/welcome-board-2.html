@@ -1,0 +1,87 @@
+<title>سهيل: صور الترحيب ٢</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: أعلى الصفحة المعتمد + مبدّل صيغ النص، ثم مرشحات الرياض والمدينة، وكل صورة داخل شاشة ترحيب بالأسلوب الجديد */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--page:#ECE6DA;--fg:#1F1D1A;--muted:#5A564E;--line:#D9D0BF;--navy:#1D1F42;--amber:#8A5A0B;--ok:#2F6B3D;--warn:#A13D2D;
+--body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--ok:#7CC48E;--warn:#F08F7E;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;--ok:#7CC48E;--warn:#F08F7E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font-family:var(--body);direction:rtl;line-height:1.85;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1320px;margin:0 auto;padding-block:40px 90px;display:flex;flex-direction:column;gap:36px}
+.intro{max-width:820px;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-size:clamp(32px,5vw,46px);line-height:1.35;margin:0;color:var(--navy)}
+h2{font-family:var(--display);font-size:28px;margin:0 0 6px;color:var(--navy)}
+p{margin:0}
+.copies{display:flex;flex-direction:column;gap:8px}
+.copies button{all:unset;cursor:pointer;padding:10px 16px;border-radius:14px;border:1px solid var(--line);font-size:15.5px;line-height:1.6}
+.copies button[aria-pressed="true"]{border:2px solid var(--amber)}
+.copies button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.copies small{display:block;color:var(--muted);font-size:13.5px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.cell{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;min-width:0}
+.id{font-size:19px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.ok{font-size:13px;font-weight:700;color:var(--ok);border:1px solid currentColor;border-radius:99px;padding:2px 10px}
+.why{font-size:14px;line-height:1.6}
+.meta{font-size:13px;color:var(--muted)}
+/* شاشة الترحيب */
+.ph{text-align:right;width:393px;height:852px;zoom:.6;border-radius:54px;overflow:hidden;position:relative;background:#222;box-shadow:0 0 0 10px #1b1b1f,0 24px 50px -20px rgba(0,0,0,.45);color:#fff;font-family:var(--body)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,24,.30) 0%,rgba(10,10,24,0) 20%,rgba(10,10,24,0) 45%,rgba(10,10,24,.55) 70%,rgba(10,10,24,.82) 100%)}
+.ph .isl{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.ph .brand{position:absolute;top:64px;right:26px;display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:26px}
+.ph .brand img{width:30px;height:30px}
+.ph h3{position:absolute;right:26px;left:26px;bottom:190px;margin:0;font-family:var(--display);font-size:58px;line-height:1.12;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.ph h3 em{font-style:normal;color:#F2B544}
+.ph .chips{position:absolute;right:26px;bottom:116px;display:flex;gap:8px}
+.ph .chip{display:flex;gap:6px;align-items:center;height:46px;padding:0 18px;border-radius:99px;font-size:17px;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.38)}
+.ph .cta{position:absolute;right:26px;left:26px;bottom:40px;height:58px;border-radius:99px;background:#F2B544;color:#1D1F42;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:700}
+</style>
+
+<main>
+<section class="intro">
+  <h1>صور الترحيب: الجولة الثانية</h1>
+  <p>جدة ومكة معتمدتان. هنا مرشحات جديدة للرياض (تراث الدرعية والطريف) وللمدينة (مسجد قباء وقبته)، وكلها بأسلوب النص الجديد: عبارة كبيرة ثقيلة في أسفل الشاشة، وكلمة وحدة بالكهرماني تنتهي بنقطة، وتحتها زر المدينة ثم زر الاستكشاف.</p>
+  <p><b>جرّب صيغ النص:</b> اضغط أي صيغة، وتتغير على كل الشاشات.</p>
+  <div class="copies" role="group" aria-label="صيغ النص" id="copies"></div>
+</section>
+<div id="board"></div>
+</main>
+
+<script>
+const COPIES=[
+ ['مشوارك<br>يبدأ <em>هنا.</em>','مشوارك يبدأ هنا.','ترشيحي: قصيرة، وتربط سهيل بالمشوار، وما تكرر اسم المدينة لأنه في الزر.'],
+ ['وش <em>ودّك</em><br>تكتشف؟','وش ودّك تكتشف؟','سؤال بصوت سهيل، ويفتح الباب لكل أنواع الطلعات.'],
+ ['خلّنا نكتشف<br><em>{c}</em> سوا.','خلّنا نكتشف جدة سوا.','اسم المدينة هو الكلمة الملونة، فيتغير مع كل مدينة.'],
+ ['طلعتك<br>الجاية <em>عندي.</em>','طلعتك الجاية عندي.','سهيل يتكلم بثقة، كأنه رفيق يعرف المكان.']
+];
+const C={
+'معتمدة':[['W-JED-4','جدة','رواشين متتالية','Yasser Mutwakil · Unsplash · 4000×6000','',1],['W-MAK-1','مكة','قمة برج الساعة','Ibnu Ciptas · Unsplash · 3120×4160','',1]],
+'الرياض: تراث الدرعية':[
+ ['W-RUH-4','الرياض','بوابة نجدية من الطين وباب خشبي','Omar Al-Ghosson · Unsplash · 6426×8568','ترشيحي: عنصر واحد واضح، وألوان دافئة تكمل رواشين جدة.'],
+ ['W-RUH-6','الرياض','جدران حي الطريف','xiquinhosilva · Commons · CC BY 2.0 · 3000×2000','أوضح صورة للطريف نفسه، لكنها مقصوصة من صورة عريضة ودقتها أقل.'],
+ ['W-RUH-5','الرياض','باب خشبي قديم بحلقات حديد','Ibrahim Abdullah · Unsplash · 3949×5419','تفصيلة قريبة جداً، فتحتاج سياقاً عشان تُفهم إنها الدرعية.'],
+ ['W-RUH-7','الرياض','سور طيني على صخر وادي حنيفة','Mishaal Zahed · Unsplash · 6000×4000','سماء صافية مع قمر، لكن المعلم في الطرف.']],
+'المدينة: مسجد قباء':[
+ ['W-MED-3','المدينة','مئذنة قباء مع السور','Izhar Azharudin · Unsplash · 2268×4032','ترشيحي: المئذنة واضحة، والسماء ما تطغى، وفيها طيور.'],
+ ['W-MED-4','المدينة','قبة قباء مع النخيل','Haidan · Unsplash · 4000×6000','القبة والنخيل معاً، وهذا يعطي روح المدينة. أسفلها لوحة إرشادية لازم تنقص.'],
+ ['W-MED-5','المدينة','مئذنة قباء مع النخيل والسحب','Giyani Hardinia · Unsplash · 3024×4032','السماء أوسع من W-MED-3.'],
+ ['W-MED-6','المدينة','قبة قباء من قريب','djonk creative · Unsplash · 6000×2701','قبة بيضاء ناعمة، لكنها مقصوصة من صورة عريضة.']]
+};
+let cur=0;
+const cp=document.getElementById('copies');
+cp.innerHTML=COPIES.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">«${c[1]}»<small>${c[2]}</small></button>`).join('');
+function render(){
+ document.getElementById('board').innerHTML=Object.entries(C).map(([t,arr])=>`<section style="margin-bottom:36px"><h2>${t}</h2><div class="row">${arr.map(x=>`<div class="cell"><div class="ph" aria-label="${x[2]}"><img src="img/${x[0]}.jpg" alt="${x[2]}"><div class="g"></div><div class="isl"></div>
+<div class="brand"><img src="img/suhail-star.png" alt="">سهيل</div>
+<h3>${COPIES[cur][0].replace('{c}',x[1])}</h3>
+<div class="chips"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${x[1]} ⌄</span></div>
+<span class="cta">استكشف ${x[1]} ←</span></div>
+<span class="id">${x[0]}</span>${x[5]?'<span class="ok">معتمدة</span>':''}<b>${x[2]}</b>${x[4]?`<span class="why">${x[4]}</span>`:''}<span class="meta">${x[3]}</span></div>`).join('')}</div></section>`).join('');
+}
+cp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;cp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+</script>
