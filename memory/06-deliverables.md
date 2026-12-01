@@ -6,6 +6,11 @@
 | بريف الـ MVP | https://claude.ai/artifact/5dt2DCakJ44M4MmHFV34xK | brief/brief.template.html | brief/mvp-brief.html |
 | وثيقة المنتج PRD | https://claude.ai/artifact/7PTr1wFNnzRr2kJtYvw61M | prd/prd.template.html | prd/prd.html |
 
+## GitHub (2026-12-01)
+- المستودع (**عام**)، الفرع `main`: https://github.com/Ahmed-Ba11/Suhail
+- مستثنى بـ`.gitignore` ويبقى محلياً فقط: خطوط ثمانية (`assets/fonts/`، الـzip، كل `woff2`)، والملفات المبنية بخط مدمج (`card/problem-card.html`، `brief/mvp-brief.html`، `prd/prd.html`، `design/prototype/index.html`، `design/intro-ideas/index.html`)، وصور `references/` و`design/photos/` و`design/prototype/img/` (عدا النجمة)، و`.claude/skills/`.
+- **تنبيه:** `design/prototype/index.html` غير محفوظ في GitHub؛ المرفوع `_local.html` (الخطوط من ملفات). أي تعديل على البروتوتايب يُنقل إليه ليُحفظ.
+
 ## البناء بعد أي تعديل
 القوالب تحتوي خانات `{{SANS_REGULAR}}` وأخواتها، والسكربت يدمج خطوط ثمانية:
 ```
