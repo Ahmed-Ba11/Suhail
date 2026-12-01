@@ -1,0 +1,114 @@
+<title>سهيل: أجواء المدينة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* تخطيط: الفكرة مكتوبة في عمود، ثم أربع شاشات رئيسية متجاورة (أول ما يشوفه المستخدم) بنفس النظام وصورة جو مختلفة لكل مدينة */
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Thm;src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:ThmD;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#ECE6DA;--fg:#1F1D1A;--muted:#5A564E;--line:#DAD1C1;--navy:#1D1F42;--amber:#8A5A0B;--ivory:#F4EFE6;
+--body:Thm,"Segoe UI",Tahoma,sans-serif;--display:ThmD,Thm,Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15162B;--fg:#EFEAE1;--muted:#B8B2C6;--line:#34365E;--navy:#E6E2F7;--amber:#F2B544;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);direction:rtl;line-height:1.85;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1440px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:36px}
+.intro{max-width:760px;display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--display);font-size:clamp(32px,5vw,46px);line-height:1.35;margin:0;color:var(--navy)}
+h2{font-family:var(--display);font-size:24px;margin:0;color:var(--navy)}
+p{margin:0}
+.muted{color:var(--muted)}
+ul{margin:0;padding-inline-start:22px}li{margin-bottom:4px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap}
+.toggle button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:15px}
+.toggle button[aria-pressed="true"]{border:2px solid var(--amber)}
+.toggle button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;justify-items:center}
+.cell{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+.cap{font-size:14px;color:var(--muted);text-align:center;max-width:320px}
+/* الجوال: مقاس 393×852 مصغّر بالـ zoom عشان يطلع الأربعة جنب بعض */
+.phone{width:393px;height:852px;border-radius:54px;overflow:hidden;position:relative;background:var(--ivory);box-shadow:0 0 0 10px #1b1b1f,0 30px 60px -24px rgba(0,0,0,.45);zoom:.78;color:#1F1D1A;font-family:var(--body)}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:9}
+.sb{position:absolute;top:0;inset-inline:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 32px;font-weight:700;color:#fff;z-index:8;direction:ltr}
+/* الصورة: جزء من التكوين، تذوب في العاجي */
+.atmo{position:absolute;inset:0 0 auto;height:520px;overflow:hidden}
+.atmo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.atmo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(14,15,34,.42) 0%,rgba(14,15,34,.10) 26%,rgba(14,15,34,.18) 48%,rgba(244,239,230,0) 62%,rgba(244,239,230,.75) 82%,#F4EFE6 100%)}
+.v-dark .atmo::after{background:linear-gradient(180deg,rgba(14,15,34,.50) 0%,rgba(14,15,34,.25) 40%,rgba(14,15,34,.70) 100%)}
+.v-dark .atmo{height:430px;border-radius:0 0 34px 34px}
+.top{position:absolute;top:60px;inset-inline:18px;display:flex;justify-content:space-between;align-items:center;z-index:3;color:#fff}
+.city{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;padding:8px 14px 8px 12px;border-radius:99px}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.10));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+.greet{position:absolute;top:150px;inset-inline:22px;z-index:3;color:#fff}
+.greet .s{font-size:17px;opacity:.95}
+.greet h3{font-family:var(--display);font-size:40px;line-height:1.3;margin:4px 0 0;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.greet h3 em{font-style:normal;color:#F6C766}
+.search{position:absolute;top:288px;inset-inline:18px;height:58px;border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 16px;z-index:3;color:#fff;font-size:17px}
+.v-dark .search{top:300px}
+.body{position:absolute;top:400px;inset-inline:0;bottom:0;z-index:2;padding:0 18px;display:flex;flex-direction:column;gap:16px}
+.v-dark .body{top:452px}
+.chips{display:flex;gap:8px}
+.chip{flex:1;text-align:center;padding:11px 0;border-radius:16px;font-size:14.5px;font-weight:700;background:#fff;border:1px solid #E6DECF;color:#1D1F42}
+.chip.on{background:#1D1F42;color:#fff;border-color:#1D1F42}
+.sh{display:flex;justify-content:space-between;align-items:baseline}
+.sh b{font-size:19px;font-family:var(--display)}
+.sh span{font-size:14px;color:#7A4E08;font-weight:700}
+.cards{display:flex;gap:12px}
+.pc{flex:0 0 170px;height:210px;border-radius:22px;position:relative;overflow:hidden;background:#D9CFBD}
+.pc .t{position:absolute;inset-inline:8px;bottom:8px;border-radius:14px;padding:8px 12px;color:#fff;background:rgba(20,20,36,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px}
+.pc .t b{display:block;font-size:16px}
+.pc img{width:100%;height:100%;object-fit:cover}
+.credit{font-size:12.5px;color:var(--muted);text-align:center;max-width:320px;direction:ltr;unicode-bidi:isolate}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.note{border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+</style>
+
+<main>
+<section class="intro">
+  <h1>أجواء المدينة في الرئيسية</h1>
+  <p><b>الفكرة:</b> رأس الرئيسية ما يعرض معلماً، يعرض <b>جو المدينة</b>: طبيعتها وضوءها وألوانها. الصورة جزء من الشاشة نفسها، تبدأ تحت التحية وشريط البحث الزجاجي، ثم تذوب تدريجياً في السطح العاجي اللي عليه التصنيفات والاقتراحات. ما فيه حد فاصل، ولا تبين كبانر.</p>
+  <ul>
+    <li><b>ثابت لكل المدن:</b> مكان العناصر، والتدرج، والزجاج، والخط، ولون التحية.</li>
+    <li><b>يتغير مع المدينة:</b> الصورة واسم المدينة فقط.</li>
+    <li><b>شروط الصورة:</b> مفتوحة المصدر، وعرضها الأصلي 3840 بكسل أو أكثر، وإضاءتها طبيعية، وفوقها مساحة هادئة (سماء أو ضباب) للنص، وبلا أشخاص بارزين ولا معالم دينية.</li>
+    <li><b>يتطور لاحقاً:</b> ٢–٣ صور لكل مدينة تتبدل حسب وقت اليوم (صباح، عصر، مغرب)، فيحس المستخدم بالفرق كل مرة يفتح التطبيق.</li>
+  </ul>
+  <div class="toggle" role="group" aria-label="أسلوب الدمج">
+    <button aria-pressed="true" data-v="blend">١ · تذوب في العاجي</button>
+    <button aria-pressed="false" data-v="dark">٢ · إطار غامق بحافة سفلية دائرية (مثل مرجعك)</button>
+  </div>
+</section>
+
+<section class="phones" id="phones"></section>
+
+<section class="notes">
+  <div class="note"><h2>ليش تنجح</h2><p class="muted">صور الجو متوفرة أكثر بكثير من صور المعالم، وتنقص على أي مقاس بدون ما تبان مقصوصة، لأن ما فيها شي لازم يظهر كاملاً. والنص فوقها مقروء دائماً.</p></div>
+  <div class="note"><h2>التناسق بين المدن</h2><p class="muted">نفس طبقة التدرج ونفس تصحيح خفيف للون (دفء بسيط وتباين معتدل) على الصور الأربع، فتطلع كأنها من نفس المصوّر وكل مدينة محتفظة بجوها.</p></div>
+  <div class="note"><h2>الحجم والأداء</h2><p class="muted">الأصل 4K يُحفظ في المشروع، والتطبيق يحمّل نسخة WebP بعرض 1179 بكسل (@3x) بحجم يقارب 120 كيلوبايت، مع لون مستخرج من الصورة يظهر فوراً قبل تحميلها.</p></div>
+</section>
+</main>
+
+<script>
+const C=[
+ {n:'مكة',img:'img/home-mak.jpg',pos:'62% 62%',g:'صباح الخير',h:'وش <em>طلعتك</em> اليوم؟',cr:'Makkah.JPG · Ayub ansari770 · CC BY-SA 3.0 · 4320×3240',note:'جبال مكة المتدرجة في ضوء الصباح'},
+ {n:'جدة',img:'img/home-jed.jpg',pos:'78% 55%',g:'مساء الخير',h:'وش <em>طلعتك</em> اليوم؟',cr:'Jeddah sea front · Radosław Botev · CC BY 3.0 PL · 4000×3000',note:'البحر والأفق الساحلي مع أبراج الكورنيش'},
+ {n:'المدينة',img:'img/home-med.jpg',pos:'50% 30%',g:'صباح الخير',h:'وش <em>طلعتك</em> اليوم؟',cr:'Vegetation Cover in Madinah Region · Saudi Press Agency · CC BY-SA 4.0 · 9000×12213',note:'ظل بستان نخيل وماء يجري'},
+ {n:'الرياض',img:'img/home-ruh.jpg',pos:'72% 60%',g:'مساء الخير',h:'وش <em>طلعتك</em> اليوم؟',cr:'Riyadh Skyline (KAFD & Kingdom Centre) · B.alotaby · CC BY-SA 4.0 · 6000×4000',note:'الأفق الذهبي وبرج المملكة'}
+];
+const P=[['img/ratio-latte.jpg','قهوة الركن','قهوة مختصة · ٤٫٧'],['img/creamery-terrace.jpg','تراس الكريمة','حلا · ٤٫٨']];
+const STAR='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F6C766" d="M12 1.5c.5 5.6 4.9 10 10.5 10.5-5.6.5-10 4.9-10.5 10.5C11.5 16.9 7.1 12.5 1.5 12 7.1 11.5 11.5 7.1 12 1.5z"/></svg>';
+const PIN='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const CHEV='<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const box=document.getElementById('phones');
+box.innerHTML=C.map(c=>`<div class="cell"><div class="phone" aria-label="رئيسية ${c.n}"><div class="island"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+<div class="atmo"><img src="${c.img}" alt="" style="object-position:${c.pos}"></div>
+<div class="top"><span class="city glass">${PIN}${c.n}${CHEV}</span><span class="av glass">${STAR}</span></div>
+<div class="greet"><div class="s">${c.g}</div><h3>${c.h}</h3></div>
+<div class="search glass">${STAR}<span>صف لي مكانك…</span></div>
+<div class="body"><div class="chips"><span class="chip on">قهوة وحلا</span><span class="chip">مطاعم</span><span class="chip">فعاليات</span><span class="chip">تسوّق</span></div>
+<div class="sh"><b>مفتوحة الحين في ${c.n}</b><span>عرض الكل</span></div>
+<div class="cards">${P.map(p=>`<div class="pc"><img src="${p[0]}" alt=""><div class="t"><b>${p[1]}</b>${p[2]}</div></div>`).join('')}</div></div>
+</div><p class="cap"><b>${c.n}:</b> ${c.note}</p><p class="credit">${c.cr}</p></div>`).join('');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));box.classList.toggle('v-dark',b.dataset.v==='dark')});
+</script>
