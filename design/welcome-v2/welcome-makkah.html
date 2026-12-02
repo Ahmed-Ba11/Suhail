@@ -50,7 +50,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .sb{position:absolute;top:4.2cqw;inset-inline:8cqw;display:flex;justify-content:space-between;font:600 4.1cqw system-ui;direction:ltr;z-index:3}
 .content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:16cqw 7cqw 9cqw}
 
-/* logo v4: user's kit refined — star (start) + kashida word, one thin gold arc from behind the star under the word */
+/* logo v4: user's kit refined — star (start) + kashida word, a tapered 3D gold arc emerging from the star, under the word */
 .lockup{position:relative;display:inline-flex;align-items:center;gap:1.6cqw;padding:1cqw 0 3.6cqw;animation:up .9s .15s var(--ease) both}
 .lockup .word{font:700 9.4cqw/1 ThS;color:var(--ivory);text-shadow:0 1px 10px rgba(19,15,11,.45);position:relative;z-index:2}
 .lockup .star{position:relative;z-index:2;width:7.6cqw;height:7.6cqw;animation:float 6s ease-in-out 1.6s infinite}
@@ -58,8 +58,9 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .lockup .star::after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(#FFE6A8,rgba(255,214,140,0) 70%);
  opacity:0;mix-blend-mode:screen;animation:breathe 6s ease-in-out 1.6s infinite}
 .lockup .arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
-.lockup .arc path{fill:none;stroke:url(#arcGold);stroke-width:.7;stroke-linecap:round;
- stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .55s var(--ease) forwards;filter:drop-shadow(0 0 2px rgba(242,200,116,.45))}
+.lockup .arc .body{fill:url(#arcGold);filter:drop-shadow(0 .4px .3px rgba(60,35,5,.3)) drop-shadow(0 0 2.5px rgba(255,214,140,.5))}
+.lockup .arc .hi{fill:none;stroke:#FFF6DE;stroke-width:.32;stroke-linecap:round;opacity:.85}
+.lockup .arc .m{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .6s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.7cqw) rotate(-4deg)}}
 @keyframes breathe{0%,100%{opacity:0}50%{opacity:.7}}
@@ -101,7 +102,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
  .w *,.w img.bg{animation:none!important;transition:none!important}
- .lockup .arc path{stroke-dashoffset:0}
+ .lockup .arc .m{stroke-dashoffset:0}
  .slot>span{filter:none;transform:none}
 }
 
@@ -130,8 +131,9 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
       <span class="star"><img src="suhail-star-clean.webp" alt=""></span><span class="word">سهيـــل</span>
-      <svg class="arc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcGold" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#C89B62" stop-opacity=".2"/><stop offset=".25" stop-color="#F2D798"/><stop offset=".7" stop-color="#E2B872"/><stop offset="1" stop-color="#C89B62" stop-opacity="0"/></linearGradient></defs>
-       <path pathLength="1" d="M 90 26 C 78 40, 40 42, 4 33"/></svg></span></div>
+      <svg class="arc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="arcGold" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".3" stop-color="#F6CD78"/><stop offset=".7" stop-color="#E0AE5A"/><stop offset="1" stop-color="#C8924A" stop-opacity=".35"/></linearGradient>
+       <mask id="arcDraw" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="60"><path class="m" pathLength="1" d="M 89 15 C 84 26, 70 36, 48 37 C 28 38, 12 36, 3 31"/></mask></defs>
+       <g mask="url(#arcDraw)"><path class="body" d="M 89 15 C 84.6 27, 70.5 37.9, 48 38.1 C 28 38.9, 12 36.7, 3 31 C 12 36.2, 28 37.3, 48 36.3 C 69.6 35.5, 83.6 25.4, 89 15 Z"/><path class="hi" d="M 84 24.6 C 76 32.6, 64 35.9, 48 36.5 C 30 37.4, 16 35.9, 7 32.6"/></g></svg></span></div>
      <div class="bottom">
       <h2 class="sr">سهيل يدلّك على الأقرب والأوفر والأنسب</h2>
       <div class="head" aria-hidden="true">
@@ -169,7 +171,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
  <div class="col"><div class="logo-card"><img src="logo-kit-ivory.webp" alt="شعار سهيل من ملف المستخدم" style="width:100%"></div><div class="cap"><b>ملفك</b> · الفكرة الأساسية</div></div>
  <div class="col"><div class="logo-card" style="container-type:inline-size;display:flex;justify-content:center;align-items:center">
   <span class="lockup big" role="img" aria-label="سهيل"><span class="star"><img src="suhail-star-clean.webp" alt=""></span><span class="word">سهيـــل</span>
-  <svg class="arc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 90 26 C 78 40, 40 42, 4 33"/></svg></span></div>
+  <svg class="arc" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><g mask="url(#arcDraw)"><path class="body" d="M 89 15 C 84.6 27, 70.5 37.9, 48 38.1 C 28 38.9, 12 36.7, 3 31 C 12 36.2, 28 37.3, 48 36.3 C 69.6 35.5, 83.6 25.4, 89 15 Z"/><path class="hi" d="M 84 24.6 C 76 32.6, 64 35.9, 48 36.5 C 30 37.4, 16 35.9, 7 32.6"/></g></svg></span></div>
   <div class="cap"><b>التحسين</b> · نفس الفكرة، أخف وأوضح في الحجم الصغير</div></div>
 </div>
 <div class="notes">
@@ -213,7 +215,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
   run();
   document.getElementById('replay').addEventListener('click',()=>{
     const a=document.getElementById('after');
-    a.querySelectorAll('.lockup,.arc path,.l-light,.slot,.dots,.sub,.row,img.bg').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});
+    a.querySelectorAll('.lockup,.arc .m,.l-light,.slot,.dots,.sub,.row,img.bg').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=''});
     run();
   });
 })();
