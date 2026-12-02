@@ -20,7 +20,7 @@
 | التحقق من المدخلات | **Zod** | مدخلات الخادم، مخرجات Gemini، ملفات البيانات | مخطط واحد يُشارك بين الواجهة والخادم (DRY) | Valibot |
 | الحالة | **Zustand** | المدينة، نقطة الانطلاق، الملف | صغير بلا Boilerplate | React Context |
 | تخزين الجهاز | **IndexedDB** عبر `idb-keyval` + `navigator.storage.persist()` | خطاك، المحفوظات، التفضيلات (لا حسابات) | دائم وسعته أكبر من localStorage | localStorage (للإعدادات الصغيرة فقط) |
-| PWA | **Serwist** (`@serwist/next`) + manifest + شاشات إطلاق iOS | التثبيت، العمل بدون إنترنت | خليفة next-pwa المدعوم | Service Worker يدوي |
+| PWA | **Serwist** (`@serwist/next`) + `app/manifest.ts` (Next Metadata) + **pwa-asset-generator** للأيقونات وصور إطلاق iOS | Service Worker (precache، offline، تحديث آمن)، manifest، التثبيت (FR-6) | خليفة next-pwa المدعوم | Service Worker يدوي |
 | قاعدة البيانات | **Supabase PostgreSQL** + RLS + pgvector + pg_cron | الأماكن المنتقاة، الفعاليات، السجلات المجهولة | مجاني، SQL، RLS؛ **بدون Auth** | Neon |
 | عميل القاعدة | `@supabase/supabase-js` (خادم بـ service_role، واجهة بـ anon للقراءة) | | | |
 | الخطوط | `next/font/local` لخط ثمانية woff2 | | تحميل مسبق بلا وميض | — |

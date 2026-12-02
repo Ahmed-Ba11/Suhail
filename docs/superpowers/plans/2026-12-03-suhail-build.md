@@ -103,6 +103,12 @@
 - [ ] Step 1: E2E كاملة `journey.spec.ts` (WebKit + Chromium، iPhone 15): أول فتح ← الرياض ← رفض الموقع ← حيّ «العليا» ← الأنسب ← صفحة ← دلّني ← (ساعة مزيفة +25 د) ← «رحت؟ إيه 45» ← كمّل مشوارك يقترح غير قهوة؛ الفتح الثاني يدخل الرئيسية مباشرة؛ «امسح كل بياناتي» يعيد أول فتح؛ axe لكل شاشة.
 - [ ] Step 2–5: FAIL → تنفيذ (شرائح `docs/06` §٣) → PASS → commit لكل شريحة.
 
+### Task 10b: PWA كامل (FR-6)
+**Files:** `src/app/manifest.ts` · `src/app/sw.ts` (Serwist) · `src/app/offline/page.tsx` · `src/features/pwa/{install-prompt.tsx,update-banner.tsx,ios-hint.tsx}` · `public/icons/*` · `public/splash/*` (pwa-asset-generator) · `layout.tsx` (meta iOS، `viewport-fit=cover`)
+**Interfaces:** `useInstall(): {canPrompt:boolean; prompt():Promise<'accepted'|'dismissed'>; isStandalone:boolean; isIOS:boolean}` · `useSwUpdate(): {waiting:boolean; apply():void}`.
+- [ ] Step 1: E2E `pwa.spec.ts`: manifest فيه `dir:'rtl'`, `display:'standalone'`, أيقونات 192/512/maskable؛ بعد زيارة + `setOffline(true)` الرئيسية تعرض آخر البطاقات وشريط بدون إنترنت؛ مسار جديد offline → `/offline`؛ `/api/suhail` غير موجود في Cache Storage؛ SW جديد → شريط التحديث، `apply()` يعيد التحميل والبيانات المحلية باقية.
+- [ ] Step 2: FAIL → Step 3: تنفيذ (مهارة `mobile-native`) → Step 4: PASS + DevTools Installability بلا أخطاء + تثبيت يدوي على آيفون وأندرويد → Step 5: commit.
+
 ### Task 11+ (P1 بالترتيب، كل منها بنفس الدورة)
 الخريطة (`@vis.gl/react-google-maps`، تزامن الدبوس والدوّار) ← أبرز المدينة (`/api/events`) ← شبيه مكانك (pgvector على نصنا) ← جهّز مشواري ← الترتيب والتصفية. كل مهمة تبدأ باختبار FR المقابل في `docs/01`.
 
