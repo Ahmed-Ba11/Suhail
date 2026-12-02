@@ -37,3 +37,23 @@
 | الوكيل يختلق | متوسط/عالٍ | تحقق الخادم من place_ids، Evals، «ما أنا متأكد» |
 | تأخر التصميم النهائي (أ٤) | متوسط/متوسط | البناء من v24 + `DESIGN.md`؛ التعديلات البصرية بعد P0 |
 | تعطل Vercel/Supabase المجاني | منخفض/عالٍ | تسجيل فيديو الديمو مبكراً (السبت ليلاً) كاحتياط |
+
+## ٥. جودة الكود والمراجعة لكل مرحلة
+- بوابة كل مرحلة: `pnpm check` أخضر (lint · typecheck · test · jscpd ≤ 3٪ · knip = 0) + E2E المرحلة + فتح الشاشة فعلاً.
+- **مراجعة كود لكل مرحلة** قبل الانتقال: مراجع جديد (subagent) يقرأ فرق المرحلة مقابل `docs/01` و`docs/09` §٥، ثم `/code-review` على الفرق. الإصلاح قبل البدء بالتالية.
+- الضوابط التفصيلية والأدوات: `docs/09-dev-environment.md` §٥ و`docs/08-tech-stack.md`.
+
+## ٦. مهارات Superpowers وغيرها لكل مرحلة
+| المرحلة | المهارات |
+|---|---|
+| التخطيط (هذه الجلسة) | `writing-plans` → `docs/superpowers/plans/2026-12-03-suhail-build.md` |
+| بداية كل جلسة بناء | `executing-plans` (جلسة واحدة تنفذ المهام بالتسلسل) — أو `subagent-driven-development` عند مهام مستقلة كبيرة (مثل المرحلة 3) |
+| 1 البيانات | `verification-before-completion` (فحص المخطط والروابط قبل الادعاء) |
+| 2 الأساس | `test-driven-development` · `security-and-hardening` (CSP، الرؤوس، RLS) · `mobile-native` (PWA، 100dvh، safe-area) |
+| 3 الخادم | `test-driven-development` · `security-and-hardening` · `incremental-implementation` |
+| 4 الوكيل | `test-driven-development` (Evals أولاً) · `security-and-hardening` (حقن التعليمات) |
+| 5 الواجهة | `glisse` (الزجاج) · `frontend-ui-engineering` · `better-accessibility` · `incremental-implementation` · `test-driven-development` للمنطق |
+| أي خطأ | `systematic-debugging` (لا إصلاح قبل معرفة السبب) |
+| نهاية كل مرحلة | `requesting-code-review` ثم `receiving-code-review` (تحقق من كل ملاحظة قبل تطبيقها) · `verification-before-completion` |
+| 7 الأمان والاختبار | `security-and-hardening` · `webapp-testing` · `/security-review` · `/code-review` |
+| الدمج والإنهاء | `finishing-a-development-branch` |
