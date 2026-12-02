@@ -53,6 +53,13 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .logo{display:inline-flex;align-items:flex-start;gap:1cqw;font-family:ThS;font-size:8.6cqw;line-height:1;
  text-shadow:0 2px 14px rgba(19,15,11,.35);animation:up .9s .15s var(--ease) both}
 .logo img{width:8.4cqw;height:8.4cqw;margin-top:-3.4cqw;filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.35))}
+/* quiet idle motion on the logo star: slow float + slight tilt, warm core breathes */
+.star{position:relative;display:inline-block;margin-top:-3.4cqw;animation:float 6s ease-in-out 1.2s infinite}
+.star img{margin-top:0;display:block}
+.star::after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(#FFE6A8,rgba(255,214,140,0) 70%);
+ opacity:0;mix-blend-mode:screen;animation:breathe 6s ease-in-out 1.2s infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.9cqw) rotate(-5deg)}}
+@keyframes breathe{0%,100%{opacity:0}50%{opacity:.75}}
 
 .bottom{margin-top:auto}
 .head{text-shadow:0 2px 16px rgba(19,15,11,.35)}
@@ -126,7 +133,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
     <div class="scrim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
-     <div><span class="logo" aria-label="سهيل">سهيـــل<img src="suhail-star.png" alt=""></span></div>
+     <div><span class="logo" aria-label="سهيل">سهيـــل<span class="star"><img src="suhail-star.png" alt=""></span></span></div>
      <div class="bottom">
       <h2 class="sr">سهيل يدلّك على الأقرب والأوفر والأنسب</h2>
       <div class="head" aria-hidden="true">
@@ -157,6 +164,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
  <div class="note"><b>الشعار</b><p>«سهيـــل» بكشيدة قبل اللام، ونجمة سهيل الأصلية نفسها بحجم صغير، مرفوعة فوق آخر الكلمة كأنها تطلع فوق الأفق. في أعلى اليمين، بعيد عن العنوان.</p></div>
  <div class="note"><b>الخط</b><p>مثل البتراء: سطر خفيف («سهيل يدلّك على» بثمانية العادي) فوق كلمة عريضة ضخمة بثمانية العرض الأسود بالكهرماني. التباين بين الوزنين هو اللي يعطي الثقة.</p></div>
  <div class="note"><b>الحركة</b><p>الكلمات الثلاث في خانة وحدة ثابتة، فما يتحرك شي حولها. كل كلمة تطلع كاملة (بلا تفكيك للحروف) بانزلاق وتمويه خفيف، ٢.٤ ثانية للقراءة. عند «الأنسب» تمر لمعة على الكلمة وتلمع نجمة سهيل عند طرفها، ثم تثبت.</p></div>
+ <div class="note"><b>نجمة الشعار</b><p>حركة هادئة متكررة كل ٦ ثوانٍ: طفو خفيف مع ميلان بسيط، وقلبها الذهبي يتوهّج ويهدأ. تتوقف تماماً مع «تقليل الحركة».</p></div>
  <div class="note"><b>المؤشر</b><p>ثلاث شرط صغيرة تحت الكلمة تبيّن وين وصلت العبارة، مأخوذة من مرجع البتراء.</p></div>
  <div class="note"><b>الأزرار</b><p>سطر واحد بنفس الارتفاع: «استكشف مكة» عاجي مصمت ياخذ المساحة الأكبر (الفعل الأساسي)، والمبدّل حبة زجاجية صغيرة جنبه. الزجاج بحد داخلي رفيع ولمعة علوية بس، بلا فقاعة.</p></div>
  <div class="note"><b>الوصول</b><p>قارئ الشاشة يقرأ الجملة كاملة مرة وحدة. مع «تقليل الحركة» تظهر «الأنسب» مباشرة بلا انزلاق.</p></div>
