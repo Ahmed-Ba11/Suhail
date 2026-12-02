@@ -95,3 +95,12 @@
 .hl-t{font-size:36px;margin-top:var(--s2)}
 .hl-s{font-weight:400;line-height:1.7;max-width:310px}
 .hl-s b{font-weight:500}
+/* the hello star is the splash star after its flight: no mask, no clip, a soft shadow from its own shape */
+#helloStar .f-star{-webkit-mask-image:none!important;mask-image:none!important;clip-path:none!important;filter:drop-shadow(0 6px 10px rgba(23,25,58,.22))}
+.hl-fly{position:absolute;z-index:30;pointer-events:none;transform-origin:0 0;will-change:transform}
+/* text arrives after the star lands, never with it */
+.view[data-view=hello].hl-enter .hl-t{animation:w2up .6s cubic-bezier(.22,1,.36,1) .34s both!important}
+.view[data-view=hello].hl-enter .hl-s{animation:w2up .6s cubic-bezier(.22,1,.36,1) .44s both!important}
+.view[data-view=hello].hl-enter #helloGo{animation:w2up .6s cubic-bezier(.22,1,.36,1) .56s both!important}
+/* buttons, pinned: height 52 ≥ HIG minimum hit region 44×44 pt; gap 10 ≥ 8; switcher ≥ 44 wide by content (~100–120) */
+@media (prefers-reduced-motion:reduce){.view[data-view=hello].hl-enter .hl-t,.view[data-view=hello].hl-enter .hl-s,.view[data-view=hello].hl-enter #helloGo{animation:none!important;opacity:1}}

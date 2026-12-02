@@ -82,9 +82,10 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 - البحث: حركة النص العربي بقناع clip بالكلمة (لا تفكيك حروف: GSAP SplitText لا يدعم الاتصال/RTL، وقناع النص السليم هو الأسلم)؛ تبديل الصور بـ decode() وعداد تسلسل (View Transitions لا تنتظر فك الصور).
 - أزرار جانبية: أول فتح · مستخدم عائد · اسم مدينة طويل. المدينة تُحفظ في localStorage (`suhail.city`) للعائد.
 
-## المسودة ٢٤: الترحيب المعتمد v2 (2026-12-02، Version 24)
+## المسودة ٢٤: الترحيب المعتمد v2 (2026-12-03، Version 25)
 - نفس رابط البروتوتايب. المصدر `design/prototype/src-v24/` (`welcome.html` + `v24.css` + `v24.js` فوق قاعدة v22 وتدفق v23)، والبناء `python design/prototype/src-v24/build.py`. لا تعدّل index.html يدوياً.
 - الصور: `img/W2-MAK.webp` (جبل النور) · `W2-JED.webp` (رواشين البلد) · `W2-RUH.webp` (أزقّة الدرعية، صورة ٣)، مزوّدة من صاحب المشروع؛ النجمة `img/suhail-star-clean.webp`؛ خط Black من `fonts/`.
 - قبل/بعد في اللوحة الجانبية (`img/before-v23-welcome.webp`)، ولقطة البعد `img/after-v24-welcome.webp`.
 - صفحات التصميم: مكة https://claude.ai/artifact/MLAWPAjufDqrwzQiouLRuX · الصور السبع https://claude.ai/artifact/SC7Apk6Cb9PtnyhR3pq9i1
 - الفلو: السبلاش ← `hello` («أهلاً، أنا سهيل») ← `welcome` ← الرئيسية. قبل/بعد الأزرار: `img/before-v24-buttons.webp`.
+- قبل/بعد إضافية: `img/ba-hello-star-shadow.webp` (ظل النجمة) · `img/hello-transition-frames.webp` (إطارات الانتقال).

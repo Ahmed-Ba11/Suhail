@@ -53,10 +53,32 @@ function wlFade(fromId,toId,ms,done){const f=views[fromId],t=views[toId];
 const _show=show;let wlT;
 show=function(id,push){clearTimeout(wlT);
  if(id==='splash'){const sf=document.querySelector('#spForm .f-star');if(sf)sf.style.visibility='';wlEnter();_show('splash',false);wlT=setTimeout(wlLeaveSplash,wlRM()?1600:3000);return;}
- if(id==='hello'){wlPreload();_show('hello',false);return;}
+ if(id==='hello'){wlPreload();wlHelloReady();_show('hello',false);return;}
  if(id==='welcome'){wlEnter();_show('welcome',false);wlPlay();wlPreload();return;}
  _show(id,push);};
-function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreload();status.classList.remove('light');wlFade('splash','hello',wlRM()?0:520);}
+/* when the 3D entrance ends, drop its mask: a masked element clips its own drop-shadow to the box (the "square shadow") */
+$$('.f-star').forEach(im=>im.addEventListener('animationend',e=>{if(e.animationName==='body3d')im.classList.add('formed');}));
+/* splash → hello: ONE star. It travels (shared element) from the splash to its place in «أهلاً» while navy crossfades to ivory;
+   the hello star never plays its own entrance, so the mark is never shown twice (HIG: launch ≈ first screen, no flash). */
+/* the flying copy is decoded at load, so the hand-off paints on the very first frame */
+const wlFlyImg=new Image();wlFlyImg.alt='';wlFlyImg.src='img/suhail-star.png';let wlFlyOk=false;(wlFlyImg.decode?wlFlyImg.decode():Promise.resolve()).then(()=>{wlFlyOk=true},()=>{});
+function wlHelloReady(){const f=$('#helloStar');f.classList.add('done');f.querySelector('.f-star').classList.add('formed');
+ const v=views.hello;v.classList.remove('hl-enter');void v.offsetWidth;v.classList.add('hl-enter');}
+function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreload();status.classList.remove('light');
+ const s1=$('#spForm .f-star'),s2=$('#helloStar .f-star'),scr=$('#screen');wlHelloReady();
+ wlFade('splash','hello',wlRM()?0:560);
+ if(wlRM()||!s1||!s2)return;
+ const R=scr.getBoundingClientRect(),k=R.width/scr.offsetWidth,a=s1.getBoundingClientRect(),b=s2.getBoundingClientRect();
+ const c=wlFlyImg;c.className='hl-fly';c.getAnimations().forEach(x=>x.cancel());
+ Object.assign(c.style,{left:(a.left-R.left)/k+'px',top:(a.top-R.top)/k+'px',width:a.width/k+'px',height:a.height/k+'px'});
+ s2.style.visibility='hidden';
+ const fly=()=>{if(!c.isConnected)scr.appendChild(c);s1.style.visibility='hidden';/* hide the original only once the copy can paint: no blank frame */
+ const dx=(b.left-a.left)/k,dy=(b.top-a.top)/k,sc=b.width/a.width;
+ const an=c.animate([{transform:'translate(0,0) scale(1)',filter:'drop-shadow(0 0 14px rgba(242,181,68,.45))'},
+  {transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',filter:'drop-shadow(0 6px 10px rgba(23,25,58,.22))'}],
+  {duration:640,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ const land=()=>{s2.style.visibility='';s1.style.visibility='';c.remove();};an.onfinish=land;an.oncancel=land;};
+ if(wlFlyOk)fly();else (c.decode?c.decode():Promise.resolve()).then(fly,()=>{s2.style.visibility='';});}
 function wlLeaveHello(){if(current!=='hello')return;wlEnter();wlPreload();status.classList.add('light');wlFade('hello','welcome',wlRM()?0:520);wlPlay();}
 $('#helloGo').addEventListener('click',wlLeaveHello);
 views.splash.addEventListener('click',wlLeaveSplash);
