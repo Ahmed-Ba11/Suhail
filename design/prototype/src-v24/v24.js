@@ -1,7 +1,7 @@
 /* ===== v23 -> v24: welcome flow (approved welcome v2) ===== */
 const wlRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CITIES=[
- {id:'riyadh',n:'الرياض',img:'img/W2-RUH.webp',alt:'قصر المصمك في الرياض',pos:'center 44%',hood:'العليا',t:'49,37,26'},
+ {id:'riyadh',n:'الرياض',img:'img/W2-RUH.webp',alt:'زقاق طيني في الدرعية بالرياض',pos:'center 50%',hood:'العليا',t:'50,35,21'},
  {id:'jeddah',n:'جدة',img:'img/W2-JED.webp',alt:'رواشين البلد في جدة',pos:'center 42%',hood:'الحمراء',t:'48,35,26',sky:.42,skyEnd:'38%'},
  {id:'makkah',n:'مكة',img:'img/W2-MAK.webp',alt:'جبل النور في مكة',pos:'center 52%',hood:'العزيزية',t:'46,36,25'}];
 const WL={ci:0,picked:false,seq:0,ctx:'welcome',askAfter:false,long:false};

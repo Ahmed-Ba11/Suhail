@@ -41,7 +41,7 @@ CITY_SHEET_T = '''<!-- SHEET: city -->
 <div class="sh-head"><h2 class="t-head sw">عن سهيل</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
 <div class="sh-body"><div class="pv"><p>سهيل رفيق مشوارك في مدينتك: يدلّك على الكافيهات والمطاعم والفعاليات، ويكمّل معك مشوارك.</p>
 <h3>صور الترحيب</h3>
-<p>مكة: جبل النور · جدة: رواشين البلد · الرياض: قصر المصمك. صور مزوّدة من صاحب المشروع.</p>
+<p>مكة: جبل النور · جدة: رواشين البلد · الرياض: أزقّة الدرعية. صور مزوّدة من صاحب المشروع.</p>
 <h3>الخرائط والأماكن</h3><p>بيانات الأماكن وخرائطها من Google. الفعاليات من VisitSaudi.</p></div></div></div></div>
 
 '''
