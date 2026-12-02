@@ -42,7 +42,17 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 @keyframes settle{from{transform:scale(1.04);opacity:0}to{transform:none;opacity:1}}
 .w .scrim{position:absolute;inset:0;pointer-events:none;background:
  linear-gradient(to bottom,rgba(19,15,11,.46) 0%,rgba(19,15,11,.22) 10%,rgba(19,15,11,.06) 17%,rgba(19,15,11,0) 23%),
- linear-gradient(to top,rgba(19,15,11,.96) 0%,rgba(19,15,11,.86) 20%,rgba(19,15,11,.56) 36%,rgba(19,15,11,.20) 50%,rgba(19,15,11,0) 62%)}
+ linear-gradient(to top,rgba(var(--tint),.95) 0%,rgba(var(--tint),.84) 19%,rgba(var(--tint),.55) 35%,rgba(var(--tint),.2) 49%,rgba(var(--tint),0) 61%)}
+/* photo-toned frosted base + light glass edge (ref: glass-edge-gradient) */
+.w{--tint:46,36,25}
+.w .frost{position:absolute;left:0;right:0;bottom:0;height:60%;pointer-events:none;
+ backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+ -webkit-mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.6) 55%,transparent);mask-image:linear-gradient(to top,#000 30%,rgba(0,0,0,.6) 55%,transparent)}
+.w .edge{position:absolute;inset:0;pointer-events:none;
+ backdrop-filter:blur(7px) brightness(1.06);-webkit-backdrop-filter:blur(7px) brightness(1.06);
+ -webkit-mask-image:linear-gradient(to right,#000,transparent 6%,transparent 94%,#000);mask-image:linear-gradient(to right,#000,transparent 6%,transparent 94%,#000);opacity:.8}
+.w .rim{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 22px rgba(255,248,235,.07)}
 .sb{position:absolute;top:4.2cqw;inset-inline:8cqw;display:flex;justify-content:space-between;font:600 4.1cqw system-ui;direction:ltr;z-index:3}
 .content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:16cqw 7cqw 9cqw}
 
@@ -113,11 +123,11 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 <body><main>
 <h1>شاشة الترحيب على الصور السبع</h1>
 <p class="lead">نفس شاشة مكة المعتمدة بالضبط (الشعار، العنوان المتحرك، الأزرار) على كل صورة، بموضع القص الموصى به لكل صورة. مكة وجدة لهم صورة وحدة؛ والرياض خمس خيارات تختار منها وحدة.</p>
+<p class="lead">التدرج: أسفل كل صورة ضباب زجاجي ناعم (تمويه للصورة نفسها يزيد تدريجياً) مصبوغ بلون مأخوذ من أسفل الصورة نفسها، لا لون موحد. والحواف الجانبية عليها زجاج خفيف جداً وإطار ضوئي رفيع. تباين النص العاجي فوق كل التدرجات ≈ ١٣:١ (المطلوب ٤.٥:١).</p>
 <h2 class="sect">مكة وجدة</h2>
 <div class="grid7"><figure class="col"><div class="phone" data-i="0">
-   <div class="w">
-    <img class="bg" src="cities/01.webp" style="object-position:center 52%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:46,36,25">
+    <img class="bg" src="cities/01.webp" style="object-position:center 52%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -146,9 +156,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
    </div>
   </div>
 <figcaption class="cap"><b>01 · مكة</b> — جبل النور <span class="tag">معتمدة</span></figcaption></figure><figure class="col"><div class="phone" data-i="1">
-   <div class="w">
-    <img class="bg" src="cities/02.webp" style="object-position:center 42%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:48,35,26">
+    <img class="bg" src="cities/02.webp" style="object-position:center 42%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -179,9 +188,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 <figcaption class="cap"><b>02 · جدة</b> — البلد · الرواشين</figcaption></figure></div>
 <h2 class="sect">الرياض: اختر صورة</h2>
 <div class="grid7"><figure class="col"><div class="phone" data-i="2">
-   <div class="w">
-    <img class="bg" src="cities/03.webp" style="object-position:center 44%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:53,36,17">
+    <img class="bg" src="cities/03.webp" style="object-position:center 44%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -210,9 +218,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
    </div>
   </div>
 <figcaption class="cap"><b>03 · الرياض</b> — الدرعية · الزقاق</figcaption></figure><figure class="col"><div class="phone" data-i="3">
-   <div class="w">
-    <img class="bg" src="cities/04.webp" style="object-position:center 44%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:49,37,26">
+    <img class="bg" src="cities/04.webp" style="object-position:center 44%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -241,9 +248,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
    </div>
   </div>
 <figcaption class="cap"><b>04 · الرياض</b> — قصر المصمك</figcaption></figure><figure class="col"><div class="phone" data-i="4">
-   <div class="w">
-    <img class="bg" src="cities/05.webp" style="object-position:center 45%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:43,38,29">
+    <img class="bg" src="cities/05.webp" style="object-position:center 45%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -272,9 +278,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
    </div>
   </div>
 <figcaption class="cap"><b>05 · الرياض</b> — برج المملكة · مبسّط</figcaption></figure><figure class="col"><div class="phone" data-i="5">
-   <div class="w">
-    <img class="bg" src="cities/06.webp" style="object-position:center 52%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:41,39,29">
+    <img class="bg" src="cities/06.webp" style="object-position:center 52%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
@@ -303,9 +308,8 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
    </div>
   </div>
 <figcaption class="cap"><b>06 · الرياض</b> — المترو و KAFD</figcaption></figure><figure class="col"><div class="phone" data-i="6">
-   <div class="w">
-    <img class="bg" src="cities/07.webp" style="object-position:center 42%" alt="" fetchpriority="high">
-    <div class="scrim"></div>
+   <div class="w" style="--tint:40,36,34">
+    <img class="bg" src="cities/07.webp" style="object-position:center 42%" alt="" fetchpriority="high"><div class="edge"></div><div class="frost"></div><div class="scrim"></div><div class="rim"></div>
     <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
     <div class="content">
      <div><span class="lockup" role="img" aria-label="سهيل">
