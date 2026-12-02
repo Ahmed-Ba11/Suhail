@@ -53,9 +53,12 @@ function wlFade(fromId,toId,ms,done){const f=views[fromId],t=views[toId];
 const _show=show;let wlT;
 show=function(id,push){clearTimeout(wlT);
  if(id==='splash'){const sf=document.querySelector('#spForm .f-star');if(sf)sf.style.visibility='';wlEnter();_show('splash',false);wlT=setTimeout(wlLeaveSplash,wlRM()?1600:3000);return;}
+ if(id==='hello'){wlPreload();_show('hello',false);return;}
  if(id==='welcome'){wlEnter();_show('welcome',false);wlPlay();wlPreload();return;}
  _show(id,push);};
-function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);status.classList.add('light');wlPreload();wlFade('splash','welcome',wlRM()?0:520);wlPlay();}
+function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreload();status.classList.remove('light');wlFade('splash','hello',wlRM()?0:520);}
+function wlLeaveHello(){if(current!=='hello')return;wlEnter();wlPreload();status.classList.add('light');wlFade('hello','welcome',wlRM()?0:520);wlPlay();}
+$('#helloGo').addEventListener('click',wlLeaveHello);
 views.splash.addEventListener('click',wlLeaveSplash);
 function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);WL.askAfter=true;applyCity();renderHome();
  status.classList.add('light');setTimeout(()=>status.classList.remove('light'),wlRM()?0:230);

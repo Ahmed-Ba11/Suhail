@@ -18,7 +18,25 @@ def line(parts, start):
         out.append(f'<span class="wd" aria-hidden="true"><i style="--d:{start + n}">{inner}</i></span>')
     return '<span class="ln">' + ' '.join(out) + '</span>'
 
-WELCOME = (here / 'welcome.html').read_text(encoding='utf-8')
+HELLO = '''<!-- HELLO (v24): Suhail introduces himself — between the navy splash and the photo welcome -->
+<section class="view" data-view="hello" aria-label="أهلاً، أنا سهيل">
+<div class="stack g4 hl-body" style="position:absolute;inset:0;align-items:center;justify-content:center;padding:62px 32px 160px;text-align:center">
+<div class="form" id="helloStar" style="position:relative;width:176px;height:176px;display:flex;align-items:center;justify-content:center">
+<span class="f-halo"></span>
+<svg class="f-trace" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 C 55 36 64 45 97 50 C 64 55 55 64 50 97 C 45 64 36 55 3 50 C 36 45 45 36 50 3 Z" pathLength="1"/></svg>
+<img src="img/suhail-star.png" alt="نجمة سهيل" class="f-star">
+<span class="f-sheen" aria-hidden="true"></span><span class="f-core"></span>
+</div>
+<h1 class="t-title sw f-in hl-t">أهلاً، أنا سهيل</h1>
+<p class="t-sub f-in f-in2 muted hl-s"><b class="navy">رفيق مشوارك في مدينتك</b>، أدلّك على أحلى أماكنها وأرتّب معك مشوارك من أوله لآخره.</p>
+</div>
+<div class="stack g4" style="position:absolute;right:var(--m);left:var(--m);bottom:44px;align-items:center">
+<button class="bp f-in f-in2" style="width:100%" id="helloGo">يلا نبدأ</button>
+</div>
+</section>
+
+'''
+WELCOME = HELLO + (here / 'welcome.html').read_text(encoding='utf-8')
 
 CITY_SHEET_T = '''<!-- SHEET: city -->
 <div class="sheet-layer" data-sheetname="city"><div class="scrim" data-close></div><div class="sheet cty"><div class="grab"></div>
@@ -54,7 +72,7 @@ SYSALERT = '''<div class="sysalert" id="sysAlert" role="alertdialog" aria-labell
 
 '''
 
-DEMO2 = '''<h2>الترحيب</h2><div class="states"><button type="button" data-wl-demo="first">أول فتح</button><button type="button" data-wl-demo="back">مستخدم عائد</button><button type="button" data-wl-demo="long" aria-pressed="false">اسم مدينة طويل</button></div>\n<details class="ba"><summary>قبل/بعد الترحيب</summary><figure style="margin:8px 0 0"><img src="img/before-v23-welcome.webp" alt="الترحيب قبل: مسودة ٢٣" style="width:100%;border-radius:14px"><figcaption class="t-cap muted">قبل (مسودة ٢٣): «مشوارك يبدأ هنا.»، فقاعة اقتراح، والزر تحت المبدّل. بعد: الترحيب المعتمد v2 داخل الجوال.</figcaption></figure></details>\n</aside>'''
+DEMO2 = '''<h2>الترحيب</h2><div class="states"><button type="button" data-wl-demo="first">أول فتح</button><button type="button" data-wl-demo="back">مستخدم عائد</button><button type="button" data-wl-demo="long" aria-pressed="false">اسم مدينة طويل</button></div>\n<details class="ba"><summary>قبل/بعد الترحيب</summary><figure style="margin:8px 0 0"><img src="img/before-v23-welcome.webp" alt="الترحيب قبل: مسودة ٢٣" style="width:100%;border-radius:14px"><figcaption class="t-cap muted">قبل (مسودة ٢٣): «مشوارك يبدأ هنا.»، فقاعة اقتراح، والزر تحت المبدّل. بعد: الترحيب المعتمد v2 داخل الجوال.</figcaption></figure></details>\n<details class="ba"><summary>قبل/بعد الأزرار</summary><figure style="margin:8px 0 0"><img src="img/before-v24-buttons.webp" alt="قبل: زرّان بنفس العرض" style="width:100%;border-radius:14px"><figcaption class="t-cap muted">قبل: «الرياض» و«استكشف الرياض» بنفس العرض. بعد (داخل الجوال): المبدّل بحجم محتواه، و«استكشف» يأخذ الباقي، بنفس الارتفاع والزجاج والزوايا.</figcaption></figure></details>\n</aside>'''
 
 css0 = (here / 'v23.css').read_text(encoding='utf-8')
 cssb = (here / 'v23b.css').read_text(encoding='utf-8') + (here / 'v24.css').read_text(encoding='utf-8')
@@ -68,7 +86,6 @@ for name, before in (('_local', False), ('index', False)):
     s = (here / f'base-{src}.html').read_text(encoding='utf-8').replace('\r\n', '\n')
     s = sub(s, '\n</style>', css + '\n</style>')
     # views
-    s = s.replace('color:#fff">سهيل</h1>', 'color:#fff">أهلاً، أنا سهيل</h1>', 1)
     s = block(s, '<!-- ONBOARDING 1 -->', '<!-- HOME -->', WELCOME)
     s = block(s, '<div class="sysalert" id="sysAlert"', '<div class="toast', SYSALERT)
     s = sub(s, '<!-- SHEET: sort & filter -->', CITY_SHEET + '<!-- SHEET: sort & filter -->')
@@ -85,8 +102,8 @@ for name, before in (('_local', False), ('index', False)):
     s = sub(s, '<button class="rrow" style="color:#A0442A"', '<button class="rrow" data-sheet="about"><svg class="ic s20"><use href="#i-star"/></svg><span style="flex:1">عن سهيل</span></button>\n<button class="rrow" style="color:#A0442A"')
     # script: screens + groups + start
     s = block(s, " splash:['البداية'", " home:['قبل'",
-              " splash:['البداية','الافتتاحية الكحلية','أول فتح فقط: النجمة على الكحلي ثم «أهلاً، أنا سهيل» ثم تتلاشى عن صورة الترحيب. الكحلي ما يرجع بعدها. الضغط يتخطاها.'],\n welcome:['البداية','الترحيب واختيار المدينة','«سهيل يدلّك على الأقرب · الأوفر · الأنسب» بالشعار المعتمد وصورة المدينة. اختر المدينة ثم «استكشف»: تتبدل الصورة بنعومة، والرئيسية تفتح ثم تطلع نافذة الموقع.'],\n")
-    s = sub(s, "g1:['splash','onb1','onb2','onb3']", "g1:['splash','welcome']")
+              " splash:['البداية','الافتتاحية الكحلية','أول فتح فقط: النجمة على الكحلي ثم «سهيل». الضغط يتخطاها.'],\n hello:['البداية','أهلاً، أنا سهيل','سهيل يعرّف بنفسه: النجمة كبيرة و«رفيق مشوارك في مدينتك». «يلا نبدأ» يفتح الترحيب بصورة المدينة.'],\n welcome:['البداية','الترحيب واختيار المدينة','«سهيل يدلّك على الأقرب · الأوفر · الأنسب» بالشعار المعتمد وصورة المدينة. اختر المدينة ثم «استكشف»: تتبدل الصورة بنعومة، والرئيسية تفتح ثم تطلع نافذة الموقع.'],\n")
+    s = sub(s, "g1:['splash','onb1','onb2','onb3']", "g1:['splash','hello','welcome']")
     s = sub(s, "let current='onb1'", "let current='splash'")
     s = sub(s, " if(id==='onb2')isoGo(travelling);\n", '')
     s = block(s, " if(id==='onb1'){const f=$('#formStar')", " if(id==='chat'&&", '')

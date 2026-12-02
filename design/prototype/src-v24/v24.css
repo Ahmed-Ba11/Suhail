@@ -35,8 +35,9 @@
  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .55s cubic-bezier(.22,1,.36,1);white-space:nowrap;position:relative}
 .w2-slot>span.in{opacity:1;transform:none;filter:blur(0)}
 .w2-slot>span.out{opacity:0;transform:translateY(-32%);filter:blur(6px)}
-.w2-slot>span.w2-best.shine{background:linear-gradient(100deg,#F2B544 0 35%,#FFF3D6 47%,#F2B544 60% 100%) 120% 0/250% 100% repeat-x;-webkit-background-clip:text;background-clip:text;color:transparent;animation:w2sweep 1.3s .2s cubic-bezier(.22,1,.36,1) both}
-@keyframes w2sweep{to{background-position:-30% 0}}
+/* the last word lands with a solid warm-up (pale gold → gold) and the star glint; solid colour, no gradient text */
+.w2-slot>span.w2-best.shine{animation:w2warm 1.1s .15s cubic-bezier(.22,1,.36,1) both}
+@keyframes w2warm{from{color:#FFF3D6}to{color:#F2B544}}
 .w2-glint{position:absolute;top:35px;left:2px;width:27px;height:27px;opacity:0;transform:scale(.2) rotate(-40deg);pointer-events:none}
 .w2-glint.on{animation:w2glint 1.1s .55s cubic-bezier(.22,1,.36,1) both}
 @keyframes w2glint{0%{opacity:0;transform:scale(.2) rotate(-40deg)}45%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:1;transform:none}}
@@ -44,12 +45,14 @@
 .w2-dots i{height:5px;width:10px;border-radius:9px;background:rgba(245,240,230,.35);transition:width .5s cubic-bezier(.22,1,.36,1),background .5s}
 .w2-dots i.on{width:27px;background:#F2B544}
 .w2-sub{font:500 16px/1.5 "Thmanyah Sans",sans-serif;opacity:.82;margin:12px 0 0}
-/* buttons: city first (right), then explore — identical size; Apple-style Liquid Glass */
+/* buttons: city switcher first (right), compact to its content; explore takes the rest — same height, glass and radius */
 .w2-row{display:flex;gap:10px;margin-top:26px}
 .w2-btn{flex:1 1 0;min-width:0;height:52px;border-radius:999px;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
  font:500 16px "Thmanyah Sans",sans-serif;cursor:pointer;white-space:nowrap;position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent;
  transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background-color .3s ease}
 .w2-btn>span{overflow:hidden;text-overflow:ellipsis}
+.w2-btn.w2-city{flex:0 1 auto;max-width:46%;padding:0 16px 0 14px}
+.w2-btn.w2-cta{flex:1 1 0;padding:0 18px}
 .w2-btn.lg{color:#F5F0E6;background:rgba(245,240,230,.12);
  backdrop-filter:blur(14px) saturate(1.8) brightness(1.06);-webkit-backdrop-filter:blur(14px) saturate(1.8) brightness(1.06);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.10),0 8px 22px -12px rgba(0,0,0,.55)}
@@ -88,5 +91,7 @@
  .w2-arc .m{stroke-dashoffset:0}
  .w2-slot>span{filter:none;transform:none}
 }
-/* splash = «أهلاً، أنا سهيل»: give the greeting time to be read */
-.sp-name{font-size:32px!important}
+/* hello: Suhail introduces himself, in the new identity's serif */
+.hl-t{font-size:36px;margin-top:var(--s2)}
+.hl-s{font-weight:400;line-height:1.7;max-width:310px}
+.hl-s b{font-weight:500}
