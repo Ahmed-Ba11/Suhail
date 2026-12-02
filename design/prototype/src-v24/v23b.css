@@ -1,0 +1,20 @@
+
+/* ===== v23b: Liquid Glass for floating controls (CSS only: no WebGL/React/three; solid fallback) ===== */
+.wl-g{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.09) 55%,rgba(255,255,255,.16));border:0;
+ -webkit-backdrop-filter:blur(22px) saturate(185%) brightness(1.07);backdrop-filter:blur(22px) saturate(185%) brightness(1.07);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 18px rgba(255,255,255,.07),0 10px 28px rgba(10,8,20,.34)}
+.wl-g.rim::before{opacity:.9}
+.wl-city,.wl-cta{transition:transform .38s var(--spring),filter .2s}
+.wl-city:active,.wl-cta:active{transform:scale(.955);filter:brightness(1.12)}
+.wl-cta{font-size:19px}
+@media (prefers-reduced-transparency:reduce){
+ .wl-g{background:rgba(44,34,52,.9);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.4)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .wl-g{background:rgba(44,34,52,.9);border:1px solid rgba(255,255,255,.4)}
+}
+@media (prefers-reduced-motion:reduce){.wl-city,.wl-cta{transition:none}}
+/* consistency + impeccable fixes */
+:root{--faint:#757067}
+.pv h3{margin-top:var(--s3)}
+.pv p{text-wrap:pretty}
