@@ -9,9 +9,10 @@
 @font-face{font-family:Th;src:url(thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Th;src:url(thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Th;src:url(thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:ThS;src:url(thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:ThS;src:url(thmanyahserifdisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{
- --ivory:#F5F0E6;--amber:#E9B66C;--amber-cta:#C89B62;--espresso:#130F0B;
+ --ivory:#F5F0E6;--amber:#F2B544;--indigo:#1D1F42;--amber-cta:#C89B62;--espresso:#130F0B;
  --bg:#0E0F1F;--ink:#F4EFE6;--mute:rgba(244,239,230,.68);--line:rgba(244,239,230,.12);
  --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -63,10 +64,10 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 
 .bottom{margin-top:auto}
 .head{text-shadow:0 2px 16px rgba(19,15,11,.35)}
-.l-light{display:block;font:400 10.6cqw/1.15 Th;opacity:.94;animation:up .9s .35s var(--ease) both}
+.l-light{display:block;font:700 10.4cqw/1.5 ThS;opacity:.96;animation:up .9s .35s var(--ease) both}
 /* rotating word: all words share one grid cell → slot never jumps */
-.slot{display:grid;justify-items:start;font:900 24cqw/1.08 ThS;margin-top:.6cqw;animation:up .9s .5s var(--ease) both}
-.slot>span{grid-area:1/1;color:var(--amber);opacity:0;transform:translateY(38%);filter:blur(6px);
+.slot{display:grid;justify-items:start;font:900 23cqw/1.45 ThS;margin-top:-2.4cqw;animation:up .9s .5s var(--ease) both}
+.slot>span{grid-area:1/1;padding:.06em .08em .1em;color:var(--amber);opacity:0;transform:translateY(38%);filter:blur(6px);
  transition:opacity .55s var(--ease),transform .7s var(--ease),filter .55s var(--ease);white-space:nowrap;position:relative}
 .slot>span.in{opacity:1;transform:none;filter:blur(0)}
 .slot>span.out{opacity:0;transform:translateY(-32%);filter:blur(6px)}
@@ -74,7 +75,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .slot>span.best.shine{background:linear-gradient(100deg,var(--amber) 0 35%,#FFF3D6 47%,var(--amber) 60% 100%) 120% 0/250% 100% repeat-x;
  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 1.3s .2s var(--ease) both}
 @keyframes sweep{to{background-position:-30% 0}}
-.glint{position:absolute;top:2cqw;left:-4.6cqw;width:7cqw;height:7cqw;opacity:0;transform:scale(.2) rotate(-40deg);pointer-events:none}
+.glint{position:absolute;top:5cqw;left:-2.4cqw;width:7cqw;height:7cqw;opacity:0;transform:scale(.2) rotate(-40deg);pointer-events:none}
 .glint.on{animation:glint 1.1s .55s var(--ease) both}
 @keyframes glint{0%{opacity:0;transform:scale(.2) rotate(-40deg)}45%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 
@@ -90,7 +91,7 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 .glass{padding-inline:4.6cqw;background:rgba(245,240,230,.10);
  box-shadow:inset 0 0 0 1px rgba(245,240,230,.20),inset 0 1px 0 rgba(255,255,255,.28);
  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
-.cta{flex:1;background:var(--ivory);color:var(--espresso);font-weight:700;
+.cta{flex:1;background:var(--ivory);color:var(--indigo);font-weight:700;
  box-shadow:0 8px 24px -10px rgba(0,0,0,.5),inset 0 1px 0 #fff}
 .pill svg{width:4.6cqw;height:4.6cqw;flex:none}
 .legal{font:400 3cqw Th;opacity:.6;margin-top:3.6cqw;text-align:center}
@@ -101,11 +102,13 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
  .slot>span{filter:none;transform:none}
 }
 
-/* before (old v2 option) */
-.old .ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:16cqw 7cqw 8cqw;text-align:center}
-.old .l1{font:900 8cqw/1.3 ThS}.old em{font-style:normal;color:var(--amber)}
-.old .btn{margin-top:5cqw;padding:2.6cqw 8cqw;border-radius:99px;font-size:4cqw;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.old .city{font-size:3.4cqw;opacity:.7;margin-top:3cqw}
+/* before = previous version, old values scoped to .v1 */
+.v1 .l-light{font:400 10.6cqw/1.15 Th}
+.v1 .slot{font:900 24cqw/1.08 ThS;margin-top:.6cqw}
+.v1 .slot>span{padding:0;color:#E9B66C}
+.v1 .slot>span.in{opacity:1;transform:none;filter:none}
+.v1 .dots i:last-child{width:7cqw;background:#E9B66C}
+.v1 .cta{color:var(--espresso)}
 </style>
 </head>
 <body>
@@ -115,15 +118,34 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
 
 <div class="stage">
  <div class="col">
-  <div class="phone old" aria-label="قبل">
-   <div class="w"><img class="bg" src="makkah.webp" alt=""><div class="scrim"></div>
-    <div class="ui">
-     <div class="logo" style="font-size:8cqw">سهيـــل<img src="suhail-star.png" alt="" style="width:6cqw;height:6cqw;opacity:.5;filter:grayscale(1)"></div>
-     <div style="margin-top:auto"><div class="l1">سهيل يدلّك على<br><em>الأنسب</em></div><div style="font-size:3.6cqw;opacity:.7">مشوارك يبدأ من هنا</div></div>
-     <div class="btn">استكشف مكة</div><div class="city">مكة ⌄</div>
-    </div></div>
+  <div class="phone v1" aria-label="قبل">
+   <div class="w">
+    <img class="bg" src="makkah.webp" alt="" fetchpriority="high">
+    <div class="scrim"></div>
+    <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+    <div class="content">
+     <div><span class="logo" aria-label="سهيل">سهيـــل<span class="star"><img src="suhail-star.png" alt=""></span></span></div>
+     <div class="bottom">
+      <p class="sr">سهيل يدلّك على الأقرب والأوفر والأنسب</p>
+      <div class="head" aria-hidden="true">
+       <span class="l-light">سهيل يدلّك على</span>
+       <span class="slot"><span>الأقرب</span><span>الأوفر</span><span class="best in">الأنسب<img class="glint" src="suhail-star.png" alt=""></span></span>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="sub">مشوارك يبدأ من هنا</p>
+      <div class="row">
+       <button class="pill cta" type="button">استكشف مكة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+       <button class="pill glass" type="button" aria-label="تغيير المدينة، الحالية مكة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        مكة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:3.6cqw;opacity:.7"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+     </div>
+    </div>
+   </div>
   </div>
-  <div class="cap"><b>قبل</b> · كل شي بالوسط، العنوان صغير، والزر فوق المبدّل</div>
+  <div class="cap"><b>قبل</b> · الهمزة تصطدم بالسطر، خطّان من عائلتين، والزر نصه بني</div>
  </div>
 
  <div class="col">
@@ -154,11 +176,17 @@ h2{font-family:ThS;font-size:24px;margin:48px 0 10px}
     </div>
    </div>
   </div>
-  <div class="cap"><b>بعد</b> · محاذاة يمين، عنوان عريض، سطر أزرار واحد</div>
+  <div class="cap"><b>بعد</b> · مسافة كاملة للحروف، عائلة خط وحدة، والزر بنيلي الهوية</div>
   <button class="replay" id="replay" type="button">أعد الحركة ↻</button>
  </div>
 </div>
 
+<h2>تصحيحات هذي الجولة</h2>
+<div class="notes">
+ <div class="note"><b>التداخل</b><p>ارتفاع سطر الكلمة البارزة صار ١.٤٥ بدل ١.٠٨، ولكل كلمة هامش داخلي صغير فوق وتحت وعلى الجنبين، فالهمزة والألف ونقطة الباء تظهر كاملة في «الأقرب» و«الأوفر» و«الأنسب»، وحتى أثناء اللمعة. سحبت الكلمة لفوق شوي عشان ما يبعد السطران عن بعض.</p></div>
+ <div class="note"><b>الخط</b><p>«سهيل يدلّك على» صار بثمانية العرض العريض (Bold 700)، نفس خط العناوين في DESIGN.md، والكلمة البارزة بنفس العائلة بالوزن الأسود (900). التباين الحين في الحجم والوزن فقط، لا في العائلة.</p></div>
+ <div class="note"><b>الألوان</b><p>الكلمة البارزة صارت بذهبي النجمة (#F2B544) بدل كهرماني باهت، فتربط العنوان بقلب نجمة الشعار. الزر بقي عاجي مصمت لأنه أوضح عنصر على الصورة الداكنة، بس نصه وسهمه صار بنيلي الهوية (#1D1F42) بدل البني: يربطه بجسم النجمة ولون التطبيق الأساسي. ما خليته كهرماني عشان ما يتنافس مع الكلمة البارزة على العين.</p></div>
+</div>
 <h2>وش تغيّر وليش</h2>
 <div class="notes">
  <div class="note"><b>الشعار</b><p>«سهيـــل» بكشيدة قبل اللام، ونجمة سهيل الأصلية نفسها بحجم صغير، مرفوعة فوق آخر الكلمة كأنها تطلع فوق الأفق. في أعلى اليمين، بعيد عن العنوان.</p></div>
