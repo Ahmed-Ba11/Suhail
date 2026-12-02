@@ -66,3 +66,9 @@
 
 ## الخطة التقنية ب١ (2026-12-03) — مسودة منجزة في `docs/01..07`
 SRS · المعمارية · مخطط البيانات · خط الاستخراج · الاختبار · التنفيذ · الجاهزية. قرارات معلّقة للاعتماد (سؤال واحد كل مرة): ق-١ الإطار (توصية Next.js+TS على Vercel) · ق-٢ الزجاج (نقل CSS البروتوتايب) · ق-٣ منطقة الخادم (dxb1) · ق-٤ لا حساب في v1 · ق-٥ عرض غير المنتقى حياً في «عرض المزيد».
+
+### قرارات 2026-12-03 (تابع)
+- ✅ **لا تسجيل دخول ولا حسابات**: بيانات المستخدم على جهازه فقط (يلغي «الحساب اختياري بعد التجربة»).
+- التطوير في **VS Code** (المستخدم يتابع الكود والرفع لـ GitHub).
+- جودة الكود: code review لكل مرحلة، DRY، YAGNI، lint/format/type-check، اختبارات.
+- **Superpowers إلزامية في البناء**: writing-plans، test-driven-development، systematic-debugging، requesting/receiving-code-review، verification-before-completion، executing-plans/subagent-driven-development.
