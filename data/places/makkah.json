@@ -1,233 +1,5 @@
 [
  {
-  "place_id": "ChIJtUKUhQUFwhUR3boTeN1vBUA",
-  "city_id": "makkah",
-  "category": "coffee",
-  "label_ar": "محمصة أسانتي",
-  "district_ar": "العوالي",
-  "highlights": [
-   "V60 إثيوبي",
-   "كورتادو",
-   "تشيز كيك المانجو"
-  ],
-  "signature_ar": "محمصة محلية في العوالي تحمّص بنفسها.",
-  "vibes": [
-   "friends",
-   "quiet"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "محمصة وكافيه في العوالي. مناسب لأهل الأحياء الشرقية، لكن توقّع انتظاراً وقت الزحمة.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/asanteroaster/"
-  },
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "القهوة المقطّرة والكورتادو"
-  ],
-  "critique_ar": [
-   "انتظار طويل وقت الذروة"
-  ],
-  "reviews_as_of": "2026-07-15",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://wanderlog.com/list/geoCategory/18406",
-    "type": "article",
-    "title": "Wanderlog — Best cafes in Mecca",
-    "published_at": "2026-07-15",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJUTUYifQbwhURfOFXYIRKL0U",
-  "city_id": "makkah",
-  "category": "coffee",
-  "label_ar": "دريب آند سيب",
-  "district_ar": "ولي العهد",
-  "highlights": [
-   "أمريكانو",
-   "كورتادو",
-   "بان كيك الفستق"
-  ],
-  "signature_ar": "محمصة صغيرة بموسيقى هادئة وغرفة خاصة.",
-  "vibes": [
-   "quiet",
-   "study",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "من أهدأ كافيهات مكة وأسعاره في المتناول. يناسب المذاكرة أو جلسة أصحاب في غرفته الخاصة.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "أسعار مناسبة",
-   "هدوء وموسيقى خافتة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-15",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://wanderlog.com/list/geoCategory/18406",
-    "type": "article",
-    "title": "Wanderlog — Best cafes in Mecca",
-    "published_at": "2026-07-15",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJI-fAEwAFwhURATxUl-GnVNA",
-  "city_id": "makkah",
-  "category": "coffee",
-  "label_ar": "برو ٩٢ — الطندباوي",
-  "district_ar": "الطندباوي",
-  "highlights": [
-   "قهوة مقطّرة",
-   "كولد برو"
-  ],
-  "signature_ar": "قهوة مختصة سعودية ثابتة الجودة.",
-  "vibes": [
-   "work",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "فرع برو ٩٢ في الطندباوي، والقهوة فيه 15–30 ر.س.",
-  "price_min": 15,
-  "price_max": 30,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "ثبات الجودة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-02-03",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://saudicoffeecrafters.com/?p=17057",
-    "type": "article",
-    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
-    "published_at": "2026-02-03",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJnVLYQzYFwhURP5O1agj4TdM",
-  "city_id": "makkah",
-  "category": "coffee",
-  "label_ar": "ريشيو",
-  "district_ar": "مكة",
-  "highlights": [
-   "لاتيه الفستق",
-   "سبانش لاتيه",
-   "تيراميسو"
-  ],
-  "signature_ar": "كافيه أنيق للاستراحة، ولاتيه الفستق أشهر ما فيه.",
-  "vibes": [
-   "friends",
-   "quiet"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "كافيه مختص أنيق قريب من وسط مكة، مناسب لاستراحة قصيرة.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "مكان أنيق للاستراحة",
-   "لاتيه الفستق"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://saudicoffeecrafters.com/?p=17057",
-    "type": "article",
-    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
-    "published_at": "2026-02-03",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": "ChIJDfHHebkFwhURoV1-hL97FDI",
   "city_id": "makkah",
   "category": "coffee",
@@ -246,10 +18,10 @@
   "editorial_ar": "قهوة مختصة موثوقة داخل مجمع جبل عمر التجاري.",
   "price_min": null,
   "price_max": null,
-  "price_basis": "estimate",
+  "price_basis": null,
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": "walk_in",
+  "reservation": null,
   "reservation_url": null,
   "official_url": "https://camelstep.com",
   "social": {},
@@ -262,7 +34,19 @@
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": "2026-02-03",
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://img.zid.store/img/w=1920,q=95,f=webp/https://media.zid.store/4d81b434-c24e-4364-a896-a2c5d766130c/ccda5f6b-9b34-4b21-a849-28310b09d38c.png",
+    "width": 1460,
+    "height": 715,
+    "bytes": 216758,
+    "source": "official",
+    "credit": "الموقع الرسمي لـكامل ستيب — جبل عمر",
+    "credit_url": "https://camelstep.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
   "sources": [
    {
     "url": "https://saudicoffeecrafters.com/?p=17057",
@@ -307,7 +91,7 @@
   "price_basis": "official_menu",
   "menu_url": "https://www.momo-cafe.com/menu-3?menu=makkah-company-menu",
   "menu_checked_at": "2026-12-03",
-  "reservation": "walk_in",
+  "reservation": null,
   "reservation_url": null,
   "official_url": "https://www.momo-cafe.com",
   "social": {},
@@ -325,7 +109,19 @@
    "حد أدنى للطلب لا يناسب الزيارة السريعة"
   ],
   "reviews_as_of": "2026-05-30",
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://static.parastorage.com/services/restaurant-menus-showcase-ooi/0c5cfd99de9f3895d56158bd4d4422c7974c571ee007bbce45dac2ee/media/menus_side_image.7077f229.jpeg",
+    "width": 3009,
+    "height": 3009,
+    "bytes": 835921,
+    "source": "official",
+    "credit": "Momo Cafe",
+    "credit_url": "https://www.momo-cafe.com/menu-3?menu=makkah-company-menu",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
   "sources": [
    {
     "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
@@ -361,488 +157,6 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJN4QvRwAFwhURtFPNPRom2ic",
-  "city_id": "makkah",
-  "category": "sweets",
-  "label_ar": "بي لبن",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "كشطوطة",
-   "كيكة الحليب بالمانجو",
-   "تشيز بومب"
-  ],
-  "signature_ar": "حلويات مصرية بالقشطة يزدحم عليها الناس.",
-  "vibes": [
-   "family",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "حلويات مصرية شعبية في برج الساعة وفروع أخرى، 15–35 ر.س. تخلص أصناف كثيرة آخر الليل.",
-  "price_min": 15,
-  "price_max": 35,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/b.laban.sa/"
-  },
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "حلويات القشطة",
-   "أسعار مناسبة"
-  ],
-  "critique_ar": [
-   "أصناف تنفد آخر الليل"
-  ],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJVye10M4FwhURSK_W5mlXric",
-  "city_id": "makkah",
-  "category": "sweets",
-  "label_ar": "مادو",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "بقلاوة",
-   "دونر",
-   "آيس كريم تركي"
-  ],
-  "signature_ar": "مشاوٍ وحلويات تركية بإطلالة.",
-  "vibes": [
-   "family",
-   "view"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مطعم ومخبز تركي في الدور الثالث ببرج الساعة، 60–130 ر.س للشخص.",
-  "price_min": 60,
-  "price_max": 130,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJ446zFgAFwhURXcA2pMLJ4c8",
-  "city_id": "makkah",
-  "category": "breakfast",
-  "label_ar": "ماما غزل",
-  "district_ar": "جبل عمر",
-  "highlights": [
-   "فطيرة ماما غزل",
-   "فول",
-   "فطيرة عكاوي",
-   "زعتر"
-  ],
-  "signature_ar": "مطعم فطور وفطائر يفتح 24 ساعة.",
-  "vibes": [
-   "family",
-   "late_night"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "فطائر وفول وشاورما على مدار الساعة؛ وجبة سريعة لأي وقت.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "مفتوح 24 ساعة",
-   "محطة مضمونة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://discovermakkah.sa/en/activities/taste-mecca/restaurants-and-cafes/مطعم-ماما-غزيل",
-    "type": "official",
-    "title": "Discover Makkah — Mama Ghazzel",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJPR0z8ocbwhURNRO-iqYIw8c",
-  "city_id": "makkah",
-  "category": "breakfast",
-  "label_ar": "عريكة أم قاسم",
-  "district_ar": "الشوقية",
-  "highlights": [
-   "عريكة بالعسل والقشطة والتمر"
-  ],
-  "signature_ar": "عريكة حجازية بالعسل والقشطة.",
-  "vibes": [
-   "family",
-   "heritage"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "فطور حجازي شعبي في الشوقية. تعال بدري: الطوابير صباحاً.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": "بدري الصباح",
-  "confidence": "likely",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-01",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
-    "type": "article",
-    "title": "Wanderlog — Restaurants with a view in Mecca",
-    "published_at": "2026-07-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": null,
-  "city_id": "makkah",
-  "category": "breakfast",
-  "label_ar": "الديرة — فيرمونت",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "بوفيه فطور",
-   "إطلالة من السطح"
-  ],
-  "signature_ar": "بوفيه فطور على سطح فيرمونت بإطلالة.",
-  "vibes": [
-   "view",
-   "family"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "بوفيه عالمي في أبراج البيت، 120–180 ر.س، مع إطلالة عالية.",
-  "price_min": 120,
-  "price_max": 180,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": "https://www.fairmont.com/makkah/dining/al-dira-restaurant/",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "الإطلالة",
-   "الأكل والخدمة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-01",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
-    "type": "article",
-    "title": "Wanderlog — Restaurants with a view in Mecca",
-    "published_at": "2026-07-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.fairmont.com/makkah/dining/al-dira-restaurant/",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "place_id غير محسوم"
- },
- {
-  "place_id": null,
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "أرابيسك — فيرمونت",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "مطبخ متوسطي وشامي"
-  ],
-  "signature_ar": "أشهر مطاعم مكة الراقية.",
-  "vibes": [
-   "date",
-   "family"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مطعم راقٍ في فيرمونت، 250–500 ر.س للشخص؛ الحجز مستحسن.",
-  "price_min": 250,
-  "price_max": 500,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "phone",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "place_id غير محسوم"
- },
- {
-  "place_id": "ChIJeaZB2BwFwhURNSTkssmA2TY",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "الرومانسية — العزيزية",
-  "district_ar": "العزيزية",
-  "highlights": [
-   "مندي لحم",
-   "مدفون",
-   "كبسة",
-   "كنافة"
-  ],
-  "signature_ar": "مطبخ سعودي بجلسات أرضية للعائلات.",
-  "vibes": [
-   "family",
-   "heritage"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "أكل سعودي (كبسة ومندي ومدفون) بجلسات أرضية عائلية، 40–80 ر.س للشخص.",
-  "price_min": 40,
-  "price_max": 80,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "وجبة مريحة ومشبعة",
-   "جلسات عائلية"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://makkah-madinah.accor.com/?p=3263",
-    "type": "article",
-    "title": "Accor — Must-Try Makkah Restaurants",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJe8epJAAFwhURI7i-904gYGo",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "الطازج — بطحاء قريش",
-  "district_ar": "بطحاء قريش",
-  "highlights": [
-   "فروج على الفحم",
-   "بروستد",
-   "رز أصفر"
-  ],
-  "signature_ar": "دجاج مشوي على اللهب أخف من البروستد.",
-  "vibes": [
-   "family",
-   "friends",
-   "late_night"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "دجاج مشوي سعودي، 18–25 ر.س، وفروع تفتح 24 ساعة.",
-  "price_min": 18,
-  "price_max": 25,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "أخف من البروستد",
-   "نظافة وسرعة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://makkah-madinah.accor.com/?p=3263",
-    "type": "article",
-    "title": "Accor — Must-Try Makkah Restaurants",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
-    "type": "article",
-    "title": "Wanderlog — Restaurants with a view in Mecca",
-    "published_at": "2026-07-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": "ChIJP-KAPGMEwhURV5eGFzfwJYk",
   "city_id": "makkah",
   "category": "restaurant",
@@ -859,13 +173,13 @@
    "friends"
   ],
   "vibe_notes_ar": "",
-  "editorial_ar": "البيك تجربة لازمة للزائر، 15–30 ر.س. فروع الأحياء أخف زحمة من المركز.",
+  "editorial_ar": "البيك تجربة لازمة للزائر، 15–30 ر.س للوجبة.",
   "price_min": 15,
   "price_max": 30,
   "price_basis": "article",
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": "walk_in",
+  "reservation": null,
   "reservation_url": null,
   "official_url": "https://www.albaik.com",
   "social": {},
@@ -884,7 +198,19 @@
    "نفاد بعض الأصناف"
   ],
   "reviews_as_of": "2026-09-14",
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://www.albaik.com/assets/hero/home_hero_new_1400-d5bb20bf4a5a8eaa19d22379497bd57b11272c75d0efab0f86dd34248072a596.jpg",
+    "width": 1400,
+    "height": 900,
+    "bytes": 613955,
+    "source": "official",
+    "credit": "الموقع الرسمي لـالبيك — العزيزية",
+    "credit_url": "https://www.albaik.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
   "sources": [
    {
     "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
@@ -919,126 +245,6 @@
     "type": "official",
     "title": "Official website",
     "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJg2ou47wFwhURQdI7ALsKjKA",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "زيتون",
-  "district_ar": "جبل عمر",
-  "highlights": [
-   "برياني حيدر آبادي",
-   "كراهي دجاج",
-   "سيخ كباب"
-  ],
-  "signature_ar": "مطبخ هندي باكستاني من أشهر خيارات المنطقة.",
-  "vibes": [
-   "family",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "برياني وكراهي وسيخ كباب في جبل عمر؛ من أكثر المطاعم إقبالاً.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "البرياني والكباب"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-09-14",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
-    "type": "article",
-    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
-    "published_at": "2026-05-30",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJiSwN6uMFwhUR_xj6LjHA8WI",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "غوركان شيف",
-  "district_ar": "العوالي (شارع إبراهيم الجفالي)",
-  "highlights": [
-   "ستيك",
-   "مشاوٍ تركية"
-  ],
-  "signature_ar": "ستيك هاوس تركي راقٍ، من أكثر مطاعم مكة الفاخرة شهرة.",
-  "vibes": [
-   "family",
-   "date"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "ستيك ومشاوٍ تركية فاخرة، 200–350 ر.س للشخص؛ لعشاء مناسبة.",
-  "price_min": 200,
-  "price_max": 350,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "phone",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/gurkansef.sa/"
-  },
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "الستيك",
-   "الخدمة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-01",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
-    "type": "article",
-    "title": "Wanderlog — Restaurants with a view in Mecca",
-    "published_at": "2026-07-01",
     "accessed_at": "2026-12-03"
    }
   ],
@@ -1084,7 +290,19 @@
   ],
   "critique_ar": [],
   "reviews_as_of": "2026-07-01",
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://res.cloudinary.com/wejgrnjqf/image/upload/c_fill,w_1200,h_627,g_center/c_limit,w_1200/f_jpg/q_auto/v1/615918b1-dbe8-4913-9a50-aadb91314f6d?_a=BAVAZGE80",
+    "width": 1200,
+    "height": 627,
+    "bytes": 146772,
+    "source": "official",
+    "credit": "الموقع الرسمي لـمطعم الواحة — حياة ريجنسي",
+    "credit_url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
   "sources": [
    {
     "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
@@ -1113,175 +331,6 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJgVVRotgFwhURaVlkyBS19-k",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "الشرفة",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "بوفيه عربي",
-   "تراس بإطلالة"
-  ],
-  "signature_ar": "بوفيه عربي على تراس مطل.",
-  "vibes": [
-   "view",
-   "family"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "بوفيه عربي في الدور الثالث ببرج الساعة، 70–120 ر.س.",
-  "price_min": 70,
-  "price_max": 120,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "الإطلالة",
-   "الفطور"
-  ],
-  "critique_ar": [
-   "تنوّع البوفيه محدود"
-  ],
-  "reviews_as_of": "2026-07-01",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
-    "type": "article",
-    "title": "Wanderlog — Restaurants with a view in Mecca",
-    "published_at": "2026-07-01",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJUQm1CXIbwhURqGCJPJYsAnM",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "ألفورنو",
-  "district_ar": "جبل عمر",
-  "highlights": [
-   "بيتزا فرن حطب",
-   "باستا"
-  ],
-  "signature_ar": "بيسترو إيطالي فيه خيارات بلا جلوتين.",
-  "vibes": [
-   "family",
-   "date"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "إيطالي في حياة ريجنسي جبل عمر، 80–160 ر.س.",
-  "price_min": 80,
-  "price_max": 160,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": "https://www.hyattrestaurants.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.hyattrestaurants.com",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJjfRGHgAFwhURL050yknUA70",
-  "city_id": "makkah",
-  "category": "restaurant",
-  "label_ar": "سولت",
-  "district_ar": "قرية تلال",
-  "highlights": [
-   "سلايدرز",
-   "دجاج بوب كورن",
-   "ليمون بالنعناع"
-  ],
-  "signature_ar": "سلايدرز سولت الشهيرة في موقع مؤقت.",
-  "vibes": [
-   "friends",
-   "outdoor"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "سلايدرز وموكتيلز في قرية تلال؛ خيار سريع ممتع للأصحاب.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "السلايدرز نجمة القائمة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-05-30",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
-    "type": "article",
-    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
-    "published_at": "2026-05-30",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": "ChIJtRv44pUawhURdh_ugl4uaQ0",
   "city_id": "makkah",
   "category": "restaurant",
@@ -1301,10 +350,10 @@
   "editorial_ar": "ياباني حديث يفتح يومياً 1ظ–3ص.",
   "price_min": null,
   "price_max": null,
-  "price_basis": "estimate",
+  "price_basis": null,
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": "walk_in",
+  "reservation": null,
   "reservation_url": null,
   "official_url": "https://maki.sa/",
   "social": {},
@@ -1317,7 +366,41 @@
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/makkah/maki-house-restaurant.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 820943,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/makkah/maki-house.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 815256,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/makkah/maki-house-makkah.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 854373,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
   "sources": [
    {
     "url": "https://www.visitsaudi.com/en/makkah/attractions/maki-house",
@@ -1328,261 +411,6 @@
    },
    {
     "url": "https://maki.sa/",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJcb-Wz_0FwhURotVP8DimaQY",
-  "city_id": "makkah",
-  "category": "culture",
-  "label_ar": "متحف برج الساعة",
-  "district_ar": "أبراج البيت",
-  "highlights": [
-   "الفلك",
-   "قياس الزمن"
-  ],
-  "signature_ar": "متحف للفلك والزمن في أعلى برج الساعة.",
-  "vibes": [
-   "family",
-   "view"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "متحف عن الفلك وقياس الزمن في برج الساعة، التذكرة من 150 ر.س.",
-  "price_min": 150,
-  "price_max": 150,
-  "price_basis": "official_menu",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "official_link",
-  "reservation_url": "https://ctm.elm.sa/",
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.visitsaudi.com/en/makkah/attractions/clock-tower-museum",
-    "type": "visitsaudi",
-    "title": "VisitSaudi — Clock Tower Museum",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJKz141RoDwhURqLVCua4Iwbg",
-  "city_id": "makkah",
-  "category": "culture",
-  "label_ar": "حي حراء الثقافي",
-  "district_ar": "حراء",
-  "highlights": [
-   "معارض",
-   "مطاعم ومقاهٍ",
-   "ساحات مفتوحة"
-  ],
-  "signature_ar": "حي ثقافي حديث بمعارض ومقاهٍ.",
-  "vibes": [
-   "family",
-   "outdoor",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "حي ثقافي حديث بمعارض ومقاهٍ وساحات، مناسب لزيارة عائلية مسائية. التذاكر من 25 ر.س.",
-  "price_min": 25,
-  "price_max": 25,
-  "price_basis": "official_menu",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.visitsaudi.com/en/makkah/attractions/revelation-exhibition",
-    "type": "visitsaudi",
-    "title": "VisitSaudi — Hira Cultural District",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJHXldu8AbwhURLiacbGgOg78",
-  "city_id": "makkah",
-  "category": "culture",
-  "label_ar": "معرض عمارة الحرمين",
-  "district_ar": "أم الجود",
-  "highlights": [
-   "فن العمارة",
-   "مقتنيات نادرة"
-  ],
-  "signature_ar": "معرض لفنون العمارة والزخرفة عبر القرون.",
-  "vibes": [
-   "family",
-   "quiet",
-   "heritage"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "معرض مجاني لفن العمارة والزخرفة، يفتح الأحد–الخميس.",
-  "price_min": 0,
-  "price_max": 0,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.visitsaudi.com/en/makkah/attractions/exhibition-of-the-two-holy-mosques-architecture",
-    "type": "visitsaudi",
-    "title": "VisitSaudi — Two Holy Mosques Architecture",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJW7CdWr8bwhURIC-oq-KwEzo",
-  "city_id": "makkah",
-  "category": "culture",
-  "label_ar": "مجمع الملك عبدالعزيز لكسوة الكعبة",
-  "district_ar": "أم الجود",
-  "highlights": [
-   "حرفة النسيج",
-   "التطريز بالذهب"
-  ],
-  "signature_ar": "حرفة نسيج وتطريز يدوي نادرة.",
-  "vibes": [
-   "family",
-   "heritage"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مجمع يعرض حرفة النسيج والتطريز اليدوي، يفتح صباحاً بلا تذكرة.",
-  "price_min": 0,
-  "price_max": 0,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": "الصباح (8–11)",
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.visitsaudi.com/en/makkah/attractions/the-kiswa-factory-of-the-holy-kaaba-in-makkah",
-    "type": "visitsaudi",
-    "title": "VisitSaudi — Kiswa Complex",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJd6sYpDAEwhURxbdUlYSsEF8",
-  "city_id": "makkah",
-  "category": "shopping",
-  "label_ar": "مكة مول",
-  "district_ar": "الجامعة",
-  "highlights": [
-   "تسوّق",
-   "مطاعم"
-  ],
-  "signature_ar": "مول عائلي كبير بعيد عن زحمة المركز.",
-  "vibes": [
-   "family",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مول عائلي كبير للتسوق والمطاعم.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": "https://makkahmall.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://wanderlog.com/list/geoCategory/18406",
-    "type": "article",
-    "title": "Wanderlog — Best cafes in Mecca",
-    "published_at": "2026-07-15",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://makkahmall.com",
     "type": "official",
     "title": "Official website",
     "published_at": null,
@@ -1614,7 +442,7 @@
   "price_basis": "article",
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": "walk_in",
+  "reservation": null,
   "reservation_url": null,
   "official_url": null,
   "social": {},
@@ -1627,7 +455,18 @@
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
-  "photos": [],
+  "photos": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Abraj_al_bait_Clock_4.jpg/1920px-Abraj_al_bait_Clock_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1600,
+    "height": 1200,
+    "source": "wikimedia",
+    "credit": "ويكيميديا كومنز — King Eliot",
+    "credit_url": "https://commons.wikimedia.org/wiki/File:Abraj_al_bait_Clock_4.jpg",
+    "license": "CC BY-SA 4.0",
+    "is_cover": true
+   }
+  ],
   "sources": [
    {
     "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
@@ -1641,111 +480,6 @@
     "type": "article",
     "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
     "published_at": "2026-02-03",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJV74ir7UEwhURCuVWXl1SsjY",
-  "city_id": "makkah",
-  "category": "shopping",
-  "label_ar": "ممشى جبل عمر",
-  "district_ar": "جبل عمر",
-  "highlights": [
-   "مطاعم",
-   "محلات"
-  ],
-  "signature_ar": "ممشى مطاعم ومحلات قرب المركز.",
-  "vibes": [
-   "family",
-   "outdoor",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "ممشى مفتوح بمطاعم ومحلات، مناسب لجولة مسائية.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": "مساءً",
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
-    "type": "article",
-    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
-    "published_at": "2026-05-30",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
-    "type": "news",
-    "title": "Siasat — 8 best food spots in Makkah",
-    "published_at": "2026-09-14",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJKaL-7qUawhURU477xq4BjFs",
-  "city_id": "makkah",
-  "category": "shopping",
-  "label_ar": "سوق الليل",
-  "district_ar": "المعابدة",
-  "highlights": [
-   "تمور عجوة وسكري"
-  ],
-  "signature_ar": "سوق التمور الرئيسي في مكة.",
-  "vibes": [
-   "heritage",
-   "family"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "سوق التمور الأشهر في مكة؛ العجوة 40–120 ر.س والسكري 20–50 ر.س لكل 500 غ.",
-  "price_min": 20,
-  "price_max": 120,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": null,
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
-    "type": "article",
-    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
-    "published_at": "2026-01-01",
     "accessed_at": "2026-12-03"
    }
   ],
