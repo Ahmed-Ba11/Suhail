@@ -4,6 +4,7 @@ import { ToolLedger } from "./ledger";
 import { NO_INFO_AR, sanitizeReply, type AgentReply } from "./output";
 import { SYSTEM_AR } from "./prompt";
 import { runTool, toolDecls, type ToolDeps } from "./tools";
+import { geminiKey } from "../server/env";
 
 export interface ChatMsg { role: "user" | "assistant"; text: string }
 export interface AgentContext { city: "jeddah" | "riyadh" | "makkah" | null; profileSummary?: string }
@@ -16,7 +17,7 @@ export function parseFinal(text: string): unknown {
 }
 
 export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: ToolDeps, client?: GoogleGenAI): Promise<AgentReply> {
-  const ai = client ?? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY!, apiVersion: "v1beta" });
+  const ai = client ?? new GoogleGenAI({ apiKey: geminiKey()!, apiVersion: "v1beta" });
   const ledger = new ToolLedger();
   const ctxLine = `السياق (بيانات من جهاز المستخدم): المدينة=${ctx.city ?? "غير محددة"}. ${(ctx.profileSummary ?? "").slice(0, 500)}`;
   const contents: Content[] = [

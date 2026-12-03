@@ -4,6 +4,7 @@ import { agentDeps } from "@/lib/server/agent-deps";
 import { apiError, limit, parseJson } from "@/lib/server/http";
 import { limiters } from "@/lib/server/rate-limit";
 import { SuhailIn } from "@/lib/server/schemas";
+import { geminiKey } from "@/lib/server/env";
 
 export const maxDuration = 30;
 
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
   if (blocked) return blocked;
   const p = await parseJson(req, SuhailIn);
   if ("res" in p) return p.res;
-  if (!process.env.GEMINI_API_KEY) return apiError(503, "agent_unavailable", "سهيل غير متاح الحين");
+  if (!geminiKey()) return apiError(503, "agent_unavailable", "سهيل غير متاح الحين");
   try {
     const reply = await runAgent(p.data.messages, { city: p.data.context.city, profileSummary: p.data.context.profile_summary }, agentDeps(null));
     return NextResponse.json(reply);

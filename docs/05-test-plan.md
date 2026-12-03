@@ -1,5 +1,17 @@
 # ٥. خطة الاختبار — سهيل v1
 
+> **⚠️ قاعدة إلزامية (2026-12-03، تتقدّم على ما يخالفها):** كل جزء يُختبر بالأنواع الأربعة، ولا يُعد منجزاً قبل أن تكون كلها خضراء. **المتصفح المعتمد سفاري:** E2E وSystem على Playwright بمشروع `webkit-iphone` (`devices["iPhone 17"]`)؛ مشروع `chromium-secondary` ثانوي ولا يكفي وحده. التقارير تذكر نتيجة كل نوع على WebKit.
+>
+> | النوع | الأداة | المكان | الأمر |
+> |---|---|---|---|
+> | Unit | Vitest | `tests/data`، `tests/reco`، `tests/agent` | `npm test` |
+> | Integration | Vitest، ومسارات API الحقيقية مع قوقل مُحاكى عند حد `fetch` | `tests/integration` | `npm test` |
+> | E2E | Playwright WebKit iPhone 17 | `e2e/*.e2e.spec.ts` (الواجهة، PWA، CSP، الإتاحة) | `npm run test:e2e:safari` |
+> | System | Playwright WebKit على البناء الفعلي (`next start`) عبر HTTP | `e2e/*.system.spec.ts` | `npm run test:e2e:safari` |
+> | حي (يدوي/محلي) | Vitest بمفاتيح حقيقية | `tests/live` (قوقل)، `tests/evals` (Gemini) | `LIVE=1 node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/live tests/evals` |
+>
+> خادم E2E يعمل بـ `SUHAIL_EXTERNAL=off` (بلا قوقل ولا Gemini) ليكون الاختبار ثابتاً ومجانياً ويثبت مسارات البديل. CI يشغّل الكل على كل push. قبل التسليم: تجربة يدوية على آيفون حقيقي.
+
 > الحالة: **مسودة للاعتماد** (2026-12-03). كل اختبار يرجع لـ FR/NFR في `docs/01-srs.md`. الاختبارات الآلية تعمل في GitHub Actions على كل push.
 
 ## ١. المستويات والأدوات

@@ -17,9 +17,11 @@
     "eval:agent": "vitest run tests/evals",
     "data:check": "vitest run tests/data",
     "data:import": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/import-places.ts",
-    "check": "npm run typecheck && npm run test",
+    "check": "npm run typecheck && npm run test && npm run build && npm run test:e2e",
     "predev": "node scripts/sync-images.mjs",
-    "prebuild": "node scripts/sync-images.mjs"
+    "prebuild": "node scripts/sync-images.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:safari": "playwright test --project=webkit-iphone"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
@@ -34,6 +36,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

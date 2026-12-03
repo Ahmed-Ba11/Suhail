@@ -42,3 +42,5 @@ coverage/
 public/sw.js
 public/swe-worker*.js
 public/places/
+test-results/
+playwright-report/

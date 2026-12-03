@@ -5,12 +5,13 @@
 import "server-only";
 import { TTLCache } from "../server/cache";
 import { fetchWithTimeout } from "../server/http";
+import { mapsKey } from "../server/env";
 
 export interface GroundedSummary { text: string; attributions: { title: string | null; uri: string | null }[] }
 const cache = new TTLCache<GroundedSummary | null>(10 * 60_000, 200);
 
 export async function describePlace(query: string): Promise<GroundedSummary | null> {
-  const key = process.env.GOOGLE_MAPS_SERVER_KEY;
+  const key = mapsKey();
   if (!key) return null;
   return cache.wrap(query, async () => {
     try {

@@ -2,6 +2,7 @@ import "server-only";
 import { TTLCache } from "../server/cache";
 import { fetchWithTimeout } from "../server/http";
 import { coarsen, type LatLng } from "../reco/geo";
+import { mapsKey } from "../server/env";
 
 export type TravelMode = "DRIVE" | "WALK";
 /** Route Matrix is denied on the Maps Demo Key (403); computeRoutes works, so we fan out ≤ MAX_DESTS calls. */
@@ -29,7 +30,7 @@ async function one(o: LatLng, d: LatLng, mode: TravelMode, key: string): Promise
 
 /** Minutes from a coarsened origin to each destination (first MAX_DESTS only; the rest are null). */
 export async function etaMinutes(origin: LatLng, dests: LatLng[], mode: TravelMode = "DRIVE"): Promise<(number | null)[]> {
-  const key = process.env.GOOGLE_MAPS_SERVER_KEY;
+  const key = mapsKey();
   if (!key) return dests.map(() => null);
   const o = coarsen(origin);
   return Promise.all(dests.map((d, i) => (i < MAX_DESTS ? one(o, d, mode, key) : Promise.resolve(null))));

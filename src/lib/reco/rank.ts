@@ -139,7 +139,11 @@ export function rankNearest(cands: Candidate[], q: Query): RankResult {
   const notes = new Set<RankResult["notes"][number]>();
   if (!q.origin) return { items: [], notes: ["no_location"] };
   const items = prepare(cands, q, notes).filter((r) => r.etaMin != null || r.distanceKm != null);
-  items.sort((a, b) => (a.etaMin ?? a.distanceKm! * 3) - (b.etaMin ?? b.distanceKm! * 3));
+  // Routed ETAs first (real travel time), then the rest by straight-line distance — never mix the two scales.
+  items.sort((a, b) =>
+    a.etaMin != null && b.etaMin != null ? a.etaMin - b.etaMin
+    : a.etaMin != null ? -1 : b.etaMin != null ? 1
+    : a.distanceKm! - b.distanceKm!);
   return finish(items, q, notes);
 }
 

@@ -6,6 +6,7 @@ import "server-only";
 import { TTLCache } from "../server/cache";
 import { fetchWithTimeout } from "../server/http";
 import type { LiveInfo } from "../reco/rank";
+import { mapsKey } from "../server/env";
 
 export const CARD_MASK = [
   "id", "displayName", "location", "rating", "userRatingCount", "priceRange", "priceLevel",
@@ -57,7 +58,7 @@ export function mapLive(j: Record<string, any>): LivePlace {
 
 /** Returns null on any failure: callers fall back to file values marked «غير مؤكد». */
 export async function getLivePlace(placeId: string, mask: string = CARD_MASK): Promise<LivePlace | null> {
-  const key = process.env.GOOGLE_MAPS_SERVER_KEY;
+  const key = mapsKey();
   if (!key || !/^[A-Za-z0-9_-]{10,}$/.test(placeId)) return null;
   return cache.wrap(`${placeId}|${mask}`, async () => {
     try {

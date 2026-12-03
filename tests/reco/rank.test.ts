@@ -95,6 +95,13 @@ describe("rankNearest", () => {
   });
 });
 
+describe("rankNearest — mixed ETA/distance", () => {
+  it("places with a routed ETA come before distance-only ones", () => {
+    const r = rankNearest([c("noEta", { location: { lat: 24.7001, lng: 46.68 } }), c("eta", { location: { lat: 24.75, lng: 46.7 } }, {}, 15)], q());
+    expect(r.items.map((i) => i.place.id)).toEqual(["eta", "noEta"]);
+  });
+});
+
 describe("rankCheapest", () => {
   const range = (low: number, high: number, comparable = true) => ({ spend: { mode: "range" as const, low, high, qualifierAr: "", comparable, archived: false, sourceIds: [] } });
   it("excludes uncertain and non-comparable prices instead of guessing", () => {
