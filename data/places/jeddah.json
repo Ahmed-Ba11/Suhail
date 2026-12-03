@@ -97,7 +97,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": "مساء الخميس والجمعة",
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "الأجواء الثقافية"
   ],
@@ -107,6 +107,13 @@
   "reviews_as_of": "2026-04-16",
   "photos": [],
   "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-outdoor-cafes-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best outdoor cafes in Jeddah",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
@@ -172,12 +179,18 @@
     "title": "LIST — Best coffee shops in Jeddah",
     "published_at": "2026-07-10",
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://caffeinelab.me",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "تعدد نتائج place_id"
+  "needs_review": false,
+  "status": "draft"
  },
  {
   "place_id": "ChIJK_UAJAXbwxURSYj7kzsMQU8",
@@ -230,6 +243,13 @@
     "type": "article",
     "title": "LIST — Best coffee shops in Jeddah",
     "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://camelstep.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -294,9 +314,8 @@
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "تعدد نتائج place_id"
+  "needs_review": false,
+  "status": "draft"
  },
  {
   "place_id": "ChIJpwHlIXLQwxUROI86Dv4Q-Ok",
@@ -331,7 +350,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "قهوة نظيفة",
    "تراس هادئ"
@@ -352,6 +371,13 @@
     "type": "article",
     "title": "FACT — 16 trendy cafes in Jeddah",
     "published_at": "2025-07-04",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://merakiartisans.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -413,6 +439,13 @@
     "title": "FACT — 16 trendy cafes in Jeddah",
     "published_at": "2025-07-04",
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://cupandcouch.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
@@ -424,7 +457,7 @@
   "city_id": "jeddah",
   "category": "coffee",
   "label_ar": "بلاك بوشن",
-  "district_ar": "الكورنيش",
+  "district_ar": "عدة فروع (منها رد سي مول)",
   "highlights": [
    "V60",
    "كورتادو"
@@ -452,7 +485,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "مقصد جاد للقهوة"
   ],
@@ -461,113 +494,12 @@
   "photos": [],
   "sources": [
    {
-    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "url": "https://goingplaces.malaysiaairlines.com/top-cafes-in-jeddah-you-cant-miss/",
     "type": "article",
-    "title": "LIST — Best coffee shops in Jeddah",
-    "published_at": "2026-07-10",
+    "title": "Going Places — Top cafes in Jeddah",
+    "published_at": null,
     "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJlW49SQDbwxURnMklbsJouAA",
-  "city_id": "jeddah",
-  "category": "coffee",
-  "label_ar": "قود هود",
-  "district_ar": "جدة",
-  "highlights": [
-   "كلاود كوفي",
-   "موكتيلز"
-  ],
-  "signature_ar": "فينيل وفن وإحساس بيت.",
-  "vibes": [
-   "friends",
-   "late_night",
-   "date"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "كافيه حي بجو بيتي وموسيقى فينيل، يسهر للساعة 1 في الجمعة.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/goodhood.sa/"
-  },
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "جو بيتي"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-10",
-  "photos": [],
-  "sources": [
-   {
-    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
-    "type": "article",
-    "title": "LIST — Best coffee shops in Jeddah",
-    "published_at": "2026-07-10",
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJN2NjcMvbwxURi0ked8ObcaQ",
-  "city_id": "jeddah",
-  "category": "sweets",
-  "label_ar": "كوكب مسطّح",
-  "district_ar": "جدة",
-  "highlights": [
-   "كوكيز التفاح والقرفة",
-   "كوكيز كاروت كيك",
-   "دبل تشوكليت"
-  ],
-  "signature_ar": "كوكيز بنكهات تتغير، وجلسات وردية.",
-  "vibes": [
-   "friends",
-   "date"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "محل كوكيز بجلسات وردية، يستاهل للحلا.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/kawkab.musattah/"
-  },
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "الكوكيز لازم تجربها"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-10",
-  "photos": [],
-  "sources": [
+   },
    {
     "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
     "type": "article",
@@ -723,7 +655,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "ثبات الجودة",
    "تصميم راقٍ"
@@ -732,6 +664,13 @@
   "reviews_as_of": "2026-04-16",
   "photos": [],
   "sources": [
+   {
+    "url": "https://goingplaces.malaysiaairlines.com/top-cafes-in-jeddah-you-cant-miss/",
+    "type": "article",
+    "title": "Going Places — Top cafes in Jeddah",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
@@ -743,6 +682,126 @@
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
   "status": "draft"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "توبيز إستيت",
+  "district_ar": "المحمدية (ويستفيلد جدة)",
+  "highlights": [
+   "فلات وايت",
+   "V60",
+   "ماتشا",
+   "بابكا الشوكولاتة"
+  ],
+  "signature_ar": "أول فرع في جدة لعلامة القهوة الأسترالية.",
+  "vibes": [
+   "friends",
+   "work"
+  ],
+  "vibe_notes_ar": "يفتح 5م–11م.",
+  "editorial_ar": "علامة قهوة مختصة أسترالية افتتحت في ويستفيلد جدة، بقائمة مشروبات ومخبوزات واسعة وحبوب للبيت.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": true,
+  "opened_on": "2026-09-09",
+  "opened_source_url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-09-09",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://curlytales.com/middle-east/food/tobys-estate-lands-in-jeddah-all-the-way-from-australia-bringing-speciality-coffee-more/",
+    "type": "article",
+    "title": "Curly Tales — Toby's Estate lands in Jeddah",
+    "published_at": "2026-09-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.westfield.com/ar/saudi-arabia/jeddah/restaurants/twbyz-istyt/85050",
+    "type": "official",
+    "title": "Westfield Jeddah — Toby's Estate",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+    "type": "article",
+    "title": "Curly Tales — New restaurants in Saudi this September",
+    "published_at": "2026-09-09",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "موما",
+  "district_ar": "الزهراء (شارع بترجي)",
+  "highlights": [
+   "موما لاتيه",
+   "ماتشا بالفراولة",
+   "مدريد تشيز كيك",
+   "فرنش توست"
+  ],
+  "signature_ar": "محمصة وكافيه جديد بقهوة كولومبية وإثيوبية.",
+  "vibes": [
+   "friends",
+   "date"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محمصة وكافيه جديد في الزهراء يجمع القهوة المقطّرة والحلا.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/mooma.sa/"
+  },
+  "is_new": true,
+  "opened_on": "2026-09-09",
+  "opened_source_url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-09-09",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+    "type": "article",
+    "title": "Curly Tales — New restaurants in Saudi this September",
+    "published_at": "2026-09-09",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  },
  {
   "place_id": "ChIJX9m-_prbwxURXTJVcsATux4",
@@ -776,7 +835,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "يستاهل الضجة"
   ],
@@ -784,6 +843,20 @@
   "reviews_as_of": "2026-04-02",
   "photos": [],
   "sources": [
+   {
+    "url": "https://www.arabnews.pk/node/2640618",
+    "type": "news",
+    "title": "Arab News — Dave's Hot Chicken Jeddah",
+    "published_at": "2026-04-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.rli.uk.com/daves-hot-chicken-grows-saudi-presence-with-first-jeddah-location/",
+    "type": "news",
+    "title": "RLI — Dave's Hot Chicken first Jeddah location",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
     "type": "article",
@@ -828,7 +901,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "أجواء جميلة"
   ],
@@ -841,6 +914,13 @@
     "type": "article",
     "title": "Destination KSA — 7 new restaurants in Jeddah",
     "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+    "type": "article",
+    "title": "Curly Tales — New restaurants in Saudi this September",
+    "published_at": "2026-09-09",
     "accessed_at": "2026-12-03"
    }
   ],
@@ -985,12 +1065,26 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": "2026-04-02",
   "photos": [],
   "sources": [
+   {
+    "url": "https://www.arabnews.pk/node/2638984",
+    "type": "news",
+    "title": "Arab News — Eataly in Jeddah",
+    "published_at": "2026-04-06",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.azadeagroupholding.com/english/media-center/azadea-group-expands-its-f-and-b-presence-in-saudi-arabia",
+    "type": "official",
+    "title": "Azadea — Eataly opens at Jeddah Vibes",
+    "published_at": "2026-03-20",
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
     "type": "article",
@@ -1200,7 +1294,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "ديكور الغابة"
   ],
@@ -1278,6 +1372,13 @@
     "type": "news",
     "title": "Arab News — Minaa Cafe",
     "published_at": "2026-03-13",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.visitalbalad.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -1383,6 +1484,13 @@
     "title": "VisitSaudi — Red Sea Museum",
     "published_at": null,
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.moc.gov.sa/en/Modules/Pages/CulturalCenterAndAssets/Red-Sea-Museum",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
@@ -1420,12 +1528,19 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": "ليلاً",
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
   "photos": [],
   "sources": [
+   {
+    "url": "https://visitsaudi.com/en/jeddah/attractions/visit-king-fahd-s-fountain",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — King Fahd's Fountain",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
@@ -1471,12 +1586,19 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": "الغروب",
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
   "photos": [],
   "sources": [
+   {
+    "url": "https://visitsaudi.com/en/jeddah",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Jeddah",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
@@ -1520,12 +1642,19 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
   "photos": [],
   "sources": [
+   {
+    "url": "https://sheerluxe.com/culture/travel/long-haul/the-best-places-to-vist-in-jeddah",
+    "type": "article",
+    "title": "SheerLuxe — Best places to visit in Jeddah",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
@@ -1569,7 +1698,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
@@ -1611,7 +1740,7 @@
    "family"
   ],
   "vibe_notes_ar": "",
-  "editorial_ar": "سوق شعبي داخل البلد التاريخي، يكمّل جولة المشي.",
+  "editorial_ar": "من أقدم أسواق البلد (منذ 1716 حسب VisitSaudi) للأقمشة والبهارات والعطور. الدخول مجاني والمفاصلة عادة.",
   "price_min": null,
   "price_max": null,
   "price_basis": "estimate",
@@ -1626,23 +1755,22 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": "بعد العصر",
-  "confidence": "uncertain",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": null,
   "photos": [],
   "sources": [
    {
-    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
-    "type": "article",
-    "title": "House of Saud — Best Cafes in Jeddah",
-    "published_at": "2026-04-16",
+    "url": "https://visitsaudi.com/en/jeddah/attractions/souq-al-alawi",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Souq Al Alawi",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "لم يُذكر السوق نصاً في المصادر المقروءة؛ يحتاج مصدر"
+  "needs_review": false,
+  "status": "draft"
  }
 ]
