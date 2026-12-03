@@ -56,3 +56,13 @@ dict(q="Christo cafe Makkah", name="مقهى خرستو", cat="restaurant", dist
 for _r in ROWS:
     _x = {"Al Shorfa Restaurant Clock Tower Makkah": ("alshurfa-restaurant","مطعم الشرفة"), "The Oasis restaurant Hyatt Regency Makkah": ("oasis-restaurant","مطعم الواحة"), "Cafe Moment Clock Tower Makkah": ("momo-cafe","لحظة كيف")}.get(_r["q"])
     if _x: _r["src"] = _r.get("src", []) + [DM(*_x)]
+# demo heroes (2026-12-03) — values confirmed from official menus/pages only
+_H = {
+ "Cafe Moment Clock Tower Makkah": dict(menu="https://www.momo-cafe.com/menu-3?menu=makkah-company-menu", pmin=46, pmax=98, pb="official_menu", res="phone", resurl="tel:+966550002160"),
+ "The Oasis restaurant Hyatt Regency Makkah": dict(menu="https://www.hyattrestaurants.com/en/makkah/buffet/the-oasis/menu", pmin=55, pmax=149, pb="official_menu", res="official_link", resurl="https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis", off="https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis"),
+ "Mama Ghazzel Makkah": dict(menu="https://www.mama-ghazzel.com/menu-1", pmin=46, pmax=128, pb="official_menu", res="phone", resurl="https://wa.me/966560671148"),
+ "Maki House Makkah": dict(menu="https://menumaki.pfcl.sa/web/MENU.pdf", pmin=32, pmax=57, pb="official_menu", res="walk_in"),
+ "Raffles Creamery Makkah": dict(res="phone", resurl="tel:+966125717888"),
+}
+for _r in ROWS:
+    if _r["q"] in _H: _r.update(_H[_r["q"]], hero=True)

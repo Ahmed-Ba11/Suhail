@@ -1,10 +1,18 @@
 [
  {
   "city": "riyadh",
+  "label_ar": "كامل ستيب",
+  "query": "Camel Step Coffee Roasters Hittin Riyadh",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "riyadh",
   "label_ar": "برو ٩٢",
   "query": "Brew92 Olaya Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -12,7 +20,7 @@
   "label_ar": "إليكسير بن",
   "query": "Elixir Bunn Coffee Roasters Olaya Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -20,7 +28,7 @@
   "label_ar": "أوليكا",
   "query": "Ulica Specialty Coffee Al Ghadir Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -29,7 +37,7 @@
   "label_ar": "Y97",
   "query": "Y97 cafe As Sahafah Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -38,7 +46,7 @@
   "label_ar": "أنسورسو",
   "query": "Unsorso Cafe Olaya Street Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -47,7 +55,7 @@
   "label_ar": "كروبس",
   "query": "Crops coffee roastery An Narjis Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -55,7 +63,7 @@
   "label_ar": "أوفر دوز",
   "query": "Overdose cafe Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -63,7 +71,7 @@
   "label_ar": "نمق",
   "query": "Namq cafe Al Malqa Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -71,7 +79,15 @@
   "label_ar": "تشيبرياني دولتشي",
   "query": "Cipriani Dolci Riyadh Diplomatic Quarter",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "riyadh",
+  "label_ar": "قرية نجد",
+  "query": "Najd Village restaurant Riyadh",
+  "reasons": [
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -79,7 +95,7 @@
   "label_ar": "آبل بتر",
   "query": "Apple Butter KAFD Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -87,7 +103,7 @@
   "label_ar": "بنبية",
   "query": "Banbiya Indian restaurant As Sulaimaniyah Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -96,7 +112,7 @@
   "label_ar": "أم شريف سي كافيه",
   "query": "Em Sherif Sea Cafe Laysen Valley Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -104,7 +120,7 @@
   "label_ar": "مانا",
   "query": "Manna smash burger Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -112,7 +128,7 @@
   "label_ar": "كانتامي",
   "query": "Kantami izakaya Al Malqa Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -120,7 +136,7 @@
   "label_ar": "بيارو",
   "query": "Bearu cafe Anas Ibn Malik Road Al Malqa Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -129,7 +145,7 @@
   "label_ar": "مطل البجيري",
   "query": "Bujairi Terrace Diriyah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -137,197 +153,7 @@
   "label_ar": "البيت الثقافي — مكتبة التعاون",
   "query": "The Cultural House Altaawun Public Library Riyadh",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ميناء كافيه",
-  "query": "Minaa Cafe Al Balad Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "بيت زرياب",
-  "query": "Beit Ziryab Al Balad Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "كافيين لاب",
-  "query": "Caffeine Lab Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "برو ٩٢ — الروضة",
-  "query": "Brew92 Al Rawdah Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ميراكي",
-  "query": "Meraki Artisans City Yard Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "كب آند كاوتش",
-  "query": "Cup and Couch Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "بلاك بوشن",
-  "query": "Black Potion coffee Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ليالي تاريخية",
-  "query": "Historic Nights Rooftop Cafe Al Balad Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "8oz — الأندلس",
-  "query": "8oz cafe Safeway Square Al Andalus Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "أتيليه لا في",
-  "query": "Atelier La Vie cafe Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "موما",
-  "query": "Mooma Coffee Roastery Batterjee Street Al Zahra Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ديفز هوت تشكن",
-  "query": "Dave's Hot Chicken U-Walk Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "كيلو",
-  "query": "Kilo OIA Downtown Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ذا بلاك بيكو",
-  "query": "The Blak Peco Al Zahra Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "وايت وود بيتزيريا",
-  "query": "White Wood Pizzeria Ash Shati Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "قود هود",
-  "query": "Goodhood cafe Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "غمّاس",
-  "query": "Ghammas restaurant Al Rawdah Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "شالكوس",
-  "query": "Chalcos Mexican Grill Al Zahra Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "بيوتي كافيه",
-  "query": "Beauti Cafe Red Sea Mall Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "متحف البحر الأحمر",
-  "query": "Red Sea Museum Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "ممشى نادي جدة لليخوت",
-  "query": "Jeddah Yacht Club Boardwalk",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "رد سي مول",
-  "query": "Red Sea Mall Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "jeddah",
-  "label_ar": "سوق العلوي",
-  "query": "Al Alawi Souq Al Balad Jeddah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -335,7 +161,7 @@
   "label_ar": "محمصة أسانتي",
   "query": "Asante Roastery Al Awali Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -344,7 +170,7 @@
   "label_ar": "دريب آند سيب",
   "query": "Drip N Sip Coffee Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -353,7 +179,7 @@
   "label_ar": "برو ٩٢ — الطندباوي",
   "query": "Brew92 Tundobawi Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -361,7 +187,15 @@
   "label_ar": "ريشيو",
   "query": "Ratio Speciality Coffee Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "كامل ستيب — جبل عمر",
+  "query": "Camel Step Jabal Omar Makkah",
+  "reasons": [
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -369,7 +203,7 @@
   "label_ar": "بي لبن",
   "query": "B Laban Clock Tower Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -377,7 +211,7 @@
   "label_ar": "مادو",
   "query": "MADO Clock Tower Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -385,7 +219,7 @@
   "label_ar": "عريكة أم قاسم",
   "query": "Arika Um Qasem Al Shawqiyah Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -394,7 +228,7 @@
   "label_ar": "الديرة — فيرمونت",
   "query": "Al Dira restaurant Fairmont Makkah Clock Royal Tower",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -402,7 +236,7 @@
   "label_ar": "أرابيسك — فيرمونت",
   "query": "Arabesque Restaurant Fairmont Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -411,7 +245,7 @@
   "label_ar": "الرومانسية — العزيزية",
   "query": "Al Romansiah Al Aziziyah Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -419,7 +253,7 @@
   "label_ar": "الطازج — بطحاء قريش",
   "query": "Al Tazaj Batha Quraish Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -427,7 +261,7 @@
   "label_ar": "زيتون",
   "query": "Zaitoon Restaurant Jabal Omar Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -435,7 +269,7 @@
   "label_ar": "غوركان شيف",
   "query": "Gurkan Sef Steakhouse Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -443,7 +277,7 @@
   "label_ar": "ألفورنو",
   "query": "Al Forno Hyatt Regency Jabal Omar Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -451,7 +285,7 @@
   "label_ar": "سولت",
   "query": "Salt Tilal Village Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  },
@@ -460,7 +294,7 @@
   "label_ar": "متحف برج الساعة",
   "query": "Clock Tower Museum Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -468,7 +302,7 @@
   "label_ar": "حي حراء الثقافي",
   "query": "Hira Cultural District Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -476,7 +310,7 @@
   "label_ar": "معرض عمارة الحرمين",
   "query": "Exhibition of the Two Holy Mosques Architecture Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -484,7 +318,7 @@
   "label_ar": "مجمع الملك عبدالعزيز لكسوة الكعبة",
   "query": "King Abdulaziz Complex Kiswa Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -492,7 +326,7 @@
   "label_ar": "مكة مول",
   "query": "Makkah Mall",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -500,7 +334,7 @@
   "label_ar": "ممشى جبل عمر",
   "query": "Jabal Omar Walk Makkah",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+   "بلا صورة جيدة"
   ]
  },
  {
@@ -508,8 +342,206 @@
   "label_ar": "سوق الليل",
   "query": "Souq Al Layl Makkah dates market",
   "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "بلا صورة جيدة",
    "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ميناء كافيه",
+  "query": "Minaa Cafe Al Balad Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "بيت زرياب",
+  "query": "Beit Ziryab Al Balad Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "كافيين لاب",
+  "query": "Caffeine Lab Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "كامل ستيب — النهضة",
+  "query": "Camel Step Roasters An Nahdah Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "برو ٩٢ — الروضة",
+  "query": "Brew92 Al Rawdah Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ميراكي",
+  "query": "Meraki Artisans City Yard Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "كب آند كاوتش",
+  "query": "Cup and Couch Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "بلاك بوشن",
+  "query": "Black Potion coffee Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ليالي تاريخية",
+  "query": "Historic Nights Rooftop Cafe Al Balad Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "8oz — الأندلس",
+  "query": "8oz cafe Safeway Square Al Andalus Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "أتيليه لا في",
+  "query": "Atelier La Vie cafe Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "موما",
+  "query": "Mooma Coffee Roastery Batterjee Street Al Zahra Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ديفز هوت تشكن",
+  "query": "Dave's Hot Chicken U-Walk Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "كيلو",
+  "query": "Kilo OIA Downtown Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ذا بلاك بيكو",
+  "query": "The Blak Peco Al Zahra Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "وايت وود بيتزيريا",
+  "query": "White Wood Pizzeria Ash Shati Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "قود هود",
+  "query": "Goodhood cafe Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "غمّاس",
+  "query": "Ghammas restaurant Al Rawdah Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "شالكوس",
+  "query": "Chalcos Mexican Grill Al Zahra Jeddah",
+  "reasons": [
+   "بلا صورة جيدة",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "بيوتي كافيه",
+  "query": "Beauti Cafe Red Sea Mall Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "متحف البحر الأحمر",
+  "query": "Red Sea Museum Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "ممشى نادي جدة لليخوت",
+  "query": "Jeddah Yacht Club Boardwalk",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "رد سي مول",
+  "query": "Red Sea Mall Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
+  ]
+ },
+ {
+  "city": "jeddah",
+  "label_ar": "سوق العلوي",
+  "query": "Al Alawi Souq Al Balad Jeddah",
+  "reasons": [
+   "بلا صورة جيدة"
   ]
  }
 ]

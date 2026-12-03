@@ -1,73 +1,5 @@
 [
  {
-  "place_id": "ChIJDfHHebkFwhURoV1-hL97FDI",
-  "city_id": "makkah",
-  "category": "coffee",
-  "label_ar": "كامل ستيب — جبل عمر",
-  "district_ar": "جبل عمر",
-  "highlights": [
-   "لاتيه آرت",
-   "وجبات خفيفة"
-  ],
-  "signature_ar": "فرع المحمصة السعودية داخل مجمع جبل عمر.",
-  "vibes": [
-   "friends",
-   "work"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "قهوة مختصة موثوقة داخل مجمع جبل عمر التجاري.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
-  "official_url": "https://camelstep.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [],
-  "critique_ar": [],
-  "reviews_as_of": "2026-02-03",
-  "photos": [
-   {
-    "url": "https://img.zid.store/img/w=1920,q=95,f=webp/https://media.zid.store/4d81b434-c24e-4364-a896-a2c5d766130c/ccda5f6b-9b34-4b21-a849-28310b09d38c.png",
-    "width": 1460,
-    "height": 715,
-    "bytes": 216758,
-    "source": "official",
-    "credit": "الموقع الرسمي لـكامل ستيب — جبل عمر",
-    "credit_url": "https://camelstep.com",
-    "is_cover": true,
-    "license": "© المصدر — يُعرض مع الإسناد"
-   }
-  ],
-  "sources": [
-   {
-    "url": "https://saudicoffeecrafters.com/?p=17057",
-    "type": "article",
-    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
-    "published_at": "2026-02-03",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://camelstep.com",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": "ChIJ29bgPgAFwhUR9it7c-ZVPEo",
   "city_id": "makkah",
   "category": "breakfast",
@@ -86,13 +18,13 @@
   ],
   "vibe_notes_ar": "الحد الأدنى 150 ر.س لطاولات الشباك و80 للعادية.",
   "editorial_ar": "كافيه بإطلالة عالية في برج الساعة. القهوة 15–28 ر.س، والفرنش توست 65 ر.س حسب المنيو الرسمي.",
-  "price_min": 20,
-  "price_max": 65,
+  "price_min": 46,
+  "price_max": 98,
   "price_basis": "official_menu",
   "menu_url": "https://www.momo-cafe.com/menu-3?menu=makkah-company-menu",
   "menu_checked_at": "2026-12-03",
-  "reservation": null,
-  "reservation_url": null,
+  "reservation": "phone",
+  "reservation_url": "tel:+966550002160",
   "official_url": "https://www.momo-cafe.com",
   "social": {},
   "is_new": false,
@@ -172,6 +104,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -193,13 +126,13 @@
   ],
   "vibe_notes_ar": "",
   "editorial_ar": "فطائر وفول وشاورما على مدار الساعة؛ وجبة سريعة لأي وقت.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
+  "price_min": 46,
+  "price_max": 128,
+  "price_basis": "official_menu",
+  "menu_url": "https://www.mama-ghazzel.com/menu-1",
+  "menu_checked_at": "2026-12-03",
+  "reservation": "phone",
+  "reservation_url": "https://wa.me/966560671148",
   "official_url": null,
   "social": {},
   "is_new": false,
@@ -256,6 +189,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -352,6 +286,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -371,11 +306,11 @@
   ],
   "vibe_notes_ar": "",
   "editorial_ar": "بوفيه طوال اليوم في حياة ريجنسي جبل عمر، 100–180 ر.س.",
-  "price_min": 100,
-  "price_max": 180,
-  "price_basis": "article",
-  "menu_url": null,
-  "menu_checked_at": null,
+  "price_min": 55,
+  "price_max": 149,
+  "price_basis": "official_menu",
+  "menu_url": "https://www.hyattrestaurants.com/en/makkah/buffet/the-oasis/menu",
+  "menu_checked_at": "2026-12-03",
   "reservation": "official_link",
   "reservation_url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
   "official_url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
@@ -448,6 +383,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -492,17 +428,6 @@
   "reviews_as_of": "2026-07-01",
   "photos": [
    {
-    "url": "https://discovermakkah.sa/getContentAsset/2e1010a2-af35-49de-b6a1-450aeb9fddcc/cc721195-df8f-4799-b974-5ade63036cab/Al-ShorfaRestaurant2-muqhbn0p.webp?language=ar",
-    "width": 1080,
-    "height": 682,
-    "bytes": 94046,
-    "source": "official",
-    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
-    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant",
-    "is_cover": true,
-    "license": "© المصدر — يُعرض مع الإسناد"
-   },
-   {
     "url": "https://discovermakkah.sa/getContentAsset/a577a472-45a1-46da-b44b-b5d5f1c454cf/cc721195-df8f-4799-b974-5ade63036cab/Alsorfa-02ad88t2.webp?language=ar",
     "width": 2000,
     "height": 886,
@@ -510,7 +435,7 @@
     "source": "official",
     "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
     "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant",
-    "is_cover": false,
+    "is_cover": true,
     "license": "© المصدر — يُعرض مع الإسناد"
    }
   ],
@@ -539,6 +464,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -559,12 +485,12 @@
   ],
   "vibe_notes_ar": "",
   "editorial_ar": "ياباني حديث يفتح يومياً 1ظ–3ص.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
+  "price_min": 32,
+  "price_max": 57,
+  "price_basis": "official_menu",
+  "menu_url": "https://menumaki.pfcl.sa/web/MENU.pdf",
+  "menu_checked_at": "2026-12-03",
+  "reservation": "walk_in",
   "reservation_url": null,
   "official_url": "https://maki.sa/",
   "social": {},
@@ -630,6 +556,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -696,6 +623,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -766,6 +694,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -827,6 +756,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -900,6 +830,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -925,8 +856,8 @@
   "price_basis": null,
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
+  "reservation": "phone",
+  "reservation_url": "tel:+966125717888",
   "official_url": "https://www.raffles.com/makkah/dining/the-creamery/",
   "social": {},
   "is_new": false,
@@ -940,6 +871,28 @@
   "reviews_as_of": null,
   "photos": [
    {
+    "url": "https://m.ahstatic.com/is/image/accorhotels/AJA_P_6324-65?qlt=82&dpr=off&wid=3000",
+    "width": 3000,
+    "height": 2001,
+    "bytes": 1155722,
+    "source": "official",
+    "credit": "الموقع الرسمي لفندق رافلز مكة",
+    "credit_url": "https://www.raffles.com/makkah/dining/the-creamery/",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://m.ahstatic.com/is/image/accorhotels/AJA_P_6360-88?qlt=82&dpr=off&wid=1600",
+    "width": 1600,
+    "height": 2400,
+    "bytes": 617420,
+    "source": "official",
+    "credit": "الموقع الرسمي لفندق رافلز مكة",
+    "credit_url": "https://www.raffles.com/makkah/dining/the-creamery/",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
     "url": "https://discovermakkah.sa/getContentAsset/532e8cec-cf4b-455c-813c-4d8ca8eae5b4/cc721195-df8f-4799-b974-5ade63036cab/Image00008_c713414959-fw4krqht.webp?language=ar",
     "width": 1450,
     "height": 967,
@@ -947,7 +900,7 @@
     "source": "official",
     "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
     "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/raffles-creamery-cafe",
-    "is_cover": true,
+    "is_cover": false,
     "license": "© المصدر — يُعرض مع الإسناد"
    }
   ],
@@ -969,6 +922,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": true,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -1049,6 +1003,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -1111,6 +1066,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  }

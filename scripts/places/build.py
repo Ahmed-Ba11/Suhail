@@ -15,7 +15,7 @@ def row(city, r, ids):
       "hidden_gem": r.get("gem", False), "best_time_ar": r.get("bt"), "confidence": r.get("conf", "auto"),
       "praise_ar": r.get("pr", []), "critique_ar": r.get("cr", []), "reviews_as_of": r.get("rao"),
       "photos": r.get("ph", []), "sources": r["src"], "verified_at": TODAY + "T00:00:00Z",
-      "needs_review": False, "status": "draft",
+      "needs_review": False, "demo_hero": bool(r.get("hero")), "status": "draft",
     }
     reasons = []
     if not pid: reasons.append("place_id غير محسوم")

@@ -1,82 +1,5 @@
 [
  {
-  "place_id": "ChIJK_UAJAXbwxURSYj7kzsMQU8",
-  "city_id": "jeddah",
-  "category": "coffee",
-  "label_ar": "كامل ستيب — النهضة",
-  "district_ar": "النهضة",
-  "highlights": [
-   "محاصيل إثيوبيا وبنما والمكسيك"
-  ],
-  "signature_ar": "جدران من الحجر المرجاني وقهوة مختصة.",
-  "vibes": [
-   "quiet",
-   "work",
-   "friends"
-  ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "من أشهر كافيهات جدة، بتصميم بسيط من الحجر المرجاني.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
-  "official_url": "https://camelstep.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "من أشهر كافيهات جدة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-07-10",
-  "photos": [
-   {
-    "url": "https://img.zid.store/img/w=1920,q=95,f=webp/https://media.zid.store/4d81b434-c24e-4364-a896-a2c5d766130c/ccda5f6b-9b34-4b21-a849-28310b09d38c.png",
-    "width": 1460,
-    "height": 715,
-    "bytes": 216758,
-    "source": "official",
-    "credit": "الموقع الرسمي لـكامل ستيب — النهضة",
-    "credit_url": "https://camelstep.com",
-    "is_cover": true,
-    "license": "© المصدر — يُعرض مع الإسناد"
-   }
-  ],
-  "sources": [
-   {
-    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
-    "type": "article",
-    "title": "House of Saud — Best Cafes in Jeddah",
-    "published_at": "2026-04-16",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
-    "type": "article",
-    "title": "LIST — Best coffee shops in Jeddah",
-    "published_at": "2026-07-10",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://camelstep.com",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": null,
   "city_id": "jeddah",
   "category": "coffee",
@@ -151,6 +74,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -246,6 +170,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -342,6 +267,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -428,6 +354,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -505,6 +432,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -584,6 +512,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -591,7 +520,7 @@
   "city_id": "jeddah",
   "category": "restaurant",
   "label_ar": "ذا لاكي لاما",
-  "district_ar": "",
+  "district_ar": "المحمدية",
   "highlights": [
    "مطبخ نيكي (ياباني-بيروفي)"
   ],
@@ -607,8 +536,8 @@
   "price_basis": null,
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
+  "reservation": "official_link",
+  "reservation_url": "https://www.theluckyllama.co/reservations",
   "official_url": "https://www.theluckyllama.co/",
   "social": {},
   "is_new": false,
@@ -617,9 +546,12 @@
   "hidden_gem": false,
   "best_time_ar": null,
   "confidence": "confirmed",
-  "praise_ar": [],
+  "praise_ar": [
+   "بيب غورماند في دليل ميشلان 2026: مطبخ نيكي حيوي",
+   "ديكور يعكس المزج الياباني-البيروفي"
+  ],
   "critique_ar": [],
-  "reviews_as_of": null,
+  "reviews_as_of": "2026-01-17",
   "photos": [
    {
     "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/lucky-lama.jpg",
@@ -675,6 +607,13 @@
     "accessed_at": "2026-12-03"
    },
    {
+    "url": "https://guide.michelin.com/sa/en/mecca-province/jeddah_2555048/restaurant/the-lucky-llama",
+    "type": "article",
+    "title": "MICHELIN Guide Saudi Arabia 2026 — The Lucky Llama (Bib Gourmand)",
+    "published_at": "2025-12-15",
+    "accessed_at": "2026-12-03"
+   },
+   {
     "url": "https://www.theluckyllama.co/",
     "type": "official",
     "title": "Official website",
@@ -684,6 +623,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": true,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -692,7 +632,7 @@
   "city_id": "jeddah",
   "category": "restaurant",
   "label_ar": "سوشيا",
-  "district_ar": "",
+  "district_ar": "صاري",
   "highlights": [
    "مطبخ ياباني",
    "عروض غداء"
@@ -707,10 +647,10 @@
   "price_min": null,
   "price_max": null,
   "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
+  "menu_url": "https://qr.finedinemenu.com/sushiah/menu/632a47314c6b4f0015b8b29c",
+  "menu_checked_at": "2026-12-03",
+  "reservation": "official_link",
+  "reservation_url": "https://www.sevenrooms.com/explore/sushiahjeddah/reservations/create/search/",
   "official_url": "https://sushiah.co/",
   "social": {},
   "is_new": false,
@@ -764,6 +704,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": true,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -848,6 +789,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": true,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -856,7 +798,7 @@
   "city_id": "jeddah",
   "category": "restaurant",
   "label_ar": "سان كارلو تشيكيتي",
-  "district_ar": "",
+  "district_ar": "الروضة",
   "highlights": [
    "أطباق إيطالية صغيرة للمشاركة"
   ],
@@ -872,8 +814,8 @@
   "price_basis": null,
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
+  "reservation": "official_link",
+  "reservation_url": "https://widget.servmeco.com/?oid=1232",
   "official_url": "https://www.sancarlocicchetti.sa/",
   "social": {},
   "is_new": false,
@@ -916,6 +858,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": true,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  }

@@ -49,3 +49,16 @@ dict(q="Sushiah restaurant Jeddah", name="سوشيا", cat="restaurant", dist=""
 dict(q="The Good Butcher Jeddah", name="ذا قود بتشر", cat="restaurant", dist="", hl=["ستيك معتّق","ملحمة"], sig="مطعم ستيك وملحمة بقطع لحم معتّقة.", vibes=["friends","family"], ed="مطعم ستيك وملحمة في جدة، يفتح يومياً 5م–10:30م.", src=[vs("the-good-butcher","The Good Butcher")], res="official_link", resurl="https://www.sevenrooms.com/reservations/thegoodbutcher"),
 dict(q="San Carlo Cicchetti Jeddah", name="سان كارلو تشيكيتي", cat="restaurant", dist="", hl=["أطباق إيطالية صغيرة للمشاركة"], sig="مطعم إيطالي بأطباق صغيرة للمشاركة.", vibes=["friends","family"], ed="مطعم إيطالي بطهاة إيطاليين وقائمة موسمية من الأطباق الصغيرة.", off="https://www.sancarlocicchetti.sa/", src=[vs("san-carlo-cicchetti","San Carlo Cicchetti")]),
 ]
+# demo heroes (2026-12-03)
+MICH_LL = src("https://guide.michelin.com/sa/en/mecca-province/jeddah_2555048/restaurant/the-lucky-llama","article","MICHELIN Guide Saudi Arabia 2026 — The Lucky Llama (Bib Gourmand)","2025-12-15")
+_H = {
+ "The Lucky Llama Jeddah": dict(res="official_link", resurl="https://www.theluckyllama.co/reservations", dist="المحمدية", pr=["بيب غورماند في دليل ميشلان 2026: مطبخ نيكي حيوي","ديكور يعكس المزج الياباني-البيروفي"], rao="2026-01-17"),
+ "Sushiah restaurant Jeddah": dict(res="official_link", resurl="https://www.sevenrooms.com/explore/sushiahjeddah/reservations/create/search/", dist="صاري", menu="https://qr.finedinemenu.com/sushiah/menu/632a47314c6b4f0015b8b29c"),
+ "San Carlo Cicchetti Jeddah": dict(res="official_link", resurl="https://widget.servmeco.com/?oid=1232", dist="الروضة"),
+ "The Good Butcher Jeddah": dict(),
+ "Historic Jeddah Al Balad": dict(),
+}
+for _r in ROWS:
+    if _r["q"] in _H:
+        _r.update(_H[_r["q"]], hero=True)
+        if _r["q"] == "The Lucky Llama Jeddah": _r["src"] = _r["src"] + [MICH_LL]

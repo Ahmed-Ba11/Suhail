@@ -1,77 +1,5 @@
 [
  {
-  "place_id": "ChIJc-uPzNHhLj4RrDI6wE0iyQY",
-  "city_id": "riyadh",
-  "category": "coffee",
-  "label_ar": "كامل ستيب",
-  "district_ar": "حطين",
-  "highlights": [
-   "فلات وايت",
-   "V60 بمحصول موسمي"
-  ],
-  "signature_ar": "محمصة سعودية بحبوب موسمية متغيرة.",
-  "vibes": [
-   "quiet",
-   "friends",
-   "work"
-  ],
-  "vibe_notes_ar": "تصميم بسيط وهادئ، مناسب لجلسة قهوة مركّزة.",
-  "editorial_ar": "محمصة محلية من أشهر أسماء القهوة المختصة في الرياض. خيار مضمون لمن يهتم بالقهوة نفسها ويحب يجرّب محاصيل جديدة.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
-  "official_url": "https://camelstep.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "حبوب موسمية متجددة",
-   "هوية بسيطة وأنيقة"
-  ],
-  "critique_ar": [],
-  "reviews_as_of": "2026-04-16",
-  "photos": [
-   {
-    "url": "https://img.zid.store/img/w=1920,q=95,f=webp/https://media.zid.store/4d81b434-c24e-4364-a896-a2c5d766130c/ccda5f6b-9b34-4b21-a849-28310b09d38c.png",
-    "width": 1460,
-    "height": 715,
-    "bytes": 216758,
-    "source": "official",
-    "credit": "الموقع الرسمي لـكامل ستيب",
-    "credit_url": "https://camelstep.com",
-    "is_cover": true,
-    "license": "© المصدر — يُعرض مع الإسناد"
-   }
-  ],
-  "sources": [
-   {
-    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
-    "type": "article",
-    "title": "House of Saud — Best Cafes in Riyadh",
-    "published_at": "2026-04-16",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://camelstep.com",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
- },
- {
   "place_id": null,
   "city_id": "riyadh",
   "category": "restaurant",
@@ -157,6 +85,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
+  "demo_hero": false,
   "status": "draft",
   "review_reason": "place_id غير محسوم"
  },
@@ -225,79 +154,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
-  "status": "draft"
- },
- {
-  "place_id": "ChIJAdmBYp7kLj4RUX0zHXKbU0c",
-  "city_id": "riyadh",
-  "category": "restaurant",
-  "label_ar": "قرية نجد",
-  "district_ar": "العليا",
-  "highlights": [
-   "قهوة وتمر",
-   "أكلات نجدية"
-  ],
-  "signature_ar": "أكل نجدي في بناء على الطراز النجدي.",
-  "vibes": [
-   "family",
-   "heritage",
-   "friends"
-  ],
-  "vibe_notes_ar": "جلسات أرضية وطابع تراثي.",
-  "editorial_ar": "مطعم تراثي يقدم الأكل والقهوة النجدية في بيئة نجدية مرمّمة. مناسب لزائر يبي يتعرّف على مطبخ نجد.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": null,
-  "menu_url": null,
-  "menu_checked_at": null,
-  "reservation": null,
-  "reservation_url": null,
-  "official_url": "https://najdvillage.com",
-  "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": false,
-  "best_time_ar": null,
-  "confidence": "confirmed",
-  "praise_ar": [
-   "بيئة نجدية أصيلة"
-  ],
-  "critique_ar": [
-   "القهوة فيه عربية لا مختصة"
-  ],
-  "reviews_as_of": "2026-04-16",
-  "photos": [
-   {
-    "url": "https://najdvillage.com/wp-content/uploads/2020/06/NVR_Sofra.jpg",
-    "width": 1000,
-    "height": 563,
-    "bytes": 181047,
-    "source": "official",
-    "credit": "الموقع الرسمي لـقرية نجد",
-    "credit_url": "https://najdvillage.com",
-    "is_cover": true,
-    "license": "© المصدر — يُعرض مع الإسناد"
-   }
-  ],
-  "sources": [
-   {
-    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
-    "type": "article",
-    "title": "House of Saud — Best Cafes in Riyadh",
-    "published_at": "2026-04-16",
-    "accessed_at": "2026-12-03"
-   },
-   {
-    "url": "https://najdvillage.com",
-    "type": "official",
-    "title": "Official website",
-    "published_at": null,
-    "accessed_at": "2026-12-03"
-   }
-  ],
-  "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -389,6 +246,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -396,7 +254,7 @@
   "city_id": "riyadh",
   "category": "restaurant",
   "label_ar": "زيبا",
-  "district_ar": "حطين",
+  "district_ar": "السليمانية",
   "highlights": [
    "قورمه سبزي",
    "جوجه كباب",
@@ -470,8 +328,10 @@
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
+  "needs_review": true,
+  "demo_hero": true,
+  "status": "draft",
+  "review_reason": "تعدد نتائج place_id"
  },
  {
   "place_id": "ChIJo93z9jThLj4Rmdvahjwov5k",
@@ -561,6 +421,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -632,6 +493,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -702,6 +564,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  },
  {
@@ -762,6 +625,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -823,6 +687,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -892,6 +757,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": false,
   "status": "draft"
  },
  {
@@ -993,6 +859,7 @@
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
+  "demo_hero": true,
   "status": "draft"
  }
 ]
