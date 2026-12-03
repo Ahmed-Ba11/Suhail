@@ -9,7 +9,8 @@ todo = [r["q"] for r in mod.ROWS if r["q"] not in cache]
 if todo:
     qp = os.path.join(here, "_q.json"); json.dump(todo, open(qp, "w", encoding="utf8"), ensure_ascii=False)
     res = json.loads(subprocess.run(["node", os.path.join(root, "scripts", "lookup-place-ids.mjs"), qp], capture_output=True, text=True, encoding="utf8").stdout)
-    for x in res: cache[x["q"]] = x
+    for x in res:
+        if "error" not in x: cache[x["q"]] = x
     json.dump(cache, open(cache_p, "w", encoding="utf8"), ensure_ascii=False, indent=1)
 ids = {}
 for r in mod.ROWS:
@@ -28,6 +29,16 @@ for u in sorted(urls):
     except Exception as e: code = type(e).__name__
     if code != 200 and code not in (403, 406): bad.append((u, code))
 for b in bad: print("LINK", b)
+badset = {u for u, _ in bad}
+from urllib.parse import urlparse
+for r in rows:
+    if r["official_url"] and r["official_url"] not in badset and not any(s["url"] == r["official_url"] for s in r["sources"]):
+        r["sources"].append({"url": r["official_url"], "type": "official", "title": "Official website", "published_at": None, "accessed_at": "2026-12-03"})
+    if r["confidence"] != "uncertain":
+        doms = {urlparse(s["url"]).netloc.replace("www.", "") for s in r["sources"]}
+        strong = any(s["type"] in ("official", "visitsaudi", "menu") for s in r["sources"])
+        r["confidence"] = "confirmed" if strong or len(doms) >= 2 else "likely"
+
 dups = [p for p in {r["place_id"] for r in rows} if p and sum(r["place_id"] == p for r in rows) > 1]
 print("dup ids:", dups, "| rows:", len(rows), "| needs_review:", [r["label_ar"] for r in rows if r["needs_review"]])
 json.dump(rows, open(os.path.join(root, "data", "places", f"{city}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)

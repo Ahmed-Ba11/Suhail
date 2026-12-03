@@ -12,7 +12,7 @@ def row(city, r, ids):
       "price_basis": r.get("pb", "estimate"), "menu_url": r.get("menu"), "menu_checked_at": TODAY if r.get("menu") else None,
       "reservation": r.get("res", "walk_in"), "reservation_url": r.get("resurl"), "official_url": r.get("off"),
       "social": r.get("soc", {}), "is_new": r.get("new", False), "opened_on": r.get("opened"), "opened_source_url": r.get("opensrc"),
-      "hidden_gem": r.get("gem", False), "best_time_ar": r.get("bt"), "confidence": r.get("conf", "likely"),
+      "hidden_gem": r.get("gem", False), "best_time_ar": r.get("bt"), "confidence": r.get("conf", "auto"),
       "praise_ar": r.get("pr", []), "critique_ar": r.get("cr", []), "reviews_as_of": r.get("rao"),
       "photos": r.get("ph", []), "sources": r["src"], "verified_at": TODAY + "T00:00:00Z",
       "needs_review": False, "status": "draft",

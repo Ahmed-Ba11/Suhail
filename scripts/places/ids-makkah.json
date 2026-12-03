@@ -306,5 +306,153 @@
   "status": [
    "OPERATIONAL"
   ]
+ },
+ "Brew92 Tundobawi Makkah": {
+  "q": "Brew92 Tundobawi Makkah",
+  "ids": [
+   "ChIJI-fAEwAFwhURATxUl-GnVNA",
+   "ChIJlemCPY0XwhUR1FfnSSEvkgQ",
+   "ChIJa2TpLQAFwhURjoszCGCw8wg"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "B Laban Clock Tower Makkah": {
+  "q": "B Laban Clock Tower Makkah",
+  "ids": [
+   "ChIJN4QvRwAFwhURtFPNPRom2ic",
+   "ChIJVbLN2KwbwhURRuy81kQyJz4"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "Bateel Abraj Al Bait Makkah": {
+  "q": "Bateel Abraj Al Bait Makkah",
+  "ids": [
+   "ChIJ8_qhozgFwhURon8ib7rSgLE",
+   "ChIJfRNwzhMFwhURbDB3OTk26IE",
+   "ChIJN1Hy6rcEwhURanDxKxvnCIM"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "Al Asemah Ice Cream Makkah": {
+  "q": "Al Asemah Ice Cream Makkah",
+  "ids": [
+   "ChIJ_07M3eAawhUR0lETvNz1HVc"
+  ],
+  "status": [
+   "CLOSED_TEMPORARILY"
+  ]
+ },
+ "MADO Clock Tower Makkah": {
+  "q": "MADO Clock Tower Makkah",
+  "ids": [
+   "ChIJVye10M4FwhURSK_W5mlXric"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Mama Ghazzel Makkah": {
+  "q": "Mama Ghazzel Makkah",
+  "ids": [
+   "ChIJ446zFgAFwhURXcA2pMLJ4c8",
+   "ChIJP5GbeK8FwhURmOlMjXwuEXA"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "Arika Um Qasem Al Shawqiyah Makkah": {
+  "q": "Arika Um Qasem Al Shawqiyah Makkah",
+  "ids": [
+   "ChIJPR0z8ocbwhURNRO-iqYIw8c",
+   "ChIJBRqboz8bwhUR16LvAZedCYk",
+   "ChIJJ3UrVCAbwhUReMzsUIIagZs"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "Al Romansiah Al Aziziyah Makkah": {
+  "q": "Al Romansiah Al Aziziyah Makkah",
+  "ids": [
+   "ChIJeaZB2BwFwhURNSTkssmA2TY"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Al Tazaj Batha Quraish Makkah": {
+  "q": "Al Tazaj Batha Quraish Makkah",
+  "ids": [
+   "ChIJe8epJAAFwhURI7i-904gYGo"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Zaitoon Restaurant Jabal Omar Makkah": {
+  "q": "Zaitoon Restaurant Jabal Omar Makkah",
+  "ids": [
+   "ChIJg2ou47wFwhURQdI7ALsKjKA"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Gurkan Sef Steakhouse Makkah": {
+  "q": "Gurkan Sef Steakhouse Makkah",
+  "ids": [
+   "ChIJiSwN6uMFwhUR_xj6LjHA8WI"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Al Shorfa Restaurant Clock Tower Makkah": {
+  "q": "Al Shorfa Restaurant Clock Tower Makkah",
+  "ids": [
+   "ChIJgVVRotgFwhURaVlkyBS19-k",
+   "ChIJ5Si9u7cEwhUR-brPUNd7gF4"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
+ },
+ "Al Forno Hyatt Regency Jabal Omar Makkah": {
+  "q": "Al Forno Hyatt Regency Jabal Omar Makkah",
+  "ids": [
+   "ChIJUQm1CXIbwhURqGCJPJYsAnM"
+  ],
+  "status": [
+   "OPERATIONAL"
+  ]
+ },
+ "Souq Al Layl Makkah dates market": {
+  "q": "Souq Al Layl Makkah dates market",
+  "ids": [
+   "ChIJKaL-7qUawhURU477xq4BjFs",
+   "ChIJD7Lx7LcEwhURId-vauDGVuo",
+   "ChIJMQ82Uk0bwhUR9-7KSOkJZBI"
+  ],
+  "status": [
+   "OPERATIONAL",
+   "OPERATIONAL",
+   "OPERATIONAL"
+  ]
  }
 }
