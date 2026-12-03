@@ -10,8 +10,8 @@ describe("replyCacheKey (repeated questions)", () => {
   it("different city → different key", () => {
     expect(replyCacheKey(one("أبي مطعم"), { city: "jeddah" })).not.toBe(replyCacheKey(one("أبي مطعم"), { city: "riyadh" }));
   });
-  it("never caches personal context: a profile summary or a multi-turn chat gives no key", () => {
-    expect(replyCacheKey(one("أبي مطعم"), { city: "jeddah", profileSummary: "يحب القهوة المختصة" })).toBeNull();
+  it("never caches personal context: personal context (preferences) or a multi-turn chat gives no key", () => {
+    expect(replyCacheKey(one("أبي مطعم"), { city: "jeddah", prefs: ["قهوة مختصة"] })).toBeNull();
     expect(replyCacheKey([...one("هلا"), { role: "assistant", text: "هلا" }, ...one("أبي مطعم")], { city: "jeddah" })).toBeNull();
   });
   it("the key is a hash, not the question text", () => {

@@ -14,7 +14,38 @@ import { runTool, toolDecls, type ToolDeps } from "./tools";
 import { geminiKey } from "../server/env";
 
 export interface ChatMsg { role: "user" | "assistant"; text: string }
-export interface AgentContext { city: "jeddah" | "riyadh" | "makkah" | null; profileSummary?: string }
+/** What Gemini may know: enough to answer well, nothing that identifies or precisely locates the person. */
+export interface AgentContext {
+  city: "jeddah" | "riyadh" | "makkah" | null;
+  area?: string;
+  visitor?: boolean | null;
+  budget?: "low" | "mid" | "high";
+  prefs?: string[];
+  /** Recently visited places as categories and vibes only, never dates. */
+  recent?: { category: string; vibes: string[] }[];
+}
+
+/** Removes precise location, contact details and exact clock times from free text before it leaves our server. */
+export function redact(t: string): string {
+  return t
+    .replace(/-?\d{1,3}\.\d{3,}\s*[,،]\s*-?\d{1,3}\.\d{3,}/g, "[موقع محذوف]")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[إيميل محذوف]")
+    .replace(/(?:\+?966|0)5\d{8}/g, "[رقم محذوف]")
+    .replace(/\b(\d{1,2}):\d{2}\b/g, "حوالي الساعة $1");
+}
+
+export function contextLine(ctx: AgentContext): string {
+  const who = ctx.visitor === true ? "زائر للمدينة" : ctx.visitor === false ? "من أهل المدينة" : null;
+  const parts = [
+    `المدينة=${ctx.city ?? "غير محددة"}`,
+    ctx.area ? `الحي التقريبي=${redact(ctx.area)}` : null,
+    who ? `المستخدم=${who}` : null,
+    ctx.budget ? `الميزانية=${ctx.budget}` : null,
+    ctx.prefs?.length ? `التفضيلات=${ctx.prefs.map(redact).join("، ")}` : null,
+    ctx.recent?.length ? `زار مؤخراً (فئات وأجواء)=${ctx.recent.map((r) => [r.category, ...r.vibes].join("/")).join("، ")}` : null,
+  ].filter(Boolean);
+  return `السياق (من جهاز المستخدم، بلا هوية ولا موقع دقيق): ${parts.join("؛ ")}`;
+}
 
 const MAX_ROUNDS = 4;
 export const BUSY_AR = "سهيل مشغول شوي، جرّب بعد دقيقة.";
@@ -50,10 +81,10 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
   const left = () => deadline - Date.now();
   const ai = client ?? new GoogleGenAI({ apiKey: geminiKey()!, apiVersion: "v1beta" });
   const ledger = new ToolLedger();
-  const ctxLine = `السياق (بيانات من جهاز المستخدم): المدينة=${ctx.city ?? "غير محددة"}. ${(ctx.profileSummary ?? "").slice(0, 500)}`;
+  const ctxLine = contextLine(ctx);
   const contents: Content[] = [
     { role: "user", parts: [{ text: ctxLine }] },
-    ...messages.slice(-12).map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text.slice(0, 1000) }] })),
+    ...messages.slice(-12).map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: redact(m.text.slice(0, 1000)) }] })),
   ];
   // Free-tier quotas are per model: walk a chain and stay on the first model that answers for the rest of the request.
   let models = [

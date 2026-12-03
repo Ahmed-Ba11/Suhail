@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if ("res" in p) return p.res;
   if (!geminiKey()) return apiError(503, "agent_unavailable", "سهيل غير متاح الحين");
   try {
-    const ctx: AgentContext = { city: p.data.context.city, profileSummary: p.data.context.profile_summary };
+    const ctx: AgentContext = p.data.context;
     const key = replyCacheKey(p.data.messages, ctx);
     const cached = key ? replyCache.get(key) : undefined;
     if (cached) return NextResponse.json(cached);
