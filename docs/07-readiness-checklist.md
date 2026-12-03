@@ -9,7 +9,7 @@
 | م-2 | — تنبيه الميزانية غير لازم (لا فوترة) | |
 | م-3 | ✅ Places (New) + Routes + Maps Grounding Lite عبر مفتاح Demo | يُتحقق من Routes بطلب واحد (ج-2) |
 | م-4 | ⚠️ مفتاح متصفح منفصل مقيد غير متاح حالياً؛ نفس مفتاح Demo في `NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY` | المخاطرة في `docs/02` §٠ |
-| م-5 | ⏳ Map ID لاحقاً (للخريطة P1) | |
+| م-5 | ⏳ Map ID (الخريطة P0) | |
 | م-6 | ✅ **Gemini:** مفتاح AI Studio مجاني (بلا Grounding) | النماذج في `docs/02` §٠ |
 | م-7 | ✅ **Supabase:** المشروع جاهز بمفاتيح Publishable/Secret؛ Data API + RLS مفعّلة | |
 | م-8 | ✅ **Vercel:** الحساب جاهز؛ الربط وقت النشر | |
@@ -25,6 +25,7 @@
 | ج-4 | Node 20+ و pnpm و Supabase CLI و Vercel CLI محلياً |
 | ج-5 | GitHub Actions: lint + typecheck + Vitest + Playwright |
 | ج-6 | gitleaks كـ pre-commit |
+| ج-8 | **عند النشر:** تقييد مفتاح الخريطة (Demo) بـ HTTP referrer على نطاق Vercel إن سمح به المفتاح التجريبي؛ التحقق: طلب Maps JS من نطاق آخر يُرفض. إن لم يسمح: تسجيل ذلك ومراقبة الاستهلاك يومياً أثناء التحكيم |
 | ج-7 | قراءة شروط Places وMaps Service Specific Terms الحالية مرة أخيرة (المواضيع المفتوحة في 01-progress) |
 
 ## ج. جاهزية غير تقنية (بوابة الدخول للتطوير)
