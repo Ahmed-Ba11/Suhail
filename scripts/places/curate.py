@@ -34,6 +34,10 @@ KEEP = {
   "Nassif House Al Balad Jeddah": [("C",3),("C",1),("C",2)],
   "King Fahd Fountain Jeddah": [("C",2),("C",1)],
   "Jeddah Waterfront Corniche": [("C",3),("C",1)],
+  "The Lucky Llama Jeddah": [("V",VS+"jeddah/lucky-lama.jpg"),("V",VS+"jeddah/lucky-lama-four.jpg"),("V",VS+"jeddah/lucky-lama-three.jpg"),("V",VS+"jeddah/lucky-lama-two.jpg")],
+  "Sushiah restaurant Jeddah": [("V",VS+"jeddah/sushiah-interior.jpg"),("V",VS+"jeddah/sushiah-restaurant-two.jpg")],
+  "The Good Butcher Jeddah": [("V",VS+"jeddah/the-good-butcher-out.jpg"),("V",VS+"jeddah/the-good-butcher-meat.jpg"),("V",VS+"jeddah/the-good-butcher-jeddah.jpg")],
+  "San Carlo Cicchetti Jeddah": [("V",VS+"jeddah/san-carlo-cicchetti.jpg")],
  },
 }
 

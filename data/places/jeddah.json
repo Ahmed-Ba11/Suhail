@@ -585,5 +585,338 @@
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
   "status": "draft"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "ذا لاكي لاما",
+  "district_ar": "",
+  "highlights": [
+   "مطبخ نيكي (ياباني-بيروفي)"
+  ],
+  "signature_ar": "مطبخ نيكي يمزج النكهات اليابانية والبيروفية.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم نيكي في جدة يجمع المطبخين الياباني والبيروفي، يفتح يومياً 6م–11:30م.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": "https://www.theluckyllama.co/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/lucky-lama.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 423525,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/lucky-lama-four.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 308981,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/lucky-lama-three.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 220085,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/lucky-lama-two.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 244865,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/jeddah/attractions/the-lucky-llama",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — The Lucky Llama",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.theluckyllama.co/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "سوشيا",
+  "district_ar": "",
+  "highlights": [
+   "مطبخ ياباني",
+   "عروض غداء"
+  ],
+  "signature_ar": "مطعم ياباني هادئ بروح ضيافة «أوموتيناشي».",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم ياباني بأجواء هادئة وعروض غداء في أيام الأسبوع.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": "https://sushiah.co/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/sushiah-interior.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 240934,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/sushiah-restaurant-two.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 216839,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/jeddah/attractions/sushiah-restaurant",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Sushiah Restaurant",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://sushiah.co/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "ذا قود بتشر",
+  "district_ar": "",
+  "highlights": [
+   "ستيك معتّق",
+   "ملحمة"
+  ],
+  "signature_ar": "مطعم ستيك وملحمة بقطع لحم معتّقة.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم ستيك وملحمة في جدة، يفتح يومياً 5م–10:30م.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": "https://www.sevenrooms.com/reservations/thegoodbutcher",
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/the-good-butcher-out.jpg",
+    "width": 1920,
+    "height": 1280,
+    "bytes": 417215,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/the-good-butcher-meat.jpg",
+    "width": 1920,
+    "height": 1280,
+    "bytes": 272479,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/the-good-butcher-jeddah.jpg",
+    "width": 1920,
+    "height": 1280,
+    "bytes": 358793,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/jeddah/attractions/the-good-butcher",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — The Good Butcher",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "سان كارلو تشيكيتي",
+  "district_ar": "",
+  "highlights": [
+   "أطباق إيطالية صغيرة للمشاركة"
+  ],
+  "signature_ar": "مطعم إيطالي بأطباق صغيرة للمشاركة.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم إيطالي بطهاة إيطاليين وقائمة موسمية من الأطباق الصغيرة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": "https://www.sancarlocicchetti.sa/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://www.visitsaudi.com/content/dam/wvs/destinations/jeddah/san-carlo-cicchetti.jpg",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 990165,
+    "source": "visitsaudi",
+    "credit": "VisitSaudi — الموقع الرسمي للسياحة",
+    "credit_url": "https://www.visitsaudi.com",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/jeddah/attractions/san-carlo-cicchetti",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — San Carlo Cicchetti",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.sancarlocicchetti.sa/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  }
 ]
