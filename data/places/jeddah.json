@@ -1,0 +1,1648 @@
+[
+ {
+  "place_id": "ChIJG5Y8fgDPwxURWx7w47QydJA",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "ميناء كافيه",
+  "district_ar": "البلد",
+  "highlights": [
+   "كابتشينو بالزعفران",
+   "فلات وايت بحليب جوز الهند",
+   "كوكيز مع آيس كريم المستكة"
+  ],
+  "signature_ar": "كافيه صغير بجانب بيت نصيف يديره فنان لاتيه.",
+  "vibes": [
+   "heritage",
+   "quiet",
+   "date"
+  ],
+  "vibe_notes_ar": "سبعة مقاعد تقريباً، بدرج ضيق وديكور أزرق وأبيض.",
+  "editorial_ar": "كافيه مختص صغير في قلب البلد التاريخي. محطة مثالية أثناء جولة المشي في البلد.",
+  "price_min": 15,
+  "price_max": 30,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/minaacoffee/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "فلات وايت ممتاز",
+   "كوكيز تُخبز عند الطلب",
+   "ديكور دافئ"
+  ],
+  "critique_ar": [
+   "المكان صغير جداً"
+  ],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.arabnews.pk/node/2636225",
+    "type": "news",
+    "title": "Arab News — Minaa Cafe",
+    "published_at": "2026-03-13",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJVZN9sRHPwxURiYnjkF4W0wU",
+  "city_id": "jeddah",
+  "category": "culture",
+  "label_ar": "بيت زرياب",
+  "district_ar": "البلد",
+  "highlights": [
+   "أمسيات شعر وموسيقى",
+   "قهوة"
+  ],
+  "signature_ar": "كافيه ومركز ثقافي غير ربحي للأمسيات.",
+  "vibes": [
+   "heritage",
+   "friends",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مركز ثقافي بمقهى في منطقة المشاة بالبلد. أجمل مساء الخميس والجمعة.",
+  "price_min": 15,
+  "price_max": 30,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "مساء الخميس والجمعة",
+  "confidence": "likely",
+  "praise_ar": [
+   "الأجواء الثقافية"
+  ],
+  "critique_ar": [
+   "القهوة عادية"
+  ],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJn8OvpHTPwxURTcHMfkSEHrE",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "كافيين لاب",
+  "district_ar": "الزهراء",
+  "highlights": [
+   "لاتيه العسل المثلج",
+   "نيترو كاسكارا"
+  ],
+  "signature_ar": "من أوائل محامص جدة المختصة منذ 2014.",
+  "vibes": [
+   "work",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محمصة جداوية عريقة بتصميم خرساني. للي يهتم بأصل القهوة.",
+  "price_min": 18,
+  "price_max": 35,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://caffeinelab.me",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "تصميم مميز",
+   "خدمة ودودة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "تعدد نتائج place_id"
+ },
+ {
+  "place_id": "ChIJK_UAJAXbwxURSYj7kzsMQU8",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "كامل ستيب — النهضة",
+  "district_ar": "النهضة",
+  "highlights": [
+   "محاصيل إثيوبيا وبنما والمكسيك"
+  ],
+  "signature_ar": "جدران من الحجر المرجاني وقهوة مختصة.",
+  "vibes": [
+   "quiet",
+   "work",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "من أشهر كافيهات جدة، بتصميم بسيط من الحجر المرجاني.",
+  "price_min": 18,
+  "price_max": 35,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://camelstep.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "من أشهر كافيهات جدة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJj9L4e5fawxUR5wi0t2z3N3c",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "برو ٩٢ — الروضة",
+  "district_ar": "الروضة",
+  "highlights": [
+   "سبانش لاتيه مثلج",
+   "ساندويتش حلوم"
+  ],
+  "signature_ar": "العلامة الجداوية المختصة منذ 2016 تحمّص بنفسها.",
+  "vibes": [
+   "friends",
+   "work"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "الفرع الرئيسي لبرو ٩٢ في جدة، مدينتها الأم.",
+  "price_min": 20,
+  "price_max": 40,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/brew92cafe/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "جو الطوب والنحاس"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "تعدد نتائج place_id"
+ },
+ {
+  "place_id": "ChIJpwHlIXLQwxUROI86Dv4Q-Ok",
+  "city_id": "jeddah",
+  "category": "sweets",
+  "label_ar": "ميراكي",
+  "district_ar": "الروضة (سيتي يارد)",
+  "highlights": [
+   "شوكولاتة من الحبة",
+   "بانانا بريد",
+   "فرنش توست بالكراميل"
+  ],
+  "signature_ar": "شوكولاتة تصنعها بنفسها من الحبة.",
+  "vibes": [
+   "outdoor",
+   "date",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه وشوكولاتة حرفية بتراس هادئ في سيتي يارد.",
+  "price_min": 20,
+  "price_max": 40,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://merakiartisans.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "قهوة نظيفة",
+   "تراس هادئ"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/jeddah/cafes-in-jeddah-that-are-causing-a-stir",
+    "type": "article",
+    "title": "FACT — 16 trendy cafes in Jeddah",
+    "published_at": "2025-07-04",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJu96QxmbZwxURiI2rNjnVzxA",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "كب آند كاوتش",
+  "district_ar": "السلامة",
+  "highlights": [
+   "قهوة مقطّرة",
+   "ألعاب طاولة"
+  ],
+  "signature_ar": "كنب مريح وألعاب طاولة في كافيه عائلي.",
+  "vibes": [
+   "friends",
+   "family",
+   "study"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه عائلي الإدارة بكنب وألعاب طاولة. ممتاز لجلسة أصحاب طويلة.",
+  "price_min": 18,
+  "price_max": 35,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://cupandcouch.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "كنب مريح",
+   "ألعاب طاولة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/jeddah/cafes-in-jeddah-that-are-causing-a-stir",
+    "type": "article",
+    "title": "FACT — 16 trendy cafes in Jeddah",
+    "published_at": "2025-07-04",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJr4DlhNrRwxUR2mGHk94mNbE",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "بلاك بوشن",
+  "district_ar": "الكورنيش",
+  "highlights": [
+   "V60",
+   "كورتادو"
+  ],
+  "signature_ar": "قهوة جادة تفتح 24 ساعة.",
+  "vibes": [
+   "late_night",
+   "view"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محطة قهوة مختصة على مدار الساعة. للسهارى وعشاق V60.",
+  "price_min": 20,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/blackpotion.coffee/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "مقصد جاد للقهوة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJlW49SQDbwxURnMklbsJouAA",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "قود هود",
+  "district_ar": "جدة",
+  "highlights": [
+   "كلاود كوفي",
+   "موكتيلز"
+  ],
+  "signature_ar": "فينيل وفن وإحساس بيت.",
+  "vibes": [
+   "friends",
+   "late_night",
+   "date"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه حي بجو بيتي وموسيقى فينيل، يسهر للساعة 1 في الجمعة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/goodhood.sa/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "جو بيتي"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJN2NjcMvbwxURi0ked8ObcaQ",
+  "city_id": "jeddah",
+  "category": "sweets",
+  "label_ar": "كوكب مسطّح",
+  "district_ar": "جدة",
+  "highlights": [
+   "كوكيز التفاح والقرفة",
+   "كوكيز كاروت كيك",
+   "دبل تشوكليت"
+  ],
+  "signature_ar": "كوكيز بنكهات تتغير، وجلسات وردية.",
+  "vibes": [
+   "friends",
+   "date"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محل كوكيز بجلسات وردية، يستاهل للحلا.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/kawkab.musattah/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "الكوكيز لازم تجربها"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJTaWP58fRwxURoKQcOE9C3OM",
+  "city_id": "jeddah",
+  "category": "breakfast",
+  "label_ar": "فوكس آند آيرش",
+  "district_ar": "الصفا",
+  "highlights": [
+   "ساوردو (2 ظهراً)",
+   "سينامون رول (5 عصراً)"
+  ],
+  "signature_ar": "مخبز هادئ بمواعيد خبز ثابتة.",
+  "vibes": [
+   "quiet",
+   "study"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مخبز بسيط وهادئ في الصفا؛ الساوردو يطلع 2 الظهر والسينامون رول 5 العصر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/foxandirish/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": "2–5 العصر مع خروج المخبوزات",
+  "confidence": "likely",
+  "praise_ar": [
+   "هادئ وبسيط"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJi046dS7RwxURKaKKYoHGxjM",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "8oz — الأندلس",
+  "district_ar": "الأندلس",
+  "highlights": [
+   "لاتيه مثلج",
+   "بودنق الشوكولاتة",
+   "أصابع وافل"
+  ],
+  "signature_ar": "هادئ بلا موسيقى وطاولات طويلة للعمل.",
+  "vibes": [
+   "quiet",
+   "work",
+   "study"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه مختص هادئ بلا موسيقى في الأندلس، بطاولات طويلة للابتوب.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/8ozcafe/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "هادئ ونظيف",
+   "خدمة سريعة",
+   "بودنق الشوكولاتة"
+  ],
+  "critique_ar": [
+   "التيراميسو حلو زيادة"
+  ],
+  "reviews_as_of": "2026-12-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.arabnews.com/food-health/at-jeddahs-8oz-cafe-an-iced-latte-and-chocolate-pudding-make-a-winning-pair-3014495",
+    "type": "news",
+    "title": "Arab News — 8Oz Cafe Jeddah",
+    "published_at": "2026-12-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJh0bJz-zbwxURG7IJBvE2Wx8",
+  "city_id": "jeddah",
+  "category": "coffee",
+  "label_ar": "أتيليه لا في",
+  "district_ar": "الروضة",
+  "highlights": [
+   "فلات وايت",
+   "كورتادو"
+  ],
+  "signature_ar": "أرابيكا مختصة بأسلوب راقٍ وثابت.",
+  "vibes": [
+   "date",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه أنيق في الروضة، معروف بثبات جودة الفلات وايت والكورتادو.",
+  "price_min": 20,
+  "price_max": 40,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "ثبات الجودة",
+   "تصميم راقٍ"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJX9m-_prbwxURXTJVcsATux4",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "ديفز هوت تشكن",
+  "district_ar": "الزهراء (يو ووك)",
+  "highlights": [
+   "تندرز",
+   "سلايدرز"
+  ],
+  "signature_ar": "دجاج ناشفيل الحار بمستويات حرارة.",
+  "vibes": [
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "دجاج حار على طريقة ناشفيل في يو ووك.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/daveshotchickengcc/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "يستاهل الضجة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJG6RO7jnbwxURIuPzEzV2H6s",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "كيلو",
+  "district_ar": "الكورنيش (OIA داون تاون)",
+  "highlights": [
+   "مطبخ بالي"
+  ],
+  "signature_ar": "مطبخ مستوحى من بالي بقائمة بسيطة طازجة.",
+  "vibes": [
+   "date",
+   "outdoor"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم مستوحى من بالي قرب الكورنيش.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/kilojed/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "أجواء جميلة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJb7gf-qDbwxUR1jpxwBqN738",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "ذا بلاك بيكو",
+  "district_ar": "الزهراء",
+  "highlights": [
+   "مزة",
+   "مشاوٍ"
+  ],
+  "signature_ar": "أكل شرقي مريح ومشاوٍ مدخنة.",
+  "vibes": [
+   "family",
+   "friends",
+   "late_night"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطبخ شرقي ومشاوٍ، يفتح 2ظ–12:45ص.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/blackpeco/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ11olmlzbwxUR8h5FbFDe7ZM",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "وايت وود بيتزيريا",
+  "district_ar": "الشاطئ",
+  "highlights": [
+   "بيتزا نابولي",
+   "باستا طازجة",
+   "ريزوتو"
+  ],
+  "signature_ar": "عجينة مخمّرة 48 ساعة.",
+  "vibes": [
+   "date",
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "بيتزا نابولية في الشاطئ، تسهر حتى 1:45 بعد منتصف الليل.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/whitewoodpizzeria/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJkR0wGgDRwxURbuskasl50nU",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "إيتالي",
+  "district_ar": "الأندلس (جدة فايبز)",
+  "highlights": [
+   "باستا يومية"
+  ],
+  "signature_ar": "سوق طعام إيطالي بباستا تُصنع يومياً.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "سوق ومطاعم إيطالية في جدة فايبز، يفتح من 8 الصباح.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/eatalyarabia/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJG1t_fgDbwxUR6raEm3nR894",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "بلهب",
+  "district_ar": "الروضة",
+  "highlights": [
+   "سماش واغيو",
+   "سماش ترافل",
+   "سلطاني"
+  ],
+  "signature_ar": "برجر سماش بلحم واغيو وأنقس.",
+  "vibes": [
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "برجر سماش محلي في الروضة، 4م–12م.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/blhb.sa/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-02",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "type": "article",
+    "title": "Destination KSA — 7 new restaurants in Jeddah",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ2QEy9TrRwxURuEDakw6oMuA",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "غمّاس",
+  "district_ar": "الروضة",
+  "highlights": [
+   "كفتة بالطحينة",
+   "مشاوٍ مشكلة",
+   "شاورما عربي",
+   "فطائر"
+  ],
+  "signature_ar": "مشاوٍ وشاورما شامية بكميات سخية.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "جلسات بسيطة؛ ليس لمناسبة خاصة.",
+  "editorial_ar": "مطعم شامي للمشاوي والشاورما. وجبة لشخصين 200–300 ر.س.",
+  "price_min": 100,
+  "price_max": 150,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "مشاوٍ طازجة",
+   "كميات سخية",
+   "الكفتة مميزة"
+  ],
+  "critique_ar": [
+   "جلسات بسيطة"
+  ],
+  "reviews_as_of": "2026-11-11",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.arabnews.com/food-health/where-we-are-going-today-shawarma-grills-and-more-at-jeddahs-ghammas-3011178",
+    "type": "news",
+    "title": "Arab News — Ghammas",
+    "published_at": "2026-11-11",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ4-Sos8HbwxURGll1LNwCxko",
+  "city_id": "jeddah",
+  "category": "restaurant",
+  "label_ar": "شالكوس",
+  "district_ar": "الزهراء",
+  "highlights": [
+   "كاساديا",
+   "تاكو",
+   "بيريا"
+  ],
+  "signature_ar": "مكسيكي تختار مكوناته، وعروض تاكو الثلاثاء.",
+  "vibes": [
+   "friends"
+  ],
+  "vibe_notes_ar": "صالة صغيرة تناسب الوجبة السريعة أو السفري.",
+  "editorial_ar": "مطعم مكسيكي كاجوال بأسعار معقولة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "تخصيص الوجبة",
+   "خدمة سريعة"
+  ],
+  "critique_ar": [
+   "المكان صغير",
+   "النكهات معدّلة للذوق المحلي"
+  ],
+  "reviews_as_of": "2026-11-28",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.arabnews.com/food-health/build-your-own-mexican-feast-at-chalcos-in-jeddah-3014368",
+    "type": "news",
+    "title": "Arab News — Chalcos",
+    "published_at": "2026-11-28",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ_Ql-DkLbwxURgp393IAjfUk",
+  "city_id": "jeddah",
+  "category": "breakfast",
+  "label_ar": "بيوتي كافيه",
+  "district_ar": "رد سي مول",
+  "highlights": [
+   "أفوكادو توست",
+   "شكشوكة",
+   "أساي"
+  ],
+  "signature_ar": "فطور في ديكور غابة أنيق.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "فطور وبرنش داخل رد سي مول.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/beauticafeksa/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "ديكور الغابة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-10",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/jeddah/cafes-in-jeddah-that-are-causing-a-stir",
+    "type": "article",
+    "title": "FACT — 16 trendy cafes in Jeddah",
+    "published_at": "2025-07-04",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJSzl4SxrPwxURwHKtfS6QLws",
+  "city_id": "jeddah",
+  "category": "culture",
+  "label_ar": "جدة التاريخية (البلد)",
+  "district_ar": "البلد",
+  "highlights": [
+   "رواشين",
+   "بيوت حجر مرجاني",
+   "أسواق"
+  ],
+  "signature_ar": "موقع تراث عالمي لليونسكو منذ 2014.",
+  "vibes": [
+   "heritage",
+   "outdoor",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "قلب جدة القديم: بيوت مرجانية ورواشين وأسواق. أجمل بعد المغرب.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://www.visitalbalad.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "بعد المغرب",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.arabnews.pk/node/2636225",
+    "type": "news",
+    "title": "Arab News — Minaa Cafe",
+    "published_at": "2026-03-13",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJMYSoNxrPwxURB4AP9yosg2k",
+  "city_id": "jeddah",
+  "category": "culture",
+  "label_ar": "بيت نصيف",
+  "district_ar": "البلد",
+  "highlights": [
+   "عمارة حجازية"
+  ],
+  "signature_ar": "أشهر بيوت البلد التاريخية.",
+  "vibes": [
+   "heritage",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "بيت حجازي تاريخي، محطة أساسية في جولة البلد.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.arabnews.pk/node/2636225",
+    "type": "news",
+    "title": "Arab News — Minaa Cafe",
+    "published_at": "2026-03-13",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJRwB8SHfPwxURMMH2NA8otIk",
+  "city_id": "jeddah",
+  "category": "culture",
+  "label_ar": "متحف البحر الأحمر",
+  "district_ar": "البلد (باب البنط)",
+  "highlights": [
+   "قصص البحر الأحمر"
+  ],
+  "signature_ar": "متحف يحكي قصص البحر الأحمر في مبنى باب البنط.",
+  "vibes": [
+   "family",
+   "quiet",
+   "heritage"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "متحف حديث في البلد يفتح يومياً 10ص–10م، مناسب للأطفال.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://www.moc.gov.sa/en/Modules/Pages/CulturalCenterAndAssets/Red-Sea-Museum",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/jeddah/attractions/red-sea-museum",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Red Sea Museum",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJvxXeH-jFwxUREPc1wv14Bzg",
+  "city_id": "jeddah",
+  "category": "landmark",
+  "label_ar": "نافورة الملك فهد",
+  "district_ar": "الكورنيش",
+  "highlights": [
+   "نافورة بارتفاع 312 م"
+  ],
+  "signature_ar": "من أطول النوافير في العالم.",
+  "vibes": [
+   "view",
+   "outdoor",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "معلم جدة الأشهر؛ أجمل مشهد ليلاً من الكورنيش.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "ليلاً",
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJaQF6wSTbwxURBuQr6_n-1Sk",
+  "city_id": "jeddah",
+  "category": "landmark",
+  "label_ar": "واجهة جدة البحرية",
+  "district_ar": "الكورنيش",
+  "highlights": [
+   "ممشى",
+   "شواطئ",
+   "جلسات"
+  ],
+  "signature_ar": "ممشى بحري طويل بجلسات ومطاعم.",
+  "vibes": [
+   "outdoor",
+   "family",
+   "view"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "ممشى بحري للعائلات والمشي وقت الغروب.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "الغروب",
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJy70mjcHZwxURnrFZVMUNnNI",
+  "city_id": "jeddah",
+  "category": "landmark",
+  "label_ar": "ممشى نادي جدة لليخوت",
+  "district_ar": "الكورنيش",
+  "highlights": [
+   "مقاهٍ بحرية"
+  ],
+  "signature_ar": "ممشى مقاهٍ ومطاعم على المرسى.",
+  "vibes": [
+   "view",
+   "date",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "ممشى مقاهٍ مطل على اليخوت؛ المشروبات المختصة 25–45 ر.س.",
+  "price_min": 25,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJb42zwjLawxURpcZPYzSM_uc",
+  "city_id": "jeddah",
+  "category": "shopping",
+  "label_ar": "رد سي مول",
+  "district_ar": "أبحر الجنوبية",
+  "highlights": [
+   "تسوّق",
+   "مطاعم"
+  ],
+  "signature_ar": "من أكبر مولات جدة.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مول كبير للتسوق والمطاعم والترفيه العائلي.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/jeddah/cafes-in-jeddah-that-are-causing-a-stir",
+    "type": "article",
+    "title": "FACT — 16 trendy cafes in Jeddah",
+    "published_at": "2025-07-04",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ5w2oUxrPwxURyIAitLNo0ZM",
+  "city_id": "jeddah",
+  "category": "shopping",
+  "label_ar": "سوق العلوي",
+  "district_ar": "البلد",
+  "highlights": [
+   "بهارات",
+   "عطور",
+   "أقمشة"
+  ],
+  "signature_ar": "أقدم أسواق البلد الشعبية.",
+  "vibes": [
+   "heritage",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "سوق شعبي داخل البلد التاريخي، يكمّل جولة المشي.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "بعد العصر",
+  "confidence": "uncertain",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "لم يُذكر السوق نصاً في المصادر المقروءة؛ يحتاج مصدر"
+ }
+]
