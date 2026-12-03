@@ -513,57 +513,74 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJTaWP58fRwxURoKQcOE9C3OM",
+  "place_id": null,
   "city_id": "jeddah",
-  "category": "breakfast",
-  "label_ar": "فوكس آند آيرش",
-  "district_ar": "الصفا",
+  "category": "coffee",
+  "label_ar": "ليالي تاريخية",
+  "district_ar": "البلد (زقاق الكابلي)",
   "highlights": [
-   "ساوردو (2 ظهراً)",
-   "سينامون رول (5 عصراً)"
+   "قهوة عربية",
+   "قهوة تركية",
+   "مشروبات إسبريسو"
   ],
-  "signature_ar": "مخبز هادئ بمواعيد خبز ثابتة.",
+  "signature_ar": "سطح بيت تراثي مرمّم مطل على البلد.",
   "vibes": [
-   "quiet",
-   "study"
+   "heritage",
+   "outdoor",
+   "view",
+   "date"
   ],
   "vibe_notes_ar": "",
-  "editorial_ar": "مخبز بسيط وهادئ في الصفا؛ الساوردو يطلع 2 الظهر والسينامون رول 5 العصر.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
+  "editorial_ar": "من أجمل جلسات البلد: سطح بيت تراثي فوق الرواشين. الأجمل بعد العشاء.",
+  "price_min": 15,
+  "price_max": 30,
+  "price_basis": "article",
   "menu_url": null,
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
   "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/foxandirish/"
-  },
+  "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
-  "hidden_gem": true,
-  "best_time_ar": "2–5 العصر مع خروج المخبوزات",
-  "confidence": "likely",
+  "hidden_gem": false,
+  "best_time_ar": "بعد 8 مساءً",
+  "confidence": "confirmed",
   "praise_ar": [
-   "هادئ وبسيط"
+   "أجواء لا تتكرر",
+   "إطلالة على البلد"
   ],
   "critique_ar": [],
-  "reviews_as_of": "2026-04-02",
+  "reviews_as_of": "2026-07-13",
   "photos": [],
   "sources": [
    {
-    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "url": "https://houseofsaud.com/jeddah-cafe-guide/",
     "type": "article",
-    "title": "Destination KSA — 7 new restaurants in Jeddah",
-    "published_at": "2026-04-02",
+    "title": "House of Saud — Best Cafes in Jeddah",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-outdoor-cafes-in-jeddah",
+    "type": "article",
+    "title": "LIST — Best outdoor cafes in Jeddah",
+    "published_at": "2026-07-13",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://goingplaces.malaysiaairlines.com/top-cafes-in-jeddah-you-cant-miss/",
+    "type": "article",
+    "title": "Going Places — Top cafés in Jeddah",
+    "published_at": "2026-01-01",
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  },
  {
   "place_id": "ChIJi046dS7RwxURKaKKYoHGxjM",
@@ -1098,22 +1115,23 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJG1t_fgDbwxUR6raEm3nR894",
+  "place_id": "ChIJlW49SQDbwxURnMklbsJouAA",
   "city_id": "jeddah",
-  "category": "restaurant",
-  "label_ar": "بلهب",
-  "district_ar": "الروضة",
+  "category": "coffee",
+  "label_ar": "قود هود",
+  "district_ar": "جدة",
   "highlights": [
-   "سماش واغيو",
-   "سماش ترافل",
-   "سلطاني"
+   "كلاود كوفي",
+   "موكتيلز"
   ],
-  "signature_ar": "برجر سماش بلحم واغيو وأنقس.",
+  "signature_ar": "فينيل وفن وإحساس بيت.",
   "vibes": [
-   "friends"
+   "friends",
+   "late_night",
+   "date"
   ],
   "vibe_notes_ar": "",
-  "editorial_ar": "برجر سماش محلي في الروضة، 4م–12م.",
+  "editorial_ar": "كافيه حي بجو بيتي وموسيقى فينيل، يسهر حتى الواحدة يوم الجمعة.",
   "price_min": null,
   "price_max": null,
   "price_basis": "estimate",
@@ -1123,24 +1141,33 @@
   "reservation_url": null,
   "official_url": null,
   "social": {
-   "instagram": "https://www.instagram.com/blhb.sa/"
+   "instagram": "https://www.instagram.com/goodhood.sa/"
   },
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
-  "hidden_gem": false,
+  "hidden_gem": true,
   "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [],
+  "confidence": "confirmed",
+  "praise_ar": [
+   "جو بيتي دافئ"
+  ],
   "critique_ar": [],
-  "reviews_as_of": "2026-04-02",
+  "reviews_as_of": "2026-07-10",
   "photos": [],
   "sources": [
    {
-    "url": "https://destinationksa.com/en/must-try-new-restaurants-in-jeddah/",
+    "url": "https://www.listmag.com/en/eat-drink/casual/best-coffee-shops-in-jeddah",
     "type": "article",
-    "title": "Destination KSA — 7 new restaurants in Jeddah",
-    "published_at": "2026-04-02",
+    "title": "LIST — Best coffee shops in Jeddah",
+    "published_at": "2026-07-10",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://goingplaces.malaysiaairlines.com/top-cafes-in-jeddah-you-cant-miss/",
+    "type": "article",
+    "title": "Going Places — Top cafés in Jeddah",
+    "published_at": "2026-01-01",
     "accessed_at": "2026-12-03"
    }
   ],

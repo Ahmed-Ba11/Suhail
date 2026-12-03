@@ -395,23 +395,21 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJyV6QhYznLj4RbkaGIPEZOvw",
+  "place_id": null,
   "city_id": "riyadh",
   "category": "coffee",
-  "label_ar": "ثري بين",
-  "district_ar": "القيروان",
+  "label_ar": "أوفر دوز",
+  "district_ar": "—",
   "highlights": [
-   "إسبريسو",
-   "قهوة مقطّرة",
-   "حبوب للبيت"
+   "قهوة مختصة"
   ],
-  "signature_ar": "محمصة طازجة بأسعار في المتناول وحبوب للبيت.",
+  "signature_ar": "علامة قهوة سعودية من أشهر أسماء الرياض.",
   "vibes": [
-   "quiet",
+   "friends",
    "work"
   ],
-  "vibe_notes_ar": "بسيط وعملي.",
-  "editorial_ar": "محمصة في القيروان تبيع حبوباً طازجة للبيت مع مشروبات إسبريسو ومقطّرة.",
+  "vibe_notes_ar": "",
+  "editorial_ar": "سلسلة قهوة مختصة سعودية بفروع كثيرة في الرياض؛ خيار مضمون وسريع.",
   "price_min": 18,
   "price_max": 45,
   "price_basis": "article",
@@ -420,34 +418,37 @@
   "reservation": "walk_in",
   "reservation_url": null,
   "official_url": null,
-  "social": {
-   "instagram": "https://www.instagram.com/3beanksa/"
-  },
+  "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
-  "hidden_gem": true,
+  "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [
-   "تحميص طازج",
-   "حبوب للبيت"
-  ],
+  "confidence": "confirmed",
+  "praise_ar": [],
   "critique_ar": [],
-  "reviews_as_of": "2026-01-23",
+  "reviews_as_of": "2026-04-25",
   "photos": [],
   "sources": [
    {
-    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
     "type": "article",
-    "title": "Sandy Times — Riyadh specialty coffee",
-    "published_at": "2026-01-23",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.arabnews.com/the-six/6-riyadh-cafes-to-try-2641230",
+    "type": "news",
+    "title": "Arab News — 6 Riyadh cafes to try",
+    "published_at": "2026-04-25",
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  },
  {
   "place_id": "ChIJu1ZmnC7lLj4RG3a2K7c5lWQ",

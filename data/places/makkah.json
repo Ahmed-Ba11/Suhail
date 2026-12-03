@@ -507,7 +507,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "مفتوح 24 ساعة",
    "محطة مضمونة"
@@ -521,6 +521,13 @@
     "type": "news",
     "title": "Siasat — 8 best food spots in Makkah",
     "published_at": "2026-09-14",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://discovermakkah.sa/en/activities/taste-mecca/restaurants-and-cafes/مطعم-ماما-غزيل",
+    "type": "official",
+    "title": "Discover Makkah — Mama Ghazzel",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -600,7 +607,7 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://www.fairmont.com/makkah/dining/al-dira-restaurant/",
   "social": {},
   "is_new": false,
   "opened_on": null,
@@ -628,6 +635,13 @@
     "type": "article",
     "title": "Wanderlog — Restaurants with a view in Mecca",
     "published_at": "2026-07-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.fairmont.com/makkah/dining/al-dira-restaurant/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
