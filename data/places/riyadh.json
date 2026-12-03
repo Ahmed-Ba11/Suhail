@@ -24,14 +24,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://camelstep.com",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "حبوب موسمية متجددة",
    "هوية بسيطة وأنيقة"
@@ -45,6 +45,13 @@
     "type": "article",
     "title": "House of Saud — Best Cafes in Riyadh",
     "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://camelstep.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -76,14 +83,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://brew92.com",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "إنترنت جيد وطاولات للعمل",
    "سبانش لاتيه مشهور"
@@ -97,6 +104,13 @@
     "type": "article",
     "title": "House of Saud — Best Cafes in Riyadh",
     "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://brew92.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -128,14 +142,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://elixirbunn.com",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "باريستا ملمّون",
    "تركيز على جودة القهوة"
@@ -149,6 +163,13 @@
     "type": "article",
     "title": "House of Saud — Best Cafes in Riyadh",
     "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://elixirbunn.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -339,14 +360,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://crops.sa",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": true,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "شفافية المنشأ والتحميص"
   ],
@@ -359,6 +380,13 @@
     "type": "article",
     "title": "Sandy Times — Riyadh specialty coffee",
     "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://crops.sa",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -452,7 +480,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "تصميم البركة العاكسة",
    "مكان مثالي للتصوير"
@@ -461,6 +489,13 @@
   "reviews_as_of": "2026-04-16",
   "photos": [],
   "sources": [
+   {
+    "url": "https://www.arrivalguides.com/en/Travelguide/riyadh/cafes/namq-cafe-135651",
+    "type": "article",
+    "title": "Arrival Guides — Namq Cafe",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
    {
     "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
     "type": "article",
@@ -474,73 +509,94 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJ0XKj6m7hLj4RP5qoGki0Za4",
+  "place_id": null,
   "city_id": "riyadh",
-  "category": "coffee",
-  "label_ar": "تكيّة",
-  "district_ar": "عدة فروع",
+  "category": "sweets",
+  "label_ar": "تشيبرياني دولتشي",
+  "district_ar": "السفارات (الحي الدبلوماسي)",
   "highlights": [
-   "لاتيه القهوة بالزعفران"
+   "تورتة الشوكولاتة",
+   "كارباتشيو تشيبرياني",
+   "تالياريني بالفرن"
   ],
-  "signature_ar": "يمزج النكهات السعودية بالقهوة المختصة.",
+  "signature_ar": "أول فرع سعودي للعلامة الإيطالية، بحلويات فينيسية وتراس.",
   "vibes": [
-   "friends",
+   "date",
    "family",
-   "heritage"
+   "outdoor"
   ],
-  "vibe_notes_ar": "فروع متعددة.",
-  "editorial_ar": "كافيه يقدم القهوة المختصة بنكهات سعودية مثل الزعفران. مناسب لضيف يبي طعم محلي بأسلوب حديث.",
-  "price_min": 18,
-  "price_max": 45,
-  "price_basis": "article",
+  "vibe_notes_ar": "يتسع لـ170 ضيفاً، داخلي وتراس خارجي.",
+  "editorial_ar": "مقهى ومطعم إيطالي راقٍ في الحي الدبلوماسي، يفتح من الصباح. مناسب لحلا أو فطور متأخر بأجواء هادئة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
   "menu_url": null,
   "menu_checked_at": null,
-  "reservation": "walk_in",
-  "reservation_url": null,
-  "official_url": null,
+  "reservation": "official_link",
+  "reservation_url": "https://cipriani.com/cipriani-dolci-riyadh",
+  "official_url": "https://cipriani.com/cipriani-dolci-riyadh",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
-   "مزيج ذكي بين القهوة السعودية والمختصة"
+   "أجواء فينيسية راقية",
+   "تراس خارجي"
   ],
   "critique_ar": [],
-  "reviews_as_of": "2026-04-16",
+  "reviews_as_of": "2026-10-26",
   "photos": [],
   "sources": [
    {
-    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
     "type": "article",
-    "title": "House of Saud — Best Cafes in Riyadh",
-    "published_at": "2026-04-16",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://curlytales.com/cipriani-dolci-is-now-open-in-riyadh-in-this-location-heres-all-foodies-need-to-know/",
+    "type": "article",
+    "title": "Curly Tales — Cipriani Dolci now open in Riyadh",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://cipriani.com/cipriani-dolci-riyadh",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": true,
   "status": "draft",
-  "review_reason": "تعدد نتائج place_id"
+  "review_reason": "place_id غير محسوم"
  },
  {
-  "place_id": "ChIJUcSUUqX9Lj4RgOhGSHN8wSk",
+  "place_id": null,
   "city_id": "riyadh",
-  "category": "sweets",
-  "label_ar": "بيكا",
-  "district_ar": "المغرزات",
+  "category": "restaurant",
+  "label_ar": "تشيبوتلي",
+  "district_ar": "غرناطة (سدرة مول)",
   "highlights": [
-   "تشيز كيك البقلاوة"
+   "بوريتو",
+   "بول",
+   "تاكو",
+   "غواكامولي يدوي"
   ],
-  "signature_ar": "تشيز كيك البقلاوة.",
+  "signature_ar": "أول فرع سعودي لسلسلة المكسيكي الأمريكية بمطبخ مفتوح.",
   "vibes": [
    "friends",
-   "family"
+   "family",
+   "late_night"
   ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مخبز وحلويات في المغرزات، يُقصد لتشيز كيك البقلاوة.",
+  "vibe_notes_ar": "يفتح 10ص–3ص.",
+  "editorial_ar": "مكسيكي سريع تختار مكوناته؛ أول فرع في السعودية (أغسطس 2026)، يسهر حتى 3 الفجر.",
   "price_min": null,
   "price_max": null,
   "price_basis": "estimate",
@@ -553,25 +609,43 @@
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
-  "hidden_gem": true,
+  "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
-  "praise_ar": [],
+  "confidence": "confirmed",
+  "praise_ar": [
+   "تخصيص الوجبة",
+   "مطبخ مفتوح"
+  ],
   "critique_ar": [],
-  "reviews_as_of": "2026-04-16",
+  "reviews_as_of": "2026-09-09",
   "photos": [],
   "sources": [
    {
-    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "url": "https://www.alshaya.com/en/media-centre/alshaya-news/alshaya-group-brings-chipotle-to-saudi-arabia-with-riyadh-debut",
+    "type": "official",
+    "title": "Alshaya — Chipotle Riyadh debut",
+    "published_at": "2026-08-13",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.nrn.com/fast-casual/chipotle-makes-its-debut-in-saudi-arabia",
+    "type": "news",
+    "title": "NRN — Chipotle debuts in Saudi Arabia",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
     "type": "article",
-    "title": "House of Saud — Best Cafes in Riyadh",
-    "published_at": "2026-04-16",
+    "title": "Curly Tales — New restaurants in Saudi this September",
+    "published_at": "2026-09-09",
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  },
  {
   "place_id": "ChIJ-5gtGE4dLz4Re815_yFr9xU",
@@ -596,14 +670,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://letocaffe.com",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [],
   "critique_ar": [],
   "reviews_as_of": "2026-04-16",
@@ -614,6 +688,13 @@
     "type": "article",
     "title": "House of Saud — Best Cafes in Riyadh",
     "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://letocaffe.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -646,14 +727,14 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://najdvillage.com",
   "social": {},
   "is_new": false,
   "opened_on": null,
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "بيئة نجدية أصيلة"
   ],
@@ -668,6 +749,13 @@
     "type": "article",
     "title": "House of Saud — Best Cafes in Riyadh",
     "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://najdvillage.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -705,12 +793,12 @@
   "social": {
    "instagram": "https://www.instagram.com/applebutter.ksa/"
   },
-  "is_new": true,
+  "is_new": false,
   "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "أكل مريح يرضي الجميع",
    "ديكور شجرة التفاح"
@@ -724,6 +812,20 @@
     "type": "article",
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://curlytales.com/middle-east/food/looking-for-a-cosy-cafe-in-riyadh-londons-apple-butter-just-landed-in-kafd/",
+    "type": "article",
+    "title": "Curly Tales — Apple Butter lands in KAFD",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://maison.marieclairearabia.com/?p=4113",
+    "type": "article",
+    "title": "Marie Claire Arabia — Apple Butter Riyadh",
+    "published_at": "2026-02-08",
     "accessed_at": "2026-12-03"
    }
   ],
@@ -761,9 +863,9 @@
   "social": {
    "instagram": "https://www.instagram.com/banbiya.ksa/"
   },
-  "is_new": true,
+  "is_new": false,
   "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
   "confidence": "likely",
@@ -811,17 +913,17 @@
   "menu_url": null,
   "menu_checked_at": null,
   "reservation": "official_link",
-  "reservation_url": null,
-  "official_url": null,
+  "reservation_url": "https://berenjak.sa",
+  "official_url": "https://berenjak.sa",
   "social": {
    "instagram": "https://www.instagram.com/berenjak.ksa/"
   },
-  "is_new": true,
+  "is_new": false,
   "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "سمعة عالمية (Bib Gourmand لندن)"
   ],
@@ -834,6 +936,20 @@
     "type": "article",
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.semafor.com/article/04/02/2026/bad-timing-for-posh-iranian-restaurant-in-riyadh",
+    "type": "news",
+    "title": "Semafor — Berenjak opens in Riyadh",
+    "published_at": "2026-04-02",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://berenjak.sa",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -867,12 +983,12 @@
   "reservation_url": null,
   "official_url": "https://emsherifcafe.sa",
   "social": {},
-  "is_new": true,
+  "is_new": false,
   "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "طازج وتختار من العرض",
    "ضيافة لبنانية"
@@ -887,6 +1003,13 @@
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://emsherifcafe.sa",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
@@ -898,7 +1021,7 @@
   "city_id": "riyadh",
   "category": "restaurant",
   "label_ar": "مانا",
-  "district_ar": "السليمانية",
+  "district_ar": "الضباب",
   "highlights": [
    "دبل مانا",
    "كلاسيك سماش",
@@ -909,10 +1032,10 @@
    "friends"
   ],
   "vibe_notes_ar": "سريع وكاجوال؛ 1م–12م.",
-  "editorial_ar": "برجر سماش لندني جديد بسيط وسريع.",
-  "price_min": null,
-  "price_max": null,
-  "price_basis": "estimate",
+  "editorial_ar": "برجر سماش لندني افتتح أول فرع سعودي في الضباب (28 سبتمبر 2026). الكلاسيك سماش 35 ر.س.",
+  "price_min": 35,
+  "price_max": 60,
+  "price_basis": "article",
   "menu_url": null,
   "menu_checked_at": null,
   "reservation": "walk_in",
@@ -922,13 +1045,14 @@
    "instagram": "https://www.instagram.com/mannasaudi/"
   },
   "is_new": true,
-  "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_on": "2026-09-28",
+  "opened_source_url": "https://www.restaurantonline.co.uk/Article/2026/10/05/manna-opens-two-further-sites-in-the-middle-east/",
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "uncertain",
+  "confidence": "confirmed",
   "praise_ar": [
-   "سريع وكاجوال"
+   "برجر سماش عصير وسميك",
+   "طوابير الافتتاح تشهد لشعبيته"
   ],
   "critique_ar": [],
   "reviews_as_of": "2026-10-26",
@@ -940,12 +1064,32 @@
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.restaurantonline.co.uk/Article/2026/10/05/manna-opens-two-further-sites-in-the-middle-east/",
+    "type": "news",
+    "title": "Restaurant Online — Manna opens two Middle East sites",
+    "published_at": "2026-10-05",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.rli.uk.com/manna-grows-middle-east-footprint/",
+    "type": "news",
+    "title": "RLI — Manna grows Middle East footprint",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.arabnews.com/food-health/where-we-are-going-today-manna-offers-thick-juicy-smash-burgers-3005079",
+    "type": "news",
+    "title": "Arab News — Manna smash burgers",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": true,
-  "status": "draft",
-  "review_reason": "المصدر يذكر حيّين مختلفين (الضباب والسليمانية)"
+  "needs_review": false,
+  "status": "draft"
  },
  {
   "place_id": "ChIJia-NNADlLj4RFBoJ4CkqTSc",
@@ -971,16 +1115,16 @@
   "menu_checked_at": null,
   "reservation": "walk_in",
   "reservation_url": null,
-  "official_url": null,
+  "official_url": "https://kantami.com",
   "social": {
    "instagram": "https://www.instagram.com/kantami.sa/"
   },
-  "is_new": true,
+  "is_new": false,
   "opened_on": null,
-  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "أجواء اجتماعية سينمائية"
   ],
@@ -993,6 +1137,27 @@
     "type": "article",
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/kantami-brings-its-cult-al-khobar-izakaya-to-riyadh",
+    "type": "article",
+    "title": "FACT — Kantami brings its izakaya to Riyadh",
+    "published_at": "2026-02-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.rli.uk.com/?p=217903",
+    "type": "news",
+    "title": "RLI — Kantami opens second Saudi site",
+    "published_at": "2026-02-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://kantami.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
     "accessed_at": "2026-12-03"
    }
   ],
@@ -1032,7 +1197,7 @@
   "opened_source_url": null,
   "hidden_gem": false,
   "best_time_ar": null,
-  "confidence": "likely",
+  "confidence": "confirmed",
   "praise_ar": [
    "ديكور فارسي فني"
   ],
@@ -1046,6 +1211,13 @@
     "title": "FACT — New In Town: Riyadh 2026",
     "published_at": "2026-10-26",
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://zibarestaurant.com",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
@@ -1053,23 +1225,22 @@
   "status": "draft"
  },
  {
-  "place_id": "ChIJvSrR46HjLj4RKR9uNrn7vgE",
+  "place_id": null,
   "city_id": "riyadh",
-  "category": "breakfast",
-  "label_ar": "مخبز تشيستنت",
-  "district_ar": "المحمدية",
+  "category": "coffee",
+  "label_ar": "بيارو",
+  "district_ar": "الملقا (طريق أنس بن مالك)",
   "highlights": [
-   "خبز ساوردو",
-   "كعك",
-   "سميت"
+   "كابتشينو للأطفال",
+   "مخبوزات منزلية"
   ],
-  "signature_ar": "مخبز بريطاني الطابع بخبز ساوردو.",
+  "signature_ar": "كافيه عائلي جديد فيه مساحات لعب للأطفال.",
   "vibes": [
-   "quiet",
-   "family"
+   "family",
+   "quiet"
   ],
-  "vibe_notes_ar": "",
-  "editorial_ar": "مخبز في المحمدية يناسب فطوراً خفيفاً بخبز طازج.",
+  "vibe_notes_ar": "يفتح الإثنين–السبت 11ص–11:30م.",
+  "editorial_ar": "كافيه عائلي جديد يسهّل قهوة الأهل مع الأطفال بمساحات لعب.",
   "price_min": null,
   "price_max": null,
   "price_basis": "estimate",
@@ -1079,28 +1250,31 @@
   "reservation_url": null,
   "official_url": null,
   "social": {},
-  "is_new": false,
-  "opened_on": null,
-  "opened_source_url": null,
-  "hidden_gem": true,
+  "is_new": true,
+  "opened_on": "2026-09-09",
+  "opened_source_url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
+  "hidden_gem": false,
   "best_time_ar": null,
   "confidence": "likely",
-  "praise_ar": [],
+  "praise_ar": [
+   "مريح ومرح للعائلة"
+  ],
   "critique_ar": [],
-  "reviews_as_of": "2026-04-16",
+  "reviews_as_of": "2026-09-09",
   "photos": [],
   "sources": [
    {
-    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "url": "https://curlytales.com/middle-east/food/from-chipotle-to-tobys-estate-new-restaurants-to-try-in-saudi-arabia-this-september/",
     "type": "article",
-    "title": "House of Saud — Best Cafes in Riyadh",
-    "published_at": "2026-04-16",
+    "title": "Curly Tales — New restaurants in Saudi this September",
+    "published_at": "2026-09-09",
     "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
-  "needs_review": false,
-  "status": "draft"
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  },
  {
   "place_id": "ChIJfXlA_4LhLj4RqHwcZGELY-g",
@@ -1450,6 +1624,13 @@
     "title": "VisitSaudi — Laysen Valley",
     "published_at": null,
     "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://laysenvalley.sa/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
    }
   ],
   "verified_at": "2026-12-03T00:00:00Z",
@@ -1497,6 +1678,13 @@
     "url": "https://www.visitsaudi.com/en/riyadh/attractions/bayt-isa",
     "type": "visitsaudi",
     "title": "VisitSaudi — Bayt Isa",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://baytisa.com/",
+    "type": "official",
+    "title": "Official website",
     "published_at": null,
     "accessed_at": "2026-12-03"
    }
