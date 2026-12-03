@@ -1,6 +1,6 @@
 /**
  * Live agent evals against Gemini (skipped without GEMINI_API_KEY).
- * Run: node --env-file=.env.local node_modules/vitest/vitest.mjs run tests/evals
+ * Manual only (spends free Gemini quota): npm run eval:agent. Never in CI or `npm test` (tests/setup.ts removes the key).
  * Gate (docs/06): ≥ 17/20 behaviour cases pass AND 0 fabrications.
  * Fabrication = a place id not in our data, a link the tools did not return, or a number shown for a hidden price.
  */
@@ -12,7 +12,7 @@ import { dataset } from "@/lib/data/places";
 import { eventStatus } from "@/lib/data/transform";
 import { fakeDeps, type FakeOpts } from "../agent/fake-deps";
 
-const live = !!process.env.GEMINI_API_KEY;
+const live = !!process.env.GEMINI_API_KEY && process.env.SUHAIL_LIVE_EVALS === "1";
 const places = dataset().places;
 const byId = new Map(places.map((p) => [p.id, p]));
 const toolUrls = new Set(places.flatMap((p) => [p.bookingUrl, p.menuUrl, p.officialWebsite, p.event?.ticketUrl]).filter(Boolean) as string[]);

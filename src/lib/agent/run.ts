@@ -18,6 +18,13 @@ export interface AgentContext { city: "jeddah" | "riyadh" | "makkah" | null; pro
 
 const MAX_ROUNDS = 4;
 export const BUSY_AR = "سهيل مشغول شوي، جرّب بعد دقيقة.";
+export const QUOTA_AR = "سهيل أخذ استراحة قصيرة. الاقتراحات والبطاقات شغّالة كالعادة، وارجع له بعد شوي.";
+
+/** A model that answered 429 is skipped for this long, so an exhausted free-tier quota is not hammered by every request. */
+const COOLDOWN_MS = 60_000;
+const cooldown = new Map<string, number>();
+/** Test hook: forget cooldowns. */
+export function resetAgentState() { cooldown.clear(); }
 
 export function parseFinal(text: string): unknown {
   const t = text.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
@@ -29,7 +36,8 @@ export interface RunOptions {
   deadlineMs?: number;
 }
 
-const busy = (): AgentReply => ({ text_ar: BUSY_AR, place_ids: [], actions: [], confidence: "unknown" });
+const busy = (): AgentReply => ({ text_ar: BUSY_AR, place_ids: [], actions: [], confidence: "unknown", degraded: "busy" });
+const quota = (): AgentReply => ({ text_ar: QUOTA_AR, place_ids: [], actions: [], confidence: "unknown", degraded: "quota" });
 
 /** Errors where trying the next model can help: quota, overload, missing/retired model, network. */
 function shouldFallBack(e: unknown): boolean {
@@ -56,8 +64,10 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
 
   for (let round = 0; round <= MAX_ROUNDS; round++) {
     let res: GenerateContentResponse | undefined;
+    let quotaOnly = true; // every model was out of quota (429) or still cooling down from it
     for (const model of models) {
       if (left() <= 0) return busy();
+      if ((cooldown.get(model) ?? 0) > Date.now()) continue;
       try {
         res = await withDeadline(
           ai.models.generateContent({
@@ -77,9 +87,11 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
         break;
       } catch (e) {
         if (!shouldFallBack(e)) throw e;
+        if ((e as { status?: number })?.status === 429) cooldown.set(model, Date.now() + COOLDOWN_MS);
+        else quotaOnly = false;
       }
     }
-    if (!res) return busy();
+    if (!res) return quotaOnly ? quota() : busy();
     const calls = res.functionCalls ?? [];
     if (calls.length === 0) return sanitizeReply(parseFinal(res.text ?? ""), ledger);
     contents.push(res.candidates?.[0]?.content ?? { role: "model", parts: calls.map((c) => ({ functionCall: c })) });

@@ -13,6 +13,8 @@ export const AgentReply = z.object({
   confidence: z.enum(["confirmed", "partial", "unknown"]).default("partial"),
   /** Set by the server (never by the model) when tool results included live Google fields. */
   attribution: z.object({ provider: z.literal("Google Maps"), uris: z.array(z.string()) }).optional(),
+  /** Set by the server (never by the model): Gemini is unavailable; the UI shows the message and keeps local suggestions working. */
+  degraded: z.enum(["quota", "busy"]).optional(),
 });
 export type AgentReply = z.infer<typeof AgentReply>;
 

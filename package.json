@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "eval:agent": "vitest run tests/evals",
+    "eval:agent": "node scripts/eval-agent.mjs",
     "data:check": "vitest run tests/data",
     "data:import": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/import-places.ts",
     "check": "npm run typecheck && npm run test && npm run build && npm run test:e2e",

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { runAgent } from "@/lib/agent/run";
+import { runAgent, type AgentContext } from "@/lib/agent/run";
+import { replyCache, replyCacheKey } from "@/lib/agent/reply-cache";
 import { agentDeps } from "@/lib/server/agent-deps";
 import { apiError, limit, parseJson } from "@/lib/server/http";
 import { limiters } from "@/lib/server/rate-limit";
@@ -15,7 +16,12 @@ export async function POST(req: Request) {
   if ("res" in p) return p.res;
   if (!geminiKey()) return apiError(503, "agent_unavailable", "سهيل غير متاح الحين");
   try {
-    const reply = await runAgent(p.data.messages, { city: p.data.context.city, profileSummary: p.data.context.profile_summary }, agentDeps(null));
+    const ctx: AgentContext = { city: p.data.context.city, profileSummary: p.data.context.profile_summary };
+    const key = replyCacheKey(p.data.messages, ctx);
+    const cached = key ? replyCache.get(key) : undefined;
+    if (cached) return NextResponse.json(cached);
+    const reply = await runAgent(p.data.messages, ctx, agentDeps(null));
+    if (key && !reply.degraded) replyCache.set(key, reply);
     return NextResponse.json(reply);
   } catch {
     return apiError(502, "agent_error", "صار خلل، جرّب مرة ثانية");

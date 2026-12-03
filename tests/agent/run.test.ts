@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { GoogleGenAI } from "@google/genai";
-import { BUSY_AR, runAgent } from "@/lib/agent/run";
+import { beforeEach } from "vitest";
+import { BUSY_AR, QUOTA_AR, resetAgentState, runAgent } from "@/lib/agent/run";
 import { fakeDeps } from "./fake-deps";
 
 const client = (impl: (a: { model: string }) => Promise<unknown>) => ({ models: { generateContent: impl } }) as unknown as GoogleGenAI;
 const ask = (c: GoogleGenAI, deadlineMs?: number) => runAgent([{ role: "user", text: "هلا" }], { city: "jeddah" }, fakeDeps(), c, { deadlineMs });
 
 describe("runAgent loop", () => {
+  beforeEach(() => resetAgentState());
   it("returns the busy reply instead of hanging past the deadline", async () => {
     const t0 = Date.now();
     const r = await ask(client(() => new Promise(() => {})), 300);
@@ -31,5 +33,20 @@ describe("runAgent loop", () => {
       return { functionCalls: [], text: '{"text_ar":"تقييمه 4.5","place_ids":["jeddah_kuuru_01"]}' };
     }));
     expect(r.attribution).toEqual({ provider: "Google Maps", uris: ["https://maps.google.com/?cid=1"] });
+  });
+  it("answers with a friendly quota message when every model is out of quota", async () => {
+    const r = await ask(client(async () => { throw Object.assign(new Error("quota"), { status: 429 }); }));
+    expect(r.text_ar).toBe(QUOTA_AR);
+    expect(r.degraded).toBe("quota");
+    expect(r.place_ids).toEqual([]);
+  });
+  it("does not call Gemini again while every model is cooling down after 429", async () => {
+    let calls = 0;
+    const c = client(async () => { calls++; throw Object.assign(new Error("quota"), { status: 429 }); });
+    await ask(c);
+    const first = calls;
+    const r = await ask(c);
+    expect(calls).toBe(first);
+    expect(r.degraded).toBe("quota");
   });
 });
