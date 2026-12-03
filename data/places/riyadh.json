@@ -1,0 +1,1557 @@
+[
+ {
+  "place_id": "ChIJc-uPzNHhLj4RrDI6wE0iyQY",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "كامل ستيب",
+  "district_ar": "حطين",
+  "highlights": [
+   "فلات وايت",
+   "V60 بمحصول موسمي"
+  ],
+  "signature_ar": "محمصة سعودية بحبوب موسمية متغيرة.",
+  "vibes": [
+   "quiet",
+   "friends",
+   "work"
+  ],
+  "vibe_notes_ar": "تصميم بسيط وهادئ، مناسب لجلسة قهوة مركّزة.",
+  "editorial_ar": "محمصة محلية من أشهر أسماء القهوة المختصة في الرياض. خيار مضمون لمن يهتم بالقهوة نفسها ويحب يجرّب محاصيل جديدة.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "حبوب موسمية متجددة",
+   "هوية بسيطة وأنيقة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJGYQ7bf39Lj4Rglkjr6vSewI",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "برو ٩٢",
+  "district_ar": "العليا",
+  "highlights": [
+   "سبانش لاتيه"
+  ],
+  "signature_ar": "قهوة مختصة ثابتة الجودة وطاولات تناسب العمل.",
+  "vibes": [
+   "work",
+   "study",
+   "friends"
+  ],
+  "vibe_notes_ar": "إنترنت جيد وطاولات للابتوب؛ بعض الفروع فيها جلسات خارجية.",
+  "editorial_ar": "علامة قهوة مختصة بفروع متعددة في الرياض. يناسب من يبي يشتغل أو يذاكر مع قهوة موثوقة.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "إنترنت جيد وطاولات للعمل",
+   "سبانش لاتيه مشهور"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJgcrjeNgdLz4RonVDOdIgZ6Y",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "إليكسير بن",
+  "district_ar": "العليا",
+  "highlights": [
+   "V60",
+   "كولد برو"
+  ],
+  "signature_ar": "محمصة تهتم بالكوب أولاً وباريستا يشرحون المحصول.",
+  "vibes": [
+   "quiet",
+   "work"
+  ],
+  "vibe_notes_ar": "جو هادئ نسبياً للقهوة المقطّرة.",
+  "editorial_ar": "محمصة مختصة فرعها الرئيسي في العليا. مناسب لعشاق القهوة المقطّرة ومن يبي نصيحة باريستا.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "باريستا ملمّون",
+   "تركيز على جودة القهوة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJY_TTCr3jLj4R7es9JgXuPY0",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "أوليكا",
+  "district_ar": "الغدير",
+  "highlights": [
+   "قهوة مختصة على مدار الساعة"
+  ],
+  "signature_ar": "يفتح 24 ساعة، مع طلب من السيارة.",
+  "vibes": [
+   "late_night",
+   "friends"
+  ],
+  "vibe_notes_ar": "داخلي وطلب من السيارة؛ مقصد السهارى.",
+  "editorial_ar": "قهوة مختصة تفتح طوال اليوم (عدا الجمعة 5ص–12ظ). الخيار الأول لقهوة بعد منتصف الليل شمال الرياض.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": "بعد منتصف الليل",
+  "confidence": "likely",
+  "praise_ar": [
+   "مفتوح 24 ساعة",
+   "خدمة الطلب من السيارة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-01-23",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "type": "article",
+    "title": "Sandy Times — Riyadh specialty coffee",
+    "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJc4imk-blLj4R7dr8sHHpDYU",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "Y97",
+  "district_ar": "الصحافة",
+  "highlights": [
+   "قهوة مختصة"
+  ],
+  "signature_ar": "ديكور دافئ بلمسات تراثية، مناسب لجلسة لابتوب طويلة.",
+  "vibes": [
+   "study",
+   "work",
+   "quiet"
+  ],
+  "vibe_notes_ar": "داخلي هادئ ودافئ؛ أنسب نهاراً.",
+  "editorial_ar": "كافيه هادئ في الصحافة يناسب المذاكرة والعمل النهاري الطويل.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/y97cafe/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": "نهاراً",
+  "confidence": "likely",
+  "praise_ar": [
+   "هدوء يناسب العمل",
+   "تصميم دافئ بلمسة تراثية"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-01-23",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "type": "article",
+    "title": "Sandy Times — Riyadh specialty coffee",
+    "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJx9cB_RrjLj4Rnwha-0L_0Dc",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "أنسورسو",
+  "district_ar": "المروج",
+  "highlights": [
+   "تشيز كيك البيكان"
+  ],
+  "signature_ar": "تصميم بسيط ومشروبات ثابتة الجودة، والبيكان تشيز كيك نجمه.",
+  "vibes": [
+   "quiet",
+   "date",
+   "friends"
+  ],
+  "vibe_notes_ar": "مساحة بسيطة نظيفة على شارع العليا.",
+  "editorial_ar": "كافيه بسيط على طريق العليا. مناسب لقهوة مع حلا مميز.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/unsorso.cafe/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "تشيز كيك البيكان",
+   "ثبات جودة المشروبات"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-01-23",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "type": "article",
+    "title": "Sandy Times — Riyadh specialty coffee",
+    "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJi65bZmj9Lj4Rlj7E4AyjwDA",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "كروبس",
+  "district_ar": "النرجس",
+  "highlights": [
+   "محاصيل متعددة",
+   "تحميص في المكان"
+  ],
+  "signature_ar": "محمصة في المكان وشفافية في المنشأ ودرجة التحميص.",
+  "vibes": [
+   "quiet",
+   "study"
+  ],
+  "vibe_notes_ar": "كافيه ومحمصة؛ مناسب للتعلم عن القهوة.",
+  "editorial_ar": "محمصة صغيرة في النرجس، تشرح منشأ كل محصول. لمن يحب يتعلّم ويجرّب.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "شفافية المنشأ والتحميص"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-01-23",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "type": "article",
+    "title": "Sandy Times — Riyadh specialty coffee",
+    "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJyV6QhYznLj4RbkaGIPEZOvw",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "ثري بين",
+  "district_ar": "القيروان",
+  "highlights": [
+   "إسبريسو",
+   "قهوة مقطّرة",
+   "حبوب للبيت"
+  ],
+  "signature_ar": "محمصة طازجة بأسعار في المتناول وحبوب للبيت.",
+  "vibes": [
+   "quiet",
+   "work"
+  ],
+  "vibe_notes_ar": "بسيط وعملي.",
+  "editorial_ar": "محمصة في القيروان تبيع حبوباً طازجة للبيت مع مشروبات إسبريسو ومقطّرة.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/3beanksa/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "تحميص طازج",
+   "حبوب للبيت"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-01-23",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://sandytimes.ae/articles/3998/riyadhs-coolest-specialty-coffee-spots-you-need-to-visit",
+    "type": "article",
+    "title": "Sandy Times — Riyadh specialty coffee",
+    "published_at": "2026-01-23",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJu1ZmnC7lLj4RG3a2K7c5lWQ",
+  "city_id": "riyadh",
+  "category": "breakfast",
+  "label_ar": "نمق",
+  "district_ar": "الملقا",
+  "highlights": [
+   "برنش"
+  ],
+  "signature_ar": "بركة عاكسة وتصميم من أكثر كافيهات الرياض تصويراً.",
+  "vibes": [
+   "friends",
+   "date",
+   "family"
+  ],
+  "vibe_notes_ar": "مساحة واسعة بتصميم لافت؛ مزدحم نهاية الأسبوع.",
+  "editorial_ar": "كافيه برنش في الملقا وحطين. اختيار لمن يبي فطور متأخر في مكان جميل للتصوير.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "تصميم البركة العاكسة",
+   "مكان مثالي للتصوير"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ0XKj6m7hLj4RP5qoGki0Za4",
+  "city_id": "riyadh",
+  "category": "coffee",
+  "label_ar": "تكيّة",
+  "district_ar": "عدة فروع",
+  "highlights": [
+   "لاتيه القهوة بالزعفران"
+  ],
+  "signature_ar": "يمزج النكهات السعودية بالقهوة المختصة.",
+  "vibes": [
+   "friends",
+   "family",
+   "heritage"
+  ],
+  "vibe_notes_ar": "فروع متعددة.",
+  "editorial_ar": "كافيه يقدم القهوة المختصة بنكهات سعودية مثل الزعفران. مناسب لضيف يبي طعم محلي بأسلوب حديث.",
+  "price_min": 18,
+  "price_max": 45,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "مزيج ذكي بين القهوة السعودية والمختصة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "تعدد نتائج place_id"
+ },
+ {
+  "place_id": "ChIJUcSUUqX9Lj4RgOhGSHN8wSk",
+  "city_id": "riyadh",
+  "category": "sweets",
+  "label_ar": "بيكا",
+  "district_ar": "المغرزات",
+  "highlights": [
+   "تشيز كيك البقلاوة"
+  ],
+  "signature_ar": "تشيز كيك البقلاوة.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مخبز وحلويات في المغرزات، يُقصد لتشيز كيك البقلاوة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ-5gtGE4dLz4Re815_yFr9xU",
+  "city_id": "riyadh",
+  "category": "sweets",
+  "label_ar": "ليتو كافيه",
+  "district_ar": "التحلية",
+  "highlights": [
+   "كيكة الفستق"
+  ],
+  "signature_ar": "كيكة الفستق هي سبب الزيارة.",
+  "vibes": [
+   "date",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه حلويات في التحلية، أشهر أصنافه كيكة الفستق.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJAdmBYp7kLj4RUX0zHXKbU0c",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "قرية نجد",
+  "district_ar": "العليا",
+  "highlights": [
+   "قهوة وتمر",
+   "أكلات نجدية"
+  ],
+  "signature_ar": "أكل نجدي في بناء على الطراز النجدي.",
+  "vibes": [
+   "family",
+   "heritage",
+   "friends"
+  ],
+  "vibe_notes_ar": "جلسات أرضية وطابع تراثي.",
+  "editorial_ar": "مطعم تراثي يقدم الأكل والقهوة النجدية في بيئة نجدية مرمّمة. مناسب لزائر يبي يتعرّف على مطبخ نجد.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "بيئة نجدية أصيلة"
+  ],
+  "critique_ar": [
+   "القهوة فيه عربية لا مختصة"
+  ],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ5TM4dQDjLj4RFmYLaR5F-Ds",
+  "city_id": "riyadh",
+  "category": "breakfast",
+  "label_ar": "آبل بتر",
+  "district_ar": "المركز المالي (كافد)",
+  "highlights": [
+   "بيض مخفوق بالكمأ",
+   "برجر واغيو",
+   "أم علي بالفستق"
+  ],
+  "signature_ar": "مقهى ومطعم لندني طوال اليوم بديكور شجرة تفاح.",
+  "vibes": [
+   "friends",
+   "date",
+   "work"
+  ],
+  "vibe_notes_ar": "يفتح 8ص–12م؛ ديكور لافت للتصوير.",
+  "editorial_ar": "مطعم ومقهى لندني جديد في كافد يقدم فطوراً وأطباقاً مريحة طوال اليوم.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/applebutter.ksa/"
+  },
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "أكل مريح يرضي الجميع",
+   "ديكور شجرة التفاح"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJmeK2euMDLz4Ro9XLF-g-fps",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "بنبية",
+  "district_ar": "السليمانية",
+  "highlights": [
+   "دوسا",
+   "بابدي تشات",
+   "روغن جوش",
+   "غلاب جامون"
+  ],
+  "signature_ar": "مطبخ هندي مستوحى من مومباي بأجواء قديمة حميمة.",
+  "vibes": [
+   "date",
+   "friends"
+  ],
+  "vibe_notes_ar": "يفتح 5م–12م.",
+  "editorial_ar": "مطعم هندي جديد في السليمانية. مناسب لعشاء هادئ بنكهات مألوفة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/banbiya.ksa/"
+  },
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "نكهات هندية مألوفة",
+   "أجواء حميمة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJg1CfCQAdLz4Rjns5QGMOEfk",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "برنجك",
+  "district_ar": "الهدا (فيا رياض)",
+  "highlights": [
+   "كباب على الفحم",
+   "رز",
+   "مقبلات فارسية"
+  ],
+  "signature_ar": "أول فرع دائم في السعودية لمطعم كباب فارسي حاصل على Bib Gourmand في لندن.",
+  "vibes": [
+   "friends",
+   "date"
+  ],
+  "vibe_notes_ar": "يفتح 6م–12م.",
+  "editorial_ar": "مطعم كباب فارسي جديد في فيا رياض بسمعة عالمية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/berenjak.ksa/"
+  },
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "سمعة عالمية (Bib Gourmand لندن)"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJa8NXZLQdLz4RjmUJHQgjVPQ",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "أم شريف سي كافيه",
+  "district_ar": "وادي ليسن",
+  "highlights": [
+   "سمك مشوي",
+   "روبيان بروفنسال"
+  ],
+  "signature_ar": "مأكولات بحرية بلمسة لبنانية تختارها من العرض.",
+  "vibes": [
+   "family",
+   "date"
+  ],
+  "vibe_notes_ar": "يفتح 7م–12م.",
+  "editorial_ar": "مطعم بحري لبناني جديد في وادي ليسن. لعشاء بحري راقٍ.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": null,
+  "official_url": "https://emsherifcafe.sa",
+  "social": {},
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "طازج وتختار من العرض",
+   "ضيافة لبنانية"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJC6b-2rcDLz4Rc_NYWVcDXC4",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "مانا",
+  "district_ar": "السليمانية",
+  "highlights": [
+   "دبل مانا",
+   "كلاسيك سماش",
+   "بطاطس وافل"
+  ],
+  "signature_ar": "أول فرع سعودي لسماش برجر لندني.",
+  "vibes": [
+   "friends"
+  ],
+  "vibe_notes_ar": "سريع وكاجوال؛ 1م–12م.",
+  "editorial_ar": "برجر سماش لندني جديد بسيط وسريع.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/mannasaudi/"
+  },
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "uncertain",
+  "praise_ar": [
+   "سريع وكاجوال"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "المصدر يذكر حيّين مختلفين (الضباب والسليمانية)"
+ },
+ {
+  "place_id": "ChIJia-NNADlLj4RFBoJ4CkqTSc",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "كانتامي",
+  "district_ar": "الملقا",
+  "highlights": [
+   "روبيان لوليبوب",
+   "دونبوري سلمون"
+  ],
+  "signature_ar": "إيزاكايا يابانية قادمة من الخبر بأجواء اجتماعية.",
+  "vibes": [
+   "friends",
+   "late_night"
+  ],
+  "vibe_notes_ar": "12:30ظ–12:30ص.",
+  "editorial_ar": "إيزاكايا يابانية جديدة في الملقا لها جمهور من فرع الخبر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/kantami.sa/"
+  },
+  "is_new": true,
+  "opened_on": null,
+  "opened_source_url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "أجواء اجتماعية سينمائية"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ0zVDIKjlLj4RuZkAvlfdQng",
+  "city_id": "riyadh",
+  "category": "restaurant",
+  "label_ar": "زيبا",
+  "district_ar": "حطين",
+  "highlights": [
+   "قورمه سبزي",
+   "جوجه كباب",
+   "ته چين"
+  ],
+  "signature_ar": "مطبخ فارسي بديكور فني، ومشاوٍ مشكلة.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "12ظ–2ص.",
+  "editorial_ar": "مطعم فارسي في حطين قادم من الخبر، مناسب لعشاء عائلي متأخر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://zibarestaurant.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "ديكور فارسي فني"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-10-26",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJvSrR46HjLj4RKR9uNrn7vgE",
+  "city_id": "riyadh",
+  "category": "breakfast",
+  "label_ar": "مخبز تشيستنت",
+  "district_ar": "المحمدية",
+  "highlights": [
+   "خبز ساوردو",
+   "كعك",
+   "سميت"
+  ],
+  "signature_ar": "مخبز بريطاني الطابع بخبز ساوردو.",
+  "vibes": [
+   "quiet",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مخبز في المحمدية يناسب فطوراً خفيفاً بخبز طازج.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-04-16",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://houseofsaud.com/travel/riyadh-cafe-guide/",
+    "type": "article",
+    "title": "House of Saud — Best Cafes in Riyadh",
+    "published_at": "2026-04-16",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJfXlA_4LhLj4RqHwcZGELY-g",
+  "city_id": "riyadh",
+  "category": "landmark",
+  "label_ar": "مطل البجيري",
+  "district_ar": "الدرعية",
+  "highlights": [
+   "مطاعم مطلة على الطريف"
+  ],
+  "signature_ar": "مطاعم ومقاهٍ تطل على حي الطريف التاريخي.",
+  "vibes": [
+   "heritage",
+   "family",
+   "view",
+   "outdoor"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "وجهة طعام في الدرعية تطل على الطريف. أجمل وقت عند الغروب وفي الشتاء.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "الغروب",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026",
+    "type": "article",
+    "title": "FACT — New In Town: Riyadh 2026",
+    "published_at": "2026-10-26",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.diriyah.sa/en/bujairi-terrace",
+    "type": "official",
+    "title": "Diriyah — Bujairi Terrace",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJo93z9jThLj4Rmdvahjwov5k",
+  "city_id": "riyadh",
+  "category": "culture",
+  "label_ar": "حي الطريف",
+  "district_ar": "الدرعية",
+  "highlights": [
+   "عمارة طينية نجدية"
+  ],
+  "signature_ar": "موقع تراث عالمي لليونسكو وأصل الدولة السعودية الأولى.",
+  "vibes": [
+   "heritage",
+   "family",
+   "outdoor"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "حي طيني تاريخي مسجل في التراث العالمي. جولة مشي ثقافية للعائلة والزوار.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": "https://www.diriyah.sa/en/at-turaif",
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.diriyah.sa/en/at-turaif",
+    "type": "official",
+    "title": "Diriyah — At-Turaif",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJR-YA7tMCLz4R1LtpAg6WuTs",
+  "city_id": "riyadh",
+  "category": "shopping",
+  "label_ar": "برج المملكة",
+  "district_ar": "العليا",
+  "highlights": [
+   "تسوّق",
+   "إطلالة على الرياض"
+  ],
+  "signature_ar": "برج أيقوني يجمع التسوق الراقي والإطلالة البانورامية.",
+  "vibes": [
+   "view",
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مول وبرج أيقوني في العليا. مناسب لتسوّق وإطلالة على المدينة مساءً.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "مساءً",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/kingdom-centre",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Kingdom Centre",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ8UEeZTL7Lj4RY8Gl6Bcnp6c",
+  "city_id": "riyadh",
+  "category": "culture",
+  "label_ar": "متحف الذهب الأسود",
+  "district_ar": "شمال الرياض (مركز الملك عبدالله للدراسات البترولية)",
+  "highlights": [
+   "تجربة تفاعلية عن الطاقة"
+  ],
+  "signature_ar": "متحف تفاعلي يحكي قصة النفط والطاقة عبر الفن.",
+  "vibes": [
+   "family",
+   "friends",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "متحف تفاعلي يفتح الإثنين–السبت 3م–10م، والتذكرة تبدأ من 20 ر.س.",
+  "price_min": 20,
+  "price_max": 20,
+  "price_basis": "official_menu",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": "https://webook.com/en/events/black-gold-98museum-moc843",
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/black-gold-museum",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Black Gold Museum",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ4cV14VUELz4RBfhtCX8cffo",
+  "city_id": "riyadh",
+  "category": "culture",
+  "label_ar": "المتحف الوطني",
+  "district_ar": "المربع",
+  "highlights": [
+   "قاعات تاريخ الجزيرة العربية"
+  ],
+  "signature_ar": "أكبر متحف لتاريخ المملكة والجزيرة العربية.",
+  "vibes": [
+   "family",
+   "quiet",
+   "heritage"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "متحف شامل لتاريخ الجزيرة العربية في حي المربع. مناسب لعائلة أو زائر بوقت محدود.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/the-national-museum-of-saudi-arabia",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — The National Museum",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ0-asNKEFLz4R5VqQnFzn-ik",
+  "city_id": "riyadh",
+  "category": "shopping",
+  "label_ar": "سوق الزل",
+  "district_ar": "الديرة",
+  "highlights": [
+   "سجاد",
+   "بشوت",
+   "عطور وتحف"
+  ],
+  "signature_ar": "من أقدم أسواق الرياض التراثية.",
+  "vibes": [
+   "heritage",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "سوق شعبي قديم للبشوت والسجاد والتحف. أفضل وقت بعد العصر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "بعد العصر",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/souq-al-zal-in-riyadh",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Souk Al-Zal",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJL38KvwAdLz4Rh8c-LoOjP48",
+  "city_id": "riyadh",
+  "category": "landmark",
+  "label_ar": "وادي ليسن",
+  "district_ar": "الغربي",
+  "highlights": [
+   "مطاعم",
+   "مساحات مفتوحة"
+  ],
+  "signature_ar": "وجهة حديثة بمطاعم ومساحات مفتوحة.",
+  "vibes": [
+   "outdoor",
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "وجهة ترفيه وطعام غرب الرياض تفتح 8ص–2ص.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://laysenvalley.sa/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/laysen-valley",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Laysen Valley",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJWwv2zcodLz4Rk-Tod-vp1x0",
+  "city_id": "riyadh",
+  "category": "culture",
+  "label_ar": "بيت عيسى",
+  "district_ar": "عرقة",
+  "highlights": [
+   "بيت تراثي"
+  ],
+  "signature_ar": "بيت تراثي حي في عرقة يحفظ ذاكرة المكان.",
+  "vibes": [
+   "heritage",
+   "quiet",
+   "date"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "بيت تراثي في عرقة يفتح مساءً. مكان هادئ مخفي لمحبي التراث.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://baytisa.com/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": "مساءً",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/bayt-isa",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Bayt Isa",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJVxJYMwD9Lj4RUVwkVTF0PAE",
+  "city_id": "riyadh",
+  "category": "culture",
+  "label_ar": "البيت الثقافي — مكتبة التعاون",
+  "district_ar": "التعاون",
+  "highlights": [
+   "مكتبة عامة"
+  ],
+  "signature_ar": "مكتبة عامة مجانية تفتح كل يوم 4م–10م.",
+  "vibes": [
+   "study",
+   "quiet",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مكتبة عامة مجانية مناسبة للمذاكرة الهادئة مساءً.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/riyadh/attractions/the-cultural-house",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — The Cultural House",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ }
+]
