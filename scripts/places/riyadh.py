@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, __file__.rsplit('/',1)[0] if '/' in __file__ else '.')
+
 from build import src
 FACT = src("https://www.factmagazines.com/saudi-arabia/riyadh/food/new-in-town-riyadh-best-new-restaurants-for-2026","article","FACT — New In Town: Riyadh 2026","2026-10-26")
 HOS = src("https://houseofsaud.com/travel/riyadh-cafe-guide/","article","House of Saud — Best Cafes in Riyadh","2026-04-16")

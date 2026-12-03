@@ -1,0 +1,1505 @@
+[
+ {
+  "place_id": "ChIJtUKUhQUFwhUR3boTeN1vBUA",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "محمصة أسانتي",
+  "district_ar": "العوالي",
+  "highlights": [
+   "تشيز كيك المانجو",
+   "قهوة مختصة"
+  ],
+  "signature_ar": "محمصة محلية في العوالي يقصدها أهل مكة.",
+  "vibes": [
+   "friends",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محمصة وكافيه في العوالي، خيار لأهل الأحياء الشرقية بعيداً عن زحمة المركز.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {
+   "instagram": "https://www.instagram.com/asanteroaster/"
+  },
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJNbBfBgAbwhURTL6ibSNNZlc",
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "زيكا كافيه",
+  "district_ar": "الشوقية",
+  "highlights": [
+   "فرنش توست",
+   "قهوة باردة إسبانية"
+  ],
+  "signature_ar": "كافيه حلا سريع في الشوقية.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه حلويات في الشوقية مناسب لجلسة سريعة مع الأصحاب.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJiYYpeTQbwhURfsP7QG-cdo0",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "نوتروبك",
+  "district_ar": "الزاهر",
+  "highlights": [
+   "لاتيه"
+  ],
+  "signature_ar": "محمصة وكافيه بجو هادئ في الزاهر.",
+  "vibes": [
+   "quiet",
+   "study",
+   "work"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه ومحمصة في الزاهر، يناسب من يبي هدوء ومذاكرة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJUTUYifQbwhURfOFXYIRKL0U",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "دريب آند سيب",
+  "district_ar": "ولي العهد",
+  "highlights": [
+   "أمريكانو",
+   "كورتادو",
+   "بان كيك الفستق"
+  ],
+  "signature_ar": "محمصة صغيرة فيها غرفة خاصة للجلسات.",
+  "vibes": [
+   "quiet",
+   "study",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محمصة في حي ولي العهد بغرفة خاصة، تناسب جلسة هادئة أو مذاكرة جماعية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": true,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJczU6YjwFwhURm-snOcP3WFY",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "بارنز",
+  "district_ar": "الهجرة",
+  "highlights": [
+   "كرك",
+   "قهوة"
+  ],
+  "signature_ar": "سلسلة محلية بأسعار في المتناول وجو مناسب للمذاكرة.",
+  "vibes": [
+   "study",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "فرع بارنز في الهجرة: هادئ ورخيص، مناسب للمذاكرة.",
+  "price_min": 5,
+  "price_max": 25,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://barns.com.sa",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJCyYCqa7_wRUR3Zy-p3nOyac",
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "بابا روتي",
+  "district_ar": "الجامعة (مكة مول)",
+  "highlights": [
+   "بن الزبدة بالكراميل"
+  ],
+  "signature_ar": "خبز البن الماليزي بالزبدة والكراميل.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "داخل مكة مول، محطة سريعة للعائلة أثناء التسوق.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJKeMqqt8awhURasbnpoeaJdk",
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "ستروبيري آند تشيز",
+  "district_ar": "الشوقية",
+  "highlights": [
+   "كرواسون",
+   "تشيز كيك",
+   "ميلفاي"
+  ],
+  "signature_ar": "فطور وحلا بالكرواسون والتشيز كيك.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محل فطور وحلويات في الشوقية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJI-fAEwAFwhURATxUl-GnVNA",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "برو ٩٢",
+  "district_ar": "مكة",
+  "highlights": [
+   "قهوة مقطّرة",
+   "كولد برو"
+  ],
+  "signature_ar": "قهوة مختصة مقطّرة يدوياً.",
+  "vibes": [
+   "work",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "فرع العلامة المختصة المعروفة في مكة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-02-03",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "تعدد نتائج place_id"
+ },
+ {
+  "place_id": "ChIJ0cCMEZsRwhURVyaoqTz_-Zo",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "8oz",
+  "district_ar": "مكة",
+  "highlights": [
+   "سبانش لاتيه",
+   "إسبريسو"
+  ],
+  "signature_ar": "قهوة مختصة على مدار الساعة.",
+  "vibes": [
+   "late_night",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه مختص يذكر المصدر أنه يفتح 24 ساعة؛ مناسب للسهر الهادئ.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "uncertain",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-02-03",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "الفرع والدوام 24 ساعة غير مؤكدين"
+ },
+ {
+  "place_id": "ChIJnVLYQzYFwhURP5O1agj4TdM",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "ريشيو",
+  "district_ar": "مكة",
+  "highlights": [
+   "كولد برو",
+   "إسبريسو"
+  ],
+  "signature_ar": "قهوة مختصة قريبة من وسط مكة.",
+  "vibes": [
+   "friends",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه مختص قريب من وسط مكة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-02-03",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJDfHHebkFwhURoV1-hL97FDI",
+  "city_id": "makkah",
+  "category": "coffee",
+  "label_ar": "كامل ستيب — جبل عمر",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "لاتيه آرت",
+   "وجبات خفيفة"
+  ],
+  "signature_ar": "فرع المحمصة السعودية داخل مجمع جبل عمر.",
+  "vibes": [
+   "friends",
+   "work"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "قهوة مختصة موثوقة داخل مجمع جبل عمر التجاري.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-02-03",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ29bgPgAFwhUR9it7c-ZVPEo",
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "كافيه مومنت",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "فرنش توست مومنت",
+   "تشوكليت بومب",
+   "سبانش لاتيه"
+  ],
+  "signature_ar": "إطلالة من برج الساعة، بحد أدنى للطلب.",
+  "vibes": [
+   "view",
+   "family",
+   "date"
+  ],
+  "vibe_notes_ar": "الحد الأدنى 150 ر.س لطاولات الشباك و80 للعادية.",
+  "editorial_ar": "كافيه بإطلالة عالية في برج الساعة. ليس لقهوة سريعة بسبب الحد الأدنى، لكنه مناسب لفطور بمنظر.",
+  "price_min": 80,
+  "price_max": 150,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://momo-cafe.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "الإطلالة",
+   "الفرنش توست يستاهل"
+  ],
+  "critique_ar": [
+   "حد أدنى للطلب لا يناسب الزيارة السريعة"
+  ],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
+    "type": "article",
+    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
+    "published_at": "2026-05-30",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJpQglBgAFwhUR1gFqJcCPgmA",
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "فروتيلو",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "مشروبات فواكه",
+   "حلويات"
+  ],
+  "signature_ar": "مشروبات وحلويات بالفواكه في ساحة المطاعم.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "محطة فواكه وحلا في ساحة مطاعم برج الساعة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-02-03",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJfRNwzhMFwhURbDB3OTk26IE",
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "بتيل إعلان",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "تمور",
+   "قهوة"
+  ],
+  "signature_ar": "مقهى بتيل للتمور والقهوة في جميرا جبل عمر.",
+  "vibes": [
+   "family",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مقهى سريع لتمور بتيل والقهوة في فندق جميرا جبل عمر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.rli.uk.com/bateel-elan-debuts-in-makkah/",
+    "type": "news",
+    "title": "RLI — Bateel El'an debuts in Makkah",
+    "published_at": "2025-03-01",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJjfRGHgAFwhURL050yknUA70",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "سولت",
+  "district_ar": "قرية تلال",
+  "highlights": [
+   "سلايدرز",
+   "دجاج بوب كورن",
+   "ليمون بالنعناع"
+  ],
+  "signature_ar": "سلايدرز سولت الشهيرة في موقع مؤقت.",
+  "vibes": [
+   "friends",
+   "outdoor"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "سلايدرز وموكتيلز في قرية تلال. خيار سريع ممتع للأصحاب.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "السلايدرز نجمة القائمة",
+   "الليمون بالنعناع"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-05-30",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
+    "type": "article",
+    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
+    "published_at": "2026-05-30",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJTQ5VEgAFwhURSo3Vf7I61yw",
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "جو آند ذا جوس",
+  "district_ar": "قرية تلال",
+  "highlights": [
+   "عصيرات طازجة",
+   "ساندويتشات"
+  ],
+  "signature_ar": "عصير طازج وساندويتش في مبنى سولت نفسه.",
+  "vibes": [
+   "friends",
+   "work"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "عصائر وساندويتشات وقهوة، خيار خفيف وطازج.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [
+   "خيار طازج نادر في المنطقة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-05-30",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
+    "type": "article",
+    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
+    "published_at": "2026-05-30",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJg2ou47wFwhURQdI7ALsKjKA",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "زيتون",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "برياني"
+  ],
+  "signature_ar": "مطعم مدني مشهور يفتح فرعاً في مكة.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "فرع مكة لمطعم زيتون المدني في هيلتون كونفنشن جبل عمر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "uncertain",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
+    "type": "article",
+    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
+    "published_at": "2026-05-30",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "الافتتاح مؤكد كخبر بلا تاريخ والقائمة غير مؤكدة"
+ },
+ {
+  "place_id": "ChIJtRv44pUawhURdh_ugl4uaQ0",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "ماكي هاوس",
+  "district_ar": "الشرائع",
+  "highlights": [
+   "سوشي",
+   "أطباق يابانية حديثة"
+  ],
+  "signature_ar": "مطعم ياباني حديث يفتح حتى 3 الفجر.",
+  "vibes": [
+   "friends",
+   "family",
+   "late_night"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم ياباني حديث يفتح يومياً 1ظ–3ص؛ خيار للعشاء المتأخر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://maki.sa/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/makkah/attractions/maki-house",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Maki House",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJP-KAPGMEwhURV5eGFzfwJYk",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "البيك — العزيزية",
+  "district_ar": "العزيزية",
+  "highlights": [
+   "بروستد",
+   "ثومية"
+  ],
+  "signature_ar": "الوجبة السعودية الأشهر بسعر رخيص.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "البيك تجربة لازمة للزائر؛ فرع العزيزية أخف زحمة من فرع المركز.",
+  "price_min": 15,
+  "price_max": 35,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://www.albaik.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [
+   "انتظار طويل وقت الذروة"
+  ],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJIW4mWnAbwhURrbHTaKYJ2OM",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "التكية كافيه",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "قهوة",
+   "ساندويتشات"
+  ],
+  "signature_ar": "كافيه ومطعم داخل حياة ريجنسي بأسعار معقولة.",
+  "vibes": [
+   "family",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "كافيه ومطعم في فندق حياة ريجنسي جبل عمر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://www.hyattrestaurants.com",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJceNx3LUEwhUR5SHlDsnGgw0",
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "مطعم الواحة — حياة ريجنسي",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "بوفيه فطور وغداء وعشاء"
+  ],
+  "signature_ar": "بوفيه متنوع طوال اليوم.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "بوفيه فندقي للعائلات بخيارات واسعة.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJWVeXorcEwhURXkSZS9zq5tE",
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "ذا كريمري — رافلز",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "آيس كريم"
+  ],
+  "signature_ar": "آيس كريم وكافيه بإطلالة من سطح رافلز.",
+  "vibes": [
+   "view",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "آيس كريم وقهوة في فندق رافلز بإطلالة عالية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": "2026-07-15",
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJcb-Wz_0FwhURotVP8DimaQY",
+  "city_id": "makkah",
+  "category": "culture",
+  "label_ar": "متحف برج الساعة",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "الفلك",
+   "قياس الزمن"
+  ],
+  "signature_ar": "متحف للفلك والزمن في أعلى برج الساعة.",
+  "vibes": [
+   "family",
+   "view"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "متحف عن الفلك وقياس الزمن في برج الساعة، التذكرة من 150 ر.س.",
+  "price_min": 150,
+  "price_max": 150,
+  "price_basis": "official_menu",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "official_link",
+  "reservation_url": "https://ctm.elm.sa/",
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/makkah/attractions/clock-tower-museum",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Clock Tower Museum",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJKz141RoDwhURqLVCua4Iwbg",
+  "city_id": "makkah",
+  "category": "culture",
+  "label_ar": "حي حراء الثقافي",
+  "district_ar": "حراء",
+  "highlights": [
+   "معارض",
+   "مطاعم ومقاهٍ",
+   "ساحات مفتوحة"
+  ],
+  "signature_ar": "حي ثقافي حديث بمعارض ومقاهٍ.",
+  "vibes": [
+   "family",
+   "outdoor",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "حي ثقافي حديث بمعارض ومقاهٍ وساحات، مناسب لزيارة عائلية مسائية.",
+  "price_min": 25,
+  "price_max": 25,
+  "price_basis": "official_menu",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/makkah/attractions/revelation-exhibition",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Hira Cultural District",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJHXldu8AbwhURLiacbGgOg78",
+  "city_id": "makkah",
+  "category": "culture",
+  "label_ar": "معرض عمارة الحرمين",
+  "district_ar": "أم الجود",
+  "highlights": [
+   "فن العمارة",
+   "مقتنيات نادرة"
+  ],
+  "signature_ar": "معرض لفنون العمارة والمقتنيات عبر القرون.",
+  "vibes": [
+   "family",
+   "quiet",
+   "heritage"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "معرض مجاني لفن العمارة والزخرفة، يفتح الأحد–الخميس.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/makkah/attractions/exhibition-of-the-two-holy-mosques-architecture",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Two Holy Mosques Architecture",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJW7CdWr8bwhURIC-oq-KwEzo",
+  "city_id": "makkah",
+  "category": "culture",
+  "label_ar": "مجمع الملك عبدالعزيز لكسوة الكعبة",
+  "district_ar": "أم الجود",
+  "highlights": [
+   "حرفة النسيج",
+   "التطريز بالذهب"
+  ],
+  "signature_ar": "حرفة نسيج وتطريز يدوي نادرة.",
+  "vibes": [
+   "family",
+   "heritage"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مجمع يعرض حرفة النسيج والتطريز اليدوي، يفتح صباحاً بلا تذكرة.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "الصباح (8–11)",
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://www.visitsaudi.com/en/makkah/attractions/the-kiswa-factory-of-the-holy-kaaba-in-makkah",
+    "type": "visitsaudi",
+    "title": "VisitSaudi — Kiswa Complex",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJd6sYpDAEwhURxbdUlYSsEF8",
+  "city_id": "makkah",
+  "category": "shopping",
+  "label_ar": "مكة مول",
+  "district_ar": "الجامعة",
+  "highlights": [
+   "تسوّق",
+   "مطاعم"
+  ],
+  "signature_ar": "أكبر مول عائلي في مكة.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مول عائلي كبير للتسوق والمطاعم بعيداً عن زحمة المركز.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJV74ir7UEwhURCuVWXl1SsjY",
+  "city_id": "makkah",
+  "category": "shopping",
+  "label_ar": "ممشى جبل عمر",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "مطاعم",
+   "محلات"
+  ],
+  "signature_ar": "ممشى مطاعم ومحلات قرب المركز.",
+  "vibes": [
+   "family",
+   "outdoor",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "ممشى مفتوح بمطاعم ومحلات، مناسب لجولة مسائية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": "مساءً",
+  "confidence": "likely",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://beyondmakkah.com/news/new-restaurants-makkah-2026",
+    "type": "article",
+    "title": "BeyondMakkah — New Restaurants in Makkah 2026",
+    "published_at": "2026-05-30",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ8_qhozgFwhURon8ib7rSgLE",
+  "city_id": "makkah",
+  "category": "shopping",
+  "label_ar": "مول أبراج البيت",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "تسوّق",
+   "ساحة مطاعم"
+  ],
+  "signature_ar": "مجمع تسوّق ضخم وساحة مطاعم في الأبراج.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مجمع تسوّق وساحة مطاعم كبيرة في أبراج البيت.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://saudicoffeecrafters.com/?p=17057",
+    "type": "article",
+    "title": "Saudi Coffee Crafters — Best Cafés in Makkah",
+    "published_at": "2026-02-03",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJH3iNw14bwhURPiVc4eZXAKo",
+  "city_id": "makkah",
+  "category": "shopping",
+  "label_ar": "الضيافة مول",
+  "district_ar": "الزاهر",
+  "highlights": [
+   "تسوّق"
+  ],
+  "signature_ar": "مول في الزاهر.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مول تسوق في حي الزاهر.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": "estimate",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": "walk_in",
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "uncertain",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [],
+  "sources": [
+   {
+    "url": "https://wanderlog.com/list/geoCategory/18406",
+    "type": "article",
+    "title": "Wanderlog — Best cafes in Mecca",
+    "published_at": "2026-07-15",
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "مصدر وحيد قديم الذكر؛ يحتاج تأكيد التشغيل"
+ }
+]
