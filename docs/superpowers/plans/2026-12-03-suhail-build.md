@@ -95,8 +95,8 @@
 
 ### Task 9: وكيل سهيل
 **Files:** `src/lib/server/gemini/{agent.ts,tools.ts,prompt.ts,schema.ts}` · `src/app/api/suhail/route.ts` · `.../ask-place/route.ts` · `src/features/suhail/**` · `tests/evals/suhail.jsonl`
-**Interfaces:** Consumes Tasks 3, 5. Produces: SSE أحداث `{type:'status', value:'understanding'|'searching'|'reading'|'done'|'none'}` · `{type:'text', delta}` · `{type:'cards', best:Card, alts:Card[], constraints:Constraints}` · `{type:'sources', items:{url,title}[]}`؛ `runAgent(messages, ctx, signal:AbortSignal)`.
-- [ ] Step 1: Evals أولاً (20 جملة لهجة + 10 حقن) مع سكربت `pnpm eval`؛ وحدة: الخادم يحذف أي `placeId` لم يرجع من أداة في نفس الطلب؛ الحد 4 جولات أدوات؛ مخرج غير مطابق لـ Zod → رسالة «ما أنا متأكد».
+**Interfaces:** Consumes Tasks 3, 5. Produces: SSE أحداث `{type:'status', value:'understanding'|'searching'|'reading'|'done'|'none'}` · `{type:'text', delta}` · `{type:'cards', best:Card, alts:Card[], constraints:Constraints}` · `{type:'sources', items:{url,title}[]}` · `{type:'actions', items:{type:'open_link'; kind:'booking'|'menu'|'website'|'call'; url:string; label_ar:string}[]}`؛ `filterActions(actions, trustedUrls:Set<string>): Action[]` (مطابقة حرفية + `https:`/`tel:` فقط)؛ `runAgent(messages, ctx, signal:AbortSignal)`.
+- [ ] Step 1: Evals أولاً (20 جملة لهجة + 10 حقن) مع سكربت `pnpm eval`؛ وحدة: الخادم يحذف أي `placeId` لم يرجع من أداة في نفس الطلب؛ `filterActions` يحذف رابطاً ليس في `trustedUrls` ويحذف `javascript:`/`http:`/`data:` ويُبقي `tel:+966…` المرجَع من `get_place_links`؛ E2E: «يقبل حجز؟» يعرض زراً يفتح `reservation_url` في تبويب جديد (T-18–T-20)؛ الحد 4 جولات أدوات؛ مخرج غير مطابق لـ Zod → رسالة «ما أنا متأكد».
 - [ ] Step 2: FAIL → Step 3: تنفيذ (النموذج من env `GEMINI_MODEL`، وعند 429 `GEMINI_MODEL_FALLBACK`؛ أداة `describe_place` بدل Grounding) → Step 4: وحدة PASS + `pnpm eval` ≥ 17/20 فهم، 0 اختلاق، 10/10 حقن → Step 5: E2E إيقاف ≤ 500ms + انقطاع شبكة → commit.
 
 ### Task 10: الرحلة الأولى والرئيسية وكمّل مشوارك (الواجهة P0)
