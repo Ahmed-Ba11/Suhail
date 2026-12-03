@@ -1,5 +1,5 @@
 /**
- * Google Places API (New) — server only. Live fields are fetched on demand, cached in memory ≤ 5 min,
+ * Google Places API (New) — server only. Live fields are fetched on demand, cached in memory ≤ 10 min,
  * and never written to a database (Google ToS). Only place_id is stored by us.
  */
 import "server-only";
@@ -7,6 +7,7 @@ import { TTLCache } from "../server/cache";
 import { fetchWithTimeout } from "../server/http";
 import type { LiveInfo } from "../reco/rank";
 import { mapsKey } from "../server/env";
+import { riyadhToday } from "../server/time";
 
 export const CARD_MASK = [
   "id", "displayName", "location", "rating", "userRatingCount", "priceRange", "priceLevel",
@@ -30,7 +31,25 @@ export interface LivePlace extends LiveInfo {
   formattedAddress: string | null;
 }
 
-const cache = new TTLCache<LivePlace | null>(5 * 60_000);
+const cache = new TTLCache<LivePlace | null>(10 * 60_000);
+
+/**
+ * Quota protection (the feed would otherwise cost one Places call per place, ~23 per city):
+ * cached places are free; at most LIVE_FETCH_PER_REQUEST uncached ones are fetched per request (the next request fills the rest);
+ * and a project-wide daily cap (PLACES_DAILY_CAP, default 1500) after which cards fall back to file data marked «غير مؤكد».
+ */
+export const LIVE_FETCH_PER_REQUEST = 12;
+let day = { date: "", used: 0 };
+const dailyCap = () => Number(process.env.PLACES_DAILY_CAP) || 1500;
+function spendOne(): boolean {
+  const today = riyadhToday(new Date());
+  if (day.date !== today) day = { date: today, used: 0 };
+  if (day.used >= dailyCap()) return false;
+  day.used++;
+  return true;
+}
+/** Test hook. */
+export function resetPlacesState() { cache.clear(); day = { date: "", used: 0 }; }
 
 type GMoney = { units?: string } | undefined;
 const money = (m: GMoney) => (m?.units ? Number(m.units) : null);
@@ -61,6 +80,7 @@ export async function getLivePlace(placeId: string, mask: string = CARD_MASK): P
   const key = mapsKey();
   if (!key || !/^[A-Za-z0-9_-]{10,}$/.test(placeId)) return null;
   return cache.wrap(`${placeId}|${mask}`, async () => {
+    if (!spendOne()) return null;
     try {
       const r = await fetchWithTimeout(`https://places.googleapis.com/v1/places/${placeId}?languageCode=ar&regionCode=SA`, {
         headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": mask },
@@ -73,7 +93,16 @@ export async function getLivePlace(placeId: string, mask: string = CARD_MASK): P
   });
 }
 
+/** Cached places first (free), then up to LIVE_FETCH_PER_REQUEST uncached ones in the given order. */
 export async function getLivePlaces(ids: string[], mask = CARD_MASK) {
-  const out = await Promise.all(ids.map((id) => getLivePlace(id, mask)));
+  let budget = LIVE_FETCH_PER_REQUEST;
+  const out = await Promise.all(
+    ids.map((id) => {
+      if (cache.has(`${id}|${mask}`)) return getLivePlace(id, mask);
+      if (budget <= 0) return Promise.resolve(null);
+      budget--;
+      return getLivePlace(id, mask);
+    }),
+  );
   return new Map(ids.map((id, i) => [id, out[i] ?? null]));
 }

@@ -13,6 +13,8 @@ export class TTLCache<V> {
     if (e.exp <= this.clock()) { this.m.delete(k); return undefined; }
     return e.v;
   }
+  has(k: string) { return this.get(k) !== undefined; }
+  clear() { this.m.clear(); this.inflight.clear(); }
   set(k: string, v: V) {
     if (this.m.size >= this.max) this.m.delete(this.m.keys().next().value!);
     this.m.set(k, { v, exp: this.clock() + this.ttlMs });
