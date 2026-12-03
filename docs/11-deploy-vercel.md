@@ -3,7 +3,7 @@
 > الحالة: **الإعداد جاهز، النشر متوقف** حتى يربط المستخدم الحساب ويأذن المنسّق (2026-12-04).
 
 ## الإعداد في المستودع
-- `vercel.json`: إطار Next.js، المنطقة `dxb1` (قرار ق-٣)، `npm ci` ثم `npm run build` (البناء ينسخ `data/images` إلى `public/places` تلقائياً عبر `prebuild`)، ومهلة `/api/suhail` ٣٠ ث وبقية المسارات ١٥ ث.
+- `vercel.json`: إطار Next.js، المنطقة `dxb1` (قرار ق-٣)، `npm ci` ثم `npm run build` (البناء ينسخ `data/images` إلى `public/places` تلقائياً عبر `prebuild`). مهلة `/api/suhail` ٣٠ ث مضبوطة في المسار نفسه (`export const maxDuration`).
 - البيانات: `data/places/suhail-places.json` تُحزم مع دوال الخادم (`outputFileTracingIncludes` في `next.config.ts`).
 - رؤوس الأمان وCSP: من `next.config.ts` و`src/middleware.ts`. HSTS و`upgrade-insecure-requests` تُرسل فقط مع `x-forwarded-proto: https`، وVercel يرسله دائماً.
 
