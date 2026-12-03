@@ -28,3 +28,7 @@ desktop.ini
 # المستودع خاص: الخطوط والمراجع والملفات المبنية مرفوعة. لا تحوّله عاماً (ترخيص وملكية آخرين)
 
 !.env.example
+
+# raw image library (large, third-party)
+Suhail-All-Cities-Images.zip
+data/image-library/

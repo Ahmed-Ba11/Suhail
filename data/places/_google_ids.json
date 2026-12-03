@@ -1,0 +1,885 @@
+{
+ "jeddah_kuuru_01": {
+  "id": "ChIJCV_6FK3bwxURGW35gnbsOmY",
+  "formattedAddress": "Al Malik Road, الخالدية، جدة 23422",
+  "location": {
+   "latitude": 21.5649333,
+   "longitude": 39.1269279
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مطعم كورو",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_section_b_hiraa": {
+  "id": "ChIJXYv7rVPawxURq9tp8iVXvQU",
+  "formattedAddress": "شارع حراء، الشاطئ، جدة 23513",
+  "location": {
+   "latitude": 21.604826499999998,
+   "longitude": 39.1162703
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سكشن بي",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_piatto_etoile": {
+  "id": "ChIJv0Uh5unawxURKQlZ_jaEdTY",
+  "formattedAddress": "Etoile Center Next to Stars, Avenue Mall, طريق الملك عبدالعزيز، الزهراء، جدة 23424",
+  "location": {
+   "latitude": 21.5758945,
+   "longitude": 39.127302
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "بياتو",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_niyyali_shati": {
+  "id": "ChIJj-xOkyHbwxUR_osvq1SO7Sc",
+  "formattedAddress": "Corniche Rd, 3rd Floor, الشاطئ، جدة 23611",
+  "location": {
+   "latitude": 21.622996000000004,
+   "longitude": 39.1081681
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "نيالي",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_merkaz_alnakheel": {
+  "id": "ChIJFwJHbwDZwxURnrSvephxp6E",
+  "formattedAddress": "Yacht Club & Marina, طريق الكورنيش الفرعي، الشاطئ، جدة 23613",
+  "location": {
+   "latitude": 21.652301899999998,
+   "longitude": 39.1026527
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مركاز النخيل - Merkaz AlNakheel",
+   "languageCode": "en"
+  }
+ },
+ "jeddah_brew92_khalidiyah": {
+  "id": "ChIJcThWUbbawxURIIyMFADcbn8",
+  "formattedAddress": "سعود الفيصل، الخالدية، جدة 23423",
+  "location": {
+   "latitude": 21.5594215,
+   "longitude": 39.1359011
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "برو 92",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_medd_king": {
+  "id": "ChIJ6RXuNErbwxUROF6pn3j1Wk0",
+  "formattedAddress": "6905, 3691 طريق الملك عبدالعزيز، الزهراء، جدة 23522",
+  "location": {
+   "latitude": 21.598502699999997,
+   "longitude": 39.1222874
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مقهى ومحمصة مد",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_cup_couch_salamah": {
+  "id": "ChIJaTJCH3vawxURN9mjoTUmRF4",
+  "formattedAddress": "شارع اليمامة، السلامة، جدة 23524",
+  "location": {
+   "latitude": 21.5964723,
+   "longitude": 39.145225499999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مقهى ومحمصة كوب وكنبة",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_eln_yacht": {
+  "id": "ChIJn5qAFQDZwxURVn2NdsWH-Js",
+  "formattedAddress": "2490 طريق الكورنيش الفرعي، حي الشاطئ, جدة 23613",
+  "location": {
+   "latitude": 21.6541432,
+   "longitude": 39.10153
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "El & N",
+   "languageCode": "en"
+  }
+ },
+ "jeddah_barns_tahlia": {
+  "id": "ChIJkVSpu1LFwxURDBOwjk0Jg-U",
+  "formattedAddress": "شارع الأمير محمد بن عبدالعزيز، الأندلس، جدة 23431",
+  "location": {
+   "latitude": 21.5488565,
+   "longitude": 39.1448132
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "بارنز",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_event_magic": {
+  "id": "ChIJBacC3i7bwxURuG_1lXaJKtg",
+  "formattedAddress": "Al Muhammadiyah District، جدة 23615",
+  "location": {
+   "latitude": 21.6313125,
+   "longitude": 39.1290136
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "حيّ جميل",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_event_derby": {
+  "id": "ChIJLaAG_bd8wRUR2dcbEwV3igU",
+  "formattedAddress": "طريق الأمير طلال بن منصور بن عبدالعزيز، مطار الملك عبدالعزيز الدولي، جدة 23737",
+  "location": {
+   "latitude": 21.7635443,
+   "longitude": 39.1641378
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مدينة الملك عبدالله الرياضية",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_event_distance": {
+  "id": "ChIJRwB8SHfPwxURMMH2NA8otIk",
+  "formattedAddress": "الملك عبدالعزيز الملك عبدالعزيز، 2775, Al Balad District, F5MM+84، جدة التاريخية، جدة 22233",
+  "location": {
+   "latitude": 21.483319100000003,
+   "longitude": 39.1827557
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "متحف البحر الأحمر",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_mall_red_sea": {
+  "id": "ChIJb42zwjLawxURpcZPYzSM_uc",
+  "formattedAddress": "طريق الملك عبدالعزيز،، الشاطئ، جدة 21146",
+  "location": {
+   "latitude": 21.628656799999998,
+   "longitude": 39.1118495
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ردسي مول",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_mall_arabia": {
+  "id": "ChIJ3VysUVbXwxURO-s5qQyc8bE",
+  "formattedAddress": "طريق المدينة المنورة، النزهة، جدة 23532",
+  "location": {
+   "latitude": 21.632517,
+   "longitude": 39.156161
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Cenomi Mall of Arabia",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_mall_jeddah_park": {
+  "id": "ChIJlXasmy7RwxURjs0cpGZaHuo",
+  "formattedAddress": "العزيزية، جدة 23334",
+  "location": {
+   "latitude": 21.5561176,
+   "longitude": 39.1853712
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "جدة بارك مول",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_mall_u_walk": {
+  "id": "ChIJg0cBVjTbwxUREGulZllvTfc",
+  "formattedAddress": "3467 الامير سلطان، الزهراء، جدة 23424",
+  "location": {
+   "latitude": 21.5825693,
+   "longitude": 39.140657399999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "يو ووك جدة",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_mall_salam": {
+  "id": "ChIJlyoY22zOwxURKPFl2CoB9ik",
+  "formattedAddress": "طريق الملك عبدالله، As Sulaimaniyah District، جدة 22251",
+  "location": {
+   "latitude": 21.507193,
+   "longitude": 39.2237106
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سينومي السلام مول",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_visit_albalad": {
+  "id": "ChIJSzl4SxrPwxURwHKtfS6QLws",
+  "formattedAddress": "جدة التاريخية، جدة",
+  "location": {
+   "latitude": 21.486034099999998,
+   "longitude": 39.1854221
+  },
+  "displayName": {
+   "text": "جدة التاريخية",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_visit_waterfront": {
+  "id": "ChIJiU_3bGrbwxURk1q0V9-iSn4",
+  "formattedAddress": "H4W4+567، الشاطئ، جدة 23510،، الشاطئ، جدة 23510",
+  "location": {
+   "latitude": 21.5955361,
+   "longitude": 39.1055406
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "واجهة جدة البحرية",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_visit_aquarium": {
+  "id": "ChIJVWPZ8CbbwxURB8sRk21l3yU",
+  "formattedAddress": "Next to, Al Kuranaysh Rd، طريق الكورنيش الفرعي، الشاطئ، جدة 23413",
+  "location": {
+   "latitude": 21.5722026,
+   "longitude": 39.1096166
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "فقيه أكواريوم",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_visit_marina": {
+  "id": "ChIJy70mjcHZwxURnrFZVMUNnNI",
+  "formattedAddress": "طريق الكورنيش الفرعي، الشاطئ، جدة 23613",
+  "location": {
+   "latitude": 21.654255000000003,
+   "longitude": 39.102754999999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "نادي جدة لليخوت",
+   "languageCode": "ar"
+  }
+ },
+ "jeddah_visit_hayy": {
+  "id": "ChIJBacC3i7bwxURuG_1lXaJKtg",
+  "formattedAddress": "Al Muhammadiyah District، جدة 23615",
+  "location": {
+   "latitude": 21.6313125,
+   "longitude": 39.1290136
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "حيّ جميل",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_lpm_olaya": {
+  "id": "ChIJ5-SkwCIDLz4Rkc8qEFbbknU",
+  "formattedAddress": "Al Motassem Street, العليا، الرياض 12212",
+  "location": {
+   "latitude": 24.6907541,
+   "longitude": 46.6841285
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "إل بي إم",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_roka_midtown": {
+  "id": "ChIJ73QkKFwDLz4Rv2z4L4QyySA",
+  "formattedAddress": "5140 طريق الأمير محمد بن عبدالعزيز، السليمانية، الرياض 12243",
+  "location": {
+   "latitude": 24.705635299999997,
+   "longitude": 46.7063975
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "روكا",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_ilbaretto_kafd": {
+  "id": "ChIJg6b9uBPjLj4RgXzpdqyJNME",
+  "formattedAddress": "KAFD 5.08 KAFD, 2822 – 6591, العقيق، الرياض 13519",
+  "location": {
+   "latitude": 24.7626858,
+   "longitude": 46.6385511
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ال باريتو",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_blacktap_kafd": {
+  "id": "ChIJGQwpoFDjLj4RSU0qGVvB6bs",
+  "formattedAddress": "3.04, العقيق، الرياض 11564",
+  "location": {
+   "latitude": 24.760727,
+   "longitude": 46.6405202
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "بلاك تاب",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_najdvillage_takhassusi": {
+  "id": "ChIJvQ-6F9McLz4RYaUxjrbxKnM",
+  "formattedAddress": "شارع التخصصي،، العليا، الرياض 12331",
+  "location": {
+   "latitude": 24.6977481,
+   "longitude": 46.6692268
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "القرية النجدية",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_elixir_nakheel": {
+  "id": "ChIJuelhFhPiLj4R-vbGiLH97Zo",
+  "formattedAddress": "7157 Salem Bin Maaqil Al Nakheel Dist 4133، النخيل، الرياض 12392",
+  "location": {
+   "latitude": 24.7342147,
+   "longitude": 46.611276499999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Elixir Bunn Coffee Roasters",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_camelstep_taawun": {
+  "id": "ChIJX61mxhv9Lj4R0KMxhkxbZGk",
+  "formattedAddress": "Dist، 6893 طريق ابي بكر الصديق الفرعي، التعاون، الرياض 12475",
+  "location": {
+   "latitude": 24.769365399999998,
+   "longitude": 46.691054199999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Camel Step",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_sulalat": {
+  "id": "ChIJGeAI7T0FLz4R6APbAVTqukc",
+  "formattedAddress": "2329 Makkah Al Mukarramah Branch Road Store #2 Ground floor, Najm al Qurais Building، الربوة، الرياض 12821",
+  "location": {
+   "latitude": 24.705541999999998,
+   "longitude": 46.748293499999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سلالات",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_tashas_kafd": {
+  "id": "ChIJF1LNARvjLj4RcMOIN1jtlP0",
+  "formattedAddress": "Discovery Boulevard, Building, 5.05, العقيق، الرياض 13519",
+  "location": {
+   "latitude": 24.762937299999997,
+   "longitude": 46.6383901
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "تاشاس كافد",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_bateel_kafd": {
+  "id": "ChIJw6LuafLjLj4R1gNHxblaFxU",
+  "formattedAddress": "الطريق الدائري الشمالي الفرعي، العقيق، الرياض 13511",
+  "location": {
+   "latitude": 24.7563736,
+   "longitude": 46.6293839
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "بتيل",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_event_wonder": {
+  "id": "ChIJJ7TmBRLnLj4RgC6hI5tNpSI",
+  "formattedAddress": "7999، RRMA7999 3507 رقم 139، القيروان، الرياض 13526",
+  "location": {
+   "latitude": 24.8045899,
+   "longitude": 46.5793635
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "وندر جاردن",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_event_sixkings": {
+  "id": "ChIJccBHlp8dLz4RdyJFCuqmZNo",
+  "formattedAddress": "RRHA7538, 3085 عكاز, 7538, الرياض 13516",
+  "location": {
+   "latitude": 24.776154700000003,
+   "longitude": 46.6066643
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ذا فينيو",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_event_forest": {
+  "id": "ChIJ74TT-jPjLj4R4xUdpM4dmVg",
+  "formattedAddress": "RRHC2599، 2599, اللؤلؤة، 7587،, حي حطين،, الرياض 13516",
+  "location": {
+   "latitude": 24.7765816,
+   "longitude": 46.601848499999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "عالم البوليفارد",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_event_aldirah": {
+  "id": "ChIJRZJ7pPkFLz4R_ovP5Hp4gSA",
+  "formattedAddress": "6809 طريق الملك فهد الفرعي، 2393, Saudi Arabia, الديرة، الرياض 12634",
+  "location": {
+   "latitude": 24.6302028,
+   "longitude": 46.706364
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "متنزه الديرة",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_event_battlekart": {
+  "id": "ChIJo4OiJXPjLj4R9HClwHDjYvI",
+  "formattedAddress": "Al Hawiy، حطين، الرياض 13516",
+  "location": {
+   "latitude": 24.775241599999998,
+   "longitude": 46.603696
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "باتل كارت بوليفارد وورلد",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_mall_park": {
+  "id": "ChIJX7F44cXjLj4RW_nD7YWl_64",
+  "formattedAddress": "الطريق الدائري الشمالي الفرعي، العقيق، الرياض 13511",
+  "location": {
+   "latitude": 24.7563356,
+   "longitude": 46.6300958
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "الرياض بارك",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_mall_nakheel": {
+  "id": "ChIJ44YnxoT9Lj4RS0PXSCpX91I",
+  "formattedAddress": "Exit 9، طريق الامام سعود بن عبدالعزيز بن محمد الفرعي، المغرزات، الرياض 12483",
+  "location": {
+   "latitude": 24.767943,
+   "longitude": 46.714935999999994
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سينومي النخيل مول",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_mall_solitaire": {
+  "id": "ChIJcYTQDwDjLj4RZEiboV6gZzM",
+  "formattedAddress": "طريق الامام سعود بن فيصل، الصحافة، الرياض 13315",
+  "location": {
+   "latitude": 24.8016835,
+   "longitude": 46.650996799999994
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سولتير مول",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_mall_kingdom": {
+  "id": "ChIJmW8EDigDLz4REqJgseo3dwM",
+  "formattedAddress": "طريق الملك فهد، العليا، الرياض 12214",
+  "location": {
+   "latitude": 24.7118668,
+   "longitude": 46.6753758
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مركز المملكة",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_mall_u_walk": {
+  "id": "ChIJeWqVbWPiLj4Rlgc6LjYA2ao",
+  "formattedAddress": "جامعة الملك سعود، الرياض 12373",
+  "location": {
+   "latitude": 24.7363336,
+   "longitude": 46.6315963
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "يو ووك",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_visit_turaif": {
+  "id": "ChIJo93z9jThLj4Rmdvahjwov5k",
+  "formattedAddress": "وادي حنيفة، الطريف، الدرعية 13711",
+  "location": {
+   "latitude": 24.7336146,
+   "longitude": 46.5746471
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "حي الطّريف التاريخي",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_visit_bujairi": {
+  "id": "ChIJfXlA_4LhLj4RqHwcZGELY-g",
+  "formattedAddress": "3205، 7295 طريق الملك فيصل، البجيري، الرياض 13711",
+  "location": {
+   "latitude": 24.7373233,
+   "longitude": 46.5747979
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مطل البجيري",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_visit_nationalmuseum": {
+  "id": "ChIJ4cV14VUELz4RBfhtCX8cffo",
+  "formattedAddress": "حي، طريق الملك سعود، المربع، الرياض 12631",
+  "location": {
+   "latitude": 24.648098299999997,
+   "longitude": 46.710953599999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "المتحف الوطني السعودي",
+   "languageCode": "ar"
+  }
+ },
+ "riyadh_visit_skybridge": {
+  "id": "ChIJdZk8tiznLj4RBSsfYbEvl9I",
+  "formattedAddress": "مركز المملكة، العليا، الرياض 12214",
+  "location": {
+   "latitude": 24.711292999999998,
+   "longitude": 46.6744619
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Kingdom Center Sky Bridge",
+   "languageCode": "en"
+  }
+ },
+ "riyadh_visit_kafd": {
+  "id": "ChIJOd0CLiPjLj4R5LH0sQpu6OE",
+  "formattedAddress": "QJ7R+G93، العقيق، الرياض 13519",
+  "location": {
+   "latitude": 24.7637553,
+   "longitude": 46.6409362
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مركز الملك عبدالله المالي - كافد",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_awal_tali_shawqiyah": {
+  "id": "ChIJ_1iSDWkbwhURc0xjJHZUDvo",
+  "formattedAddress": "حي, شارع عبد الله بن العباس، الشوقية، مكة 24351",
+  "location": {
+   "latitude": 21.377938,
+   "longitude": 39.7950613
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "اول وتالي",
+   "languageCode": "en"
+  }
+ },
+ "makkah_century_awali": {
+  "id": "ChIJcTH2f4cHwhURK5iX8JF9nGY",
+  "formattedAddress": "Alwali, مكة 24225",
+  "location": {
+   "latitude": 21.359675199999998,
+   "longitude": 39.9056013
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سنشري برجر",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_shrimp_nation_awali": {
+  "id": "ChIJI_Hl1GQHwhURGb3K-JONlN4",
+  "formattedAddress": "طريق الأمير سلطان الفرعي، مكة 24251",
+  "location": {
+   "latitude": 21.3595084,
+   "longitude": 39.9052228
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "شرمب نيشن",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_asyakh_awali": {
+  "id": "ChIJs57zDAAHwhURv4dyZbO34xM",
+  "formattedAddress": "9W54+W6P، Alwali، مكة 24372",
+  "location": {
+   "latitude": 21.3598428,
+   "longitude": 39.9055775
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "أصياخ - فرع مكه",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_gurkan_sef": {
+  "id": "ChIJiSwN6uMFwhUR_xj6LjHA8WI",
+  "formattedAddress": "شارع إبراهيم الجفالي، مكة 24372",
+  "location": {
+   "latitude": 21.3527956,
+   "longitude": 39.8952248
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مطعم قوركان شيف ستيك هاوس",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_ratio_shawqiyah": {
+  "id": "ChIJ4RP2MAAbwhURpufZTMdzVhY",
+  "formattedAddress": "الطريق الدائري، الشوقية، مكة 24351",
+  "location": {
+   "latitude": 21.3966577,
+   "longitude": 39.7909483
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ريشيو للقهوة المختصة | RATIO speciality coffee‏",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_dopamine_awali": {
+  "id": "ChIJ93Tp6csFwhURuuhGEgfB-LA",
+  "formattedAddress": "السعود بلازا، جبل ثور، مكة 24372",
+  "location": {
+   "latitude": 21.3610234,
+   "longitude": 39.886450599999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "مقهى دوبامين",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_medd": {
+  "id": "ChIJz-ajm0YHwhURfRFBUR_WWIA",
+  "formattedAddress": "5348, 8478 Omar Alsepel, مكة 24372",
+  "location": {
+   "latitude": 21.3594795,
+   "longitude": 39.9053726
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Medd Café & Roastery مقهى ومحمصة مد",
+   "languageCode": "en"
+  }
+ },
+ "makkah_asante_awali": {
+  "id": "ChIJtUKUhQUFwhUR3boTeN1vBUA",
+  "formattedAddress": "شارع إبراهيم الجفالي، مكة 24372",
+  "location": {
+   "latitude": 21.352867,
+   "longitude": 39.8950259
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "أسانتي كافيه",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_eden_iskan": {
+  "id": "ChIJyaPvmiobwhUR7Aj5BKrDTIw",
+  "formattedAddress": "MDFA4299، 4299 امين عقيل عطاس، الملك فهد، 8010, مكة 24341",
+  "location": {
+   "latitude": 21.4141434,
+   "longitude": 39.7747348
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ايدين",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_marathon_2026": {},
+ "makkah_majanna_2026": {
+  "id": "ChIJq0kzRLIFwhURrr6AHJLRzbM",
+  "formattedAddress": "9V9F+H9H، النسيم، مكة 24245",
+  "location": {
+   "latitude": 21.3689464,
+   "longitude": 39.8734725
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ممشى حي النسيم",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_makkah_mall": {
+  "id": "ChIJCyYCqa7_wRUR3Zy-p3nOyac",
+  "formattedAddress": "9VRM+9M4، طريق الملك عبدالله، الجامعة، مكة 24246",
+  "location": {
+   "latitude": 21.3908773,
+   "longitude": 39.884199599999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "سينومي مكة مول",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_hijaz_mall": {
+  "id": "ChIJj8m96Q4bwhURnrD2kRkv4Lg",
+  "formattedAddress": "CQFJ+8RF سوق الحجاز، النزهة، مكة 24225",
+  "location": {
+   "latitude": 21.4237924,
+   "longitude": 39.7819772
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "الحجاز مول",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_dan_plaza": {
+  "id": "ChIJN2PRzjwHwhURi9Jy2gVzaMc",
+  "formattedAddress": "شارع الأمير سلطان بن عبدالعزيز , حي، مكة 58644",
+  "location": {
+   "latitude": 21.3599207,
+   "longitude": 39.904663299999996
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "ساحة دان",
+   "languageCode": "en"
+  }
+ },
+ "makkah_hira_district": {
+  "id": "ChIJKz141RoDwhURqLVCua4Iwbg",
+  "formattedAddress": "6389, FV49+FJ، جبل النور، 3427, مكة 24239",
+  "location": {
+   "latitude": 21.4561875,
+   "longitude": 39.8690625
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "حي حراء الثقافي",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_clock_tower_museum": {
+  "id": "ChIJcb-Wz_0FwhURotVP8DimaQY",
+  "formattedAddress": "CR9G+85، الحرم، مكة 24231",
+  "location": {
+   "latitude": 21.4183125,
+   "longitude": 39.82543750000001
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "Clock Tower Museum",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_jabal_nour": {
+  "id": "ChIJC7NJKAgDwhURZU_wuW3mta4",
+  "formattedAddress": "جبل النور‎، جبل النور، مكة 24238",
+  "location": {
+   "latitude": 21.456619999999997,
+   "longitude": 39.857133
+  },
+  "displayName": {
+   "text": "جبل النور‎",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_revelation_exhibition": {
+  "id": "ChIJATCMppsDwhURcRfE5bAvTMs",
+  "formattedAddress": "3415، 6331، جبل النور، مكة 24239",
+  "location": {
+   "latitude": 21.4557136,
+   "longitude": 39.869022699999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "حي حراء الثقافي - معرض الوحي",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_quran_museum": {
+  "id": "ChIJub5WEge_vRURn8XD1biYhq0",
+  "formattedAddress": "جبل النور، 3427، 6389، جبل النور، مكة 24239",
+  "location": {
+   "latitude": 21.456438,
+   "longitude": 39.8695501
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "متحف القرآن الكريم",
+   "languageCode": "ar"
+  }
+ },
+ "makkah_haramain_heritage_museum": {
+  "id": "ChIJ_bA9OaAFwhURg-QaFivuZC4",
+  "formattedAddress": "Ibrahim Al Khalil Rd, Jabal Omar, الشبيكة، مكة 24231",
+  "location": {
+   "latitude": 21.4226916,
+   "longitude": 39.820343699999995
+  },
+  "businessStatus": "OPERATIONAL",
+  "displayName": {
+   "text": "متحف معالم الحرمين | Haramain Heritage Museum",
+   "languageCode": "en"
+  }
+ }
+}
