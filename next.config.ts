@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 import withSerwistInit from "@serwist/next";
 
-const withSerwist = withSerwistInit({ swSrc: "src/app/sw.ts", swDest: "public/sw.js", disable: process.env.NODE_ENV === "development" });
+// Pages render per request (nonce CSP), so the offline fallback is not auto-precached: add it explicitly.
+const withSerwist = withSerwistInit({
+  swSrc: "src/app/sw.ts",
+  swDest: "public/sw.js",
+  disable: process.env.NODE_ENV === "development",
+  additionalPrecacheEntries: [{ url: "/~offline", revision: process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now()) }],
+});
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

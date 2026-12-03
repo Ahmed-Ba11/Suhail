@@ -54,3 +54,44 @@ test("viewport is iPhone-safe (cover, no zoom lock)", async ({ page }) => {
 test("curated photos are served same-origin", async ({ request }) => {
   expect((await request.get("/places/jeddah_kuuru_01/cover_card.webp")).headers()["content-type"]).toContain("image/webp");
 });
+
+test("service worker registers and controls the page", async ({ page, browserName }) => {
+  await page.goto("/");
+  const state = await page.evaluate(async () => {
+    if (!("serviceWorker" in navigator)) return "unsupported";
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 10_000))]);
+    return reg ? "ready" : "timeout";
+  });
+  // Playwright's WebKit build lacks SW support on some platforms; record it rather than pass silently.
+  test.info().annotations.push({ type: "sw", description: `${browserName}: ${state}` });
+  expect(["ready", "unsupported"]).toContain(state);
+  if (browserName === "chromium") expect(state).toBe("ready");
+});
+
+test("offline fallback page renders in Arabic", async ({ page }) => {
+  await page.goto("/~offline");
+  await expect(page.getByText("أنت بدون إنترنت")).toBeVisible();
+});
+
+test("offline fallback is precached by the service worker", async ({ page }) => {
+  await page.goto("/");
+  const hasSw = await page.evaluate(() => "serviceWorker" in navigator);
+  test.skip(!hasSw, "no service worker support in this browser build");
+  const body = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    for (let i = 0; i < 40; i++) {
+      const r = await caches.match("/~offline", { ignoreSearch: true });
+      if (r) return r.text();
+      await new Promise((ok) => setTimeout(ok, 250));
+    }
+    return null;
+  });
+  expect(body).toContain("أنت بدون إنترنت");
+});
+
+test("security headers also on API responses", async ({ request }) => {
+  const h = (await request.get("/api/events?city=jeddah")).headers();
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["x-frame-options"]).toBe("DENY");
+  expect(h["cache-control"]).toContain("no-store");
+});
