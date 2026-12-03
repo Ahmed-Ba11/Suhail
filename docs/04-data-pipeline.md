@@ -1,5 +1,7 @@
 # ٤. مواصفة خط استخراج بيانات الأماكن
 
+> **⚠️ تحديث 2026-12-03:** خطة الاستخراج أدناه **مؤرشفة**. البيانات جاهزة في `data/places/suhail-places.json` (V2) والصور في `data/images/`. الخط الحالي: الملف ← `RawDataset` (Zod، `src/lib/data/raw-schema.ts`) ← `toPlace` (قواعد V2) ← الخادم مباشرة، و`npm run data:import` يرفع الصفوف إلى Supabase (`scripts/import-places.ts`). الصور تُنسخ إلى `public/places` قبل التشغيل والبناء (`scripts/sync-images.mjs`). الفحوص في `tests/data/`: ٦٨ معرّفاً فريداً، كل صورة لها ملف، كل `source_id` موجود، وأماكن «شبيه مكانك» موجودة. ملاحظة: `jeddah_event_magic` و`jeddah_visit_hayy` يشتركان في `google_place_id` (فعالية داخل حي جميل) — مقصود.
+
 > لتنفذها جلسة «استخراج البيانات» (Sonnet medium). الحالة: **مسودة للاعتماد** (2026-12-03). المخرج: `data/places/{riyadh,jeddah,makkah}.json` + تقرير `data/places/REPORT.md`.
 
 ## ١. الهدف والحجم

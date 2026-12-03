@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "eval:agent": "vitest run tests/evals",
     "data:check": "vitest run tests/data",
-    "data:import": "tsx scripts/import-places.ts",
+    "data:import": "node --env-file=.env.local node_modules/tsx/dist/cli.mjs scripts/import-places.ts",
     "check": "npm run typecheck && npm run test",
     "predev": "node scripts/sync-images.mjs",
     "prebuild": "node scripts/sync-images.mjs"
