@@ -4,7 +4,7 @@
  "type": "array",
  "items": {
   "type": "object",
-  "required": ["place_id","city_id","category","label_ar","district_ar","signature_ar","vibes","editorial_ar","price_basis","reservation","confidence","sources","needs_review","status"],
+  "required": ["place_id","city_id","category","label_ar","district_ar","signature_ar","vibes","editorial_ar","price_basis","confidence","sources","needs_review","status"],
   "properties": {
    "place_id": {"type": ["string","null"]},
    "city_id": {"enum": ["riyadh","jeddah","makkah"]},
@@ -14,8 +14,8 @@
    "vibes": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"enum": ["quiet","study","family","friends","outdoor","date","work","late_night","view","heritage"]}},
    "vibe_notes_ar": {"type": "string", "maxLength": 300},
    "editorial_ar": {"type": "string", "maxLength": 600},
-   "price_basis": {"enum": ["official_menu","web_menu","article","estimate"]},
-   "reservation": {"enum": ["none","walk_in","official_link","phone","app"]},
+   "price_basis": {"enum": ["official_menu","web_menu","article",null]},
+   "reservation": {"enum": ["none","walk_in","official_link","phone","app",null]},
    "confidence": {"enum": ["confirmed","likely","uncertain"]},
    "praise_ar": {"type": "array", "maxItems": 4},
    "critique_ar": {"type": "array", "maxItems": 3},
