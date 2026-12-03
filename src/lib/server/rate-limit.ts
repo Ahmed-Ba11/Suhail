@@ -28,5 +28,6 @@ export const limiters = {
   light: new RateLimiter(60, 60_000),
   suhailMinute: new RateLimiter(10, 60_000),
   suhailDay: new RateLimiter(100, 86_400_000),
-  grounding: new RateLimiter(20, 86_400_000),
+  groundingGlobal: new RateLimiter(800, 86_400_000),
+  eta: new RateLimiter(20, 60_000),
 };

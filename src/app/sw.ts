@@ -14,7 +14,12 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   // API responses carry live Google content: never cached by the service worker.
-  runtimeCaching: [{ matcher: ({ url }) => url.pathname.startsWith("/api/"), handler: new NetworkOnly() }, ...defaultCache],
+  runtimeCaching: [
+    { matcher: ({ url }) => url.pathname.startsWith("/api/"), handler: new NetworkOnly() },
+    // Google ToS: never cache Google content (Maps JS, tiles, data, photos) on the device.
+    { matcher: ({ url }) => /(^|\.)(googleapis|gstatic|googleusercontent|google)\.com$/.test(url.hostname), handler: new NetworkOnly() },
+    ...defaultCache,
+  ],
   fallbacks: { entries: [{ url: "/~offline", matcher: ({ request }) => request.destination === "document" }] },
 });
 serwist.addEventListeners();

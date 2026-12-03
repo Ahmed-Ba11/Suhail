@@ -47,4 +47,19 @@ describe("agent tools (read-only, deterministic)", () => {
     expect(await runTool("get_place", { id: "nope" }, new ToolLedger(), fakeDeps())).toEqual({ error: "not_found" });
     await expect(runTool("search_places", { city: "dammam" }, new ToolLedger(), fakeDeps())).rejects.toThrow();
   });
+
+  it("describe_place returns the live Grounding Lite summary with Google attribution", async () => {
+    const ledger = new ToolLedger();
+    const deps = { ...fakeDeps(), describe: async (q: string) => ({ text: `ملخص حي عن ${q}`, attributions: [{ title: "Kuuru", uri: "https://maps.google.com/?cid=9" }] }) };
+    const r = (await runTool("describe_place", { id: "jeddah_kuuru_01" }, ledger, deps)) as { summary: string; source: string };
+    expect(r.summary).toContain("كورو");
+    expect(r.source).toBe("Google Maps");
+    expect(ledger.googleUsed).toBe(true);
+    expect([...ledger.googleUris]).toContain("https://maps.google.com/?cid=9");
+  });
+
+  it("describe_place says so when no live summary is available", async () => {
+    const r = (await runTool("describe_place", { id: "jeddah_kuuru_01" }, new ToolLedger(), fakeDeps())) as { summary: string | null };
+    expect(r.summary).toBeNull();
+  });
 });

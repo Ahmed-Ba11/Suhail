@@ -5,7 +5,7 @@ export type Category = (typeof CATEGORIES)[number];
 
 /** How a cost may be shown (V2 §6). `null` numbers are never shown. */
 export type SpendView =
-  | { mode: "range"; low: number; high: number | null; qualifierAr: string; comparable: boolean; archived: boolean; sourceIds: string[] }
+  | { mode: "range"; low: number; high: number | null; qualifierAr: string; comparable: boolean; archived: boolean; sourceIds: string[]; kind?: string }
   | { mode: "ticket"; fromSar: number | null; qualifierAr: string; archived: boolean; sourceIds: string[] }
   | { mode: "variable"; textAr: string; sourceIds: string[] }
   | { mode: "uncertain"; textAr: "التكلفة غير مؤكدة"; sourceIds: string[] };

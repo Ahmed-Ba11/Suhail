@@ -112,8 +112,20 @@ describe("rankNearest — mixed ETA/distance", () => {
 
 describe("rankCheapest", () => {
   const range = (low: number, high: number, comparable = true) => ({ spend: { mode: "range" as const, low, high, qualifierAr: "", comparable, archived: false, sourceIds: [] } });
+  it("needs a category: never ranks restaurants against cafés", () => {
+    const r = rankCheapest([c("cafe", {}, { category: "cafe", ...range(20, 30) }), c("rest", {}, { category: "restaurant", ...range(10, 15) })], q());
+    expect(r.items).toEqual([]);
+    expect(r.notes).toContain("category_required");
+  });
+  it("compares only prices of the same basis", () => {
+    const basket = { spend: { mode: "range" as const, low: 30, high: 40, qualifierAr: "", comparable: true, archived: false, sourceIds: [], kind: "estimated_basket" } };
+    const guide = { spend: { mode: "range" as const, low: 10, high: 20, qualifierAr: "", comparable: true, archived: false, sourceIds: [], kind: "guide_estimate" } };
+    const r = rankCheapest([c("a", {}, basket), c("b", {}, guide), c("c", {}, basket)], q({ category: "cafe" }));
+    expect(r.items.map((i) => i.place.id)).toEqual(["a", "c"]);
+    expect(r.notes).toContain("price_basis_mixed");
+  });
   it("excludes uncertain and non-comparable prices instead of guessing", () => {
-    const r = rankCheapest([c("cheap", {}, range(20, 30)), c("unk"), c("noncomp", {}, range(5, 10, false)), c("mid", {}, range(40, 60))], q());
+    const r = rankCheapest([c("cheap", {}, range(20, 30)), c("unk"), c("noncomp", {}, range(5, 10, false)), c("mid", {}, range(40, 60))], q({ category: "cafe" }));
     expect(r.items.map((i) => i.place.id)).toEqual(["cheap", "mid"]);
     expect(r.notes).toContain("price_unknown_excluded");
   });

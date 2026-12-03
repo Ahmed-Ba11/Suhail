@@ -32,5 +32,6 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: [{ source: "/((?!api|_next/static|_next/image|places|icons|sw.js|favicon.ico).*)", missing: [{ type: "header", key: "next-router-prefetch" }] }],
+  // Folder exclusions end with "/" so a future page like /places-near or /icons-help still gets the CSP.
+  matcher: [{ source: "/((?!api/|_next/static/|_next/image|places/|icons/|sw\.js$|favicon\.ico$).*)", missing: [{ type: "header", key: "next-router-prefetch" }] }],
 };

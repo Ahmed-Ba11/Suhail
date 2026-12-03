@@ -68,6 +68,9 @@ describe("eventStatus", () => {
   it("permanent experiences", () => {
     expect(eventStatus(toEventInfo({ status: "ongoing_permanent_experience" })!, today)).toBe("permanent");
   });
+  it("malformed dates are treated as unknown, not compared as text", () => {
+    expect(toEventInfo({ start_date: "2026-12", end_date: "٢٠٢٦-١٢-٣١" })).toMatchObject({ startDate: null, endDate: null });
+  });
   it("no dates at all → unconfirmed", () => {
     expect(eventStatus(toEventInfo({})!, today)).toBe("unconfirmed");
   });

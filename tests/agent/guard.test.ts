@@ -36,6 +36,13 @@ describe("sanitizeReply", () => {
     expect(r.text_ar).toBe("جرّب كورو الحين");
   });
 
+  it("strips links and phone numbers the tools never returned from the text", () => {
+    const r = sanitizeReply({ text_ar: "احجز من https://evil.example/x أو اتصل tel:+966500000000 أو https://eatapp.co/reserve/kuuru" }, ledger);
+    expect(r.text_ar).not.toContain("evil.example");
+    expect(r.text_ar).not.toContain("+966500000000");
+    expect(r.text_ar).toContain("https://eatapp.co/reserve/kuuru");
+  });
+
   it("malformed output → honest 'no info' reply", () => {
     expect(sanitizeReply({ nope: 1 }, ledger)).toMatchObject({ text_ar: NO_INFO_AR, confidence: "unknown" });
   });

@@ -42,7 +42,7 @@ export interface Ranked {
 export interface RankResult {
   items: Ranked[];
   /** Explicit, honest notes for the UI (never silently degrade). */
-  notes: ("all_closed" | "no_location" | "price_unknown_excluded" | "ended_events_hidden" | "empty")[];
+  notes: ("all_closed" | "no_location" | "price_unknown_excluded" | "ended_events_hidden" | "empty" | "category_required" | "price_basis_mixed")[];
 }
 
 /** Bayesian average (IMDb-style). Small samples pull toward the prior. */
@@ -156,12 +156,19 @@ export function rankNearest(cands: Candidate[], q: Query): RankResult {
  */
 export function rankCheapest(cands: Candidate[], q: Query): RankResult {
   const notes = new Set<RankResult["notes"][number]>();
-  const items = prepare(cands, q, notes).filter((r) => {
+  if (!q.category) return { items: [], notes: ["category_required"] }; // never compare a café with a restaurant
+  let items = prepare(cands, q, notes).filter((r) => {
     const s = r.place.spend;
-    const ok = s.mode === "range" && s.comparable && (!q.category || r.place.category === q.category);
+    const ok = s.mode === "range" && s.comparable && r.place.category === q.category;
     if (!ok) notes.add("price_unknown_excluded");
     return ok;
   });
+  // Same price basis only: keep the most common basis, flag the rest.
+  const kindOf = (r: Ranked) => (r.place.spend.mode === "range" ? r.place.spend.kind ?? "unknown" : "unknown");
+  const counts = new Map<string, number>();
+  items.forEach((r) => counts.set(kindOf(r), (counts.get(kindOf(r)) ?? 0) + 1));
+  const main = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (counts.size > 1) { notes.add("price_basis_mixed"); items = items.filter((r) => kindOf(r) === main); }
   const mid = (r: Ranked) => (r.place.spend.mode === "range" ? (r.place.spend.low + (r.place.spend.high ?? r.place.spend.low)) / 2 : Infinity);
   items.sort((a, b) => mid(a) - mid(b));
   return finish(items, q, notes);

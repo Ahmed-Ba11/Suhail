@@ -11,6 +11,8 @@ export const AgentReply = z.object({
     .max(4)
     .default([]),
   confidence: z.enum(["confirmed", "partial", "unknown"]).default("partial"),
+  /** Set by the server (never by the model) when tool results included live Google fields. */
+  attribution: z.object({ provider: z.literal("Google Maps"), uris: z.array(z.string()) }).optional(),
 });
 export type AgentReply = z.infer<typeof AgentReply>;
 
@@ -21,10 +23,18 @@ export function sanitizeReply(input: unknown, ledger: ToolLedger): AgentReply {
   const p = AgentReply.safeParse(input);
   if (!p.success) return { text_ar: NO_INFO_AR, place_ids: [], actions: [], confidence: "unknown" };
   const r = p.data;
+  const text = r.text_ar
+    .replace(/<[^>]*>/g, "")
+    // Links and phone numbers in prose must also come from the tools.
+    .replace(/(?:https?:\/\/|www\.)[^\s)»"']+/gi, (u) => (ledger.urls.has(u) ? u : ""))
+    .replace(/tel:\+?[0-9]{5,15}/gi, (u) => (ledger.urls.has(u) ? u : ""))
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
   return {
-    text_ar: r.text_ar.replace(/<[^>]*>/g, "").trim() || NO_INFO_AR,
+    text_ar: text || NO_INFO_AR,
     place_ids: r.place_ids.filter((id) => ledger.placeIds.has(id)),
     actions: r.actions.filter((a) => ledger.urls.has(a.url)),
     confidence: r.confidence,
+    ...(ledger.googleUsed ? { attribution: { provider: "Google Maps" as const, uris: [...ledger.googleUris] } } : {}),
   };
 }

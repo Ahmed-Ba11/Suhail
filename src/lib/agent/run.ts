@@ -1,5 +1,12 @@
 import "server-only";
-import { GoogleGenAI, type Content, type FunctionDeclaration } from "@google/genai";
+import { GoogleGenAI, type Content, type FunctionDeclaration, type GenerateContentResponse } from "@google/genai";
+
+/** Resolves with the promise's value, or undefined once `ms` runs out (the call itself is aborted separately). */
+function withDeadline<T>(p: Promise<T>, ms: number): Promise<T | undefined> {
+  if (ms <= 0) return Promise.resolve(undefined);
+  let t: ReturnType<typeof setTimeout>;
+  return Promise.race([p, new Promise<undefined>((ok) => { t = setTimeout(() => ok(undefined), ms); })]).finally(() => clearTimeout(t));
+}
 import { ToolLedger } from "./ledger";
 import { NO_INFO_AR, sanitizeReply, type AgentReply } from "./output";
 import { SYSTEM_AR } from "./prompt";
@@ -17,7 +24,22 @@ export function parseFinal(text: string): unknown {
   try { return JSON.parse(t); } catch { return { text_ar: t.slice(0, 1500), place_ids: [], actions: [], confidence: "partial" }; }
 }
 
-export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: ToolDeps, client?: GoogleGenAI): Promise<AgentReply> {
+export interface RunOptions {
+  /** Whole-request budget; Vercel kills the function at maxDuration (30 s), so answer «مشغول» before that. */
+  deadlineMs?: number;
+}
+
+const busy = (): AgentReply => ({ text_ar: BUSY_AR, place_ids: [], actions: [], confidence: "unknown" });
+
+/** Errors where trying the next model can help: quota, overload, missing/retired model, network. */
+function shouldFallBack(e: unknown): boolean {
+  const status = (e as { status?: number })?.status;
+  return status === undefined || status === 429 || status === 503 || status === 500 || status === 404 || status === 400;
+}
+
+export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: ToolDeps, client?: GoogleGenAI, opts: RunOptions = {}): Promise<AgentReply> {
+  const deadline = Date.now() + (opts.deadlineMs ?? 25_000);
+  const left = () => deadline - Date.now();
   const ai = client ?? new GoogleGenAI({ apiKey: geminiKey()!, apiVersion: "v1beta" });
   const ledger = new ToolLedger();
   const ctxLine = `السياق (بيانات من جهاز المستخدم): المدينة=${ctx.city ?? "غير محددة"}. ${(ctx.profileSummary ?? "").slice(0, 500)}`;
@@ -33,29 +55,39 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
   ];
 
   for (let round = 0; round <= MAX_ROUNDS; round++) {
-    let res;
+    let res: GenerateContentResponse | undefined;
     for (const model of models) {
+      if (left() <= 0) return busy();
       try {
-        res = await ai.models.generateContent({
-          model,
-          contents,
-          config: { systemInstruction: SYSTEM_AR, temperature: 0.3, tools: round < MAX_ROUNDS ? [{ functionDeclarations: toolDecls as unknown as FunctionDeclaration[] }] : undefined },
-        });
+        res = await withDeadline(
+          ai.models.generateContent({
+            model,
+            contents,
+            config: {
+              systemInstruction: SYSTEM_AR,
+              temperature: 0.3,
+              abortSignal: AbortSignal.timeout(Math.max(1, left())),
+              tools: round < MAX_ROUNDS ? [{ functionDeclarations: toolDecls as unknown as FunctionDeclaration[] }] : undefined,
+            },
+          }),
+          left(),
+        );
+        if (res === undefined) return busy(); // deadline hit
         models = models.slice(models.indexOf(model));
         break;
       } catch (e) {
-        const status = (e as { status?: number })?.status;
-        if (status !== 429 && status !== 503) throw e;
+        if (!shouldFallBack(e)) throw e;
       }
     }
-    if (!res) return { text_ar: BUSY_AR, place_ids: [], actions: [], confidence: "unknown" };
+    if (!res) return busy();
     const calls = res.functionCalls ?? [];
     if (calls.length === 0) return sanitizeReply(parseFinal(res.text ?? ""), ledger);
     contents.push(res.candidates?.[0]?.content ?? { role: "model", parts: calls.map((c) => ({ functionCall: c })) });
     const parts = [];
     for (const c of calls) {
       let out: unknown;
-      try { out = await runTool(c.name ?? "", c.args ?? {}, ledger, deps); } catch { out = { error: "bad_args" }; }
+      try { out = await withDeadline(runTool(c.name ?? "", c.args ?? {}, ledger, deps), left()); } catch { out = { error: "bad_args" }; }
+      if (out === undefined) return busy();
       parts.push({ functionResponse: { name: c.name, response: { result: out } } });
     }
     contents.push({ role: "user", parts });

@@ -7,6 +7,7 @@ import { GET as placeGet } from "@/app/api/places/[id]/route";
 import { GET as events } from "@/app/api/events/route";
 import { POST as confirm } from "@/app/api/confirm/route";
 import { POST as suhail } from "@/app/api/suhail/route";
+import { POST as eta } from "@/app/api/routes/eta/route";
 
 let ipN = 0;
 const req = (url: string, body?: unknown) =>
@@ -93,9 +94,20 @@ describe("GET /api/events", () => {
   });
 });
 
+describe("POST /api/routes/eta", () => {
+  it("rejects origins or destinations outside the three cities (quota abuse)", async () => {
+    expect((await eta(req("/api/routes/eta", { origin: { lat: 51.5, lng: -0.1 }, destinations: [{ lat: 21.55, lng: 39.15 }] }))).status).toBe(400);
+    expect((await eta(req("/api/routes/eta", { origin: { lat: 21.54, lng: 39.17 }, destinations: [{ lat: 40.7, lng: -74 }] }))).status).toBe(400);
+  });
+  it("accepts a trip inside one city", async () => {
+    const j = await (await eta(req("/api/routes/eta", { origin: { lat: 21.54, lng: 39.17 }, destinations: [{ lat: 21.55, lng: 39.15 }] }))).json();
+    expect(j.minutes).toEqual([10]);
+  });
+});
+
 describe("POST /api/confirm", () => {
-  it("204 without storing anything identifying (no DB configured)", async () => {
-    expect((await confirm(req("/api/confirm", { place_id: "jeddah_kuuru_01", amount_bucket: 12, matched: true }))).status).toBe(204);
+  it("503 (not a silent 204) when the store is not configured", async () => {
+    expect((await confirm(req("/api/confirm", { place_id: "jeddah_kuuru_01", amount_bucket: 12, matched: true }))).status).toBe(503);
   });
   it("404 for unknown place", async () => {
     expect((await confirm(req("/api/confirm", { place_id: "nope", amount_bucket: 1, matched: true }))).status).toBe(404);

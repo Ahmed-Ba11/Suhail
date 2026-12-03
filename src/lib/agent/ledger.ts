@@ -5,6 +5,13 @@
 export class ToolLedger {
   readonly placeIds = new Set<string>();
   readonly urls = new Set<string>();
+  /** Live Google fields reached the model in this request → the reply must carry Google attribution. */
+  googleUsed = false;
+  readonly googleUris = new Set<string>();
+  markGoogle(uri: string | null | undefined) {
+    this.googleUsed = true;
+    if (uri) this.googleUris.add(uri);
+  }
   addPlace(id: string) { this.placeIds.add(id); }
   addUrl(u: string | null | undefined) { if (u && isSafeLink(u)) this.urls.add(u); }
 }

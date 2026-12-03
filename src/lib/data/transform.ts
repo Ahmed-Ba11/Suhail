@@ -49,6 +49,7 @@ export function toSpendView(s: RawSpend): SpendView {
     comparable: s.comparable_full_visit === true && !archived,
     archived,
     sourceIds,
+    kind: s.kind,
   };
 }
 
@@ -74,13 +75,15 @@ export function toQA(items: RawPlace["qa_ready_v2"]): QA[] {
 }
 
 const s = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);
+/** Only strict ISO dates may be compared as strings; anything else is unknown. */
+const isoDate = (v: unknown): string | null => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 
 export function toEventInfo(ed: Record<string, unknown> | null | undefined): EventInfo | null {
   if (!ed) return null;
   const candidates = Array.isArray(ed.date_candidates) ? ed.date_candidates : [];
   return {
-    startDate: s(ed.start_date) ?? s(ed.start),
-    endDate: s(ed.end_date) ?? s(ed.end),
+    startDate: isoDate(ed.start_date) ?? isoDate(ed.start),
+    endDate: isoDate(ed.end_date) ?? isoDate(ed.end),
     dateNoteAr: s(ed.date_note) ?? s(ed.price_note),
     ticketUrl: s(ed.ticket_or_event_url) ?? s(ed.official_page_url),
     bookingUrl: s(ed.booking_url) ?? s(ed.registration_url),

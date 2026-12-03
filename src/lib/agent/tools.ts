@@ -15,7 +15,7 @@ import type { LivePlace } from "../google/places";
 export interface ToolDeps {
   feed: (i: { city: (typeof CITY_IDS)[number]; category?: (typeof CATEGORIES)[number] | null; tags?: string[]; sort: "best" | "nearest" | "cheapest"; limit?: number }) => Promise<{ notes: string[]; items: { place: Place; reach: string; etaMin: number | null; reasonsAr: string[]; live: { rating?: number | null; openNow?: boolean | null } | null }[] }>;
   live: (googlePlaceId: string) => Promise<Pick<LivePlace, "openNow" | "weekdayHoursAr" | "websiteUri" | "phone" | "googleMapsUri" | "rating" | "userRatingCount"> | null>;
-  describe: (q: string) => Promise<{ text: string; attributions: unknown[] } | null>;
+  describe: (q: string) => Promise<{ text: string; attributions: { title: string | null; uri: string | null }[] } | null>;
   todayIso: () => string;
 }
 
@@ -29,16 +29,17 @@ const spendText = (p: Place) => {
 const card = (p: Place) => ({ id: p.id, name: p.nameAr, category: p.category, city: p.actualCityAr, about: p.cardDescriptionAr, cost: spendText(p) });
 
 export const toolDecls = [
-  { name: "search_places", description: "يبحث في أماكن سهيل بمدينة وتصنيف وكلمات (مثل: عائلة، هادي) ويرتبها", parameters: { type: "object", properties: { city: { type: "string", enum: [...CITY_IDS] }, category: { type: "string", enum: [...CATEGORIES] }, tags: { type: "array", items: { type: "string" } }, sort: { type: "string", enum: ["best", "nearest", "cheapest"] } }, required: ["city"] } },
+  { name: "search_places", description: "يبحث في أماكن سهيل بمدينة وتصنيف وكلمات (مثل: عائلة، هادي) ويرتبها", parameters: { type: "object", properties: { city: { type: "string", enum: [...CITY_IDS] }, category: { type: "string", enum: [...CATEGORIES] }, tags: { type: "array", items: { type: "string" } }, sort: { type: "string", enum: ["best", "cheapest"], description: "cheapest يحتاج category" } }, required: ["city"] } },
   { name: "get_place", description: "تفاصيل مكان: النبذة، التكلفة، يناسب مين، الآراء، والدوام الحي", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "ask_place", description: "جواب سؤال عن مكان من الأسئلة الجاهزة الموثقة", parameters: { type: "object", properties: { id: { type: "string" }, question: { type: "string" } }, required: ["id", "question"] } },
   { name: "get_place_links", description: "روابط الحجز والمنيو والموقع والاتصال والتذاكر لمكان", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "get_events", description: "الفعاليات المتاحة أو القادمة في المدينة (لا تُرجع المنتهية)", parameters: { type: "object", properties: { city: { type: "string", enum: [...CITY_IDS] } }, required: ["city"] } },
+  { name: "describe_place", description: "وصف حي للمكان من خرائط قوقل (الأجواء ولمن يناسب)؛ استعمله لما ما يكفي الوصف المحفوظ", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "similar_places", description: "أماكن شبيهة مرشّحة مع الفروق", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
 ] as const;
 
 const Args = {
-  search_places: z.object({ city: z.enum(CITY_IDS), category: z.enum(CATEGORIES).optional(), tags: z.array(z.string().max(40)).max(6).optional(), sort: z.enum(["best", "nearest", "cheapest"]).default("best") }),
+  search_places: z.object({ city: z.enum(CITY_IDS), category: z.enum(CATEGORIES).optional(), tags: z.array(z.string().max(40)).max(6).optional(), sort: z.enum(["best", "cheapest"]).default("best") }),
   id: z.object({ id: z.string().max(80) }),
   ask_place: z.object({ id: z.string().max(80), question: z.string().max(300) }),
   city: z.object({ city: z.enum(CITY_IDS) }),
@@ -54,13 +55,17 @@ export async function runTool(name: string, rawArgs: unknown, ledger: ToolLedger
     case "search_places": {
       const a = Args.search_places.parse(rawArgs);
       const f = await deps.feed({ ...a, limit: 6 });
-      f.items.forEach((i) => ledger.addPlace(i.place.id));
+      f.items.forEach((i) => {
+        ledger.addPlace(i.place.id);
+        if (i.live?.rating != null || i.live?.openNow != null) ledger.markGoogle(null);
+      });
       return { notes: f.notes, results: f.items.map((i) => ({ ...card(i.place), open: i.reach, eta_min: i.etaMin, why: i.reasonsAr, rating: i.live?.rating ?? null })) };
     }
     case "get_place": {
       const p = need(Args.id.parse(rawArgs).id);
       if (!p) return { error: "not_found" };
       const live = p.googlePlaceId ? await deps.live(p.googlePlaceId) : null;
+      if (live) ledger.markGoogle(live.googleMapsUri);
       return {
         ...card(p),
         overview: p.overviewAr,
@@ -101,6 +106,16 @@ export async function runTool(name: string, rawArgs: unknown, ledger: ToolLedger
       const evs = placesInCity(city).filter((p) => p.event && eventStatus(p.event, today) !== "ended");
       evs.forEach((p) => ledger.addPlace(p.id));
       return evs.map((p) => ({ ...card(p), status: eventStatus(p.event!, today), start: p.event!.dateConflict ? null : p.event!.startDate, end: p.event!.dateConflict ? null : p.event!.endDate }));
+    }
+    case "describe_place": {
+      const p = need(Args.id.parse(rawArgs).id);
+      if (!p) return { error: "not_found" };
+      const g = await deps.describe(`${p.nameEn ?? p.nameAr} ${p.nameAr} ${p.actualCityAr}`);
+      if (!g) return { summary: null, note: NO_INFO_AR };
+      ledger.markGoogle(null);
+      g.attributions.forEach((a) => a.uri && ledger.markGoogle(a.uri));
+      // Live Google summary: shown with attribution to this user only, never stored.
+      return { summary: g.text, source: "Google Maps" };
     }
     case "similar_places": {
       const p = need(Args.id.parse(rawArgs).id);
