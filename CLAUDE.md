@@ -54,6 +54,19 @@
 | حاجة غير مغطاة | `find-skills` |
 كل تقرير يذكر المهارات المستدعاة في كل إنجاز.
 
+### دورة Superpowers الكاملة لكل بناء (إلزامي من 2026-12-04)
+كل مهمة بناء (شاشة، ميزة، إصلاح كبير) تمر بالدورة كاملة بهذا الترتيب، وكل مهارة تُستدعى بأداة Skill:
+1. `superpowers:using-superpowers`: بداية الجلسة.
+2. `superpowers:brainstorming`: قصير، لتحويل الشاشة المعتمدة إلى قرارات تنفيذ (المكونات، الحالات، البيانات). لا يعيد فتح قرارات المستخدم.
+3. `superpowers:writing-plans`: خطة مكتوبة في `docs/superpowers/plans/`.
+4. `superpowers:using-git-worktrees`: فرع وworktree مستقل للمهمة.
+5. `superpowers:subagent-driven-development` أو `superpowers:executing-plans`، ومعها `superpowers:dispatching-parallel-agents` للمهام الفرعية المستقلة.
+6. `superpowers:test-driven-development` لكل جزء، و`superpowers:systematic-debugging` لأي فشل.
+7. `superpowers:requesting-code-review` ثم `superpowers:receiving-code-review`.
+8. `superpowers:verification-before-completion`: كل الاختبارات خضراء على WebKit.
+9. `superpowers:finishing-a-development-branch`: دمج في main، ثم push، ثم تنظيف الـworktree.
+ومعها المهارات المتخصصة في الجدول أعلاه حسب نوع العمل.
+
 ## قواعد لا تُكسر
 - **كل ميزة = حل مشكلة حقيقية.** الذكاء الاصطناعي وسيلة لا غاية. تجربة المستخدم أهم نقطة.
 - **الالتزام بشروط قوقل:** نخزن place_id وبياناتنا فقط؛ تفاصيل قوقل تنجلب حية؛ لا سحب؛ خريطة قوقل فقط؛ إسناد كامل.
