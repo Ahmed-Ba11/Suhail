@@ -32,3 +32,12 @@ desktop.ini
 # raw image library (large, third-party)
 Suhail-All-Cities-Images.zip
 data/image-library/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+public/sw.js
+public/swe-worker*.js
