@@ -72,10 +72,14 @@ function relevance(p: Place, q: Query): { score: number; reasons: string[] } {
   if (q.category) score = p.category === q.category ? 1 : 0;
   const tags = (q.tags ?? []).map(norm).filter(Boolean);
   if (tags.length) {
+    // Place words (name, real city such as «الدرعية», district) are matched too, not just audience/vibe words.
+    const where = norm([p.nameAr, p.nameEn ?? "", p.actualCityAr, p.branchAddressAr ?? ""].join(" ")).toLowerCase();
     const hay = [...p.audience.map((a) => `${a.audienceAr} ${a.reasonAr}`), ...p.subcategories, p.cardDescriptionAr].map(norm).join(" ");
     const hits = p.audience.filter((a) => tags.some((t) => norm(`${a.audienceAr} ${a.reasonAr}`).includes(t)));
-    const matched = tags.filter((t) => hay.includes(t)).length;
+    const placeHits = tags.filter((t) => where.includes(t.toLowerCase()));
+    const matched = tags.filter((t) => hay.includes(t) || where.includes(t.toLowerCase())).length;
     score = score * 0.6 + (matched / tags.length) * 0.4;
+    if (placeHits.length && p.actualCityAr && placeHits.some((t) => norm(p.actualCityAr).includes(t))) reasons.push(`في ${p.actualCityAr}`);
     for (const a of hits.slice(0, 2)) reasons.push(`يناسب ${a.audienceAr}: ${a.reasonAr}`);
   }
   return { score, reasons };

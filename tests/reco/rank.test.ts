@@ -85,6 +85,14 @@ describe("rankBest", () => {
   });
 });
 
+describe("rankBest — place words", () => {
+  it("a tag naming the real city (Diriyah) ranks its places first", () => {
+    const r = rankBest([c("riy", {}, { category: "tourism" }), c("dir", {}, { category: "tourism", actualCityAr: "الدرعية" })], q({ tags: ["الدرعية"], origin: null }));
+    expect(r.items[0]!.place.id).toBe("dir");
+    expect(r.items[0]!.reasonsAr).toContain("في الدرعية");
+  });
+});
+
 describe("rankNearest", () => {
   it("without location returns nothing and says why (never invents distance)", () => {
     expect(rankNearest([c("a", { location: { lat: 24.7, lng: 46.7 } })], q({ origin: null }))).toEqual({ items: [], notes: ["no_location"] });

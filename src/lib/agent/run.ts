@@ -10,6 +10,7 @@ export interface ChatMsg { role: "user" | "assistant"; text: string }
 export interface AgentContext { city: "jeddah" | "riyadh" | "makkah" | null; profileSummary?: string }
 
 const MAX_ROUNDS = 4;
+export const BUSY_AR = "سهيل مشغول شوي، جرّب بعد دقيقة.";
 
 export function parseFinal(text: string): unknown {
   const t = text.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
@@ -24,7 +25,12 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
     { role: "user", parts: [{ text: ctxLine }] },
     ...messages.slice(-12).map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text.slice(0, 1000) }] })),
   ];
-  const models = [process.env.GEMINI_MODEL ?? "gemini-flash-latest", process.env.GEMINI_MODEL_FALLBACK ?? "gemini-3.5-flash-lite"];
+  // Free-tier quotas are per model: walk a chain and stay on the first model that answers for the rest of the request.
+  let models = [
+    process.env.GEMINI_MODEL ?? "gemini-flash-latest",
+    process.env.GEMINI_MODEL_FALLBACK ?? "gemini-3.5-flash-lite",
+    ...(process.env.GEMINI_MODEL_EXTRA ?? "gemini-3.1-flash-lite,gemini-2.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean),
+  ];
 
   for (let round = 0; round <= MAX_ROUNDS; round++) {
     let res;
@@ -35,13 +41,14 @@ export async function runAgent(messages: ChatMsg[], ctx: AgentContext, deps: Too
           contents,
           config: { systemInstruction: SYSTEM_AR, temperature: 0.3, tools: round < MAX_ROUNDS ? [{ functionDeclarations: toolDecls as unknown as FunctionDeclaration[] }] : undefined },
         });
+        models = models.slice(models.indexOf(model));
         break;
       } catch (e) {
         const status = (e as { status?: number })?.status;
         if (status !== 429 && status !== 503) throw e;
       }
     }
-    if (!res) return { text_ar: "سهيل مشغول شوي، جرّب بعد دقيقة.", place_ids: [], actions: [], confidence: "unknown" };
+    if (!res) return { text_ar: BUSY_AR, place_ids: [], actions: [], confidence: "unknown" };
     const calls = res.functionCalls ?? [];
     if (calls.length === 0) return sanitizeReply(parseFinal(res.text ?? ""), ledger);
     contents.push(res.candidates?.[0]?.content ?? { role: "model", parts: calls.map((c) => ({ functionCall: c })) });
