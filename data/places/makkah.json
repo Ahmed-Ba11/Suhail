@@ -120,6 +120,17 @@
     "credit_url": "https://www.momo-cafe.com/menu-3?menu=makkah-company-menu",
     "is_cover": true,
     "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/8ffd4be0-4943-47a7-bb9c-7afbab27712d/cc721195-df8f-4799-b974-5ade63036cab/CafeMoment3-6d3ei1bq.webp?language=ar",
+    "width": 1436,
+    "height": 1096,
+    "bytes": 111438,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/momo-cafe",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
    }
   ],
   "sources": [
@@ -145,9 +156,100 @@
     "accessed_at": "2026-12-03"
    },
    {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/momo-cafe",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — لحظة كيف",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
     "url": "https://www.momo-cafe.com",
     "type": "official",
     "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJ446zFgAFwhURXcA2pMLJ4c8",
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "ماما غزل",
+  "district_ar": "جبل عمر",
+  "highlights": [
+   "فطيرة ماما غزل",
+   "فول",
+   "فطيرة عكاوي",
+   "زعتر"
+  ],
+  "signature_ar": "مطعم فطور وفطائر يفتح 24 ساعة.",
+  "vibes": [
+   "family",
+   "late_night"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "فطائر وفول وشاورما على مدار الساعة؛ وجبة سريعة لأي وقت.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "مفتوح 24 ساعة",
+   "محطة مضمونة"
+  ],
+  "critique_ar": [],
+  "reviews_as_of": "2026-09-14",
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/796cf487-a053-43f3-a914-a08eaf1274b4/cc721195-df8f-4799-b974-5ade63036cab/Arabic-heritage-decor-1or5n8x0.webp?language=ar",
+    "width": 3375,
+    "height": 6000,
+    "bytes": 1027186,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/mama-ghazil-restaurant",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/328dbdb2-b965-4bf8-909f-da816446b6bb/cc721195-df8f-4799-b974-5ade63036cab/Saudi-traditional-banquet-lig9zo15.webp?language=ar",
+    "width": 3375,
+    "height": 6000,
+    "bytes": 435536,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/mama-ghazil-restaurant",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.siasat.com/8-best-food-spots-in-makkah-that-every-pilgrim-must-visit-3540201/",
+    "type": "news",
+    "title": "Siasat — 8 best food spots in Makkah",
+    "published_at": "2026-09-14",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://discovermakkah.sa/en/activities/taste-mecca/restaurants-and-cafes/مطعم-ماما-غزيل",
+    "type": "official",
+    "title": "Discover Makkah — Mama Ghazzel",
     "published_at": null,
     "accessed_at": "2026-12-03"
    }
@@ -301,6 +403,17 @@
     "credit_url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
     "is_cover": true,
     "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/a3908106-8fb4-4a44-8bf0-12d51dc45a64/cc721195-df8f-4799-b974-5ade63036cab/TheOasisRestaurant1-sn2tc9vc.webp?language=ar",
+    "width": 1188,
+    "height": 1324,
+    "bytes": 135464,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/oasis-restaurant",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
    }
   ],
   "sources": [
@@ -319,9 +432,107 @@
     "accessed_at": "2026-12-03"
    },
    {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/oasis-restaurant",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم الواحة",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
     "url": "https://www.hyattrestaurants.com/en/makkah/restaurant/the-oasis",
     "type": "official",
     "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": false,
+  "status": "draft"
+ },
+ {
+  "place_id": "ChIJgVVRotgFwhURaVlkyBS19-k",
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "الشرفة",
+  "district_ar": "أبراج البيت",
+  "highlights": [
+   "بوفيه عربي",
+   "تراس بإطلالة"
+  ],
+  "signature_ar": "بوفيه عربي على تراس مطل.",
+  "vibes": [
+   "view",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "بوفيه عربي في الدور الثالث ببرج الساعة، 70–120 ر.س.",
+  "price_min": 70,
+  "price_max": 120,
+  "price_basis": "article",
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [
+   "الإطلالة",
+   "الفطور"
+  ],
+  "critique_ar": [
+   "تنوّع البوفيه محدود"
+  ],
+  "reviews_as_of": "2026-07-01",
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/2e1010a2-af35-49de-b6a1-450aeb9fddcc/cc721195-df8f-4799-b974-5ade63036cab/Al-ShorfaRestaurant2-muqhbn0p.webp?language=ar",
+    "width": 1080,
+    "height": 682,
+    "bytes": 94046,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/a577a472-45a1-46da-b44b-b5d5f1c454cf/cc721195-df8f-4799-b974-5ade63036cab/Alsorfa-02ad88t2.webp?language=ar",
+    "width": 2000,
+    "height": 886,
+    "bytes": 145316,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://halalbooking.com/en/umrah/makkah/food-guide",
+    "type": "article",
+    "title": "Halalbooking — Makkah Food Guide (2026 prices)",
+    "published_at": "2026-01-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://wanderlog.com/list/geoCategory/77310/best-restaurants-with-a-view-in-mecca",
+    "type": "article",
+    "title": "Wanderlog — Restaurants with a view in Mecca",
+    "published_at": "2026-07-01",
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم الشرفة",
     "published_at": null,
     "accessed_at": "2026-12-03"
    }
@@ -486,5 +697,421 @@
   "verified_at": "2026-12-03T00:00:00Z",
   "needs_review": false,
   "status": "draft"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "مطعم البيت",
+  "district_ar": "",
+  "highlights": [
+   "بوفيه مأكولات شرقية وعربية وعالمية"
+  ],
+  "signature_ar": "بوفيه واسع بمأكولات شرقية وعربية وعالمية.",
+  "vibes": [
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم بوفيه بمحطات دائرية ومأكولات شرقية وعربية وعالمية، مدرج في منصة «اكتشف مكة».",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/da0cce3d-8c2b-4e08-a6fd-fba5468f7f57/cc721195-df8f-4799-b974-5ade63036cab/AlBayt-k1uxq7j5.webp?language=ar",
+    "width": 2000,
+    "height": 1333,
+    "bytes": 211712,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/albayt-restaurant",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/378fb5ec-787b-4e8c-a8ff-6d3dcd506cb8/cc721195-df8f-4799-b974-5ade63036cab/AlBayt-9gj10jlb.webp?language=ar",
+    "width": 2000,
+    "height": 1333,
+    "bytes": 181334,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/albayt-restaurant",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/albayt-restaurant",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم البيت",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "مطعم المجلس",
+  "district_ar": "",
+  "highlights": [
+   "جلسة مطلة"
+  ],
+  "signature_ar": "جلسة مطلة على أبراج المدينة وقت الغروب.",
+  "vibes": [
+   "family",
+   "view"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم بجلسة مطلة وأطباق بحرية ومشويات، مدرج في منصة «اكتشف مكة».",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/0d34dd2c-6fe0-4e4b-8b08-8a762be5561b/cc721195-df8f-4799-b974-5ade63036cab/Al-MajlisRestaurant1-g96mevp4.webp?language=ar",
+    "width": 1360,
+    "height": 1020,
+    "bytes": 168824,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/al-majlis-restaurant",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/al-majlis-restaurant",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم المجلس",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "مطعم الضيافة",
+  "district_ar": "",
+  "highlights": [
+   "بوفيه طوال اليوم",
+   "إطلالة من النوافذ"
+  ],
+  "signature_ar": "بوفيه طوال اليوم بنوافذ مطلة على المنطقة المركزية.",
+  "vibes": [
+   "family",
+   "view"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم بوفيه طوال اليوم بقاعة واسعة ونوافذ مطلة، مدرج في منصة «اكتشف مكة».",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/fa830318-873b-4741-b448-53cec11d971f/cc721195-df8f-4799-b974-5ade63036cab/Al-DiyafaRestaurant1-i62pxyu2.webp?language=ar",
+    "width": 1533,
+    "height": 1026,
+    "bytes": 188374,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/aldiyafa-restaurant",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/5767b854-bddf-45a4-be13-4d3ba9287daa/cc721195-df8f-4799-b974-5ade63036cab/AlDiyafaAllDayDining-ab0rk8ps.webp?language=ar",
+    "width": 2000,
+    "height": 1333,
+    "bytes": 284782,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/aldiyafa-restaurant",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/aldiyafa-restaurant",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم الضيافة",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "sweets",
+  "label_ar": "مقهى رافلز كريمري",
+  "district_ar": "",
+  "highlights": [
+   "حلويات فاخرة",
+   "تراس خارجي"
+  ],
+  "signature_ar": "مقهى حلويات بتراس خارجي وجلسات كابانا.",
+  "vibes": [
+   "family",
+   "friends"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مقهى حلويات في فندق رافلز مكة، بتراس خارجي وجلسات كابانا.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": "https://www.raffles.com/makkah/dining/the-creamery/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/532e8cec-cf4b-455c-813c-4d8ca8eae5b4/cc721195-df8f-4799-b974-5ade63036cab/Image00008_c713414959-fw4krqht.webp?language=ar",
+    "width": 1450,
+    "height": 967,
+    "bytes": 309396,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/raffles-creamery-cafe",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/raffles-creamery-cafe",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مقهى رافلز كريمري",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "https://www.raffles.com/makkah/dining/the-creamery/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "breakfast",
+  "label_ar": "مطعم بنديكت",
+  "district_ar": "",
+  "highlights": [
+   "بيض بنديكت",
+   "توست أفوكادو"
+  ],
+  "signature_ar": "فطور عصري أشهره بيض بنديكت.",
+  "vibes": [
+   "friends",
+   "family"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مطعم فطور عصري، أشهر أطباقه بيض بنديكت.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": "http://www.benedictksa.com/",
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/11f476f9-12bc-468b-b338-7b1c87b2b295/cc721195-df8f-4799-b974-5ade63036cab/Benedict-restaurant-interior-r0afn3md.webp?language=ar",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 155856,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/b-e-n-e-d-i-c-t",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   },
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/1f672bdc-9993-43bd-8a2d-6cd6999a609c/cc721195-df8f-4799-b974-5ade63036cab/Benedict-croissant-avocado-pujfam04.webp?language=ar",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 108906,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/b-e-n-e-d-i-c-t",
+    "is_cover": false,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/b-e-n-e-d-i-c-t",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مطعم بنديكت",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   },
+   {
+    "url": "http://www.benedictksa.com/",
+    "type": "official",
+    "title": "Official website",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
+ },
+ {
+  "place_id": null,
+  "city_id": "makkah",
+  "category": "restaurant",
+  "label_ar": "مقهى خرستو",
+  "district_ar": "",
+  "highlights": [
+   "أطباق شرقية",
+   "شاي"
+  ],
+  "signature_ar": "مقهى بديكور كلاسيكي وأطباق شرقية.",
+  "vibes": [
+   "friends",
+   "quiet"
+  ],
+  "vibe_notes_ar": "",
+  "editorial_ar": "مقهى بديكور كلاسيكي وجدران زرقاء داكنة وصور تاريخية، يقدّم أطباقاً شرقية.",
+  "price_min": null,
+  "price_max": null,
+  "price_basis": null,
+  "menu_url": null,
+  "menu_checked_at": null,
+  "reservation": null,
+  "reservation_url": null,
+  "official_url": null,
+  "social": {},
+  "is_new": false,
+  "opened_on": null,
+  "opened_source_url": null,
+  "hidden_gem": false,
+  "best_time_ar": null,
+  "confidence": "confirmed",
+  "praise_ar": [],
+  "critique_ar": [],
+  "reviews_as_of": null,
+  "photos": [
+   {
+    "url": "https://discovermakkah.sa/getContentAsset/ecd93e80-9c77-4f13-9fcb-df6d031e18a3/cc721195-df8f-4799-b974-5ade63036cab/CHRISTOMine-tlnefwka.webp?language=ar",
+    "width": 1536,
+    "height": 864,
+    "bytes": 64696,
+    "source": "official",
+    "credit": "اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة",
+    "credit_url": "https://discovermakkah.sa/activities/restaurants-and-cafes/christo",
+    "is_cover": true,
+    "license": "© المصدر — يُعرض مع الإسناد"
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://discovermakkah.sa/activities/restaurants-and-cafes/christo",
+    "type": "official",
+    "title": "اكتشف مكة (الهيئة الملكية) — مقهى خرستو",
+    "published_at": null,
+    "accessed_at": "2026-12-03"
+   }
+  ],
+  "verified_at": "2026-12-03T00:00:00Z",
+  "needs_review": true,
+  "status": "draft",
+  "review_reason": "place_id غير محسوم"
  }
 ]

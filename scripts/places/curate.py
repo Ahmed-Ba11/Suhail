@@ -20,10 +20,19 @@ KEEP = {
  },
  "makkah": {
   "Camel Step Jabal Omar Makkah": [("P",1)],
-  "Cafe Moment Clock Tower Makkah": [("P",0)],
+  "Cafe Moment Clock Tower Makkah": [("P",0),("D","https://discovermakkah.sa/getContentAsset/8ffd4be0-4943-47a7-bb9c-7afbab27712d/cc721195-df8f-4799-b974-5ade63036cab/CafeMoment3-6d3ei1bq.webp?language=ar","https://discovermakkah.sa/activities/restaurants-and-cafes/momo-cafe")],
   "ALBAIK Al Aziziyah Makkah": [("P",0)],
-  "The Oasis restaurant Hyatt Regency Makkah": [("P",0)],
+  "The Oasis restaurant Hyatt Regency Makkah": [("P",0),("D","https://discovermakkah.sa/getContentAsset/a3908106-8fb4-4a44-8bf0-12d51dc45a64/cc721195-df8f-4799-b974-5ade63036cab/TheOasisRestaurant1-sn2tc9vc.webp?language=ar","https://discovermakkah.sa/activities/restaurants-and-cafes/oasis-restaurant")],
   "Abraj Al Bait Mall Makkah": [("C",3)],
+  "Al Bayt restaurant Makkah": [("D", "https://discovermakkah.sa/getContentAsset/da0cce3d-8c2b-4e08-a6fd-fba5468f7f57/cc721195-df8f-4799-b974-5ade63036cab/AlBayt-k1uxq7j5.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/albayt-restaurant"), ("D", "https://discovermakkah.sa/getContentAsset/378fb5ec-787b-4e8c-a8ff-6d3dcd506cb8/cc721195-df8f-4799-b974-5ade63036cab/AlBayt-9gj10jlb.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/albayt-restaurant")],
+  "Al Majlis restaurant Makkah": [("D", "https://discovermakkah.sa/getContentAsset/0d34dd2c-6fe0-4e4b-8b08-8a762be5561b/cc721195-df8f-4799-b974-5ade63036cab/Al-MajlisRestaurant1-g96mevp4.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/al-majlis-restaurant")],
+  "Al Diyafa restaurant Makkah": [("D", "https://discovermakkah.sa/getContentAsset/fa830318-873b-4741-b448-53cec11d971f/cc721195-df8f-4799-b974-5ade63036cab/Al-DiyafaRestaurant1-i62pxyu2.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/aldiyafa-restaurant"), ("D", "https://discovermakkah.sa/getContentAsset/5767b854-bddf-45a4-be13-4d3ba9287daa/cc721195-df8f-4799-b974-5ade63036cab/AlDiyafaAllDayDining-ab0rk8ps.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/aldiyafa-restaurant")],
+  "Raffles Creamery Makkah": [("D", "https://discovermakkah.sa/getContentAsset/532e8cec-cf4b-455c-813c-4d8ca8eae5b4/cc721195-df8f-4799-b974-5ade63036cab/Image00008_c713414959-fw4krqht.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/raffles-creamery-cafe")],
+  "Benedict restaurant Makkah": [("D", "https://discovermakkah.sa/getContentAsset/11f476f9-12bc-468b-b338-7b1c87b2b295/cc721195-df8f-4799-b974-5ade63036cab/Benedict-restaurant-interior-r0afn3md.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/b-e-n-e-d-i-c-t"), ("D", "https://discovermakkah.sa/getContentAsset/1f672bdc-9993-43bd-8a2d-6cd6999a609c/cc721195-df8f-4799-b974-5ade63036cab/Benedict-croissant-avocado-pujfam04.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/b-e-n-e-d-i-c-t")],
+  "Christo cafe Makkah": [("D", "https://discovermakkah.sa/getContentAsset/ecd93e80-9c77-4f13-9fcb-df6d031e18a3/cc721195-df8f-4799-b974-5ade63036cab/CHRISTOMine-tlnefwka.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/christo")],
+  "Al Shorfa Restaurant Clock Tower Makkah": [("D", "https://discovermakkah.sa/getContentAsset/2e1010a2-af35-49de-b6a1-450aeb9fddcc/cc721195-df8f-4799-b974-5ade63036cab/Al-ShorfaRestaurant2-muqhbn0p.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant"), ("D", "https://discovermakkah.sa/getContentAsset/a577a472-45a1-46da-b44b-b5d5f1c454cf/cc721195-df8f-4799-b974-5ade63036cab/Alsorfa-02ad88t2.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/alshurfa-restaurant")],
+  "Mama Ghazzel Makkah": [("D", "https://discovermakkah.sa/getContentAsset/796cf487-a053-43f3-a914-a08eaf1274b4/cc721195-df8f-4799-b974-5ade63036cab/Arabic-heritage-decor-1or5n8x0.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/mama-ghazil-restaurant"), ("D", "https://discovermakkah.sa/getContentAsset/328dbdb2-b965-4bf8-909f-da816446b6bb/cc721195-df8f-4799-b974-5ade63036cab/Saudi-traditional-banquet-lig9zo15.webp?language=ar", "https://discovermakkah.sa/activities/restaurants-and-cafes/mama-ghazil-restaurant")],
+
   "Maki House Makkah": [("V",VS+"makkah/maki-house-restaurant.jpg"),("V",VS+"makkah/maki-house.jpg"),("V",VS+"makkah/maki-house-makkah.jpg")],
  },
  "jeddah": {
@@ -55,8 +64,11 @@ def apply(city, rows, src_rows, ph, cm):
     for r, s in zip(rows, src_rows):
         sel = KEEP.get(city, {}).get(s["q"])
         photos = []
-        for kind, ix in sel or []:
-            p = dict(_vs(ix) if kind == "V" else (ph if kind == "P" else cm).get(s["q"], [])[ix]); photos.append(p)
+        for kind, ix, *pg in sel or []:
+            if kind == "D":
+                p = _vs(ix); p.update(source="official", credit="اكتشف مكة — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة", credit_url=pg[0])
+            else: p = dict(_vs(ix) if kind == "V" else (ph if kind == "P" else cm).get(s["q"], [])[ix])
+            photos.append(p)
         for i, p in enumerate(photos): p["is_cover"] = i == 0
         r["photos"] = photos
         why = []

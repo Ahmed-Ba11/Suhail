@@ -141,204 +141,6 @@
   ]
  },
  {
-  "city": "makkah",
-  "label_ar": "محمصة أسانتي",
-  "query": "Asante Roastery Al Awali Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "دريب آند سيب",
-  "query": "Drip N Sip Coffee Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "برو ٩٢ — الطندباوي",
-  "query": "Brew92 Tundobawi Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "ريشيو",
-  "query": "Ratio Speciality Coffee Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "بي لبن",
-  "query": "B Laban Clock Tower Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "مادو",
-  "query": "MADO Clock Tower Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "ماما غزل",
-  "query": "Mama Ghazzel Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "عريكة أم قاسم",
-  "query": "Arika Um Qasem Al Shawqiyah Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "الديرة — فيرمونت",
-  "query": "Al Dira restaurant Fairmont Makkah Clock Royal Tower",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "أرابيسك — فيرمونت",
-  "query": "Arabesque Restaurant Fairmont Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "الرومانسية — العزيزية",
-  "query": "Al Romansiah Al Aziziyah Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "الطازج — بطحاء قريش",
-  "query": "Al Tazaj Batha Quraish Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "زيتون",
-  "query": "Zaitoon Restaurant Jabal Omar Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "غوركان شيف",
-  "query": "Gurkan Sef Steakhouse Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "الشرفة",
-  "query": "Al Shorfa Restaurant Clock Tower Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "ألفورنو",
-  "query": "Al Forno Hyatt Regency Jabal Omar Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "سولت",
-  "query": "Salt Tilal Village Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "متحف برج الساعة",
-  "query": "Clock Tower Museum Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "حي حراء الثقافي",
-  "query": "Hira Cultural District Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "معرض عمارة الحرمين",
-  "query": "Exhibition of the Two Holy Mosques Architecture Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "مجمع الملك عبدالعزيز لكسوة الكعبة",
-  "query": "King Abdulaziz Complex Kiswa Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "مكة مول",
-  "query": "Makkah Mall",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "ممشى جبل عمر",
-  "query": "Jabal Omar Walk Makkah",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
-  ]
- },
- {
-  "city": "makkah",
-  "label_ar": "سوق الليل",
-  "query": "Souq Al Layl Makkah dates market",
-  "reasons": [
-   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
-   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
-  ]
- },
- {
   "city": "jeddah",
   "label_ar": "ميناء كافيه",
   "query": "Minaa Cafe Al Balad Jeddah",
@@ -526,6 +328,188 @@
   "query": "Al Alawi Souq Al Balad Jeddah",
   "reasons": [
    "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "محمصة أسانتي",
+  "query": "Asante Roastery Al Awali Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "دريب آند سيب",
+  "query": "Drip N Sip Coffee Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "برو ٩٢ — الطندباوي",
+  "query": "Brew92 Tundobawi Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "ريشيو",
+  "query": "Ratio Speciality Coffee Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "بي لبن",
+  "query": "B Laban Clock Tower Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "مادو",
+  "query": "MADO Clock Tower Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "عريكة أم قاسم",
+  "query": "Arika Um Qasem Al Shawqiyah Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "الديرة — فيرمونت",
+  "query": "Al Dira restaurant Fairmont Makkah Clock Royal Tower",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "أرابيسك — فيرمونت",
+  "query": "Arabesque Restaurant Fairmont Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "الرومانسية — العزيزية",
+  "query": "Al Romansiah Al Aziziyah Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "الطازج — بطحاء قريش",
+  "query": "Al Tazaj Batha Quraish Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "زيتون",
+  "query": "Zaitoon Restaurant Jabal Omar Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "غوركان شيف",
+  "query": "Gurkan Sef Steakhouse Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "ألفورنو",
+  "query": "Al Forno Hyatt Regency Jabal Omar Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "سولت",
+  "query": "Salt Tilal Village Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "متحف برج الساعة",
+  "query": "Clock Tower Museum Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "حي حراء الثقافي",
+  "query": "Hira Cultural District Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "معرض عمارة الحرمين",
+  "query": "Exhibition of the Two Holy Mosques Architecture Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "مجمع الملك عبدالعزيز لكسوة الكعبة",
+  "query": "King Abdulaziz Complex Kiswa Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "مكة مول",
+  "query": "Makkah Mall",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "ممشى جبل عمر",
+  "query": "Jabal Omar Walk Makkah",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية"
+  ]
+ },
+ {
+  "city": "makkah",
+  "label_ar": "سوق الليل",
+  "query": "Souq Al Layl Makkah dates market",
+  "reasons": [
+   "لا صورة رسمية/مرخّصة جيدة بعد المراجعة البصرية",
+   "المعلومات غير مؤكدة من مصدرين/مصدر رسمي"
   ]
  }
 ]

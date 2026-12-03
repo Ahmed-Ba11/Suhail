@@ -43,3 +43,16 @@ dict(q="Abraj Al Bait Mall Makkah", name="مول أبراج البيت", cat="sh
 dict(q="Jabal Omar Walk Makkah", name="ممشى جبل عمر", cat="shopping", dist="جبل عمر", hl=["مطاعم","محلات"], sig="ممشى مطاعم ومحلات قرب المركز.", vibes=["family","outdoor","friends"], ed="ممشى مفتوح بمطاعم ومحلات، مناسب لجولة مسائية.", src=[BM, SI]),
 dict(q="Souq Al Layl Makkah dates market", name="سوق الليل", cat="shopping", dist="المعابدة", hl=["تمور عجوة وسكري"], sig="سوق التمور الرئيسي في مكة.", vibes=["heritage","family"], ed="سوق التمور الأشهر في مكة؛ العجوة 40–120 ر.س والسكري 20–50 ر.س لكل 500 غ.", src=[HB], pmin=20, pmax=120, pb="article", gem=True),
 ]
+
+DM = lambda slug, t: src(f"https://discovermakkah.sa/activities/restaurants-and-cafes/{slug}","official",f"اكتشف مكة (الهيئة الملكية) — {t}",None)
+ROWS += [
+dict(q="Al Bayt restaurant Makkah", name="مطعم البيت", cat="restaurant", dist="", hl=["بوفيه مأكولات شرقية وعربية وعالمية"], sig="بوفيه واسع بمأكولات شرقية وعربية وعالمية.", vibes=["family"], ed="مطعم بوفيه بمحطات دائرية ومأكولات شرقية وعربية وعالمية، مدرج في منصة «اكتشف مكة».", src=[DM("albayt-restaurant","مطعم البيت")]),
+dict(q="Al Majlis restaurant Makkah", name="مطعم المجلس", cat="restaurant", dist="", hl=["جلسة مطلة"], sig="جلسة مطلة على أبراج المدينة وقت الغروب.", vibes=["family","view"], ed="مطعم بجلسة مطلة وأطباق بحرية ومشويات، مدرج في منصة «اكتشف مكة».", src=[DM("al-majlis-restaurant","مطعم المجلس")]),
+dict(q="Al Diyafa restaurant Makkah", name="مطعم الضيافة", cat="restaurant", dist="", hl=["بوفيه طوال اليوم","إطلالة من النوافذ"], sig="بوفيه طوال اليوم بنوافذ مطلة على المنطقة المركزية.", vibes=["family","view"], ed="مطعم بوفيه طوال اليوم بقاعة واسعة ونوافذ مطلة، مدرج في منصة «اكتشف مكة».", src=[DM("aldiyafa-restaurant","مطعم الضيافة")]),
+dict(q="Raffles Creamery Makkah", name="مقهى رافلز كريمري", cat="sweets", dist="", hl=["حلويات فاخرة","تراس خارجي"], sig="مقهى حلويات بتراس خارجي وجلسات كابانا.", vibes=["family","friends"], ed="مقهى حلويات في فندق رافلز مكة، بتراس خارجي وجلسات كابانا.", off="https://www.raffles.com/makkah/dining/the-creamery/", src=[DM("raffles-creamery-cafe","مقهى رافلز كريمري")]),
+dict(q="Benedict restaurant Makkah", name="مطعم بنديكت", cat="breakfast", dist="", hl=["بيض بنديكت","توست أفوكادو"], sig="فطور عصري أشهره بيض بنديكت.", vibes=["friends","family"], ed="مطعم فطور عصري، أشهر أطباقه بيض بنديكت.", off="http://www.benedictksa.com/", src=[DM("b-e-n-e-d-i-c-t","مطعم بنديكت")]),
+dict(q="Christo cafe Makkah", name="مقهى خرستو", cat="restaurant", dist="", hl=["أطباق شرقية","شاي"], sig="مقهى بديكور كلاسيكي وأطباق شرقية.", vibes=["friends","quiet"], ed="مقهى بديكور كلاسيكي وجدران زرقاء داكنة وصور تاريخية، يقدّم أطباقاً شرقية.", src=[DM("christo","مقهى خرستو")]),
+]
+for _r in ROWS:
+    _x = {"Al Shorfa Restaurant Clock Tower Makkah": ("alshurfa-restaurant","مطعم الشرفة"), "The Oasis restaurant Hyatt Regency Makkah": ("oasis-restaurant","مطعم الواحة"), "Cafe Moment Clock Tower Makkah": ("momo-cafe","لحظة كيف")}.get(_r["q"])
+    if _x: _r["src"] = _r.get("src", []) + [DM(*_x)]
