@@ -20,7 +20,11 @@
   --lg-glass-dispersion: 0;
 }
 
-html { background: var(--color-ground); }
+html { background: var(--color-ground); overscroll-behavior: none; }
+/* mobile-native baseline: iOS zooms into inputs under 16px; instant taps; controls are not text. */
+input, textarea, select { font-size: max(16px, 1em); }
+button, a, [role="button"], label { touch-action: manipulation; }
+button, [role="button"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body {
   margin: 0;
   min-height: 100dvh;
@@ -68,4 +72,4 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media (hover: hover) { .pressable:hover { filter: brightness(1.02); } }
+@media (hover: hover) and (pointer: fine) { .pressable:hover { filter: brightness(1.02); } }

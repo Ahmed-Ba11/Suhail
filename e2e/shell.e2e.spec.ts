@@ -95,3 +95,27 @@ test("security headers also on API responses", async ({ request }) => {
   expect(h["x-frame-options"]).toBe("DENY");
   expect(h["cache-control"]).toContain("no-store");
 });
+
+test("mobile-native baseline: viewport, inputs that do not zoom, instant taps, unselectable controls", async ({ page }) => {
+  await page.goto("/");
+  const vp = await page.locator('meta[name="viewport"]').getAttribute("content");
+  expect(vp).toContain("viewport-fit=cover");
+  // Android-only key: Safari (our reference) logs a console error for it and iOS ignores it.
+  expect(vp).not.toContain("interactive-widget");
+  expect(vp).not.toMatch(/user-scalable=no|maximum-scale/);
+  const s = await page.evaluate(() => {
+    document.body.insertAdjacentHTML("beforeend", '<input id="t-in"><textarea id="t-ta"></textarea><button id="t-b">زر</button>');
+    const cs = (id: string) => getComputedStyle(document.getElementById(id)!);
+    return {
+      input: parseFloat(cs("t-in").fontSize), textarea: parseFloat(cs("t-ta").fontSize),
+      touch: cs("t-b").touchAction, select: cs("t-b").webkitUserSelect || cs("t-b").userSelect,
+      // Playwright's Windows WebKit build lacks overscroll-behavior (CSS.supports → false); iOS Safari 16+ has it.
+      overscroll: CSS.supports("overscroll-behavior", "none") ? getComputedStyle(document.documentElement).overscrollBehaviorY : "none",
+    };
+  });
+  expect(s.input).toBeGreaterThanOrEqual(16);
+  expect(s.textarea).toBeGreaterThanOrEqual(16);
+  expect(s.touch).toBe("manipulation");
+  expect(s.select).toBe("none");
+  expect(s.overscroll).toBe("none");
+});
