@@ -17,14 +17,19 @@
     "eval:agent": "vitest run tests/evals",
     "data:check": "vitest run tests/data",
     "data:import": "tsx scripts/import-places.ts",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "predev": "node scripts/sync-images.mjs",
+    "prebuild": "node scripts/sync-images.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "@serwist/next": "^9.6.0",
     "@supabase/supabase-js": "^2.120.0",
+    "glisse": "^1.0.2",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "serwist": "^9.6.0",
     "zod": "^4.6.7"
   },

@@ -9,6 +9,8 @@ colors:
   primary-tint: "rgba(29,31,66,0.07)"
   on-primary: "#FFFFFF"
   background: "#F4EFE6"
+  ground: "#E8E2D6"
+  panel: "#FBF8F2"
   sheet: "#F7F3EC"
   surface: "#FFFFFF"
   on-surface: "#1F1D1A"
@@ -23,6 +25,7 @@ colors:
   status-open: "#3F9A55"
   status-open-text: "#2F6B3D"
   critique: "#C8783A"
+  status-soon-text: "#8A4B16"
   star-indigo: "#40458F"
   star-indigo-deep: "#23265E"
   star-gold: "#F2B544"
@@ -132,6 +135,10 @@ rounded:
   sheet-top: 30px
   card-large: 32px
   device: 44px
+  control-sm: 12px
+  control-md: 20px
+  card-photo: 22px
+  control-lg: 28px
   full: 9999px
 spacing:
   unit: 4px
@@ -142,6 +149,10 @@ spacing:
   page-margin: 20px
   xl: 24px
   section: 32px
+  card-inset: 6px
+  height-button: 52px
+  height-control: 44px
+  height-chip: 36px
   safe-top: 56px
   content-bottom: 124px
   nav-inset: 14px
@@ -313,7 +324,8 @@ components:
 - **الأرضية (`background`):** خلفية كل الشاشات. **الأوراق المنبثقة** (`sheet`) أفتح قليلاً.
 - **الأسطح (`surface`):** البطاقات البيضاء («قبل ما تطلع»، «وش يقولون الناس»، بطاقات الشريط في الخريطة)، ومقبض المفتاح والمنزلق، والزر الأبيض فوق الصور.
 - **النص:** `on-surface` للعناوين والنص الأساسي · `on-surface-muted` للوصف الثانوي · `on-surface-subtle` للتسميات غير النشطة · `on-surface-faint` للأقل أهمية.
-- **الحالة:** `status-open` نقطة «مفتوح الحين» ونقطة «يمدحون»، ونصها `status-open-text` · `critique` نقطة «ينتقدون». تُستخدم كنقاط صغيرة فقط، لا كخلفيات.
+- **الأرضية الأعمق (`ground`)** خلف إطار الجهاز وفي الحواف، و**اللوحة (`panel`)** للأقسام المنخفضة داخل الأوراق.
+- **الحالة:** `status-soon-text` لنص «يقفل قريب» · `status-open` نقطة «مفتوح الحين» ونقطة «يمدحون»، ونصها `status-open-text` · `critique` نقطة «ينتقدون». تُستخدم كنقاط صغيرة فقط، لا كخلفيات.
 - **النجمة:** `star-indigo`/`star-indigo-deep`/`star-gold` موجودة داخل صورة النجمة فقط — **لا تُستخدم كألوان واجهة**.
 - **الخريطة:** ألوان `map-*` لخريطة Google بنمط مخصص (Map ID): أرض عاجية، مبانٍ رملية، حدائق خضراء باهتة، شوارع بيضاء بحافة رملية، أسماء رمادية دافئة صغيرة. نقاط Google التجارية مخفية.
 - **فوق الصور:** النص أبيض دائماً، والكبسولات زجاج فاتح (`tag-photo`).
@@ -344,7 +356,7 @@ components:
 العمق بثلاث طبقات، والأخف فوق الأثقل:
 
 1. **المحتوى** (الأرضية، الصور، الخريطة).
-2. **البطاقات:** ظل مزدوج ناعم — بطاقة بيضاء: `0 1px 2px rgba(31,29,26,.05), 0 8px 24px rgba(31,29,26,.06)` · بطاقة صورة كبيرة: `0 22px 44px rgba(31,29,26,.2), 0 2px 6px rgba(31,29,26,.08)` · بنتو: `0 12px 28px rgba(31,29,26,.14)`.
+2. **البطاقات:** ظل مزدوج ناعم — بطاقة المكان في v24: `0 10px 28px rgba(31,29,26,.09)` بحشوة داخلية `card-inset` وصورة بزاوية `card-photo` — بطاقة بيضاء: `0 1px 2px rgba(31,29,26,.05), 0 8px 24px rgba(31,29,26,.06)` · بطاقة صورة كبيرة: `0 22px 44px rgba(31,29,26,.2), 0 2px 6px rgba(31,29,26,.08)` · بنتو: `0 12px 28px rgba(31,29,26,.14)`.
 3. **التحكم الزجاجي العائم** (الشريط، أزرار الأيقونات، البحث، الكبسولات فوق الخريطة) — انظر Glass Material.
 
 - **الأوراق المنبثقة:** تغطي الشاشة بـ`scrim`، زواياها العلوية ٣٢، ظلها `0 -16px 40px rgba(20,18,30,.18)` ولمعة علوية `inset 0 1px 0 #FFFFFF`، ومقبض سحب ٣٦×٥ بلون `rgba(31,29,26,.16)`.
@@ -364,7 +376,7 @@ components:
 
 ```css
 /* الزجاج الفاتح */
-.glass{position:relative;background-color:rgba(255,255,255,.44);
+.glass{position:relative;background-color:rgba(255,255,255,.5);
   background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);
   -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
   box-shadow:0 8px 24px rgba(31,29,26,.12),0 1px 3px rgba(31,29,26,.06),
@@ -388,7 +400,7 @@ components:
 
 ## Imagery
 
-- **الصور حقيقية دائماً** (من Google Places وقت التشغيل، مع اسم المصوّر). صور النموذج في `design/photos/` للتصميم فقط.
+- **الصور حقيقية دائماً** من مكتبتنا المنتقاة (`data/images/<id>/<role>_{card,full}.webp`) بإسنادها `credit_ar` ورابط مصدرها؛ مفتاح Demo لا يرجّع صور قوقل. المكان بلا صورة مأذونة يظهر بحالة «صورة غير متوفرة» لا بصورة بديلة.
 - **اختيار الغلاف بعناية:** الأجمل والأنسب — أجواء المكان أو أشهر طبق، إضاءة جيدة، بلا نصوص أو منيو كصورة رئيسية. هذه قاعدة بناء ملزمة.
 - **المعالجة:** `filter: saturate(1.08) contrast(1.03)`.
 - **الذوبان (البطاقات الكبيرة):** نسخة ثانية من نفس الصورة أسفل البطاقة: `blur(28px) saturate(1.35) brightness(.78)`، ارتفاع ٧٢٪، تمتد ٤٠ خارج الحواف، بقناع `linear-gradient(180deg, transparent 0%, #000 42%)` + ظلال `rgba(12,10,8,.22)` أعلى و`.32` أسفل + إطار داخلي `inset 0 0 0 1px rgba(255,255,255,.14)`. النص فوق الذوبان يُقرأ بلا كبسولات.
