@@ -36,6 +36,24 @@
 - أي تعديل مطلوب على المخرجات المنشورة يُضاف لقائمة "التحديثات المؤجلة" في `01-progress.md` (التحديث النهائي قبل التسليم).
 - لا قرار يُنسى: إن تغيّر قرار، اشطبه في السجل واذكر السبب.
 
+## المهارات في البناء والبرمجة (إلزامي وصارم، 2026-12-04)
+كل مهارة تُستدعى فعلياً بأداة Skill قبل العمل المرتبط بها، لا يكفي تطبيق أسلوبها. والمنسّق يتحقق من السجل.
+| متى | المهارة |
+|---|---|
+| قبل أي مهمة أو شاشة جديدة | `superpowers:writing-plans` ثم `superpowers:executing-plans` أو `superpowers:subagent-driven-development` |
+| أي كود جديد أو إصلاح | `superpowers:test-driven-development` + `incremental-implementation` |
+| أي خطأ أو اختبار فاشل | `superpowers:systematic-debugging` |
+| قبل أي ادعاء بالإنجاز | `superpowers:verification-before-completion` |
+| نهاية كل مرحلة | `superpowers:requesting-code-review` ثم `superpowers:receiving-code-review` |
+| الأمان، المفاتيح، الإدخال، الرؤوس، RLS | `security-and-hardening` |
+| PWA، الجوال، safe-area، اللمس | `mobile-native` |
+| اختبار المتصفح (WebKit/سفاري) | `webapp-testing` |
+| الواجهة والمكونات | `frontend-ui-engineering` + `glisse` (الزجاج) + `better-accessibility` |
+| الحركة | `better-motion` أو `apple-design` |
+| النصوص العربية في الواجهة | `better-writing` |
+| حاجة غير مغطاة | `find-skills` |
+كل تقرير يذكر المهارات المستدعاة في كل إنجاز.
+
 ## قواعد لا تُكسر
 - **كل ميزة = حل مشكلة حقيقية.** الذكاء الاصطناعي وسيلة لا غاية. تجربة المستخدم أهم نقطة.
 - **الالتزام بشروط قوقل:** نخزن place_id وبياناتنا فقط؛ تفاصيل قوقل تنجلب حية؛ لا سحب؛ خريطة قوقل فقط؛ إسناد كامل.
