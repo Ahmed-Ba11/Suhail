@@ -16,13 +16,14 @@
 | التنبيهات | **Sonner** | تنبيهات مؤقتة قليلة | خفيف | Radix Toast |
 | الخرائط | **Google Maps JS** عبر `@vis.gl/react-google-maps` + Map ID | الخريطة والدبابيس | شرط قوقل: بيانات Places على خريطة قوقل فقط | — |
 | بيانات قوقل | **Places API (New)** + **Routes API** (Route Matrix) عبر `fetch` من الخادم | الأماكن الحية وأوقات الوصول | REST بقناع حقول؛ بلا مكتبة إضافية | — |
-| الذكاء | **Gemini Flash** عبر `@google/genai` | وكيل سهيل + Grounding (Maps/Search) | قرار سابق؛ وحده يقرأ مراجعات قوقل ماب | Flash-Lite احتياطي |
+| الذكاء | **Gemini** `gemini-flash-latest` (احتياطي `gemini-3.5-flash-lite`) عبر `@google/genai` | وكيل سهيل بأدوات (بلا Grounding — غير متاح في المجاني) | مفتاح AI Studio مجاني | `gemini-3-flash-preview` |
+| وصف الأماكن الحي | **Maps Grounding Lite** (MCP `https://mapstools.googleapis.com/mcp`، أداة `search_places`) عبر `fetch` JSON-RPC من الخادم | ملخص AI عربي للأجواء ولمن يناسب + إسناد | متاح بمفتاح Demo؛ ≈ 1000/يوم | حقولنا التحريرية فقط |
 | التحقق من المدخلات | **Zod** | مدخلات الخادم، مخرجات Gemini، ملفات البيانات | مخطط واحد يُشارك بين الواجهة والخادم (DRY) | Valibot |
 | الحالة | **Zustand** | المدينة، نقطة الانطلاق، الملف | صغير بلا Boilerplate | React Context |
 | تخزين الجهاز | **IndexedDB** عبر `idb-keyval` + `navigator.storage.persist()` | خطاك، المحفوظات، التفضيلات (لا حسابات) | دائم وسعته أكبر من localStorage | localStorage (للإعدادات الصغيرة فقط) |
 | PWA | **Serwist** (`@serwist/next`) + `app/manifest.ts` (Next Metadata) + **pwa-asset-generator** للأيقونات وصور إطلاق iOS | Service Worker (precache، offline، تحديث آمن)، manifest، التثبيت (FR-6) | خليفة next-pwa المدعوم | Service Worker يدوي |
 | قاعدة البيانات | **Supabase PostgreSQL** + RLS + pgvector + pg_cron | الأماكن المنتقاة، الفعاليات، السجلات المجهولة | مجاني، SQL، RLS؛ **بدون Auth** | Neon |
-| عميل القاعدة | `@supabase/supabase-js` (خادم بـ service_role، واجهة بـ anon للقراءة) | | | |
+| عميل القاعدة | `@supabase/supabase-js` (خادم بـ `SUPABASE_SECRET_KEY`، واجهة بـ `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` للقراءة) | | | |
 | الخطوط | `next/font/local` لخط ثمانية woff2 | | تحميل مسبق بلا وميض | — |
 | الاختبار: وحدة/تكامل | **Vitest** + **MSW** | المنطق والمسارات | سريع، متوافق مع TS | Jest |
 | الاختبار: E2E | **Playwright** (WebKit + Chromium) + **@axe-core/playwright** | الرحلات + الإتاحة | WebKit = سفاري | — |

@@ -2,6 +2,20 @@
 
 > المرحلة: التصميم المعماري · الحالة: **مسودة للاعتماد** (2026-12-03). القرارات المعلّقة معلّمة **⏳ق-n** وتُحسم بسؤال للمستخدم.
 
+## ٠. تحديث القيود الفعلية (2026-12-03 مساءً) — يتقدّم على ما يخالفه أدناه
+| الخدمة | الواقع | الأثر على التصميم |
+|---|---|---|
+| Google Maps Platform | **بلا فوترة** (الحساب السعودي يحوَّل لـ CNTXT). نستعمل **Maps Demo Key** (بلا بطاقة، حد يومي، للنماذج الأولية) | Places يرجّع `rating`, `userRatingCount`, `priceRange` والدوام والروابط، لكن **صفر مراجعات وصفر صور**. المفتاح نفسه في `GOOGLE_MAPS_SERVER_KEY` و`NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY`؛ Map ID لاحقاً |
+| Gemini API | مفتاح AI Studio **مجاني**. `google_search` grounding → 429؛ Grounding with Google Maps غير متاح | لا Grounding في الوكيل. النماذج المتاحة: `gemini-flash-latest` (الأساسي)، `gemini-3-flash-preview`، `gemini-3.5-flash-lite` (الاحتياطي والمهام الخفيفة)، `gemini-3.1-flash-lite`، `gemini-2.5-pro` (لا يُستعمل حياً) |
+| **Maps Grounding Lite** ✅ | MCP على `https://mapstools.googleapis.com/mcp` بهيدر `X-Goog-Api-Key`، أداة `search_places` | وصف حي للأماكن: ملخص AI عربي (الأجواء ولمن يناسب) + place_id + التقييم وعدده + روابط وإسناد. **يُعرض حياً مع الإسناد ولا يُخزَّن**. حد ≈ 1000 طلب/يوم للمشروع |
+| المراجعات التفصيلية ✅ | تجمعها جلسة الاستخراج من **مصادر الويب العامة** كملخصات بصياغتنا مع المصادر والتواريخ | تُخزَّن كبياناتنا في `curated_places` (يمدحون/ينتقدون) — ليست محتوى قوقل |
+| «وش قصته؟» ✅ | يعتمد وصفنا التحريري ومصادره | بلا Search grounding |
+| الصور ✅ | مصادر رسمية بإسناد + Wikimedia Commons/Unsplash | تُخزَّن روابطها وإسنادها في `curated_places.photos`؛ غير المنتقى بلا صورة (شكل بديل بتصميم سهيل) |
+| Supabase | جاهز بمفاتيح الجيل الجديد: `NEXT_PUBLIC_SUPABASE_URL`، `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`، `SUPABASE_SECRET_KEY`؛ Data API + RLS مفعّلة | الصلاحية العامة = دور `anon` عبر المفتاح المنشور؛ السري للخادم فقط |
+| Vercel | الحساب جاهز؛ الربط وقت النشر | — |
+
+**⚠️ مخاطرة أمنية مقبولة مؤقتاً:** مفتاح Demo نفسه يظهر في الواجهة (للخريطة). أي شخص يقدر ينسخه ويستهلك الحد اليومي. العلاج: قيد HTTP referrer إن أمكن على مفتاح Demo؛ وإلا تأجيل الخريطة (P1) حتى يتوفر مفتاح متصفح منفصل، أو عرض الخريطة فقط وقت الديمو. Grounding Lite وPlaces يُستدعيان **من الخادم فقط**.
+
 ## ١. اختيار الإطار ⏳ق-١
 ### المعايير (بوزنها)
 الوقت حتى الأحد (٣٠٪) · نقل البروتوتايب HTML/CSS/JS والزجاج بأقل فقد (٢٠٪) · جودة الفايب كودينق مع Claude (١٥٪) · PWA وأداء سفاري (١٥٪) · الأمان (مفاتيح على الخادم) (١٠٪) · تكلفة الاستضافة صفر (١٠٪).
@@ -28,13 +42,13 @@ Tailwind CSS v4 (التوكنز من `DESIGN.md` كمتغيرات CSS) · Radix 
  └──────────────────────────┘                  │ /api/events     (VisitSaudi + منتقى)   │──▶ VisitSaudi MCP (عبر HTTP)
                                                 │ حد الطلبات + تقريب الموقع + لا سجلات   │
                                                 └──────────────┬────────────────────────┘
-                                                               ▼ service_role (خادم فقط)
-                                                Supabase PostgreSQL + RLS (anon: قراءة الجداول العامة فقط)
+                                                               ▼ SUPABASE_SECRET_KEY (خادم فقط)
+                                                Supabase PostgreSQL + RLS (المفتاح المنشور = anon: قراءة الجداول العامة فقط)
 ```
 **مبدأ:** الواجهة لا تكلّم قوقل أو Gemini مباشرة إلا Maps JS (لا بديل له). كل شيء آخر عبر خادمنا.
 
 ## ٣. الاستضافة والبيئات
-- **Vercel Hobby** للتطبيق. منطقة الدوال: **dxb1 (دبي)** أو bom1 — **لا مناطق أوروبية** لأن Grounding with Google Maps غير متاح في منطقة EEA (يُتحقق يوم الإعداد) ⏳ق-٣.
+- **Vercel Hobby** للتطبيق. منطقة الدوال: **dxb1 (دبي)** (الأقرب للمستخدمين؛ قيد Grounding with Google Maps لم يعد ينطبق بعد إلغائه).
 - **Supabase Free** (Postgres 15، 500MB). المنطقة: أقرب متاح (ap-south-1 مومباي). لا نخزن بيانات شخصية بدون حساب، فنقل البيانات عبر الحدود محدود بحقول تحريرية وتأكيدات مجهولة.
 - بيئتان: `preview` (فروع) و`production` (main). متغيرات البيئة في Vercel فقط؛ `.env.local` محلياً ومستثنى في `.gitignore`.
 - النطاق: `suhail-*.vercel.app` (لا حاجة لنطاق مدفوع).
@@ -43,7 +57,7 @@ Tailwind CSS v4 (التوكنز من `DESIGN.md` كمتغيرات CSS) · Radix 
 **لا تسجيل دخول ولا حسابات (ق-٤):** بيانات المستخدم (خطاك، المحفوظات، التفضيلات) في IndexedDB على جهازه فقط. Supabase يحمل **بياناتنا العامة** (الأماكن المنتقاة، الفعاليات، الأحياء) + سجلات مجهولة فقط؛ لا Supabase Auth.
 Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/03-data-schema.md`. ملخص الصلاحيات:
 - `anon`: SELECT على الأماكن المنتقاة المنشورة والفعاليات والأحياء فقط.
-- الكتابة (تأكيدات، عدادات) عبر الخادم بـ `service_role` بعد التحقق وحد الطلبات — لا كتابة مباشرة من الواجهة.
+- الكتابة (تأكيدات، عدادات) عبر الخادم بـ `SUPABASE_SECRET_KEY` بعد التحقق وحد الطلبات — لا كتابة مباشرة من الواجهة.
 - لا جدول يحوي إحداثيات المستخدم أو IP.
 
 ## ٥. واجهات الخادم (Route Handlers)
@@ -53,7 +67,7 @@ Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/0
 |---|---|---|---|---|
 | `/api/places/feed` | POST | الرئيسية: منتقى المدينة + حي حول نقطة | `city, category, origin?{lat,lng مقرّبة}, filters?` | قائمة بطاقات: place_id + حقول قوقل الحية + حقولنا + `eta` |
 | `/api/places/[id]` | GET | تفاصيل حية + حقولنا | `id`, `fields=basic|full` | بطاقة كاملة + الإسناد |
-| `/api/places/[id]/photo` | GET | بروكسي صورة Places (يخفي المفتاح) | `name, w` | صورة (Cache-Control قصير، لا تخزين عندنا) |
+| `/api/places/[id]/photo` | — | **ملغى**: Demo Key بلا صور؛ الصور من `curated_places.photos` (روابط رسمية/Wikimedia/Unsplash بإسنادها) | — | — |
 | `/api/routes/eta` | POST | وقت الوصول لعدة وجهات | `origin, destinations[] (≤10), mode` | دقائق لكل وجهة (Compute Route Matrix) |
 | `/api/suhail` | POST (SSE) | الوكيل | `messages[], context{city, origin?, profile_summary}` | بث: حالة ← نص ← بطاقات (JSON) ← مصادر |
 | `/api/suhail/ask-place` | POST | «اسألني عن المكان» | `place_id, question` | جواب + ثقة + مصادر |
@@ -68,15 +82,15 @@ Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/0
 2. `/api/places/feed` يقرأ place_ids المنتقاة للمدينة والتصنيف من Supabase.
 3. يجلب لها **Place Details** بقناع حقول ضيق (FieldMask) حسب الشاشة:
    - البطاقة: `id, displayName, location, rating, userRatingCount, priceRange, currentOpeningHours.openNow, currentOpeningHours.nextCloseTime, photos[0]` (Essentials/Pro).
-   - الصفحة: + `regularOpeningHours, websiteUri, nationalPhoneNumber, reservable, reviews, photos, googleMapsUri, allowsDogs…/outdoorSeating/goodForChildren/goodForGroups` (Enterprise — أضيق حد: 1,000/شهر، لذلك فقط عند فتح الصفحة).
+   - الصفحة: + `regularOpeningHours, websiteUri, nationalPhoneNumber, reservable, googleMapsUri, outdoorSeating, goodForChildren, goodForGroups` (المراجعات والصور غير متاحة بمفتاح Demo). + **Grounding Lite `search_places`** للوصف الحي (من الخادم، يُعرض بإسناده ولا يُخزَّن).
 4. يكمل بـ **Nearby Search (New)** للأماكن غير المنتقاة عند الحاجة (عرض المزيد/مدينة بلا منتقى) بحقول Essentials.
 5. **Compute Route Matrix** لأوقات الوصول (حتى 25 وجهة لكل طلب).
 6. يدمج حقولنا التحريرية ويحسب الترتيب (الأنسب/الأقرب/الأوفر، «يمديك؟»).
 7. **التخزين المؤقت:** ذاكرة الخادم/`Cache-Control: private, max-age=300` فقط لتقليل الطلبات المكررة خلال الجلسة — لا قاعدة بيانات ولا فهرسة لمحتوى قوقل. الإحداثيات الوحيدة المخزنة: `places_geo_cache` بحد 30 يوماً (للخريطة والترتيب دون استهلاك Details)، تُحدَّث أو تُحذف آلياً.
-8. الإسناد يُمرَّر مع كل استجابة: `attributions` للمراجعات والصور + `googleMapsUri`.
+8. الإسناد يُمرَّر مع كل استجابة: نص/شعار Google Maps + `googleMapsUri` + إسناد Grounding Lite كما يرجع؛ وإسناد صورنا (المصدر، المصوّر، الرخصة).
 
 ## ٧. وكيل سهيل (Gemini)
-- **النموذج:** Gemini Flash الأحدث وقت الإعداد (`gemini-flash-latest` أو الإصدار الثابت المكافئ) عبر `@google/genai` على الخادم. احتياطي: Flash-Lite عند تجاوز الحد.
+- **النموذج:** `gemini-flash-latest` عبر `@google/genai` على الخادم (مفتاح AI Studio مجاني)، والاسم من env `GEMINI_MODEL`. احتياطي عند 429: `gemini-3.5-flash-lite` (`GEMINI_MODEL_FALLBACK`)، ويُستعمل أيضاً لتحويل الوصف إلى شروط. لا Grounding مدمج.
 - **نمط التشغيل:** حلقة أدوات (function calling) بحد 4 جولات، ثم رد منظم (JSON schema) يحوّله الخادم لبث SSE.
 - **التعليمات الأساسية (System):** شخصية ابن المدينة الخبير؛ لهجة سعودية خفيفة؛ يجاوب **من الأدوات فقط**؛ لا يخترع سعراً أو دواماً أو مكاناً؛ يذكر المصدر؛ يقول «ما أنا متأكد» عند الشك؛ يرجّع place_ids من نتائج الأدوات فقط (الخادم يرفض أي place_id لم يمر عبر أداة في نفس الطلب).
 
@@ -89,11 +103,12 @@ Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/0
 | `plan_outing` | مشوار ٢–٣ محطات | next_stop متكرر مع فحص الدوام |
 | `check_budget` | يقارن بميزانية المستخدم وخطاك | من `context.profile_summary` (يرسله الجهاز) |
 | `get_events` | فعاليات المدينة | جدول events + VisitSaudi |
+| `describe_place` | وصف حي للمكان (أجواء، لمن يناسب) | Maps Grounding Lite `search_places` من الخادم؛ يُعرض بإسناده ولا يُخزَّن |
 | `similar_places` | شبيه مكانك | تشابه على حقولنا التحريرية (vibes/tags/price) + pgvector على وصفنا التحريري |
 | `open_screen` | يفتح شاشة في التطبيق | يعيد أمراً للواجهة فقط |
 
-- **Grounding with Google Maps:** في `ask-place` وملخص «وش يقولون الناس» حسب نوع الطلعة؛ يُعرض للمستخدم الطالب فقط مع الإسناد ونص الإفصاح، ولا يُخزّن.
-- **Grounding with Google Search:** لـ«وش قصته؟» والأسئلة العامة؛ تُعرض روابط المصادر.
+- **وصف المكان الحي:** أداة `describe_place` = Maps Grounding Lite `search_places` (الخادم يستدعي MCP عبر HTTP بهيدر `X-Goog-Api-Key`). تُستعمل في `ask-place` و«وش يقولون الناس» للأماكن غير المنتقاة؛ يُعرض الملخص مع إسناده للمستخدم الطالب فقط ولا يُخزَّن. حد ≈ 1000/يوم → كاش ذاكرة 10 د للطلب نفسه + حد 20/يوم للعميل.
+- **«وش قصته؟» والمراجعات التفصيلية:** من حقولنا (`editorial_ar`, `praise_ar`, `critique_ar`) ومصادرها المؤرخة؛ بلا Search grounding (يرجّع 429 في المجاني).
 - **الذاكرة:** بلا حساب، الذاكرة على الجهاز: `profile_summary` (≤ 500 حرف: المدينة، زائر/من أهلها، الميزانية، آخر 10 place_ids زارها مع إعجاب/لا) يُرسل مع كل طلب ولا يُخزّن على الخادم. سجل المحادثة في الجلسة فقط (آخر 12 رسالة).
 - **الحماية من حقن التعليمات:** نص المراجعات والويب يُمرَّر كبيانات بعلامات واضحة؛ الأدوات لا تملك كتابة؛ مخرجات النموذج تُتحقق بـ Zod قبل العرض؛ لا HTML من النموذج (نص فقط).
 - **الحدود:** 100 طلب/يوم للعميل، وسقف عام في Google Cloud (طلبات/دقيقة) يمنع الفاتورة.
@@ -101,12 +116,13 @@ Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/0
 ## ٨. إدارة المفاتيح والأسرار
 | السر | مكانه | القيود |
 |---|---|---|
-| `GOOGLE_MAPS_SERVER_KEY` (Places, Routes) | Vercel env (خادم) | تقييد API: Places (New) + Routes فقط؛ سقف يومي لكل API |
-| `NEXT_PUBLIC_MAPS_JS_KEY` | الواجهة (لا مفر) | Maps JavaScript API فقط + قيد HTTP referrer على نطاق Vercel وlocalhost |
+| `GOOGLE_MAPS_SERVER_KEY` (Places, Routes, Grounding Lite) | Vercel env (خادم) | Maps Demo Key؛ حد يومي من قوقل؛ لا فوترة |
+| `NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY` | الواجهة (الخريطة فقط) | حالياً نفس مفتاح Demo — انظر المخاطرة في §٠ |
 | `NEXT_PUBLIC_MAP_ID` | الواجهة | غير سري |
-| `GEMINI_API_KEY` | Vercel env (خادم) | مشروع Cloud منفصل أو مفتاح مقيد بـ Generative Language API |
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel env (خادم) | لا يظهر في أي ملف `NEXT_PUBLIC_*` |
-| `NEXT_PUBLIC_SUPABASE_URL/ANON_KEY` | الواجهة | آمن مع RLS |
+| `GEMINI_API_KEY` | Vercel env (خادم) | مفتاح AI Studio مجاني |
+| `GEMINI_MODEL` / `GEMINI_MODEL_FALLBACK` | Vercel env | `gemini-flash-latest` / `gemini-3.5-flash-lite` |
+| `SUPABASE_SECRET_KEY` | Vercel env (خادم) | لا يظهر في أي ملف `NEXT_PUBLIC_*` |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | الواجهة | آمن مع RLS |
 | `RATE_SALT_SEED` | Vercel env | لاشتقاق الملح اليومي |
 - فحص قبل كل دفع: `gitleaks` أو grep للمفاتيح؛ `.env*` في `.gitignore`.
 - تدوير أي مفتاح يظهر في سجل git فوراً.
@@ -125,6 +141,6 @@ Supabase PostgreSQL مع RLS على كل جدول. التفاصيل في `docs/0
 |---|---|---|
 | ق-١ | الإطار | ✅ معتمد: Next.js + TypeScript على Vercel |
 | ق-٢ | الزجاج | ✅ معتمد: glisse أساس مكونات الزجاج (بتوكنز DESIGN.md) + CSS البروتوتايب لما لا تغطيه |
-| ق-٣ | منطقة الخادم | ✅ dxb1 (دبي) مع التحقق من توفر Maps grounding |
+| ق-٣ | منطقة الخادم | ✅ dxb1 (دبي) |
 | ق-٤ | الحساب | ✅ معتمد نهائياً: لا تسجيل دخول ولا حسابات؛ بيانات دائمة على الجهاز (persist + PWA + نسخة احتياطية)؛ خطاك وملخصه P0 |
 | ق-٥ | الأماكن غير المنتقاة | ✅ حية بوسم تقديري في «عرض المزيد» والخريطة وسهيل؛ الثلاثة تفضّل المنتقى |

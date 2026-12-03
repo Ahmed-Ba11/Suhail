@@ -4,6 +4,8 @@
 
 **Goal:** بناء سهيل v1 (PWA عربي RTL) يغطي متطلبات P0 في `docs/01-srs.md` ثم P1 حسب الوقت، ومنشور على Vercel قبل الأحد 2026-12-06 11:59 م.
 
+**Constraints update (2026-12-03):** Maps Demo Key (بلا مراجعات ولا صور)، Gemini مجاني بلا Grounding، الوصف الحي عبر Maps Grounding Lite — انظر `docs/02` §٠.
+
 **Architecture:** Next.js (App Router) واحد في `app/`: الواجهة + Route Handlers تحفظ المفاتيح وتمرّر الطلبات إلى Google Places/Routes وGemini. Supabase يحمل بياناتنا العامة (90 مكاناً منتقى، فعاليات، أحياء) وسجلات مجهولة فقط. **لا حسابات**: بيانات المستخدم في IndexedDB على جهازه.
 
 **Tech Stack:** `docs/08-tech-stack.md` (TypeScript strict · Next.js 15 · glisse · Tailwind v4 · Motion · Zod · Zustand · idb-keyval · Serwist · Supabase · @google/genai · Vitest/MSW · Playwright/axe · pnpm · Vercel).
@@ -18,7 +20,7 @@
 - المفاتيح غير `NEXT_PUBLIC_*` تُقرأ فقط في `src/lib/server/**`؛ ESLint يمنع استيرادها من الواجهة.
 - كل مدخل خادم ومخرج Gemini يمر بـ Zod؛ الأخطاء `{ error: { code, message_ar } }`.
 - حد الطلبات: 60/دقيقة للمسارات الخفيفة، `/api/suhail` 10/دقيقة و100/يوم لكل عميل.
-- إسناد قوقل في كل عرض لبياناته: شعار/نص Google Maps، كتّاب المراجعات، المصورون، `googleMapsUri`.
+- إسناد في كل عرض: شعار/نص Google Maps + googleMapsUri + إسناد Grounding Lite؛ صورنا بمصدرها ومصوّرها ورخصتها. (سابقاً: كتّاب المراجعات، المصورون، `googleMapsUri`.
 - أهداف لمس ≥ 44px؛ الحركة transform/opacity فقط وتحترم `prefers-reduced-motion`.
 - البوابة قبل أي ادعاء إنجاز: `pnpm check` أخضر.
 
@@ -74,9 +76,9 @@
 - [ ] Step 3–5: FAIL → تنفيذ → PASS → commit.
 
 ### Task 6: صفحة المكان + الإسناد + الصور
-**Files:** `src/app/api/places/[id]/route.ts` · `.../[id]/photo/route.ts` · `src/features/place/**` · `src/app/p/[placeId]/page.tsx` · `src/ui/attribution.tsx`
+**Files:** `src/app/api/places/[id]/route.ts` · `src/lib/server/google/grounding-lite.ts` (`describePlace(query:string, origin?): Promise<{summary:string; placeId?:string; attributions:Attribution[]}>`) · `src/features/place/**` · `src/app/p/[placeId]/page.tsx` · `src/ui/attribution.tsx`
 **Interfaces:** Produces: `<Attribution live={LivePlace} />` (يُستعمل في كل عرض لبيانات قوقل)؛ `<PlaceCard variant='large'|'small'|'row' card={Card} />`.
-- [ ] Step 1: E2E: صفحة مكان بلا `websiteUri` لا تعرض «الموقع الرسمي»؛ الإسناد ظاهر؛ «دلّني» href يحوي `destination_place_id=`؛ رابط `/photo` لا يحوي `key=` في HTML.
+- [ ] Step 1: E2E: صفحة مكان بلا `websiteUri` لا تعرض «الموقع الرسمي»؛ الإسناد ظاهر؛ «دلّني» href يحوي `destination_place_id=`؛ لا `key=` في HTML عدا سكربت الخريطة؛ الصور من `curated_places.photos` مع إسنادها؛ مكان غير منتقى يعرض الشكل البديل؛ ملخص Grounding Lite يظهر بإسناده ولا يُكتب في أي جدول (MSW).
 - [ ] Step 2–5: FAIL → تنفيذ (زجاج glisse للأزرار فوق الصور) → PASS → commit.
 
 ### Task 7: تخزين الجهاز وخطاك
@@ -95,7 +97,7 @@
 **Files:** `src/lib/server/gemini/{agent.ts,tools.ts,prompt.ts,schema.ts}` · `src/app/api/suhail/route.ts` · `.../ask-place/route.ts` · `src/features/suhail/**` · `tests/evals/suhail.jsonl`
 **Interfaces:** Consumes Tasks 3, 5. Produces: SSE أحداث `{type:'status', value:'understanding'|'searching'|'reading'|'done'|'none'}` · `{type:'text', delta}` · `{type:'cards', best:Card, alts:Card[], constraints:Constraints}` · `{type:'sources', items:{url,title}[]}`؛ `runAgent(messages, ctx, signal:AbortSignal)`.
 - [ ] Step 1: Evals أولاً (20 جملة لهجة + 10 حقن) مع سكربت `pnpm eval`؛ وحدة: الخادم يحذف أي `placeId` لم يرجع من أداة في نفس الطلب؛ الحد 4 جولات أدوات؛ مخرج غير مطابق لـ Zod → رسالة «ما أنا متأكد».
-- [ ] Step 2: FAIL → Step 3: تنفيذ (النموذج من env `GEMINI_MODEL`) → Step 4: وحدة PASS + `pnpm eval` ≥ 17/20 فهم، 0 اختلاق، 10/10 حقن → Step 5: E2E إيقاف ≤ 500ms + انقطاع شبكة → commit.
+- [ ] Step 2: FAIL → Step 3: تنفيذ (النموذج من env `GEMINI_MODEL`، وعند 429 `GEMINI_MODEL_FALLBACK`؛ أداة `describe_place` بدل Grounding) → Step 4: وحدة PASS + `pnpm eval` ≥ 17/20 فهم، 0 اختلاق، 10/10 حقن → Step 5: E2E إيقاف ≤ 500ms + انقطاع شبكة → commit.
 
 ### Task 10: الرحلة الأولى والرئيسية وكمّل مشوارك (الواجهة P0)
 **Files:** `src/app/(onboarding)/**` · `src/app/page.tsx` · `src/features/continue-trip/**` · `src/features/privacy/ui/**` · `public/manifest.webmanifest` · Serwist

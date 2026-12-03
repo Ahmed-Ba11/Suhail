@@ -1,6 +1,7 @@
 # ٣. مخطط البيانات — سهيل v1
 
 > PostgreSQL (Supabase) · كل جدول عليه RLS · الحالة: **مسودة للاعتماد** (2026-12-03).
+> **تحديث 2026-12-03:** مفتاح Demo لا يرجّع مراجعات ولا صور؛ ملخصات الآراء والصور **بياناتنا** من مصادر الويب العامة والرسمية بصياغتنا وإسنادها.
 > **قاعدة قوقل:** لا عمود يحمل اسم قوقل أو عنوانه أو مراجعاته أو صوره أو دوامه أو تقييمه أو سعره. حقولنا التحريرية تُكتب من مصادر **غير قوقل** وبصياغتنا، مع مصدر وتاريخ تحقق.
 
 ## ١. الجداول
@@ -42,6 +43,10 @@
 | hidden_gem | bool | مكان مميز غير مشهور |
 | best_time_ar | text | «أهدى بعد 9:30» — تقديري بمصدر |
 | confidence | text | `confirmed` (مصدران مستقلان أو مصدر رسمي) · `likely` (مصدر واحد موثوق) · `uncertain` (يحتاج مراجعة) |
+| praise_ar | text[] | وش يمدحون (≤ 4 نقاط بصياغتنا) من مصادر الويب العامة |
+| critique_ar | text[] | وش ينتقدون (≤ 3 نقاط بصياغتنا) |
+| reviews_as_of | date | أحدث تاريخ للمصادر التي بُني عليها الملخص |
+| photos | jsonb | `[{url, source: official|wikimedia|unsplash, credit, credit_url, license, is_cover}]` — ليست صور قوقل |
 | sources | jsonb | `[{url, type: official|news|article|menu|social|visitsaudi, title, published_at, accessed_at}]` |
 | verified_at | timestamptz | آخر تحقق كامل |
 | needs_review | bool | للمراجعة البشرية |
