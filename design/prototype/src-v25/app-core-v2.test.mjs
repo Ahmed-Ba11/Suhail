@@ -81,3 +81,6 @@ test("simReason prefers a shared fit tag, then lower spend, then same kind",()=>
   assert.equal(simReason(base,{id:"d",fit:[],low:null}),"من نفس النوع");
   assert.equal(simReason({id:"a",fit:[],low:null},{id:"e",fit:["عوائل"],low:30}),"من نفس النوع");
 });
+test("simReason never claims lower spend when spend is marked unknown",()=>{
+  assert.equal(simReason({id:"a",fit:[],low:80},{id:"b",fit:[],low:30,spendStatus:"unknown"}),"من نفس النوع");
+});

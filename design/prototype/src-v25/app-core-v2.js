@@ -113,5 +113,6 @@ export function todayLine(text,date){const t=hoursToday(text,date);return t?cloc
 /* why a similar place is suggested: a shared fit tag, else lower spend, else same kind. Never invented. */
 export function simReason(base,s){
   const tag=(s.fit||[]).find(t=>(base.fit||[]).includes(t));if(tag)return"مثله: "+tag;
-  if(s.low!=null&&base.low!=null&&s.low<base.low)return"صرفه أقل";
+  const known=x=>x.low!=null&&x.spendStatus!=="unknown";
+  if(known(s)&&known(base)&&s.low<base.low)return"صرفه أقل";
   return"من نفس النوع";}

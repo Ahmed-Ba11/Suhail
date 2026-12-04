@@ -698,7 +698,7 @@ function App({full,touch}){
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} model=${model} x=${x} onOpen=${openPlace} saved=${saved} toggle=${toggleSave}/>`)}</div>
       <div class="ab" role="group" aria-label="نموذج البطاقة للمراجعة فقط"><span>للمراجعة</span>${["A","B"].map(m=>h`<button type="button" key=${m} aria-pressed=${model===m} onClick=${()=>setModel(m)}>${m}</button>`)}</div>`}</section>
 
-    <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} photoGlass=${photoGlass} city=${c.name}/>`}</article>
+    <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} key=${placeObj.id} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} photoGlass=${photoGlass} city=${c.name}/>`}</article>
     <div class=${"dock"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
       ${placeObj.nav&&h`<a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a>`}
       ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="mini" key=${a.k} ...${lightGlass}><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
