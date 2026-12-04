@@ -31,7 +31,7 @@ p.b{max-width:1280px;margin:0 auto 28px;color:var(--muted);line-height:1.6}
 
 /* hero (A, real photo) */
 .hero{position:relative;height:400px}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
   -webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent)}
 .hero .veil{position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(180deg,rgba(244,239,230,.8),rgba(244,239,230,0))}
 .hero .top{position:absolute;inset:60px 20px auto}
@@ -92,7 +92,7 @@ import htm from "https://esm.sh/htm@3.1.1";
 import {Glass,Button,SegmentedControl,Sheet} from "https://esm.sh/glisse@1.0.2?deps=react@18.3.1,react-dom@18.3.1";
 const h=htm.bind(React.createElement);
 const IMG="../../../data/images/";
-const HERO="https://images.unsplash.com/photo-1551031749-9257c3aee0df?w=1200&q=80&auto=format&fit=crop";
+const HERO="https://images.unsplash.com/photo-1682685796063-d2604827f7b3?w=1200&q=80&auto=format&fit=crop";
 const Pin=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 const Arrow=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>`;
 const Bookmark=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
@@ -183,7 +183,7 @@ function App(){
   return h`<h1 class="b">سهيل · Liquid Glass الحقيقي (glisse)</h1>
   <p class="b">نفس البطاقات والأزرار مبنية بمكونات glisse الفعلية: Glass وButton وSegmentedControl وSheet. الزجاج يكسر الصورة خلفه ويتفاعل مع الضغط. اضغط «مختصر/موسّع» داخل أي بطاقة، واضغط شارة الموقع في الرئيسية لفتح سؤال زائر/مقيم.</p>
   <div class="row">
-    <div class="col"><h2>الرئيسية (Hero أ)</h2><${Home}/><p class="credit">صورة الـHero: نفود حائل، تصوير <a href="https://unsplash.com/photos/7vOpzRF33Zo">Rabah Al Shammary</a> على Unsplash (رخصة Unsplash).</p></div>
+    <div class="col"><h2>الرئيسية (Hero أ)</h2><${Home}/><p class="credit">صورة الـHero: أفق نيوم عند الغروب، تصوير <a href="https://unsplash.com/photos/the-sun-is-setting-over-a-desert-landscape-WpOMM4uE-F8">NEOM</a> على Unsplash (رخصة Unsplash).</p></div>
     <div class="col"><h2>قائمة الأماكن</h2><${List}/><p>بطاقة صورة كاملة، فوقها لوح Liquid Glass شفاف (clear) يطفو بإزاحة ١٠. «موسّع» يمدّ البطاقة واللوح معاً، والنبذة تظهر بعد بدء التمدد.</p></div>
   </div>
   <${Compare}/>`;

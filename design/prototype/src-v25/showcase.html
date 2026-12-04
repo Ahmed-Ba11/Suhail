@@ -72,6 +72,12 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.03)}
 .cat img.melt{filter:blur(14px) saturate(1.3) brightness(.72);scale:1.15;-webkit-mask:linear-gradient(180deg,transparent 40%,#000 75%);mask:linear-gradient(180deg,transparent 40%,#000 75%)}
 .cat b{position:absolute;inset-inline:14px;bottom:12px;color:#fff;font:700 1.1875rem/1.55 "Thmanyah Serif Display",serif;padding-block:.12em .2em;text-shadow:0 1px 12px rgba(0,0,0,.25);overflow:visible}
+
+/* categories: horizontal RTL rail (default) vs grid */
+.cats[data-layout="rail"]{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.cats[data-layout="rail"]::-webkit-scrollbar{display:none}
+.cats[data-layout="rail"] .cat{flex:none;width:138px;height:176px;scroll-snap-align:start}
+.cats[data-layout="rail"] .cat b{font-size:1.0625rem}
 .near{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .near>*{scroll-snap-align:start;flex:none}
 .mini{width:220px;height:260px;border-radius:26px;overflow:hidden;position:relative;color:#fff;box-shadow:0 14px 30px rgba(31,29,26,.16)}
@@ -137,7 +143,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .photo{position:absolute;inset:-30px 0 auto;width:100%;height:calc(100% + 60px);object-fit:cover;filter:saturate(1.05) contrast(1.02)}
 @media (prefers-reduced-motion:no-preference){.photo{animation:develop .65s cubic-bezier(.23,1,.32,1) both}
  @keyframes develop{from{opacity:0;filter:blur(18px) saturate(.6);scale:1.06}}}
-.hA .photo{object-position:50% 70%;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
+.hA .photo{object-position:50% 40%;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
 .hA::before{content:"";position:absolute;inset:0 0 auto;height:180px;z-index:1;background:linear-gradient(180deg,rgba(244,239,230,.75),rgba(244,239,230,0))}
 .hB .photo{object-position:50% 60%}
 .hB .win::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(20,14,8,.45),rgba(20,14,8,0))}
@@ -262,12 +268,12 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
     <header class="hA">
      
      <div class="star" data-depth=".15"><img src="../img/suhail-star-clean.webp" alt=""></div>
-     <img class="photo" data-depth=".25" src="https://images.unsplash.com/photo-1551031749-9257c3aee0df?w=1200&q=80&auto=format&fit=crop" alt="">
+     <img class="photo" data-depth=".25" src="https://images.unsplash.com/photo-1682685796063-d2604827f7b3?w=1200&q=80&auto=format&fit=crop" alt="">
      <div class="pblur"></div>
      <div class="top">
       <button class="loc glass rim press enter" data-sheet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الشاطئ، جدة</button>
       <h2 class="greet enter d1">أهلاً، نورت جدة</h2>
-      <p class="sub enter d2">وين ودّك تروح الحين؟</p>
+      
      </div>
      <div class="barwrap enter d3">
       <div class="sbar-suhail glass rim"><img src="../img/suhail-star-clean.webp" alt=""><span>اسأل سهيل عن مشوارك</span><button class="go press" aria-label="اسأل سهيل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div>
@@ -279,7 +285,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="sheet-scrim" data-close></div>
    <div class="sheet glass rim" role="dialog" aria-label="زائر ولا من أهل المدينة"></div>
   </div>
-  <p class="credit-ph">الصورة: نفود حائل، تصوير <a href="https://unsplash.com/photos/7vOpzRF33Zo">Rabah Al Shammary</a> على Unsplash (رخصة Unsplash)</p>
+  <p class="credit-ph">الصورة: أفق نيوم عند الغروب، تصوير <a href="https://unsplash.com/photos/the-sun-is-setting-over-a-desert-landscape-WpOMM4uE-F8">NEOM</a> على Unsplash (رخصة Unsplash)</p>
   <p><b>الفكرة:</b> فجر هادئ، ونجم سهيل يطلع فوق الأفق، والكثبان طبقات تتحرك ببطء مختلف مع السكرول (parallax). أسفل المشهد ضبابية متدرجة تذوب في أرضية الصفحة، وشريط سهيل يجلس على خط الذوبان. يكمل لغة الترحيب: سماء ضبابية فاتحة فوق وأرض دافئة تحت.</p>
  </div>
 
@@ -341,6 +347,35 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
  </div>
 </div>
 
+<div class="row"><div class="col">
+  <h2>التصنيفات: شبكة ٢×٢ (للمقارنة)</h2>
+  <div class="phone" id="pG" data-grid>
+   <div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+   <div class="screen" data-par>
+    <header class="hA">
+     
+     <div class="star" data-depth=".15"><img src="../img/suhail-star-clean.webp" alt=""></div>
+     <img class="photo" data-depth=".25" src="https://images.unsplash.com/photo-1682685796063-d2604827f7b3?w=1200&q=80&auto=format&fit=crop" alt="">
+     <div class="pblur"></div>
+     <div class="top">
+      <button class="loc glass rim press enter" data-sheet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الشاطئ، جدة</button>
+      <h2 class="greet enter d1">أهلاً، نورت جدة</h2>
+      
+     </div>
+     <div class="barwrap enter d3">
+      <div class="sbar-suhail glass rim"><img src="../img/suhail-star-clean.webp" alt=""><span>اسأل سهيل عن مشوارك</span><button class="go press" aria-label="اسأل سهيل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div>
+     </div>
+    </header>
+    <div class="body" data-body data-grid></div>
+   </div>
+   <div class="fade-bottom"></div><nav class="tabbar glass rim" data-tabs></nav><div class="home-ind"></div>
+   <div class="sheet-scrim" data-close></div>
+   <div class="sheet glass rim" role="dialog" aria-label="زائر ولا من أهل المدينة"></div>
+  </div>
+  <p>نفس الرئيسية (أ) بشبكة ٢×٢ محسّنة. أما الإطارات الثلاثة فوق فتعرض التصنيفات سكرولاً أفقياً من اليمين، والبطاقة الأخيرة مقصوصة لتلمّح بوجود المزيد.</p>
+ </div>
+
+ </div>
 <!-- ================= CARDS ================= -->
 <div class="row">
  <div class="col"><h2>١ · ذوبان كامل</h2>
@@ -359,7 +394,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 <script>
 const IMG='../../../data/images/';
-const cats=[['قهوة وحلا','jeddah_brew92_khalidiyah'],['مطاعم قريبة','jeddah_piatto_etoile'],['فعاليات','jeddah_event_derby'],['معالم ومشاوير','jeddah_visit_albalad']];
+const cats=[['قهوة وحلا','jeddah_brew92_khalidiyah'],['مطاعم','riyadh_roka_midtown'],['فعاليات','riyadh_event_aldirah'],['معالم وتجارب','riyadh_visit_bujairi']];
 const places=[
  {id:'jeddah_brew92_khalidiyah',n:'برو ٩٢',a:'الخالدية، جدة',d:'٧',p:'٢٥–٤٠',c:'١٢ م',t:'محمصة مختصة بجلسات هادئة، يمدحون الكورتادو والكرواسون الطازج. زحمة بعد العصر.',f:['مفتوح الحين','جلسات خارجية','واي فاي']},
  {id:'jeddah_cup_couch_salamah',n:'كب آند كاوتش',a:'السلامة، جدة',d:'١١',p:'٢٠–٣٥',c:'١ ص',t:'كافيه عائلي واسع، حلاه مشهور وقهوته متوسطة. مناسب للجلسات الطويلة.',f:['يقفل متأخر','عائلي','مواقف']},
@@ -367,10 +402,10 @@ const places=[
 const tabs='<span class="on"><i></i>الرئيسية</span><span><i></i>الخريطة</span><span><i></i>مشاويري</span><span><i></i>المحفوظ</span>';
 const sheet='<div class="grab"></div><h3>زائر ولا من أهل جدة؟</h3><p>نرتب لك الأماكن حسب جوابك، وتقدر تغيّره بعدين.</p><div class="opts"><button class="press" data-close>زائر</button><button class="press" data-close>من أهل جدة</button></div><button class="later" data-close>بعدين</button>';
 const near=places.map(p=>`<article class="mini"><img src="${IMG+p.id}/cover_card.webp" alt=""><img class="melt" src="${IMG+p.id}/cover_card.webp" alt=""><div class="txt"><h4>${p.n}</h4><div class="chips"><span class="chip glass-photo">${p.d} د بالسيارة</span><span class="chip glass-photo">لين ${p.c}</span></div></div></article>`).join('');
-const body=`<div class="sec-h"><h3>وش تبي الحين؟</h3></div><div class="cats">${cats.map(([t,id])=>`<a class="cat" href="#"><img src="${IMG+id}/cover_card.webp" alt=""><img class="melt" src="${IMG+id}/cover_card.webp" alt=""><b>${t}</b></a>`).join('')}</div>
+const body=`<div class="sec-h"><h3>على ويـن اليوم؟</h3></div><div class="cats" data-layout="${window.CATLAYOUT||'rail'}">${cats.map(([t,id])=>`<a class="cat" href="#"><img src="${IMG+id}/cover_card.webp" alt=""><img class="melt" src="${IMG+id}/cover_card.webp" alt=""><b>${t}</b></a>`).join('')}</div>
 <div class="sec-h"><h3>قريب منك</h3><a href="#">الكل</a></div><div class="near">${near}</div>
 <div class="sec-h"><h3>مفتوح الحين</h3><a href="#">الكل</a></div><div class="near">${near}</div>`;
-document.querySelectorAll('[data-body]').forEach(e=>e.innerHTML=body);
+document.querySelectorAll('[data-body]').forEach(e=>{e.innerHTML=body;if(e.hasAttribute('data-grid'))e.querySelector('.cats').dataset.layout='grid'});
 document.querySelectorAll('[data-tabs]').forEach(e=>e.innerHTML=tabs);
 document.querySelectorAll('.sheet').forEach(e=>e.innerHTML=sheet);
 
