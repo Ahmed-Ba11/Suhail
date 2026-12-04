@@ -419,6 +419,9 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .det>button{height:40px;padding-inline:14px 10px;font-size:.8125rem}
 .det.xt svg.chev{width:14px;height:14px;opacity:1;rotate:0deg;transition:rotate .3s var(--spring)}
 .det.xt>button[aria-expanded="true"] svg.chev{rotate:180deg}
+/* body sits above the card-wide .hit: taps on text fall through to it, controls stay tappable */
+.lc.a .bd,.hc.shell .info-wrap{pointer-events:none}
+.lc.a .bd :is(button,a,[tabindex]),.hc.shell .info-wrap :is(button,a){pointer-events:auto}
 .lc .ttl{gap:8px 10px;flex-wrap:wrap}
 .lc .ttl h3{flex:1 1 5em;min-width:0}
 .lc .acts{margin-inline-start:auto}
@@ -513,7 +516,7 @@ function ListCard({d,model,onOpen,saved,toggle,bd=true}){
       ${d.fit.length>1&&h`<div class="tags">${d.fit.slice(1,2).map(t=>h`<span class="tg" key=${t}>${t}</span>`)}</div>`}</div></div>`;
   const tint="rgba(255,255,255,.88)";
   const head=h`<div class="ttl"><h3>${d.n}</h3><div class="acts">
-      <${Glass} interactive className="det xt" variant="regular" tint=${tint}><button type="button" aria-expanded=${x} aria-controls=${"more-"+d.id} aria-label=${(x?"إخفاء المزيد عن ":"المزيد عن ")+d.n} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"إخفاء":"المزيد"}<${Chev}/></button><//>
+      <${Glass} interactive className="det xt" variant="regular" tint=${tint}><button type="button" aria-expanded=${x} aria-controls=${"more-"+d.id} aria-label=${"المزيد عن "+d.n} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"إخفاء":"المزيد"}<${Chev}/></button><//>
       <${Glass} interactive className="det" variant="regular" tint=${tint}><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//></div></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>`;
   const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
   if(model==="A")return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}><img class="amb" src=${cardD(d)} alt="" aria-hidden="true" loading="lazy"/>${hit}
