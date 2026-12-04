@@ -573,7 +573,7 @@ function App({full,touch}){
     setQ("");run(t);};
   const pickIdea=s=>{setQ("");run(s);};
   const fillPhrase=s=>{setQ(s+" ");focusBar();};
-  const openPlace=id=>{clearPending();const p=PLACES.find(x=>x.id===id);ta.current.blur();setKbOn(false);setPlace(id);if(placeRef.current)placeRef.current.scrollTop=0;
+  const openPlace=id=>{clearPending();if(!place)opener.current.place=document.activeElement;const p=PLACES.find(x=>x.id===id);ta.current.blur();setKbOn(false);setPlace(id);if(placeRef.current)placeRef.current.scrollTop=0;
     if(view==="search"){setView("results");setRes(r=>r||{query:p.n,status:"done",it:{kind:"name",place:p},items:[{p,lab:"المطابق"}],shown:1,reply:""});}};
   const editQuery=()=>{setQ(res.query);setRes(r=>({...r,editing:true}));focusBar();};
 
@@ -587,15 +587,26 @@ function App({full,touch}){
   const switchX=v=>{if(v===x)return;const L=listRef.current,top=L.querySelector(".lhead").getBoundingClientRect().bottom;
     const el=[...L.querySelectorAll(".lc")].find(e=>e.getBoundingClientRect().bottom>top+8);const off=el&&el.getBoundingClientRect().top;setX(v);
     if(!el)return;const t0=performance.now();const keep=()=>{L.scrollTop+=el.getBoundingClientRect().top-off;if(performance.now()-t0<420)requestAnimationFrame(keep);};requestAnimationFrame(keep);};
-  const openCat=k=>{setCat(k);setX(false);if(listRef.current)listRef.current.scrollTop=0;};
+  const openCat=k=>{opener.current.cat=document.activeElement;setCat(k);setX(false);if(listRef.current)listRef.current.scrollTop=0;};
   /* Ask Suhail from a place: the same approved bar + keyboard, with the place as context */
-  const askAbout=(d,chip)=>{setPlace(null);setCat(null);if(chip)return run(chip+" "+d.n);setQ("عن "+d.n+": ");focusBar();};
+  const askAbout=(d,chip)=>{opener.current.skip=true;setPlace(null);setCat(null);if(chip)return run(chip+" "+d.n);
+    /* a question about this place is a new request, never a near/cheap re-sort of the old one */
+    setRes(r=>r&&{...r,editing:true});setQ("عن "+d.n+": ");bar.current.removeAttribute("inert");focusBar();};
+  /* focus: into the overlay on open, back to what opened it on close */
+  const opener=useRef({place:null,cat:null,skip:false});
+  const prevPlace=useRef(null),prevCat=useRef(null);
+  useEffect(()=>{const o=opener.current;
+    if(place&&place!==prevPlace.current)requestAnimationFrame(()=>placeRef.current?.querySelector(".back button")?.focus({preventScroll:true}));
+    if(!place&&prevPlace.current&&!o.skip)o.place?.focus?.({preventScroll:true});
+    if(cat&&!prevCat.current)requestAnimationFrame(()=>listRef.current?.querySelector(".lhead button")?.focus({preventScroll:true}));
+    if(!cat&&prevCat.current&&!o.skip)o.cat?.focus?.({preventScroll:true});
+    if(!place&&!cat)o.skip=false;prevPlace.current=place;prevCat.current=cat;},[place,cat]);
   const lightGlass={variant:"regular",tint:"rgba(255,255,255,.62)"},photoGlass={variant:"clear",tint:"rgba(255,255,255,.2)"};
   const placeholder=view==="results"&&!res?.editing?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
   const tall=q.length>28||q.includes("\n");
 
   return h`<div class=${["phone",view,full?"full":"",cat&&!place?"inlist":""].join(" ")} ref=${ph}><div class="island"></div><${Status}/><span class="sab" ref=${sab}></span>
-    <div class="screen" ref=${scr} onScroll=${()=>{if(st.current.view==="home")place_("none");}} aria-hidden=${!homeView} inert=${homeView?undefined:""}>
+    <div class="screen" ref=${scr} onScroll=${()=>{if(st.current.view==="home")place_("none");}} aria-hidden=${!homeView||!!(cat||placeObj)} inert=${homeView&&!cat&&!placeObj?undefined:""}>
       <header class="hero"><img data-glisse-backdrop="" src=${A+"hero-"+city+".jpg"} key=${city} alt="" style=${{objectPosition:c.pos}}/>
         <div class="hin"><${Glass} interactive className="loc" ...${photoGlass}><button type="button" onClick=${()=>setSheet(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
           <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div></div></header>
@@ -606,7 +617,7 @@ function App({full,touch}){
     </div>
     <div class="calm" onPointerDown=${()=>{if(view==="search")dismissKb();}}></div>
 
-    <section class="res" aria-hidden=${view!=="results"} aria-label="نتائج سهيل">${res&&h`
+    <section class="res" aria-hidden=${view!=="results"||!!placeObj} inert=${view==="results"&&!placeObj?undefined:""} aria-label="نتائج سهيل">${res&&h`
       <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel} glass=${lightGlass}/>
         <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button type="button" class="edit" onClick=${editQuery}>تعديل</button></div>
       <div class="rbody" aria-live="polite">
@@ -630,7 +641,7 @@ function App({full,touch}){
           ${!S.places.length&&!S.phrases.length&&h`<p class="hint">اضغط إرسال وسهيل يدوّر لك.</p>`}`}
       </div></section>
 
-    <div class="controls" ref=${bar}>
+    <div class="controls" ref=${bar} inert=${cat||placeObj?"":undefined}>
       <${Glass} interactive className="ask" ...${homeView?photoGlass:lightGlass} style=${{borderRadius:tall?26:999}} onClick=${focusBar}>
         <textarea ref=${ta} rows="1" value=${q} dir="auto" enterkeyhint="send" autocomplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder=${placeholder}
           onFocus=${onFocus} onBlur=${onBlur} onInput=${e=>setQ(e.target.value)}

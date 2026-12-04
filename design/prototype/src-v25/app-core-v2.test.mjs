@@ -55,3 +55,10 @@ test("hoursLines turns 24h ranges into readable Arabic lines",()=>{
   assert.deepEqual(hoursLines("13:00–23:30؛ الخميس والجمعة حتى 00:30"),["يوميًا: ١:٠٠ م إلى ١١:٣٠ م","الخميس والجمعة: حتى ١٢:٣٠ ص"]);
   assert.deepEqual(hoursLines("9 صباحًا–11 مساءً يوميًا"),["9 صباحًا–11 مساءً يوميًا"]);
 });
+test("hoursLines keeps unparseable segments as raw text instead of throwing",()=>{
+  assert.deepEqual(hoursLines("13:00–23:30؛ الغداء 13:00"),["13:00–23:30؛ الغداء 13:00"]);
+});
+test("openState does not invent tomorrow's opening time",()=>{
+  /* Monday-only schedule, checked Monday 23:00 → closed, tomorrow unknown */
+  assert.deepEqual(openState("الاثنين 09:00–17:00",new Date(2026,11,7,23)),{state:"closed",label:"مغلق"});
+});

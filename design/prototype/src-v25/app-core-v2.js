@@ -89,7 +89,8 @@ export function openState(text,date){
   const y=hoursToday(text,new Date(date.getTime()-864e5));
   if(y&&y.close>1440&&now<y.close-1440)return{state:"open",label:"مفتوح · يقفل "+clock(y.close)};
   if(now>=t.open&&now<t.close)return{state:"open",label:"مفتوح · يقفل "+clock(t.close)};
-  return{state:"closed",label:"مغلق · يفتح "+clock(now<t.open?t.open:(hoursToday(text,new Date(date.getTime()+864e5))||t).open)};}
+  const nx=now<t.open?t:hoursToday(text,new Date(date.getTime()+864e5));
+  return{state:"closed",label:nx?"مغلق · يفتح "+clock(nx.open):"مغلق"};}
 
 /* ---- place actions: only real links, never placeholders ---- */
 const real=u=>typeof u==="string"&&/^https?:\/\//.test(u)&&!/\.example(\/|$)|example\.com/.test(u);
@@ -103,7 +104,7 @@ export function hoursLines(text){
   if(!text)return[];
   const t=s=>{const [h,m]=s.split(":");return clock(mm(h,m));};
   const segs=text.split("؛").map(s=>s.trim()).filter(Boolean);
-  if(!segs.every(s=>/\d\d:\d\d/.test(s)))return[text];
+  if(!segs.every(s=>/\d\d:\d\d–\d\d:\d\d|حتى\s*\d\d:\d\d/.test(s)))return[text];
   return segs.map(s=>{const r=s.match(/(\d\d:\d\d)–(\d\d:\d\d)/),u=s.match(/حتى\s*(\d\d:\d\d)/);
     const days=s.slice(0,(r||u).index).replace(/[:،]\s*$/,"").trim()||"يوميًا";
     return days+": "+(r?t(r[1])+" إلى "+t(r[2]):"حتى "+t(u[1]))+s.slice((r||u).index+(r||u)[0].length).replace(/^\s*يوميًا/,"");});}
