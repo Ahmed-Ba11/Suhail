@@ -21,3 +21,31 @@ test("rank returns up to 3 unique labelled places",()=>{
   assert.equal(new Set(out.map(r=>r.p.id)).size,out.length);
   assert.equal(out[0].lab,"الأنسب لك");
 });
+import {hoursToday,openState,actions} from "./app-core.js";
+const at=(d,hh,mm=0)=>new Date(2026,11,d,hh,mm); /* Dec 2026: 3=Thu, 4=Fri, 7=Mon */
+test("hoursToday: daily range with a Thursday late close",()=>{
+  assert.deepEqual(hoursToday("13:00–23:30؛ الخميس والجمعة حتى 00:30",at(3,12)),{open:780,close:1470});
+  assert.deepEqual(hoursToday("13:00–23:30؛ الخميس والجمعة حتى 00:30",at(7,12)),{open:780,close:1410});
+});
+test("hoursToday: day ranges pick today's segment",()=>{
+  const t="السبت–الأربعاء 06:00–00:00؛ الخميس 06:00–00:30؛ الجمعة 08:00–00:30";
+  assert.deepEqual(hoursToday(t,at(7,10)),{open:360,close:1440});
+  assert.deepEqual(hoursToday(t,at(4,10)),{open:480,close:1470});
+});
+test("hoursToday: ambiguous text returns null",()=>{
+  assert.equal(hoursToday("الغداء الأحد–الأربعاء 12:30–15:30؛ العشاء يوميًا 18:30–23:00",at(7,12)),null);
+  assert.equal(hoursToday("حتى 2 صباحًا أو 3 صباحًا بحسب اليوم",at(7,12)),null);
+  assert.equal(hoursToday(null,at(7,12)),null);
+});
+test("openState: open, closed, after-midnight and unknown",()=>{
+  const t="السبت–الأربعاء 06:00–00:00؛ الخميس 06:00–00:30؛ الجمعة 08:00–00:30";
+  assert.deepEqual(openState(t,at(7,10)),{state:"open",label:"مفتوح · يقفل ١٢:٠٠ ص"});
+  assert.deepEqual(openState(t,at(7,5)),{state:"closed",label:"مغلق · يفتح ٦:٠٠ ص"});
+  assert.equal(openState("13:00–23:30؛ الخميس والجمعة حتى 00:30",at(4,0,15)).state,"open");
+  assert.deepEqual(openState("قريبًا",at(7,10)),{state:"unknown",label:"الدوام غير مؤكد"});
+});
+test("actions keep only real links",()=>{
+  const a=actions({phone:"920035739",menu:"https://x.example/m",reserve:"https://eatapp.co/r",web:null});
+  assert.deepEqual(a.map(x=>x.k),["call","reserve"]);
+  assert.equal(a[0].href,"tel:920035739");
+});

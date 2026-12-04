@@ -57,3 +57,44 @@ export function suggest(q,city){
   return{t,long:t.length>28,
     places:t.length>=2?PLACES.filter(p=>p.city===city&&(p.n.includes(t)||p.en.toLowerCase().includes(t.toLowerCase()))).slice(0,3):[],
     phrases:t?PHRASES.filter(s=>s.includes(t)&&s!==t).slice(0,4):[]};}
+
+/* ---- place hours: only simple, explicit schedules become open/closed; anything vague is "unknown" ---- */
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const VAGUE=/الغداء|العشاء|\sأو\s|حسب|راجع|صباح|مساء|ظهر|يحتاج|غير واضح|الويكند|أيام الأسبوع|منتصف/;
+const mm=(h,m)=>+h*60+ +m;
+function dayset(s){s=s.replace(/من|إلى/g,m=>m==="إلى"?"–":"").trim();
+  if(!s||/يومي/.test(s))return null;
+  const r=s.match(/(\S+)\s*–\s*(\S+)/);
+  if(r){const a=DAYS.indexOf(r[1]),b=DAYS.indexOf(r[2]);if(a<0||b<0)return undefined;const out=[];for(let i=a;;i=(i+1)%7){out.push(i);if(i===b)break;}return out;}
+  const ds=s.split(/\s*و\s*|\s+/).map(x=>DAYS.indexOf(x.replace(/^و/,"")));
+  return ds.length&&ds.every(d=>d>=0)?ds:undefined;}
+export function hoursToday(text,date){
+  if(!text||VAGUE.test(text))return null;
+  const day=date.getDay();let base=null,hit=null;
+  for(const seg of text.split("؛").map(s=>s.replace(/يوميًا|يوميا/g,"").trim())){
+    const full=seg.match(/(\d\d):(\d\d)–(\d\d):(\d\d)/),until=seg.match(/حتى\s*(\d\d):(\d\d)/);
+    if(!full&&!until)return null;
+    const ds=dayset(seg.slice(0,(full||until).index));if(ds===undefined)return null;
+    const prev=hit||base;
+    const open=full?mm(full[1],full[2]):prev?.open;if(open==null)return null;
+    let close=full?mm(full[3],full[4]):mm(until[1],until[2]);if(close<=open)close+=1440;
+    const v={open,close};
+    if(ds===null){if(!base)base=v;else return null;}
+    else if(ds.includes(day))hit=v;}
+  return hit||base;}
+const clock=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return AR((h%12)||12)+":"+AR(String(mi).padStart(2,"0"))+(h<12?" ص":" م");};
+export function openState(text,date){
+  const now=date.getHours()*60+date.getMinutes();
+  const t=hoursToday(text,date);if(!t)return{state:"unknown",label:"الدوام غير مؤكد"};
+  const y=hoursToday(text,new Date(date.getTime()-864e5));
+  if(y&&y.close>1440&&now<y.close-1440)return{state:"open",label:"مفتوح · يقفل "+clock(y.close)};
+  if(now>=t.open&&now<t.close)return{state:"open",label:"مفتوح · يقفل "+clock(t.close)};
+  return{state:"closed",label:"مغلق · يفتح "+clock(now<t.open?t.open:(hoursToday(text,new Date(date.getTime()+864e5))||t).open)};}
+
+/* ---- place actions: only real links, never placeholders ---- */
+const real=u=>typeof u==="string"&&/^https?:\/\//.test(u)&&!/\.example(\/|$)|example\.com/.test(u);
+export function actions(d){return[
+  d.phone&&{k:"call",href:"tel:"+String(d.phone).replace(/[^\d+]/g,""),label:"اتصال"},
+  real(d.menu)&&{k:"menu",href:d.menu,label:"المنيو"},
+  real(d.reserve)&&{k:"reserve",href:d.reserve,label:d.cat==="event"?"التذاكر":"احجز"},
+  real(d.web)&&{k:"web",href:d.web,label:"الموقع"}].filter(Boolean);}
