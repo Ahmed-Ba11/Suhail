@@ -427,6 +427,20 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lc .acts{margin-inline-start:auto}
 .ab{max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
 .tools{justify-content:flex-start}
+/* ===== round 6 (proposal): R02 — text never on the photo; one light surface; details is the primary pill ===== */
+.hc .media::after{display:none}
+.hc .media img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 40px),transparent)}
+.hc .media{aspect-ratio:16/10}
+.hc.shell .info-wrap{margin-top:-6px;padding:0 14px 12px}
+.hc .hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;min-width:0;margin-bottom:6px}
+.hc .hd h3{font:700 1.25rem/1.35 "Thmanyah Serif Display",serif;color:var(--ink);flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc .hd p{font-size:.8125rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc .go2{position:absolute;bottom:14px;inset-inline-end:12px}
+.det.pri>button{padding-inline:18px 12px;color:var(--navy);font-weight:800;font-size:.875rem}
+.det.xt{border-radius:50%}
+.det.xt>button{width:40px;padding:0;justify-content:center}
+.det.xt svg.chev{width:16px;height:16px;color:var(--muted)}
+.lc.b .det.xt svg.chev{color:var(--ink)}
 
 /* ivory v2 (proposal, needs approval): base stays #F4EFE6. A warm light falls from the top (lighter ivory) and the base deepens
    a little toward the bottom, so light glass and white inner cards separate from the page instead of reading grey on flat ivory. */
@@ -499,14 +513,13 @@ function Info({d}){const s=spend(d),o=openState(d.hours,new Date()),[ov,oc]=o.st
     ${s?h`<span><b>${s.replace(" إلى ","–")} <span class="cur">ر.س</span></b><small>للشخص تقريبًا</small></span>`:h`<span class="dim"><b>—</b><small>الصرف غير متوفر</small></span>`}
     <span><b class=${"st "+o.state}>${ov}</b><small>${oc}</small></span></div>`;}
 function SaveBtn({id,saved,toggle,n}){const on=saved.has(id);
-  return h`<${Glass} interactive className="save" variant="regular" tint="rgba(255,255,255,.72)"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
+  return h`<${Glass} interactive className="save" variant="regular" tint="rgba(255,255,255,.88)"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
 /* home place card (R01). Body → details; «دلّني» → directions only (separate hit areas, no nesting) */
 function HomeCard({d,onOpen,why,bd=true}){
   return h`<article class="hc shell"><img class="amb" src=${cardD(d)} alt="" aria-hidden="true" loading="lazy"/><button type="button" class="hit" aria-label=${"تفاصيل "+d.n} onClick=${()=>onOpen(d.id)}></button>
     <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205"/>
-      <div class="cap2"><div><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div>
-        ${d.nav&&h`<${Glass} interactive className="go2" variant="regular" tint="rgba(255,255,255,.72)"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div></div>
-    <div class="inner info-wrap"><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
+      ${d.nav&&h`<${Glass} interactive className="go2" variant="regular" tint="rgba(255,255,255,.88)"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
+    <div class="inner info-wrap"><div class="hd"><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
 /* list card: model A (light layered) or B (immersive glass); x = expanded */
 function ListCard({d,model,onOpen,saved,toggle,bd=true}){
   const [x,setX]=useState(false);
@@ -516,8 +529,8 @@ function ListCard({d,model,onOpen,saved,toggle,bd=true}){
       ${d.fit.length>1&&h`<div class="tags">${d.fit.slice(1,2).map(t=>h`<span class="tg" key=${t}>${t}</span>`)}</div>`}</div></div>`;
   const tint="rgba(255,255,255,.88)";
   const head=h`<div class="ttl"><h3>${d.n}</h3><div class="acts">
-      <${Glass} interactive className="det xt" variant="regular" tint=${tint}><button type="button" aria-expanded=${x} aria-controls=${"more-"+d.id} aria-label=${"المزيد عن "+d.n} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"إخفاء":"المزيد"}<${Chev}/></button><//>
-      <${Glass} interactive className="det" variant="regular" tint=${tint}><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//></div></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>`;
+      <${Glass} interactive className="det pri" variant="regular" tint="rgba(255,255,255,.96)"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>
+      <${Glass} interactive className="det xt" variant="regular" tint=${tint}><button type="button" aria-expanded=${x} aria-controls=${"more-"+d.id} aria-label=${"المزيد عن "+d.n} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}><${Chev}/></button><//></div></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>`;
   const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
   if(model==="A")return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}><img class="amb" src=${cardD(d)} alt="" aria-hidden="true" loading="lazy"/>${hit}
     <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async"/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
