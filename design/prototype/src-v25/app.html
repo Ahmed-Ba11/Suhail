@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<title>سهيل · الرئيسية والبحث</title>
+<!-- Approved home (hero A, blur l) + search model A, merged, with the section-5 fixes of
+     docs/briefs/home-hero-search-approved.md. Paths are artifact paths: build with
+     node design/prototype/src-v25/_build-artifact.mjs <out> and serve <out>.
+     Full screen on touch devices (real iOS keyboard); phone frame + drawn keyboard on desktop (review only). -->
+<script type="importmap">{"imports":{
+  "react":"./vendor/react-shim.js","react/jsx-runtime":"./vendor/jsx-shim.js","react-dom":"./vendor/react-dom-shim.js",
+  "glisse":"https://cdn.jsdelivr.net/npm/glisse@1.0.2/dist/index.js","htm":"https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.module.js"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<style>
+/* VOICE calm, local, warm · IDEA a phone screen: the hero photo is the picture · COLOUR ivory #F4EFE6, navy #1D1F42, white glass
+   TYPE Thmanyah Sans + Serif Display · LAYOUT one 390-wide phone (framed on desktop, full screen on touch) */
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--line:rgba(31,29,26,.1);--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:clip}
+body.full{padding:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-touch-callout:none}
+.boot{font-size:15px;color:var(--muted)}
+.cap{max-width:390px;margin-top:22px;font-size:13px;line-height:1.7;color:var(--muted);text-align:center}
+
+.phone{position:relative;width:390px;height:844px;border-radius:55px;background:var(--bg);overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 11px #1a1a1c,0 0 0 12px #3a3a3e,0 40px 80px rgba(31,29,26,.28)}
+.phone.full{position:fixed;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:124px;height:36px;border-radius:20px;background:#000;z-index:90}
+.status{position:absolute;inset:0 0 auto;height:54px;z-index:85;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;
+  font:600 16px/1 system-ui,-apple-system,sans-serif;direction:ltr;pointer-events:none;color:#fff;transition:color .25s}
+.status svg{height:12px;fill:currentColor}
+.phone:not(.home) .status{color:var(--ink)}
+.full .island,.full .status,.full .homebar{display:none}
+.homebar{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:134px;height:5px;border-radius:3px;background:#000;z-index:95;pointer-events:none}
+
+/* home layer: fades out in search (opacity only) and keeps its scroll for the way back */
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .3s var(--out)}
+.screen::-webkit-scrollbar{display:none}
+.phone:not(.home) .screen{overflow:hidden;pointer-events:none;opacity:0}
+.calm{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s var(--out);background:linear-gradient(180deg,#F7F3EC,var(--bg) 40%)}
+.phone:not(.home) .calm{opacity:1}
+.search .calm{pointer-events:auto}
+
+/* hero A · blur l (baked soft focus; glisse refracts the real pixels) */
+.hero{position:relative;height:392px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:#fff;box-shadow:0 14px 30px -18px rgba(31,29,26,.35)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:dev .6s var(--out)}
+@keyframes dev{from{opacity:0;scale:1.04}}
+.hin{position:absolute;inset:58px 16px 16px;display:flex;flex-direction:column}
+.full .hin{top:calc(env(safe-area-inset-top,0px) + 6px)}
+.copy{margin-top:auto;padding-inline:6px;padding-bottom:72px}
+.hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.9}
+.g2{font:700 2.75rem/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;padding-block:.02em .08em;text-shadow:0 1px 22px rgba(6,10,30,.28)}
+.tag{margin-top:2px;font-size:.9375rem;line-height:1.6;font-weight:500;opacity:.86}
+.loc{border-radius:999px;align-self:flex-start}
+.loc>button{display:flex;align-items:center;gap:6px;height:36px;padding-inline:12px 10px;border:0;background:none;font-size:.875rem;font-weight:500;color:#fff}
+.loc svg{width:16px;height:16px}.loc .chev{width:12px;height:12px;opacity:.7}
+.loc>button:focus-visible,.flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.sh h4{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.wc{position:relative;flex:none;width:138px;height:176px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;border:0;padding:0;scroll-snap-align:start}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62))}
+.wc .w{position:absolute;inset-inline:10px 4px;bottom:2px;font:700 2.25rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;text-align:right;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.near{margin:0 20px 120px;height:220px;border-radius:32px;overflow:hidden}
+.near img{width:100%;height:100%;object-fit:cover}
+
+/* the one bar: same textarea from home to results. Position is written by JS (transform only) */
+.controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .44s var(--spring)}
+.ask{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px;padding-inline-start:18px;transition:color .25s}
+.ask textarea{flex:1;border:0;background:none;outline:none;resize:none;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;
+  scrollbar-width:none;color:inherit;caret-color:currentColor;overscroll-behavior:contain}
+.ask textarea::-webkit-scrollbar{display:none}
+.ask textarea::placeholder{color:currentColor;opacity:.78}
+.home .ask{color:#fff}
+.phone:not(.home) .ask{color:var(--ink)}
+.home .ask:focus-within{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.phone:not(.home) .ask:focus-within{box-shadow:0 0 0 2px rgba(29,31,66,.18)}
+.send{flex:none;transition:opacity .2s}
+.send.off{opacity:.4;pointer-events:none}
+.flt{border-radius:50%;flex:none;overflow:hidden;width:52px;transition:opacity .2s,width .3s var(--spring),margin .3s var(--spring)}
+.flt>button{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:#fff}
+.flt svg{width:20px;height:20px}
+.phone:not(.home) .flt{opacity:0;width:0;margin-inline-start:-8px;pointer-events:none}
+.cancel{flex:none;border:0;background:none;font-size:1rem;font-weight:500;color:var(--navy);height:52px;min-width:44px;padding-inline:4px;animation:fin .25s var(--out) both}
+@keyframes fin{from{opacity:0;translate:-8px 0}}
+
+/* suggestions: white lists right above the bar; height is written by JS with the bar */
+.sugg{position:absolute;inset-inline:0;top:0;height:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
+  padding:62px 16px 10px;opacity:0;pointer-events:none;transition:opacity .22s var(--out)}
+.sugg>.sheet{margin-top:auto}
+.full .sugg{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.sugg::-webkit-scrollbar{display:none}
+.search .sugg{opacity:1;pointer-events:auto;transition-delay:.08s}
+.grp{background:#fff;border-radius:22px;overflow:hidden}
+.gt{font-size:.8125rem;font-weight:500;color:var(--muted);margin:12px 10px 6px}
+.gt:first-child{margin-top:4px}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;text-align:right;font-size:.9375rem;line-height:1.45}
+.it+.it{border-top:1px solid var(--line)}
+.it:active{background:rgba(31,29,26,.06)}
+.it svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.it .th{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none}
+.it small{display:block;font-size:.75rem;color:var(--muted)}
+.it .go{margin-inline-start:auto;width:14px;height:14px;opacity:.5}
+.hl{font-weight:700}
+.hint{font-size:.875rem;line-height:1.7;color:var(--muted);text-align:center;padding:8px 18px}
+
+/* results */
+.res{position:absolute;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
+.res::-webkit-scrollbar{display:none}
+.results .res{opacity:1;pointer-events:auto}
+.rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:58px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
+.full .rhead{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.ib{border-radius:50%;flex:none}.ib>button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%}.ib svg{width:20px;height:20px}
+.rq{flex:1}
+.rq small{display:block;font-size:.75rem;color:var(--muted)}
+.rq b{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.edit{border:0;background:none;color:var(--navy);font-size:.875rem;font-weight:500;height:44px;padding-inline:6px;flex:none}
+.rbody{padding:0 16px var(--barSpace,140px)}
+.say{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.75;margin:4px 2px 16px}
+.say img{width:22px;height:22px;flex:none;margin-top:3px}
+.say.wait img{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.12;rotate:12deg}}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:28px;padding:8px;box-shadow:0 12px 30px -14px rgba(31,29,26,.18);border:0;width:100%;text-align:right;display:block;animation:rise .35s var(--out) both;transition:scale .12s var(--out)}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.card:active{scale:.985}
+.ph{position:relative;height:176px;border-radius:22px;overflow:hidden;background:#E9E2D6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;top:10px;right:10px;border-radius:999px;color:#fff;font-size:.8125rem;font-weight:700;padding:5px 12px}
+.cb{padding:12px 10px 8px;display:grid;gap:6px}
+.cb h3{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif}
+.why{font-size:.875rem;line-height:1.65}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8125rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.meta svg{width:15px;height:15px}
+.est{font-size:.6875rem;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--muted)}
+.skel{background:#fff;border-radius:28px;padding:8px}
+.skel .ph{background:linear-gradient(100deg,#EEE8DE 30%,#F6F2EB 50%,#EEE8DE 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.skel i{display:block;height:14px;border-radius:7px;margin:14px 10px 0;background:#EEE8DE}
+.skel i+i{width:60%;margin-top:10px;margin-bottom:12px}
+@keyframes sh{to{background-position:-200% 0}}
+.fups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fup{border:1px solid var(--line);background:#fff;border-radius:999px;height:44px;padding-inline:16px;font-size:.875rem;font-weight:500}
+.fup:active{background:#F1ECE3}
+.state{text-align:center;padding:40px 18px;line-height:1.75}
+.state h3{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif;margin-bottom:4px}
+.state p{color:var(--muted);font-size:.9375rem}
+.state .fups{justify-content:center}
+.retry{margin-top:16px}
+
+/* place page: pushed over results; results stay mounted and keep their scroll */
+.place{position:absolute;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;translate:-100% 0;transition:translate .42s var(--spring);visibility:hidden}
+.place.on{translate:0 0;visibility:visible}
+.place .ph{height:330px;border-radius:0 0 34px 34px}
+.place .back{position:absolute;top:58px;right:16px;z-index:3}
+.full .place .back{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.pb{padding:18px 20px calc(60px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;line-height:1.75}
+.pb h2{font:700 1.75rem/1.45 "Thmanyah Serif Display",serif}
+.pb .addr{color:var(--muted);font-size:.875rem}
+.pb ul{padding-inline-start:18px}
+
+/* drawn keyboard: desktop review only */
+.kb{position:absolute;inset:auto 0 0;height:336px;z-index:40;translate:0 100%;transition:translate .44s var(--spring);
+  background:rgba(209,212,219,.94);border-radius:26px 26px 0 0;font-family:system-ui,-apple-system,sans-serif;color:#000}
+.kb.on{translate:0 0}
+.acc{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px}
+.acc button{border:0;background:none;font-weight:600;font-size:16px;color:#0a64d6;min-height:44px}
+.keys{padding:8px 3px 0;display:grid;gap:11px}
+.kr{display:flex;justify-content:center;gap:5px}
+.k{flex:1;max-width:32px;height:42px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.28);font-size:20px;display:grid;place-items:center}
+.k:active{background:#c9ccd3}
+.k.fn{max-width:none;flex:none;width:48px;background:#abb0ba;font-size:15px}
+.k.sp{max-width:none;flex:1;font-size:15px}
+.k.ret{max-width:none;flex:none;width:88px;font-size:15px;background:#0a64d6;color:#fff}
+.k svg{width:22px;height:22px}
+.sab{position:absolute;bottom:0;height:env(safe-area-inset-bottom,0px);width:1px;pointer-events:none;visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){.controls,.kb,.place,.screen,.calm,.res,.sugg,.status{transition-duration:.01s!important}
+  .card,.cancel,.hero>img,.say.wait img,.skel .ph{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p class="boot">يجهّز سهيل الشاشة…</p></div>
+<script type="module">
+import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "react";
+import {createRoot} from "./vendor/react-dom-client-shim.js";
+import htm from "htm";
+import {Glass,Button,Sheet} from "glisse";
+import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest} from "./app-core.js";
+const h=htm.bind(React.createElement);
+const A="assets/",STAR=A+"img/suhail-star-clean.webp";
+const pid=p=>p.img.split("/")[2];
+const card=p=>A+"places/"+pid(p)+"-card.webp",fullImg=p=>A+"places/"+pid(p)+"-full.webp";
+const HERO_Y=324; /* bar top inside the 392 hero: 392 - 16 - 52 */
+
+const I=(d,sw=2)=>()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const Pin=I(h`<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>`);
+const Chev=()=>h`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+const Arrow=I(h`<path d="M19 12H5m6-6-6 6 6 6"/>`,2.2);
+const Sliders=I(h`<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>`);
+const Clock=I(h`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`);
+const Search=I(h`<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>`);
+const Spark=I(h`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>`,1.8);
+const Car=I(h`<path d="M5 16h14M6.5 16l1.4-5.2A2 2 0 0 1 9.8 9.3h4.4a2 2 0 0 1 1.9 1.5L17.5 16M6 16v2.5M18 16v2.5"/>`);
+const Wallet=I(h`<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M16 12.5h2"/>`);
+const Back=I(h`<path d="m9 6 6 6-6 6"/>`,2.2);
+const Del=I(h`<path d="M21 6H9l-6 6 6 6h12z"/><path d="m12 9.5 5 5m0-5-5 5"/>`,1.8);
+const Status=()=>h`<div class="status" aria-hidden="true"><span>9:41</span><span style=${{display:"flex",gap:6,alignItems:"center"}}>
+  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/></svg></span></div>`;
+
+function Fit({text}){const r=useRef();useLayoutEffect(()=>{const el=r.current;el.style.fontSize="";const max=el.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&fs>30){fs-=1;el.style.fontSize=fs+"px";}},[text]);return h`<h1 class="g2" ref=${r}>${text}</h1>`;}
+const Mark=({s,q})=>{const i=q?s.indexOf(q):-1;return i<0?s:h`${s.slice(0,i)}<span class="hl">${q}</span>${s.slice(i+q.length)}`;};
+/* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
+const keep=e=>e.preventDefault();
+const Opt=({onPick,children,label})=>h`<button type="button" class="it" role="option" aria-selected="false" aria-label=${label} onPointerDown=${keep} onMouseDown=${keep} onClick=${onPick}>${children}</button>`;
+const IconBtn=({label,onClick,glass,light})=>h`<${Glass} interactive className="ib" ...${glass}><button type="button" aria-label=${label} onClick=${onClick} style=${{color:light?"#fff":"var(--ink)"}}><${Back}/></button><//>`;
+const Skel=()=>h`<div class="skel" aria-hidden="true"><div class="ph"></div><i></i><i></i></div>`;
+function Card({r,onOpen}){const p=r.p,s=spend(p);
+  return h`<button type="button" class="card" onClick=${()=>onOpen(p.id)} aria-label=${(r.lab?r.lab+": ":"")+p.n}>
+    <div class="ph"><img src=${card(p)} alt="" loading="lazy"/>${r.lab&&h`<${Glass} className="lab" variant="clear" tint="rgba(24,18,12,.38)">${r.lab}<//>`}</div>
+    <div class="cb"><h3>${p.n}</h3><p class="why">${why(p,r.lab)}</p>
+      <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
+        ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
+        <span>${p.addr.split("،")[0]}</span></div></div></button>`;}
+const KEYS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"],["ئ","ء","ؤ","ر","ى","ة","و","ز","ظ"]];
+function Keyboard({on,type,back,submit,done}){
+  return h`<div class=${"kb"+(on?" on":"")} aria-hidden="true" onMouseDown=${keep} onPointerDown=${keep}>
+    <div class="acc"><button onClick=${done} tabindex="-1">تم</button></div>
+    <div class="keys">${KEYS.map((r,i)=>h`<div class="kr" key=${i}>${r.map(c=>h`<button class="k" tabindex="-1" key=${c} onClick=${()=>type(c)}>${c}</button>`)}${i===2&&h`<button class="k fn" tabindex="-1" onClick=${back}><${Del}/></button>`}</div>`)}
+      <div class="kr"><button class="k fn" tabindex="-1">123</button><button class="k sp" tabindex="-1" onClick=${()=>type(" ")}>مسافة</button><button class="k ret" tabindex="-1" onClick=${submit}>إرسال</button></div></div></div>`;}
+
+function App({full,touch}){
+  const [city,setCity]=useState(()=>{const c=location.hash.slice(1);return CITIES[c]?c:"riyadh";});
+  const c=CITIES[city];
+  const [view,setView]=useState("home");        /* home | search | results */
+  const [q,setQ]=useState("");const [kbOn,setKbOn]=useState(false); /* kbOn: drawn keyboard (desktop) */
+  const [res,setRes]=useState(null);const [place,setPlace]=useState(null);const [sheet,setSheet]=useState(false);
+  const ph=useRef(),ta=useRef(),bar=useRef(),scr=useRef(),sugg=useRef(),sab=useRef(),reqId=useRef(0);
+  const st=useRef({view:"home",kbOn:false,pendingKb:false,mode:null,raf:0,timer:0});
+  st.current.view=view;st.current.kbOn=kbOn;
+  const homeView=view==="home";
+
+  /* ---- bar position: ONE source (visualViewport) → transform, written in rAF ---- */
+  const geo=()=>{const frameH=ph.current.clientHeight,barH=bar.current.offsetHeight,s=st.current;
+    let kb=0,vvTop=0,vvH=frameH;
+    if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}}
+    else if(s.kbOn){kb=336;vvH=frameH-336;}
+    const safe=full?(sab.current?.offsetHeight||0)+10:34;
+    return{view:s.view,heroY:HERO_Y,scrollTop:scr.current?.scrollTop||0,frameH,barH,kb,vvTop,vvH,safe};};
+  const apply=()=>{const s=st.current;s.raf=0;const mode=s.mode;s.mode=null;
+    if(s.pendingKb)return; /* wait for the keyboard so the bar moves once, not twice */
+    const g=geo(),y=barY(g),b=bar.current;
+    b.style.transition=mode==="none"?"none":mode==="kb"?"transform .25s cubic-bezier(.23,1,.32,1)":"";
+    b.style.transform=`translate3d(0,${y}px,0)`;
+    sugg.current.style.height=Math.max(0,y-6)+"px";
+    ph.current.style.setProperty("--barSpace",(g.frameH-y+24)+"px");};
+  const RANK={none:0,kb:1,view:2};
+  const place_=useCallback(mode=>{const s=st.current;if(s.mode==null||RANK[mode]>RANK[s.mode])s.mode=mode;if(!s.raf)s.raf=requestAnimationFrame(apply);},[]);
+
+  useEffect(()=>{const vv=window.visualViewport;
+    const onVV=()=>{const s=st.current;
+      if(s.pendingKb&&kbHeight(window.innerHeight,vv)>0){s.pendingKb=false;clearTimeout(s.timer);place_("view");return;}
+      place_("kb");};
+    vv?.addEventListener("resize",onVV);vv?.addEventListener("scroll",onVV);
+    const onWin=()=>place_("none");window.addEventListener("resize",onWin);
+    const ro=new ResizeObserver(()=>place_("none"));ro.observe(bar.current);
+    place_("none");
+    return()=>{vv?.removeEventListener("resize",onVV);vv?.removeEventListener("scroll",onVV);window.removeEventListener("resize",onWin);ro.disconnect();};},[]);
+  const mounted=useRef(false);
+  const clearPending=()=>{const s=st.current;s.pendingKb=false;clearTimeout(s.timer);};
+  useLayoutEffect(()=>{if(!mounted.current){mounted.current=true;return;}
+    /* leaving search with the keyboard still up: let the keyboard-close event move the bar once */
+    if(view==="results"&&touch&&geo().kb>0){setTimeout(()=>place_("kb"),500);return;}
+    place_("view");},[view,kbOn]);
+  useLayoutEffect(()=>{const t=ta.current;t.style.height="40px";t.style.height=Math.min(t.scrollHeight,112)+"px";
+    if(mounted.current&&!st.current.pendingKb){st.current.mode="none";cancelAnimationFrame(st.current.raf);apply();}},[q]);
+  useEffect(()=>{if(location.hash.slice(1)!==city)history.replaceState(null,"","#"+city);},[city]);
+  useEffect(()=>{const f=()=>{const k=location.hash.slice(1);if(CITIES[k])setCity(k);};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f);},[]);
+
+  /* iOS 26: offsetTop may stay >0 after the keyboard closes → re-measure after blur */
+  const onBlur=()=>{if(!touch)setTimeout(()=>{if(document.activeElement!==ta.current)setKbOn(false);},0);
+    place_("kb");setTimeout(()=>place_("kb"),320);};
+  const onFocus=()=>{if(touch&&st.current.view==="home"&&kbHeight(window.innerHeight,window.visualViewport)===0){
+      const s=st.current;s.pendingKb=true;clearTimeout(s.timer);s.timer=setTimeout(()=>{s.pendingKb=false;place_("view");},900);}
+    if(!touch)setKbOn(true);if(st.current.view==="home")setView("search");};
+  const focusBar=()=>ta.current.focus({preventScroll:true});
+  const dismissKb=()=>{ta.current.blur();if(!touch)setKbOn(false);};
+  const cancel=()=>{reqId.current++;clearPending();ta.current.blur();setKbOn(false);setQ("");setRes(null);setPlace(null);setView("home");};
+
+  const run=useCallback((query,sortBy=null,base=null)=>{
+    const id=++reqId.current;clearPending();const it=base?base.it:intent(query,city);
+    ta.current.blur();setKbOn(false);setView("results");setPlace(null);
+    setRes({query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null});
+    const scen=new URLSearchParams(location.search).get("scenario");
+    setTimeout(()=>{if(id!==reqId.current)return; /* stale reply ignored */
+      if(scen==="error")return setRes(r=>({...r,status:"error"}));
+      const items=scen==="empty"?[]:results(it,city,sortBy);
+      if(!items.length)return setRes(r=>({...r,status:"empty"}));
+      setRes(r=>({...r,status:"done",items,reply:reply(it,city,items.length,sortBy),shown:1}));
+      items.slice(1).forEach((_,i)=>setTimeout(()=>{if(id===reqId.current)setRes(r=>r&&({...r,shown:i+2}));},180*(i+1)));
+    },900);},[city]);
+  const submit=()=>{const t=norm(q);if(!t)return;
+    if(view==="results"&&res&&res.status==="done"&&!res.editing){
+      const sortBy=/قرب|أقرب|اقرب/.test(t)?"near":/رخص|أرخص|ارخص|اوفر|أوفر/.test(t)?"cheap":null;
+      setQ("");return run(t,sortBy,sortBy?res:null);}
+    setQ("");run(t);};
+  const pickIdea=s=>{setQ("");run(s);};
+  const fillPhrase=s=>{setQ(s+" ");focusBar();};
+  const openPlace=id=>{clearPending();const p=PLACES.find(x=>x.id===id);ta.current.blur();setKbOn(false);setPlace(id);
+    if(view!=="results"){setView("results");setRes(r=>r||{query:p.n,status:"done",it:{kind:"name",place:p},items:[{p,lab:"المطابق"}],shown:1,reply:""});}};
+  const editQuery=()=>{setQ(res.query);setRes(r=>({...r,editing:true}));focusBar();};
+
+  const S=suggest(q,city),typed=S.t;
+  const placeObj=place&&PLACES.find(p=>p.id===place);
+  const lightGlass={variant:"regular",tint:"rgba(255,255,255,.62)"},photoGlass={variant:"clear",tint:"rgba(255,255,255,.2)"};
+  const placeholder=view==="results"&&!res?.editing?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
+  const tall=q.length>28||q.includes("\n");
+
+  return h`<div class=${["phone",view,full?"full":""].join(" ")} ref=${ph}><div class="island"></div><${Status}/><span class="sab" ref=${sab}></span>
+    <div class="screen" ref=${scr} onScroll=${()=>{if(st.current.view==="home")place_("none");}} aria-hidden=${!homeView} inert=${homeView?undefined:""}>
+      <header class="hero"><img data-glisse-backdrop="" src=${A+"hero-"+city+".jpg"} key=${city} alt="" style=${{objectPosition:c.pos}}/>
+        <div class="hin"><${Glass} interactive className="loc" ...${photoGlass}><button type="button" onClick=${()=>setSheet(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
+          <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div></div></header>
+      <div class="sh"><h2 class="h4" style=${{font:"700 1.25rem/1.5 'Thmanyah Serif Display',serif"}}>على ويـن اليوم؟</h2></div>
+      <div class="rail">${[["حلـا","ratio-latte.jpg"],["مطاعـم","christo-corner.jpg"],["فعاليـات","revelation-exhibition.jpg"],["تجـارب","ain-zubaida.jpg"]].map(([w,i])=>h`<button type="button" class="wc" key=${w}><img src=${A+"img/"+i} alt=""/><span class="w">${w}</span></button>`)}</div>
+      <div class="sh"><h2 style=${{font:"700 1.25rem/1.5 'Thmanyah Serif Display',serif"}}>قريب منك</h2></div>
+      <div class="near"><img src=${card(PLACES.find(p=>p.city===city&&p.cat==="cafe"))} alt=""/></div>
+    </div>
+    <div class="calm" onPointerDown=${()=>{if(view==="search")dismissKb();}}></div>
+
+    <section class="res" aria-hidden=${view!=="results"} aria-label="نتائج سهيل">${res&&h`
+      <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel} glass=${lightGlass}/>
+        <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button type="button" class="edit" onClick=${editQuery}>تعديل</button></div>
+      <div class="rbody" aria-live="polite">
+        ${res.status==="loading"&&h`<p class="say wait" role="status"><img src=${STAR} alt=""/>${res.follow?`أطبّق «${res.follow}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="cards"><${Skel}/><${Skel}/></div>`}
+        ${res.status==="done"&&h`${res.reply&&h`<p class="say"><img src=${STAR} alt=""/>${res.reply}</p>`}
+          <div class="cards">${res.items.slice(0,res.shown).map(r=>h`<${Card} key=${r.p.id} r=${r} onOpen=${openPlace}/>`)}${res.shown<res.items.length&&h`<${Skel}/>`}</div>
+          ${res.shown>=res.items.length&&res.it.kind!=="name"&&h`<div class="fups">${["أبغى أقرب","شي أرخص"].map(s=>h`<button type="button" class="fup" key=${s} onPointerDown=${keep} onClick=${()=>run(s,s.includes("أقرب")?"near":"cheap",res)}>${s}</button>`)}</div>`}`}
+        ${res.status==="empty"&&h`<div class="state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع.</p>
+          <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<button type="button" class="fup" key=${s} onClick=${()=>pickIdea(s)}>${s}</button>`)}</div></div>`}
+        ${res.status==="error"&&h`<div class="state" role="alert"><h3>انقطع الاتصال</h3><p>طلبك محفوظ، وتقدر تعيد المحاولة.</p>
+          <div class="retry"><${Button} variant="filled" size="lg" onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
+      </div>`}</section>
+
+    <section class="sugg" ref=${sugg} aria-hidden=${view!=="search"} onClick=${e=>{if(e.target===e.currentTarget||e.target.classList.contains("sheet"))dismissKb();}}>
+      <div class="sheet" role="listbox" aria-label="اقتراحات">
+      ${!typed?h`<p class="gt">جرّب تسأل سهيل في ${c.name}</p><div class="grp">${IDEAS[city].map(s=>h`<${Opt} key=${s} onPick=${()=>pickIdea(s)}><${Spark}/>${s}<//>`)}</div>
+          <p class="gt">آخر طلباتك</p><div class="grp">${["مطعم نجدي قريب","كافيه بجلسات خارجية"].map(s=>h`<${Opt} key=${s} onPick=${()=>pickIdea(s)}><${Clock}/>${s}<//>`)}</div>`
+      :S.long?h`<p class="hint">اكتب طلبك مثل ما تقوله لصاحبك، واضغط إرسال وسهيل يفهمه.</p>`
+      :h`${S.places.length>0&&h`<p class="gt">أماكن</p><div class="grp">${S.places.map(p=>h`<${Opt} key=${p.id} onPick=${()=>openPlace(p.id)}><img class="th" src=${card(p)} alt=""/><span><${Mark} s=${p.n} q=${typed}/><small>${p.cat==="cafe"?"كافيه":"مطعم"} · ${p.addr.split("،")[0]}</small></span><//>`)}</div>`}
+          ${S.phrases.length>0&&h`<p class="gt">إكمال</p><div class="grp">${S.phrases.map(s=>h`<${Opt} key=${s} label=${"إكمال: "+s} onPick=${()=>fillPhrase(s)}><${Search}/><span><${Mark} s=${s} q=${typed}/></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><//>`)}</div>`}
+          ${!S.places.length&&!S.phrases.length&&h`<p class="hint">اضغط إرسال وسهيل يدوّر لك.</p>`}`}
+      </div></section>
+
+    <div class="controls" ref=${bar}>
+      <${Glass} interactive className="ask" ...${homeView?photoGlass:lightGlass} style=${{borderRadius:tall?26:999}} onClick=${focusBar}>
+        <textarea ref=${ta} rows="1" value=${q} dir="auto" enterkeyhint="send" autocomplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder=${placeholder}
+          onFocus=${onFocus} onBlur=${onBlur} onInput=${e=>setQ(e.target.value)}
+          onKeyDown=${e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();}}></textarea>
+        <span class=${"send"+(!homeView&&!typed?" off":"")}><${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل" onPointerDown=${homeView?undefined:keep}
+          ...${homeView?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{tint:"#1D1F42",style:{color:"#FFFFFF"}}} onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
+      <${Glass} interactive className="flt" ...${photoGlass}><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
+      ${!homeView&&h`<button type="button" class="cancel" onPointerDown=${keep} onClick=${cancel}>${view==="results"&&!res?.editing?"إغلاق":"إلغاء"}</button>`}
+    </div>
+
+    <article class=${"place"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
+      <div class="back"><${IconBtn} label="رجوع للنتائج" onClick=${()=>setPlace(null)} light=${true} glass=${photoGlass}/></div>
+      <div class="ph"><img data-glisse-backdrop="" src=${fullImg(placeObj)} alt=${placeObj.n}/></div>
+      <div class="pb"><h2>${placeObj.n}</h2><p class="addr">${placeObj.addr}</p><p>${placeObj.desc}</p>
+        ${placeObj.pos.length>0&&h`<div><b>يمدحون فيه</b><ul>${placeObj.pos.map(s=>h`<li key=${s}>${s}</li>`)}</ul></div>`}
+        ${spend(placeObj)&&h`<p>الصرف للشخص: ${spend(placeObj)} ر.س <span class="est">تقديري</span></p>`}
+        <p style=${{color:"var(--muted)",fontSize:13}}>صفحة المكان الكاملة خارج نطاق هذه التجربة.</p></div>`}</article>
+
+    ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
+    <div class="homebar"></div>
+    <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
+      <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
+        ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" variant=${k===city?"filled":undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${v.name}<//>`)}</div><//>
+  </div>`;}
+
+const touch=matchMedia("(pointer:coarse)").matches,full=touch||new URLSearchParams(location.search).has("full");
+if(full)document.body.classList.add("full");
+const root=createRoot(document.getElementById("app"));
+root.render(full?h`<${App} full touch=${touch}/>`:h`<${React.Fragment}><${App} full=${false} touch=${false}/>
+  <p class="cap">بروتوتايب للمراجعة: اضغط الشريط واكتب بلوحة المفاتيح المرسومة أو بلوحة جهازك. على الجوال تفتح الشاشة كاملة بلوحة المفاتيح الحقيقية. النتائج من بيانات اختبار، وأوقات الوصول تقديرية.</p><//>`);
+</script>
+</body>
+</html>

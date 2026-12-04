@@ -89,3 +89,7 @@ bash tools/embed-fonts.sh prd/prd.template.html prd/prd.html
 - صفحات التصميم: مكة https://claude.ai/artifact/MLAWPAjufDqrwzQiouLRuX · الصور السبع https://claude.ai/artifact/SC7Apk6Cb9PtnyhR3pq9i1
 - الفلو: السبلاش ← `hello` («أهلاً، أنا سهيل») ← `welcome` ← الرئيسية. قبل/بعد الأزرار: `img/before-v24-buttons.webp`.
 - قبل/بعد إضافية: `img/ba-hello-star-shadow.webp` (ظل النجمة) · `img/hello-transition-frames.webp` (إطارات الانتقال).
+
+## بروتوتايب الرئيسية والبحث المعتمد (2026-12-04)
+- https://claude.ai/artifact/13kC57iFwUPjYKGKzedZ8f — المصدر `design/prototype/src-v25/app.html` + `app-core.js` + `vendor-src/`. خاص حتى يشاركه المستخدم.
+- البناء: `node design/prototype/src-v25/_build-artifact.mjs <مجلد> <جذر النسخة الرئيسية>` (ينسخ الخطوط والصور وصور الـHero المحلية)، ثم `publish_files`.
