@@ -108,3 +108,10 @@ export function hoursLines(text){
   return segs.map(s=>{const r=s.match(/(\d\d:\d\d)–(\d\d:\d\d)/),u=s.match(/حتى\s*(\d\d:\d\d)/);
     const days=s.slice(0,(r||u).index).replace(/[:،]\s*$/,"").trim()||"يوميًا";
     return days+": "+(r?t(r[1])+" إلى "+t(r[2]):"حتى "+t(u[1]))+s.slice((r||u).index+(r||u)[0].length).replace(/^\s*يوميًا/,"");});}
+/* today's hours as one line («١:٠٠ م – ١٢:٣٠ ص»); null when the schedule is vague, so the UI shows the raw text */
+export function todayLine(text,date){const t=hoursToday(text,date);return t?clock(t.open)+" – "+clock(t.close):null;}
+/* why a similar place is suggested: a shared fit tag, else lower spend, else same kind. Never invented. */
+export function simReason(base,s){
+  const tag=(s.fit||[]).find(t=>(base.fit||[]).includes(t));if(tag)return"مثله: "+tag;
+  if(s.low!=null&&base.low!=null&&s.low<base.low)return"صرفه أقل";
+  return"من نفس النوع";}

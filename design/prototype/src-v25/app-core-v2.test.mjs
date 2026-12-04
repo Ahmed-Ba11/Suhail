@@ -62,3 +62,22 @@ test("openState does not invent tomorrow's opening time",()=>{
   /* Monday-only schedule, checked Monday 23:00 → closed, tomorrow unknown */
   assert.deepEqual(openState("الاثنين 09:00–17:00",new Date(2026,11,7,23)),{state:"closed",label:"مغلق"});
 });
+
+/* details pass (R06b/R06c): today's hours line and the similar-place reason */
+import {todayLine,simReason} from "./app-core-v2.js";
+test("todayLine gives today's span in 12h Arabic",()=>{
+  // 2026-12-03 is a Thursday: «الخميس والجمعة حتى 00:30» applies
+  assert.equal(todayLine("13:00–23:30؛ الخميس والجمعة حتى 00:30",new Date(2026,11,3,10)),"١:٠٠ م – ١٢:٣٠ ص");
+  assert.equal(todayLine("13:00–23:30؛ الخميس والجمعة حتى 00:30",new Date(2026,11,1,10)),"١:٠٠ م – ١١:٣٠ م");
+});
+test("todayLine is null for vague hours, so the raw text is shown instead",()=>{
+  assert.equal(todayLine("الغداء والعشاء حسب اليوم",new Date(2026,11,3,10)),null);
+  assert.equal(todayLine("",new Date()),null);
+});
+test("simReason prefers a shared fit tag, then lower spend, then same kind",()=>{
+  const base={id:"a",fit:["عوائل","جلسات خارجية"],low:60};
+  assert.equal(simReason(base,{id:"b",fit:["جلسات خارجية"],low:90}),"مثله: جلسات خارجية");
+  assert.equal(simReason(base,{id:"c",fit:[],low:40}),"صرفه أقل");
+  assert.equal(simReason(base,{id:"d",fit:[],low:null}),"من نفس النوع");
+  assert.equal(simReason({id:"a",fit:[],low:null},{id:"e",fit:["عوائل"],low:30}),"من نفس النوع");
+});
