@@ -7,6 +7,6 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 http.createServer(async (req, res) => {
   const rel = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
   if (rel.startsWith('..')) { res.writeHead(403); return res.end(); }
-  try { const body = await readFile(join(root, rel)); res.writeHead(200, { 'Content-Type': types[extname(rel)] || 'application/octet-stream', 'Content-Length': body.length }); res.end(body); }
+  try { const body = await readFile(join(root, rel)); res.writeHead(200, { 'Content-Type': types[extname(rel)] || 'application/octet-stream', 'Content-Length': body.length, 'Cache-Control': 'no-store' }); res.end(body); }
   catch { res.writeHead(404); res.end(); }
 }).listen(+port, '127.0.0.1');

@@ -49,3 +49,9 @@ test("actions keep only real links",()=>{
   assert.deepEqual(a.map(x=>x.k),["call","reserve"]);
   assert.equal(a[0].href,"tel:920035739");
 });
+import {hoursLines} from "./app-core.js";
+test("hoursLines turns 24h ranges into readable Arabic lines",()=>{
+  assert.deepEqual(hoursLines("السبت–الأربعاء 06:00–00:00؛ الجمعة 08:00–00:30"),["السبت–الأربعاء: ٦:٠٠ ص إلى ١٢:٠٠ ص","الجمعة: ٨:٠٠ ص إلى ١٢:٣٠ ص"]);
+  assert.deepEqual(hoursLines("13:00–23:30؛ الخميس والجمعة حتى 00:30"),["يوميًا: ١:٠٠ م إلى ١١:٣٠ م","الخميس والجمعة: حتى ١٢:٣٠ ص"]);
+  assert.deepEqual(hoursLines("9 صباحًا–11 مساءً يوميًا"),["9 صباحًا–11 مساءً يوميًا"]);
+});

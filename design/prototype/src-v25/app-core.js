@@ -98,3 +98,12 @@ export function actions(d){return[
   real(d.menu)&&{k:"menu",href:d.menu,label:"المنيو"},
   real(d.reserve)&&{k:"reserve",href:d.reserve,label:d.cat==="event"?"التذاكر":"احجز"},
   real(d.web)&&{k:"web",href:d.web,label:"الموقع"}].filter(Boolean);}
+/* hours text → readable lines (12h, Arabic digits). Unparsed text is returned as-is, never rewritten. */
+export function hoursLines(text){
+  if(!text)return[];
+  const t=s=>{const [h,m]=s.split(":");return clock(mm(h,m));};
+  const segs=text.split("؛").map(s=>s.trim()).filter(Boolean);
+  if(!segs.every(s=>/\d\d:\d\d/.test(s)))return[text];
+  return segs.map(s=>{const r=s.match(/(\d\d:\d\d)–(\d\d:\d\d)/),u=s.match(/حتى\s*(\d\d:\d\d)/);
+    const days=s.slice(0,(r||u).index).replace(/[:،]\s*$/,"").trim()||"يوميًا";
+    return days+": "+(r?t(r[1])+" إلى "+t(r[2]):"حتى "+t(u[1]))+s.slice((r||u).index+(r||u)[0].length).replace(/^\s*يوميًا/,"");});}
