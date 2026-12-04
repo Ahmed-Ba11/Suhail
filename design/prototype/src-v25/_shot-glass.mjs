@@ -1,0 +1,24 @@
+// WebKit shots of glass.html served over http — node _shot-glass.mjs <url> <out-dir>
+import { webkit } from 'playwright';
+const [url, out] = process.argv.slice(2);
+const b = await webkit.launch();
+const p = await b.newPage({ viewport: { width: 1360, height: 1000 } });
+const errs = [];
+p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+p.on('pageerror', e => errs.push(String(e)));
+await p.goto(url);
+await p.waitForTimeout(6000);
+const ph = await p.$$('.phone');
+await ph[0].screenshot({ path: `${out}/glass-home.png` });
+await ph[1].screenshot({ path: `${out}/glass-list.png` });
+const seg = await p.$$('.phone >> nth=1 >> [role=radio], .phone >> nth=1 >> button:has-text("موسّع")');
+const wide = p.locator('.phone').nth(1).getByText('موسّع').first();
+await wide.click();
+await p.waitForTimeout(900);
+await ph[1].screenshot({ path: `${out}/glass-list-wide.png` });
+await p.locator('.cmp').screenshot({ path: `${out}/glass-compare.png` });
+await p.locator('.phone').nth(0).getByText('الشاطئ، جدة').click();
+await p.waitForTimeout(900);
+await p.screenshot({ path: `${out}/glass-sheet.png` });
+console.log(errs.join('\n') || 'no errors');
+await b.close();

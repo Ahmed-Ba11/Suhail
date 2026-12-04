@@ -65,3 +65,9 @@
 - مستبعد: «Sand dunes at sunrise» لـBenoît Deschasaux لأن موقعها غير سعودي (وسم المغرب).
 - لم تُستعمل أدوات توليد الصور إطلاقاً (تصحيح المستخدم: صور حقيقية فقط).
 - للتسليم: يُفضّل تنزيل النسخة المعتمدة وحفظها محلياً بإسنادها بعد موافقة المستخدم على التنزيل.
+
+## الجولة الرابعة: Liquid Glass الحقيقي (glisse 1.0.2)
+- `design/prototype/src-v25/glass.html`: الرئيسية (Hero أ) وقائمة الأماكن بمكونات glisse (Glass، Button، SegmentedControl، Sheet) + مقارنة قبل/بعد/مرجع Apple ([HIG Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)).
+- يتطلب خادماً محلياً: `node design/prototype/src-v25/_serve.mjs . 8766` ثم `http://127.0.0.1:8766/design/prototype/src-v25/glass.html`.
+- اكتشافات: (١) خادم بايثون أسقط ملفات خطوط فاختفت النصوص في WebKit، فاستبدلناه بخادم node. (٢) مقطّع glisse لا يدعم RTL، والحل موثق في DESIGN.md. (٣) الزجاج الشفاف فوق صورة مزدحمة يحتاج tint داكناً لوضوح النص.
+- ملاحظات الفحص: الخطوط صارت بأسمائها في DESIGN.md · البطاقة ٢ بلا لوح داخلي (فاصل شعري بدل بطاقة داخل بطاقة) · أُزيل التوهج الملون حول النجمة والشمس والظل البني · الأرضية العاجية باقية لأنها قرار هوية.

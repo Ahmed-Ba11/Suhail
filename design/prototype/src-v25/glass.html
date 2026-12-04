@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سهيل · Liquid Glass v25</title>
+<!-- Real Liquid Glass via glisse@1.0.2 (React). Needs http:// (not file://) so glisse can read same-origin backdrops:
+     python -m http.server 8765  (from repo root) → http://localhost:8765/design/prototype/src-v25/glass.html -->
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Serif Display";src:url(../fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;
+  /* glisse public theming API only */
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+*{box-sizing:border-box;margin:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);padding:40px 24px 80px}
+h1.b{max-width:1280px;margin:0 auto 6px;font:700 1.75rem/1.35 "Thmanyah Serif Display",serif}
+p.b{max-width:1280px;margin:0 auto 28px;color:var(--muted);line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;margin-bottom:56px}
+.col{width:390px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.col>h2{font:700 1.25rem/1.35 "Thmanyah Serif Display",serif}
+.col>p{font-size:.85rem;line-height:1.6;color:var(--muted);align-self:stretch}
+.phone{position:relative;width:390px;height:844px;border-radius:55px;background:var(--bg);overflow:hidden;
+  box-shadow:0 0 0 11px #1a1a1c,0 0 0 12px #3a3a3e,0 40px 80px rgba(31,29,26,.28)}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:124px;height:36px;border-radius:20px;background:#000;z-index:50}
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.serif{font-family:"Thmanyah Serif Display",serif;font-weight:700}
+
+/* hero (A, real photo) */
+.hero{position:relative;height:400px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;
+  -webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent)}
+.hero .veil{position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(180deg,rgba(244,239,230,.8),rgba(244,239,230,0))}
+.hero .top{position:absolute;inset:60px 20px auto}
+.hero h2{font:700 2.125rem/1.35 "Thmanyah Serif Display",serif;color:var(--navy);padding-block:.1em .15em;margin-top:14px}
+.hero .bar{position:absolute;inset:auto 16px 18px}
+.askbar{display:flex;align-items:center;gap:10px;height:56px;padding-inline:18px 8px;border-radius:999px;font-weight:500;color:var(--muted)}
+.askbar>span{flex:1}
+.askbar img{width:26px;height:26px}
+
+/* list + cards */
+.lh{padding:58px 20px 4px;display:flex;align-items:center;gap:12px}
+.lh h1{font:700 1.75rem/1.4 "Thmanyah Serif Display",serif}
+.lm{padding:0 20px 14px;font-size:.8125rem;color:var(--muted)}
+.list{padding:0 16px 120px;display:flex;flex-direction:column;gap:16px}
+.card{position:relative;border-radius:32px;overflow:hidden;color:#fff;height:420px;transition:height .45s cubic-bezier(.32,.72,0,1);box-shadow:0 22px 44px rgba(31,29,26,.2)}
+.card.wide{height:540px}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .tl{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center}
+.pane{position:absolute!important;inset:auto 10px 10px;border-radius:24px;padding:16px;color:#fff}
+.pane h3{font:700 1.375rem/1.45 "Thmanyah Serif Display",serif;padding-block:.08em .1em;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.addr{font-size:.8125rem;line-height:1.5;opacity:.92;font-weight:500}
+.pane{text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column;gap:2px;padding-inline:10px}
+.stats div+div{border-inline-start:1px solid rgba(255,255,255,.3)}
+.stats b{font-size:1rem;line-height:1.4}
+.stats small{font-size:.6875rem;line-height:1.4;opacity:.85}
+.more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.32,.72,0,1),opacity .2s ease-out}
+.wide .more{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
+.more>div{overflow:hidden}
+.more p{font-size:.875rem;line-height:1.65;margin-top:10px;text-wrap:pretty}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts>:first-child{flex:1}
+.credit{font-size:.75rem;color:var(--muted);align-self:stretch;line-height:1.5}
+.credit a{color:inherit}
+
+/* comparison table */
+.cmp{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cmp section{background:#fff;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.cmp h3{font:700 1.125rem/1.4 "Thmanyah Serif Display",serif}
+.cmp .stage{position:relative;border-radius:22px;overflow:hidden;height:220px;display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;padding:16px}
+.cmp .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cmp .stage>*:not(img){position:relative;z-index:1}
+.cmp ul{font-size:.8125rem;line-height:1.7;color:var(--muted);padding-inline-start:18px}
+/* v24 hand-made glass, kept only for the comparison */
+.old{height:40px;padding:0 18px;border-radius:99px;border:0;font:500 .9375rem "Thmanyah Sans";color:#fff;background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:0 4px 14px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.55)}
+.old.p{background:#fff;color:var(--ink)}
+@media (max-width:900px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import React,{useState} from "https://esm.sh/react@18.3.1";
+import {createRoot} from "https://esm.sh/react-dom@18.3.1/client";
+import htm from "https://esm.sh/htm@3.1.1";
+import {Glass,Button,SegmentedControl,Sheet} from "https://esm.sh/glisse@1.0.2?deps=react@18.3.1,react-dom@18.3.1";
+const h=htm.bind(React.createElement);
+const IMG="../../../data/images/";
+const HERO="https://images.unsplash.com/photo-1551031749-9257c3aee0df?w=1200&q=80&auto=format&fit=crop";
+const Pin=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const Arrow=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>`;
+const Bookmark=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+const Back=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>`;
+
+const places=[
+ {id:"jeddah_brew92_khalidiyah",n:"برو ٩٢",a:"الخالدية، جدة",d:"٧",p:"٢٥–٤٠",c:"١٢ م",t:"محمصة مختصة بجلسات هادئة، يمدحون الكورتادو والكرواسون الطازج. زحمة بعد العصر."},
+ {id:"jeddah_cup_couch_salamah",n:"كب آند كاوتش",a:"السلامة، جدة",d:"١١",p:"٢٠–٣٥",c:"١ ص",t:"كافيه عائلي واسع، حلاه مشهور وقهوته متوسطة. مناسب للجلسات الطويلة."},
+ {id:"jeddah_barns_tahlia",n:"بارنز",a:"التحلية، جدة",d:"٩",p:"١٥–٢٥",c:"٢ ص",t:"سلسلة سعودية سريعة، مناسبة لطلب سريع وأنت ماشي."}];
+
+function Card({p}){
+  const [v,setV]=useState("short");
+  return h`<article class=${"card"+(v==="wide"?" wide":"")}>
+    <img data-glisse-backdrop="" src=${IMG+p.id+"/cover_full.webp"} alt=${p.n}/>
+    <div class="tl"><${Glass} variant="clear" style=${{borderRadius:999,padding:"4px 10px",fontSize:12,fontWeight:500}}>★ ٤٫٦<//>
+      <${Button} size="md" icon=${h`<${Bookmark}/>`} aria-label=${"احفظ "+p.n}/></div>
+    <${Glass} variant="clear" tint="rgba(24,18,12,.42)" className="pane">
+      <div style=${{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8}}>
+        <div><h3>${p.n}</h3><div class="addr">${p.a}</div></div>
+        <div dir="ltr"><${SegmentedControl} size="sm" aria-label="طريقة عرض البطاقة" value=${v} onValueChange=${setV}
+          items=${[{value:"wide",label:"موسّع"},{value:"short",label:"مختصر"}]}/></div>
+      </div>
+      <div class="stats"><div><b>${p.d} د</b><small>بالسيارة</small></div><div><b>${p.p} ر.س</b><small>للشخص تقريباً</small></div><div><b>لين ${p.c}</b><small>يقفل</small></div></div>
+      <div class="more"><div><p>${p.t}</p></div></div>
+      <div class="acts"><${Button} variant="filled" size="lg" tint="#FFFFFF" style=${{color:"#1F1D1A"}}>التفاصيل<//></div>
+    <//>
+  </article>`;
+}
+
+function Home(){
+  const [open,setOpen]=useState(false);
+  return h`<div class="phone"><div class="island"></div><div class="screen">
+    <header class="hero">
+      <img data-glisse-backdrop="" crossOrigin="anonymous" src=${HERO} alt=""/>
+      <div class="veil"></div>
+      <div class="top">
+        <${Button} size="md" icon=${h`<${Pin}/>`} onClick=${()=>setOpen(true)}>الشاطئ، جدة<//>
+        <h2>أهلاً، نورت جدة</h2>
+      </div>
+      <div class="bar"><${Glass} interactive className="askbar" style=${{borderRadius:999}}>
+        <img src="../img/suhail-star-clean.webp" alt=""/><span>اسأل سهيل عن مشوارك</span>
+        <${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="اسأل سهيل"/>
+      <//></div>
+    </header>
+    <div style=${{padding:"8px 20px 40px"}}>
+      <h3 class="serif" style=${{fontSize:20,margin:"16px 0 12px",lineHeight:1.4}}>قريب منك</h3>
+      <div class="list" style=${{padding:0}}>${places.slice(0,1).map(p=>h`<${Card} key=${p.id} p=${p}/>`)}</div>
+    </div>
+  </div>
+  <${Sheet} open=${open} onOpenChange=${setOpen} title="زائر ولا من أهل جدة؟">
+    <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
+      <p style=${{textAlign:"center",color:"var(--muted)",fontSize:14,lineHeight:1.6}}>نرتب لك الأماكن حسب جوابك، وتقدر تغيّره بعدين.</p>
+      <${Button} variant="filled" size="lg" onClick=${()=>setOpen(false)}>زائر<//>
+      <${Button} size="lg" onClick=${()=>setOpen(false)}>من أهل جدة<//>
+    </div>
+  <//></div>`;
+}
+
+function List(){
+  return h`<div class="phone"><div class="island"></div><div class="screen">
+    <div class="lh"><${Button} size="lg" icon=${h`<${Back}/>`} aria-label="رجوع"/><h1>قهوة وحلا</h1></div>
+    <p class="lm">١٨ مكان قريب منك في جدة</p>
+    <div class="list">${places.map(p=>h`<${Card} key=${p.id} p=${p}/>`)}</div>
+  </div></div>`;
+}
+
+function Compare(){
+  const bg=IMG+"jeddah_brew92_khalidiyah/cover_card.webp";
+  return h`<div class="cmp">
+    <section><h3>قبل: زجاج v24 اليدوي</h3>
+      <div class="stage"><img src=${bg} alt=""/><button class="old">مختصر</button><button class="old p">التفاصيل</button></div>
+      <ul><li>backdrop-filter وحافة مرسومة بـconic-gradient فقط</li><li>لا انكسار للصورة عند الحافة ولا تشتت ألوان</li><li>الضغط scale فقط بلا إضاءة تحت الإصبع</li></ul></section>
+    <section><h3>بعد: glisse (Liquid Glass)</h3>
+      <div class="stage"><img data-glisse-backdrop="" src=${bg} alt=""/>
+        <div dir="ltr"><${SegmentedControl} aria-label="مثال" defaultValue="short" items=${[{value:"wide",label:"موسّع"},{value:"short",label:"مختصر"}]}/></div>
+        <${Button} variant="filled" size="lg">التفاصيل<//><${Button} size="lg" icon=${h`<${Bookmark}/>`} aria-label="احفظ"/>
+        <${Glass} variant="clear" interactive style=${{borderRadius:24,padding:"12px 16px",color:"#fff"}}>اضغط واسحب<//></div>
+      <ul><li>الحافة تكسر الصورة خلفها وتفصل الألوان (dispersion)</li><li>الضغط يكبّر ويضيء تحت الإصبع، والسحب يمطّ الزجاج</li><li>المقطّع: الكبسولة تنتقل بين الخيارين بانسياب زجاجي</li><li>كل الأزرار كبسولية كاملة مثل iOS 26</li></ul></section>
+    <section><h3>مرجع Apple (iOS 26)</h3>
+      <ul><li>الأزرار كبسولية، وحد اللمس الأدنى 44pt (<a href="https://developer.apple.com/design/human-interface-guidelines/buttons">HIG: Buttons</a>)</li>
+      <li>Liquid Glass طبقة تحكم فوق المحتوى، لونها من المحيط (<a href="https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/">Apple Newsroom</a>)</li>
+      <li>الإجراء الأساسي ممتلئ، والبقية زجاج شفاف</li><li>الضغط: إضاءة تحت الإصبع وتمدد مرن</li><li>النص على الزجاج بوزن أثقل وتباين أعلى (vibrancy)</li></ul>
+      <p style=${{fontSize:12,color:"var(--muted)"}}>لم نضع لقطات Apple نفسها في الصفحة لأنها مملوكة لها؛ الروابط للمرجع الرسمي.</p></section>
+  </div>`;
+}
+
+function App(){
+  return h`<h1 class="b">سهيل · Liquid Glass الحقيقي (glisse)</h1>
+  <p class="b">نفس البطاقات والأزرار مبنية بمكونات glisse الفعلية: Glass وButton وSegmentedControl وSheet. الزجاج يكسر الصورة خلفه ويتفاعل مع الضغط. اضغط «مختصر/موسّع» داخل أي بطاقة، واضغط شارة الموقع في الرئيسية لفتح سؤال زائر/مقيم.</p>
+  <div class="row">
+    <div class="col"><h2>الرئيسية (Hero أ)</h2><${Home}/><p class="credit">صورة الـHero: نفود حائل، تصوير <a href="https://unsplash.com/photos/7vOpzRF33Zo">Rabah Al Shammary</a> على Unsplash (رخصة Unsplash).</p></div>
+    <div class="col"><h2>قائمة الأماكن</h2><${List}/><p>بطاقة صورة كاملة، فوقها لوح Liquid Glass شفاف (clear) يطفو بإزاحة ١٠. «موسّع» يمدّ البطاقة واللوح معاً، والنبذة تظهر بعد بدء التمدد.</p></div>
+  </div>
+  <${Compare}/>`;
+}
+createRoot(document.getElementById("app")).render(h`<${App}/>`);
+</script>
+</body>
+</html>
