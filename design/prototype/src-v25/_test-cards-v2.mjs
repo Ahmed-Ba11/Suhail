@@ -16,14 +16,17 @@ const wk=await webkit.launch();
     animationTimeline:await p.evaluate(()=>CSS.supports("animation-timeline","view()")),gridRowsAnim:await p.evaluate(()=>CSS.supports("grid-template-rows","0fr")),
     reducedTransparencyQuery:await p.evaluate(()=>matchMedia("(prefers-reduced-transparency:reduce)").media!=="not all")};
   await p.screenshot({path:join(shots,"A-compact.png")});
-  await p.getByRole("radio",{name:"موسّع"}).click();await p.waitForTimeout(300);await p.screenshot({path:join(shots,"A-expanded.png")});
-  await p.getByRole("button",{name:"B"}).click();await p.getByRole("radio",{name:"مختصر"}).click();await p.waitForTimeout(500);
+  /* expand/collapse is per card now (toggle inside each card) */
+  const setAll=v=>p.evaluate(v=>document.querySelectorAll(".lc .xt button").forEach(b=>{if((b.getAttribute("aria-expanded")==="true")!==v)b.click();}),v);
+  await setAll(true);await p.waitForTimeout(300);await p.screenshot({path:join(shots,"A-expanded.png")});
+  await setAll(false);await p.getByRole("button",{name:"B"}).click();await p.waitForTimeout(500);
   R.webkit.veilFilter=await p.evaluate(()=>{const v=document.querySelector(".lc.b .veil"),cs=getComputedStyle(v);return cs.backdropFilter||cs.webkitBackdropFilter;});
   await p.screenshot({path:join(shots,"B-compact.png")});
-  await p.getByRole("radio",{name:"موسّع"}).click();await p.waitForTimeout(300);await p.screenshot({path:join(shots,"B-expanded.png")});
+  await setAll(true);await p.waitForTimeout(300);await p.screenshot({path:join(shots,"B-expanded.png")});
   /* heights */
-  const hs={};for(const m of ["A","B"])for(const x of ["مختصر","موسّع"]){await p.getByRole("button",{name:m}).click();await p.getByRole("radio",{name:x}).click();await p.waitForTimeout(150);
-    hs[m+" "+x]=await p.evaluate(()=>[...document.querySelectorAll(".lc")].map(e=>Math.round(e.getBoundingClientRect().height)));}
+  const hs={};for(const m of ["A","B"])for(const x of [false,true]){await p.getByRole("button",{name:m}).click();await setAll(x);await p.waitForTimeout(400);
+    hs[m+(x?" موسّع":" مختصر")]=await p.evaluate(()=>[...document.querySelectorAll(".lc")].map(e=>Math.round(e.getBoundingClientRect().height)));}
+  await setAll(false);await p.waitForTimeout(300);
   R.heights=hs;
   /* 2. details + dock + bottom spacing */
   await p.getByRole("button",{name:"A"}).click();await p.getByRole("button",{name:"التفاصيل، برو 92"}).click();await p.waitForTimeout(700);await eager(p);await p.waitForTimeout(600);
