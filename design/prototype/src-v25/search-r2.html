@@ -132,6 +132,7 @@ p.b{margin-bottom:18px;color:var(--muted);line-height:1.7;max-width:980px}
 .results .res{opacity:1;pointer-events:auto}
 .rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:58px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
 .full .rhead{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.ib{border-radius:50%;flex:none}.ib>button{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;border-radius:50%}.ib svg{width:20px;height:20px}
 .rq{flex:1;min-width:0}
 .rq small{display:block;font-size:.75rem;color:var(--muted)}
 .rq b{display:block;font:700 1.25rem/1.45 "Thmanyah Serif Display",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -308,6 +309,8 @@ function Card({r,it,onOpen}){const p=r.p,s=spend(p);
       <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
         ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
         <span>${p.addr.split("،")[0]}</span></div></div></button>`;}
+/* icon button in the same light glass as the bar (no dark fill) */
+const IconBtn=({label,onClick,glass,light})=>h`<${Glass} interactive className="ib" ...${glass}><button type="button" aria-label=${label} onClick=${onClick} style=${{color:light?"#fff":"var(--ink)"}}><${Back}/></button><//>`;
 const Skel=()=>h`<div class="skel" aria-hidden="true"><div class="ph"></div><i></i><i></i></div>`;
 
 /* ---------- the prototype ---------- */
@@ -393,7 +396,7 @@ function Proto({model="A",city="riyadh",full=false,scenario="ok",latency=900}){
     <div class="calm"></div>
 
     <section class="res" aria-hidden=${view!=="results"} aria-live="polite">${res&&h`
-      <div class="rhead"><${Button} icon=${h`<${Back}/>`} aria-label="رجوع للرئيسية" onClick=${cancel}/>
+      <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel} glass=${{variant:"regular",tint:"rgba(255,255,255,.62)"}}/>
         <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button class="edit" onClick=${editQuery}>تعديل</button></div>
       <div class="rbody" style=${{paddingBottom:geo.H-barY+24}}>
         ${res.status==="loading"&&h`<p class="say wait" role="status"><img src=${STAR} alt=""/>${res.follow?`أطبّق «${res.follow}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="cards"><${Skel}/><${Skel}/></div>`}
@@ -430,7 +433,7 @@ function Proto({model="A",city="riyadh",full=false,scenario="ok",latency=900}){
     </div>
 
     <article class=${"place"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
-      <div class="back"><${Button} icon=${h`<${Back}/>`} aria-label="رجوع للنتائج" onClick=${()=>setPlace(null)}/></div>
+      <div class="back"><${IconBtn} label="رجوع للنتائج" onClick=${()=>setPlace(null)} light=${true} glass=${{variant:"clear",tint:"rgba(255,255,255,.2)"}}/></div>
       <div class="ph"><img src=${ROOT+placeObj.img.replace("cover_card","cover_full")} alt=${placeObj.n}/></div>
       <div class="pb"><h2>${placeObj.n}</h2><p class="addr">${placeObj.addr}</p><p>${placeObj.desc}</p>
         ${placeObj.pos.length>0&&h`<div><b>يمدحون فيه</b><ul>${placeObj.pos.map(s=>h`<li key=${s}>${s}</li>`)}</ul></div>`}
