@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<title>سهيل · البحث ونتائج سهيل · A/B</title>
+<!-- Search experience + AI results, two models (A focused mode, B contextual overlay) on the approved hero.
+     Review page: http://127.0.0.1:8770/design/prototype/src-v25/search-r2.html
+     One model full screen (for a real iPhone): ?full=A or ?full=B  (real iOS keyboard + visualViewport; no drawn keyboard on touch)
+     Data: search-data.js, extracted from data/places/suhail-places.json. Results are local test logic, not the live assistant. -->
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Serif Display";src:url(../fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--line:rgba(31,29,26,.1);--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+*{box-sizing:border-box;margin:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);padding:36px 24px 80px}
+body.full{padding:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+.b{max-width:1400px;margin-inline:auto}
+h1.b{margin-bottom:6px;font:700 1.75rem/1.5 "Thmanyah Serif Display",serif}
+p.b{margin-bottom:18px;color:var(--muted);line-height:1.7;max-width:980px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-bottom:24px}
+.ctl label{font-size:.85rem;color:var(--muted);margin-inline-end:8px}
+.ctl a{font-size:.875rem;color:var(--navy)}
+.row{display:flex;flex-wrap:wrap;gap:56px;justify-content:center;margin-bottom:48px}
+.col{width:390px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.col>h3{font:700 1.2rem/1.5 "Thmanyah Serif Display",serif}
+.col>p{font-size:.85rem;line-height:1.7;color:var(--muted);align-self:stretch;text-wrap:pretty}
+.script{max-width:1400px;margin:0 auto 28px;background:#fff;border-radius:24px;padding:16px 22px;line-height:1.9;font-size:.9rem}
+.script b{font-family:"Thmanyah Serif Display",serif}
+.script ol{padding-inline-start:20px}
+
+/* ===== phone ===== */
+.phone{position:relative;width:390px;height:844px;border-radius:55px;background:var(--bg);overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 11px #1a1a1c,0 0 0 12px #3a3a3e,0 40px 80px rgba(31,29,26,.28)}
+.phone.full{position:fixed;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:124px;height:36px;border-radius:20px;background:#000;z-index:90}
+.status{position:absolute;inset:0 0 auto;height:54px;z-index:85;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;
+  font:600 16px/1 system-ui,-apple-system,sans-serif;direction:ltr;pointer-events:none;color:#fff;transition:color .25s}
+.status svg{height:12px;fill:currentColor}
+.phone:not(.home) .status{color:var(--ink)}
+.full .island,.full .status{display:none}
+
+/* home layer (scrolls). A fades it out; B keeps it and veils it */
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .28s var(--out)}
+.screen::-webkit-scrollbar{display:none}
+.phone:not(.home) .screen{overflow:hidden;pointer-events:none}
+.mA:not(.home) .screen{opacity:0}
+.veil{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .28s var(--out);
+  background:rgba(244,239,230,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mB.search .veil{opacity:1;pointer-events:auto}
+.calm{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s var(--out);background:linear-gradient(180deg,#F7F3EC,var(--bg) 40%)}
+.mA:not(.home) .calm,.results .calm{opacity:1}
+
+/* approved hero (hero-r3 · A · blur l) */
+.hero{position:relative;height:392px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:#fff;box-shadow:0 14px 30px -18px rgba(31,29,26,.35)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hin{position:absolute;inset:58px 16px 16px;display:flex;flex-direction:column}
+.full .hin{top:calc(env(safe-area-inset-top,0px) + 4px)}
+.copy{margin-top:auto;padding-inline:6px;padding-bottom:72px}
+.hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.9}
+.g2{font:700 2.75rem/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;padding-block:.02em .08em;text-shadow:0 1px 22px rgba(6,10,30,.28)}
+.tag{margin-top:2px;font-size:.9375rem;line-height:1.6;font-weight:500;opacity:.86}
+.loc{border-radius:999px;align-self:flex-start}
+.loc>button{display:flex;align-items:center;gap:6px;height:36px;padding-inline:12px 10px;border:0;background:none;font-size:.875rem;font-weight:500}
+.loc svg{width:16px;height:16px}.loc .chev{width:12px;height:12px;opacity:.7}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.sh h4{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.wc{position:relative;flex:none;width:138px;height:176px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;border:0;padding:0}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62))}
+.wc .w{position:absolute;inset-inline:10px 4px;bottom:2px;font:700 2.25rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;text-align:right;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.near{margin:0 20px 120px;height:220px;border-radius:32px;overflow:hidden}
+.near img{width:100%;height:100%;object-fit:cover}
+
+/* ===== the one bar (shared element: same textarea from home to results) ===== */
+.controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;
+  transition:transform .44s var(--spring)}
+.controls.noanim{transition:none}
+.ask{flex:1;min-width:0;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px 6px 6px 6px;padding-inline-start:18px;transition:border-radius .25s var(--out),color .25s}
+.ask textarea{flex:1;min-width:0;border:0;background:none;outline:none;resize:none;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;
+  scrollbar-width:none;color:inherit;caret-color:currentColor}
+.ask textarea::-webkit-scrollbar{display:none}
+.ask textarea::placeholder{color:currentColor;opacity:.72}
+.home .ask{color:#fff}
+.phone:not(.home) .ask{color:var(--ink)}
+.send{flex:none;transition:opacity .2s}
+.send.off{opacity:.4;pointer-events:none}
+.flt{border-radius:50%;flex:none;overflow:hidden;transition:opacity .2s,width .3s var(--spring),margin .3s var(--spring);width:52px}
+.flt>button{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:#fff;position:relative}
+.flt svg{width:20px;height:20px}
+.flt .dot{position:absolute;top:13px;left:13px;width:8px;height:8px;border-radius:50%;background:#fff}
+.phone:not(.home) .flt{opacity:0;width:0;margin-inline-start:-8px;pointer-events:none}
+.cancel{flex:none;border:0;background:none;font-size:1rem;font-weight:500;color:var(--navy);height:52px;padding-inline:4px;animation:fin .25s var(--out) both}
+@keyframes fin{from{opacity:0;translate:-8px 0}}
+.ask:focus-within{box-shadow:0 0 0 2px rgba(29,31,66,.18)}
+.home .ask:focus-within{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+
+/* ===== suggestions ===== */
+.sugg{position:absolute;inset-inline:0;top:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:62px 16px 10px;opacity:0;pointer-events:none;transition:opacity .22s var(--out)}
+.full .sugg{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.sugg::-webkit-scrollbar{display:none}
+.search .sugg{opacity:1;pointer-events:auto;transition-delay:.08s}
+.mB .sheet{background:rgba(255,255,255,.94);border-radius:28px;padding:8px;box-shadow:0 18px 40px -16px rgba(31,29,26,.3),0 0 0 1px rgba(31,29,26,.05)}
+.mA .sheet{padding:0}
+.grp{background:#fff;border-radius:22px;overflow:hidden}
+.mB .grp{background:none}
+.gt{font-size:.8125rem;font-weight:500;color:var(--muted);margin:12px 10px 6px}
+.gt:first-child{margin-top:4px}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;text-align:right;font-size:.9375rem;line-height:1.45}
+.it+.it{border-top:1px solid var(--line)}
+.it:active{background:rgba(31,29,26,.05)}
+.it svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.it .th{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none}
+.it small{display:block;font-size:.75rem;color:var(--muted)}
+.it .go{margin-inline-start:auto;width:14px;height:14px;opacity:.5}
+.hl{font-weight:700}
+.hint{font-size:.875rem;line-height:1.7;color:var(--muted);text-align:center;padding:8px 18px}
+
+/* ===== results ===== */
+.res{position:absolute;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
+.res::-webkit-scrollbar{display:none}
+.results .res{opacity:1;pointer-events:auto}
+.rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:58px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
+.full .rhead{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.rq{flex:1;min-width:0}
+.rq small{display:block;font-size:.75rem;color:var(--muted)}
+.rq b{display:block;font:700 1.25rem/1.45 "Thmanyah Serif Display",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.edit{border:0;background:none;color:var(--navy);font-size:.875rem;font-weight:500;height:40px;padding-inline:4px;flex:none}
+.rbody{padding:0 16px}
+.say{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.75;margin:4px 2px 16px}
+.say img{width:22px;height:22px;flex:none;margin-top:3px}
+.say.wait img{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.12;rotate:12deg}}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:28px;padding:8px;box-shadow:0 12px 30px -14px rgba(31,29,26,.18);border:0;width:100%;text-align:right;display:block;animation:rise .35s var(--out) both}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.card:active{scale:.985}
+.ph{position:relative;height:176px;border-radius:22px;overflow:hidden;background:#E9E2D6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;top:10px;right:10px;border-radius:999px;color:#fff;font-size:.8125rem;font-weight:700;padding:5px 12px}
+.cb{padding:12px 10px 8px;display:grid;gap:6px}
+.cb h3{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif}
+.why{font-size:.875rem;line-height:1.65;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:15px;height:15px}
+.est{font-size:.6875rem;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--muted)}
+.skel{background:#fff;border-radius:28px;padding:8px}
+.skel .ph{background:linear-gradient(100deg,#EEE8DE 30%,#F6F2EB 50%,#EEE8DE 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.skel i{display:block;height:14px;border-radius:7px;margin:14px 10px 0;background:#EEE8DE}
+.skel i+i{width:60%;margin-top:10px;margin-bottom:12px}
+@keyframes sh{to{background-position:-200% 0}}
+.fups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fup{border:1px solid var(--line);background:#fff;border-radius:999px;height:40px;padding-inline:16px;font-size:.875rem;font-weight:500}
+.state{text-align:center;padding:40px 18px;line-height:1.75}
+.state h3{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif;margin-bottom:4px}
+.state p{color:var(--muted);font-size:.9375rem}
+.state .fups{justify-content:center}
+.retry{margin-top:16px}
+
+/* place page (pushed over results; results keep their scroll) */
+.place{position:absolute;inset:0;z-index:50;background:var(--bg);overflow-y:auto;scrollbar-width:none;translate:-100% 0;transition:translate .42s var(--spring)}
+.place.on{translate:0 0}
+.place .ph{height:330px;border-radius:0 0 34px 34px}
+.place .back{position:absolute;top:58px;right:16px;z-index:3}
+.full .place .back{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.pb{padding:18px 20px 60px;display:grid;gap:10px;line-height:1.75}
+.pb h2{font:700 1.75rem/1.45 "Thmanyah Serif Display",serif}
+.pb .addr{color:var(--muted);font-size:.875rem}
+.pb ul{padding-inline-start:18px}
+
+/* drawn keyboard: review page on desktop only. On a phone the real iOS keyboard is used */
+.kb{position:absolute;inset:auto 0 0;height:336px;z-index:40;translate:0 100%;transition:translate .44s var(--spring);direction:rtl;
+  background:rgba(209,212,219,.92);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-radius:26px 26px 0 0;font-family:system-ui,-apple-system,sans-serif;color:#000}
+.kb.on{translate:0 0}
+.acc{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;direction:ltr}
+.acc span{display:flex;gap:18px;opacity:.3}.acc svg{width:18px;height:18px}
+.acc button{border:0;background:none;font-weight:600;font-size:16px;color:#0a64d6}
+.qt{height:38px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;font-size:16px}
+.qt span+span{border-inline-start:1px solid rgba(0,0,0,.12)}
+.keys{padding:8px 3px 0;display:grid;gap:11px}
+.kr{display:flex;justify-content:center;gap:5px}
+.k{flex:1;max-width:32px;height:42px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.28);font-size:20px;display:grid;place-items:center}
+.k:active{background:#c9ccd3}
+.k.fn{max-width:none;flex:none;width:48px;background:#abb0ba;font-size:15px}
+.k.sp{max-width:none;flex:1;font-size:15px}
+.k.ret{max-width:none;flex:none;width:88px;font-size:15px;background:#0a64d6;color:#fff}
+.k.ret.dim{background:#abb0ba;color:#000}
+.k svg{width:22px;height:22px}
+.homebar{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:134px;height:5px;border-radius:3px;background:#000;z-index:95;pointer-events:none}
+.full .homebar{display:none}
+.sab{position:absolute;bottom:0;height:env(safe-area-inset-bottom,0px);width:1px;pointer-events:none;visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){.controls,.kb,.place,.screen,.veil,.calm,.res,.sugg{transition-duration:.01s!important}.card,.cancel{animation:none}.say.wait img,.skel .ph{animation:none}}
+
+.notes{max-width:1100px;margin:0 auto;background:#fff;border-radius:28px;padding:24px 28px;line-height:1.85;font-size:.9375rem}
+.notes h3{font:700 1.2rem/1.5 "Thmanyah Serif Display",serif;margin:18px 0 4px}
+.notes ul{padding-inline-start:20px}
+.notes table{border-collapse:collapse;width:100%;font-size:.875rem;margin-top:6px}
+.notes td,.notes th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+.notes th{font-weight:700}
+.notes code{background:var(--bg);border-radius:6px;padding:0 5px;font-size:.85em;direction:ltr;unicode-bidi:isolate}
+.notes a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "https://esm.sh/react@18.3.1";
+import {createRoot} from "https://esm.sh/react-dom@18.3.1/client";
+import htm from "https://esm.sh/htm@3.1.1";
+import {Glass,Button,SegmentedControl} from "https://esm.sh/glisse@1.0.2?deps=react@18.3.1,react-dom@18.3.1";
+import {PLACES} from "./search-data.js?v=1";
+const h=htm.bind(React.createElement);
+const ROOT="../../../",V24="../img/",STAR="../img/suhail-star-clean.webp";
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+
+/* ---------- icons ---------- */
+const I=(d,sw=2)=>()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const Pin=I(h`<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>`);
+const Chev=()=>h`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>`;
+const Arrow=I(h`<path d="M19 12H5m6-6-6 6 6 6"/>`,2.2);
+const Sliders=I(h`<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>`);
+const Clock=I(h`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`);
+const Search=I(h`<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>`);
+const Spark=I(h`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>`,1.8);
+const Car=I(h`<path d="M5 16h14M6.5 16l1.4-5.2A2 2 0 0 1 9.8 9.3h4.4a2 2 0 0 1 1.9 1.5L17.5 16M6 16v2.5M18 16v2.5"/>`);
+const Wallet=I(h`<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M16 12.5h2"/>`);
+const Back=I(h`<path d="m9 6 6 6-6 6"/>`,2.2);
+const Del=I(h`<path d="M21 6H9l-6 6 6 6h12z"/><path d="m12 9.5 5 5m0-5-5 5"/>`,1.8);
+const Fill=I(h`<path d="M7 17 17 7M9 7h8v8"/>`);
+const Status=()=>h`<div class="status" aria-hidden="true"><span>9:41</span><span style=${{display:"flex",gap:6,alignItems:"center"}}>
+  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/></svg></span></div>`;
+
+/* ---------- data + local test logic (stand-in for the assistant) ---------- */
+const CITIES={riyadh:{name:"الرياض",hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},jeddah:{name:"جدة",hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},makkah:{name:"مكة",hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
+const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشاء نجدي قريب","مطعم يناسب جمعة الربع"],jeddah:["قهوة مختصة قريبة","عشاء على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشاء عائلي قريب","حلا وقهوة بعد العشاء"]};
+const PHRASES=["قهوة مختصة قريبة","قهوة هادية أقدر أشتغل فيها","قهوة وحلا","قهوة بجلسات خارجية","عشاء عائلي قريب","عشاء هادي لشخصين","عشاء على البحر","مطعم سعره معقول","مطعم يناسب جمعة الربع","فطور متأخر"];
+/* test-only drive time: no real distance in the data yet, so it is derived from the id and always shown as "تقديري" */
+const mins=p=>{let s=0;for(const c of p.id)s=(s*31+c.charCodeAt(0))%997;return 4+s%15;};
+const spend=p=>p.low!=null&&p.spendStatus!=="unknown"?(p.high&&p.high!==p.low?`${AR(Math.round(p.low))} إلى ${AR(Math.round(p.high))}`:`${AR(Math.round(p.low))}+`):null;
+const img=p=>ROOT+p.img;
+const norm=s=>s.trim().replace(/\s+/g," ");
+function intent(q,city){
+  const t=norm(q),lt=t.toLowerCase();const pool=PLACES.filter(p=>p.city===city);
+  const name=pool.find(p=>(p.n.length>2&&t.includes(p.n))||(p.en&&lt.includes(p.en.toLowerCase()))||(t.length>=3&&p.n.startsWith(t)));
+  if(name)return{kind:"name",place:name};
+  const cafe=/قهو|كافي|كوفي|حلا|شتغل|مذاكر/.test(t),food=/عشا|غدا|مطعم|فطور|اكل|أكل|نجدي|بحري|جمعة/.test(t);
+  const cat=cafe&&!food?"cafe":food&&!cafe?"restaurant":null;
+  const quiet=/هاد|هدو/.test(t),work=/شتغل|مذاكر|لابتوب/.test(t),cheap=/رخيص|أرخص|ارخص|معقول|اوفر|أوفر/.test(t),near=/قريب|أقرب|اقرب/.test(t);
+  return{kind:"describe",cat,quiet,work,cheap,near};
+}
+function rank(it,city,sortBy){
+  let pool=PLACES.filter(p=>p.city===city&&(!it.cat||p.cat===it.cat));
+  const kw=[it.quiet&&/هاد|هدو|جلس/,it.work&&/عمل|شغل|هاد|جلس/].filter(Boolean);
+  const score=p=>p.pos.length*1+kw.reduce((a,r)=>a+(r.test(p.pos.join(" ")+p.desc)?3:0),0)-mins(p)*.05;
+  const best=[...pool].sort((a,b)=>score(b)-score(a))[0];
+  const near=[...pool].filter(p=>p!==best).sort((a,b)=>mins(a)-mins(b))[0];
+  const cheap=[...pool].filter(p=>p!==best&&p!==near&&spend(p)).sort((a,b)=>a.low-b.low)[0];
+  let out=[best&&{p:best,lab:"الأنسب لك"},near&&{p:near,lab:"الأقرب"},cheap&&{p:cheap,lab:"الأوفر"}].filter(Boolean);
+  if(sortBy==="near")out=[...pool].sort((a,b)=>mins(a)-mins(b)).slice(0,3).map((p,i)=>({p,lab:i?null:"الأقرب"}));
+  if(sortBy==="cheap")out=[...pool].filter(spend).sort((a,b)=>a.low-b.low).slice(0,3).map((p,i)=>({p,lab:i?null:"الأوفر"}));
+  return out;
+}
+function why(p,lab,it){
+  if(lab==="الأقرب")return "أقرب خيار لك بين الأماكن اللي تناسب طلبك.";
+  if(lab==="الأوفر")return "أقل صرف تقديري بين الخيارات.";
+  if(p.pos.length)return "يمدحون فيه "+p.pos.slice(0,2).join(" و")+".";
+  return p.desc;
+}
+function reply(it,city,n,sortBy){
+  const c=CITIES[city].name;
+  if(sortBy==="near")return "رتبت لك نفس الطلب حسب الأقرب لك.";
+  if(sortBy==="cheap")return "رتبت لك نفس الطلب من الأوفر، والأسعار تقديرية.";
+  const what=it.cat==="cafe"?"كافيه":it.cat==="restaurant"?"مطعم":"مكان";
+  const q=[it.quiet&&"هادي",it.work&&"تقدر تشتغل فيه",it.cheap&&"سعره معقول"].filter(Boolean).join(" و");
+  const lead=`فهمت إنك تبي ${what}${q?" "+q:""} في ${c}.`;
+  return n>=3?`${lead} اخترت لك ثلاثة: الأنسب لطلبك، والأقرب، والأوفر.`:`${lead} لقيت ${n===1?"خيار واحد":"خيارين"} بس يناسبون طلبك.`;
+}
+
+/* ---------- small pieces ---------- */
+function Fit({text}){const r=useRef();useLayoutEffect(()=>{const el=r.current;el.style.fontSize="";const max=el.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&fs>30){fs-=1;el.style.fontSize=fs+"px";}},[text]);return h`<h2 class="g2" ref=${r}>${text}</h2>`;}
+const Mark=({s,q})=>{const i=q?s.indexOf(q):-1;return i<0?s:h`${s.slice(0,i)}<span class="hl">${q}</span>${s.slice(i+q.length)}`;};
+const KEYS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"],["ئ","ء","ؤ","ر","لا","ى","ة","و","ز","ظ"]];
+function Keyboard({on,type,back,submit,done,can}){
+  const keep=e=>e.preventDefault();
+  return h`<div class=${"kb"+(on?" on":"")} aria-hidden="true" onMouseDown=${keep}>
+    <div class="acc"><span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span><button onClick=${done}>تم</button></div>
+    <div class="qt">${["قهوة","قريب","هادية"].map(w=>h`<span key=${w} onClick=${()=>type(" "+w+" ",true)}>${w}</span>`)}</div>
+    <div class="keys">${KEYS.map((r,i)=>h`<div class="kr" key=${i}>${r.map(c=>h`<button class="k" key=${c} onClick=${()=>type(c)}>${c}</button>`)}${i===2&&h`<button class="k fn" onClick=${back} aria-label="حذف"><${Del}/></button>`}</div>`)}
+      <div class="kr"><button class="k fn">123</button><button class="k fn">🌐</button><button class="k sp" onClick=${()=>type(" ")}>مسافة</button><button class=${"k ret"+(can?"":" dim")} onClick=${submit}>إرسال</button></div></div></div>`;}
+
+function Card({r,it,onOpen}){const p=r.p,s=spend(p);
+  return h`<button class="card" onClick=${()=>onOpen(p.id)}>
+    <div class="ph"><img src=${img(p)} alt="" loading="lazy"/>${r.lab&&h`<${Glass} className="lab" variant="clear" tint="rgba(24,18,12,.38)">${r.lab}<//>`}</div>
+    <div class="cb"><h3>${p.n}</h3><p class="why">${why(p,r.lab,it)}</p>
+      <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
+        ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
+        <span>${p.addr.split("،")[0]}</span></div></div></button>`;}
+const Skel=()=>h`<div class="skel" aria-hidden="true"><div class="ph"></div><i></i><i></i></div>`;
+
+/* ---------- the prototype ---------- */
+function Proto({model="A",city="riyadh",full=false,scenario="ok",latency=900}){
+  const c=CITIES[city];
+  const touch=full&&matchMedia("(pointer:coarse)").matches; /* real iOS keyboard on a phone; drawn one on the review page */
+  const [view,setView]=useState("home");        /* home | search | results */
+  const [q,setQ]=useState("");const [kb,setKb]=useState(false);
+  const [res,setRes]=useState(null);             /* {query,status,it,items,shown,reply,sortBy} */
+  const [place,setPlace]=useState(null);
+  const [geo,setGeo]=useState({H:844,kbH:336,safe:34,barH:52,sy:0});
+  const ph=useRef(),ta=useRef(),bar=useRef(),scr=useRef(),reqId=useRef(0),sab=useRef();
+  const homeView=view==="home";
+
+  /* frame metrics + real keyboard via visualViewport (phone) */
+  useEffect(()=>{
+    const upd=()=>{const H=ph.current.clientHeight;let kbH=336,open=null;
+      const vv=window.visualViewport;
+      if(touch&&vv){kbH=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);open=kbH>120;}
+      setGeo(g=>({...g,H,kbH,safe:full?(sab.current?.offsetHeight||0)+10:34}));if(open!==null)setKb(open);};
+    upd();const vv=window.visualViewport;vv?.addEventListener("resize",upd);vv?.addEventListener("scroll",upd);window.addEventListener("resize",upd);
+    return()=>{vv?.removeEventListener("resize",upd);vv?.removeEventListener("scroll",upd);window.removeEventListener("resize",upd);};},[touch,full]);
+  useEffect(()=>{const ro=new ResizeObserver(([e])=>setGeo(g=>({...g,barH:e.target.offsetHeight})));ro.observe(bar.current);return()=>ro.disconnect();},[]);
+  /* home scroll → the bar rides with the hero (set directly, no re-render per frame) */
+  const onScroll=e=>{if(homeView)bar.current.style.transform=`translateY(${324-e.target.scrollTop}px)`;};
+  /* textarea auto-grow up to 4 lines, then scrolls inside */
+  useLayoutEffect(()=>{const t=ta.current;t.style.height="40px";t.style.height=Math.min(t.scrollHeight,112)+"px";},[q]);
+
+  const kbH=touch?geo.kbH:336;
+  const barY=homeView?324-(scr.current?.scrollTop||0):geo.H-(kb?kbH+10:geo.safe)-geo.barH;
+
+  const focusBar=()=>{ta.current.focus({preventScroll:true});};
+  const onFocus=()=>{if(!touch)setKb(true);if(view==="home")setView("search");};
+  const dismissKb=()=>{ta.current.blur();if(!touch)setKb(false);};  /* keeps text + mode */
+  const cancel=()=>{reqId.current++;ta.current.blur();setKb(false);setQ("");setRes(null);setPlace(null);setView("home");};
+
+  const run=useCallback((query,sortBy=null,base=null)=>{
+    const id=++reqId.current;const it=base?base.it:intent(query,city);
+    ta.current.blur();setKb(false);setView("results");setPlace(null);
+    setRes({query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null});
+    /* simulated network latency of the assistant; replies from an older request are ignored */
+    setTimeout(()=>{if(id!==reqId.current)return;
+      if(scenario==="error")return setRes(r=>({...r,status:"error"}));
+      let items=it.kind==="name"?[{p:it.place,lab:"المطابق"},...rank({cat:it.place.cat},city).filter(r=>r.p!==it.place).slice(0,2).map(r=>({p:r.p,lab:null}))]:rank(it,city,sortBy);
+      if(scenario==="empty")items=[];
+      if(!items.length)return setRes(r=>({...r,status:"empty"}));
+      const rep=it.kind==="name"?`هذا «${it.place.n}» في ${c.name}، وتحته خياران قريبان من نفس النوع لو حاب تقارن.`:reply(it,city,items.length,sortBy);
+      setRes(r=>({...r,status:"done",items,reply:rep,shown:1}));
+      items.slice(1).forEach((_,i)=>setTimeout(()=>{if(id===reqId.current)setRes(r=>r&&({...r,shown:i+2}));},180*(i+1)));
+    },latency);},[city,scenario,latency,c.name]);
+
+  const submit=()=>{const t=norm(q);if(!t)return;
+    if(view==="results"&&res&&res.status==="done"&&!res.editing){ /* follow-up keeps the context */
+      const sortBy=/قرب|أقرب|اقرب/.test(t)?"near":/رخص|أرخص|ارخص|اوفر|أوفر/.test(t)?"cheap":null;
+      setQ("");return run(t,sortBy,sortBy?res:null);}
+    setQ("");run(t);};
+  const pickIdea=s=>{setQ("");run(s);};
+  const fillPhrase=s=>{setQ(s+" ");focusBar();};
+  const openPlace=id=>{ta.current.blur();setKb(false);setPlace(id);if(view!=="results"){setView("results");setRes(r=>r||{query:PLACES.find(p=>p.id===id).n,status:"done",it:{kind:"name"},items:[{p:PLACES.find(p=>p.id===id),lab:"المطابق"}],shown:1,reply:""});}};
+  const editQuery=()=>{setQ(res.query);setRes(r=>({...r,editing:true}));setTimeout(focusBar,0);};
+
+  const typed=norm(q);
+  const matches=typed.length>=2?PLACES.filter(p=>p.city===city&&(p.n.includes(typed)||p.en.toLowerCase().includes(typed.toLowerCase()))).slice(0,3):[];
+  const phrases=typed?PHRASES.filter(s=>s.includes(typed)&&s!==typed).slice(0,4):[];
+  const longText=typed.length>28;
+  const placeObj=place&&PLACES.find(p=>p.id===place);
+  const lightGlass={variant:"regular",tint:"rgba(255,255,255,.62)"},photoGlass={variant:"clear",tint:"rgba(255,255,255,.2)"};
+  const glass=homeView?photoGlass:lightGlass;
+  const placeholder=view==="results"&&!res?.editing?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
+  const cls=["phone","m"+model,view,full?"full":""].join(" ");
+
+  return h`<div class=${cls} ref=${ph}><div class="island"></div><${Status}/><span class="sab" ref=${sab}></span>
+    <div class="screen" ref=${scr} onScroll=${onScroll} aria-hidden=${!homeView}>
+      <header class="hero"><img data-glisse-backdrop="" src=${"hero-photos/soft/"+city+"-l.jpg?v=3b"} alt="" style=${{objectPosition:c.pos}}/>
+        <div class="hin"><${Glass} interactive className="loc" ...${photoGlass}><button type="button" aria-label=${"الموقع: "+c.hood+"، "+c.name}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
+          <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div></div></header>
+      <div class="sh"><h4>على ويـن اليوم؟</h4></div>
+      <div class="rail">${[["حلـا","ratio-latte.jpg"],["مطاعـم","christo-corner.jpg"],["فعاليـات","revelation-exhibition.jpg"],["تجـارب","ain-zubaida.jpg"]].map(([w,i])=>h`<button class="wc" key=${w} tabindex=${homeView?0:-1}><img src=${V24+i} alt=""/><span class="w">${w}</span></button>`)}</div>
+      <div class="sh"><h4>قريب منك</h4></div>
+      <div class="near"><img src=${img(PLACES.find(p=>p.city===city&&p.cat==="cafe"))} alt=""/></div>
+    </div>
+    <div class="veil" onClick=${dismissKb}></div>
+    <div class="calm"></div>
+
+    <section class="res" aria-hidden=${view!=="results"} aria-live="polite">${res&&h`
+      <div class="rhead"><${Button} icon=${h`<${Back}/>`} aria-label="رجوع للرئيسية" onClick=${cancel}/>
+        <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button class="edit" onClick=${editQuery}>تعديل</button></div>
+      <div class="rbody" style=${{paddingBottom:geo.H-barY+24}}>
+        ${res.status==="loading"&&h`<p class="say wait" role="status"><img src=${STAR} alt=""/>${res.follow?`أطبّق «${res.follow}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="cards"><${Skel}/><${Skel}/></div>`}
+        ${res.status==="done"&&h`${res.reply&&h`<p class="say"><img src=${STAR} alt=""/>${res.reply}</p>`}
+          <div class="cards">${res.items.slice(0,res.shown).map(r=>h`<${Card} key=${r.p.id} r=${r} it=${res.it} onOpen=${openPlace}/>`)}
+            ${res.shown<res.items.length&&h`<${Skel}/>`}</div>
+          ${res.shown>=res.items.length&&res.it.kind!=="name"&&h`<div class="fups">${["أبغى أقرب","شي أرخص"].map(s=>h`<button class="fup" key=${s} onClick=${()=>{const sb=s.includes("أقرب")?"near":"cheap";run(s,sb,res);}}>${s}</button>`)}</div>`}`}
+        ${res.status==="empty"&&h`<div class="state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع. طلبك ما زال في الشريط.</p>
+          <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<button class="fup" key=${s} onClick=${()=>pickIdea(s)}>${s}</button>`)}</div></div>`}
+        ${res.status==="error"&&h`<div class="state" role="alert"><h3>انقطع الاتصال</h3><p>طلبك محفوظ، وتقدر تعيد المحاولة.</p>
+          <div class="retry"><${Button} variant="filled" size="lg" onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
+      </div>`}</section>
+
+    <section class="sugg" aria-hidden=${view!=="search"} style=${{height:Math.max(0,barY-6)}}>
+      <div class="sheet" role="listbox" aria-label="اقتراحات">
+      ${!typed?h`<p class="gt">جرّب تسأل سهيل في ${c.name}</p><div class="grp">${IDEAS[city].map(s=>h`<button class="it" key=${s} role="option" onClick=${()=>pickIdea(s)}><${Spark}/>${s}</button>`)}</div>
+          <p class="gt">آخر طلباتك</p><div class="grp">${["مطعم نجدي قريب","كافيه بجلسات خارجية"].map(s=>h`<button class="it" key=${s} role="option" onClick=${()=>pickIdea(s)}><${Clock}/>${s}</button>`)}</div>`
+      :longText?h`<p class="hint">اكتب طلبك مثل ما تقوله لصاحبك، واضغط إرسال وسهيل يفهمه.</p>`
+      :h`${matches.length>0&&h`<p class="gt">أماكن</p><div class="grp">${matches.map(p=>h`<button class="it" key=${p.id} role="option" onClick=${()=>openPlace(p.id)}><img class="th" src=${img(p)} alt=""/><span><${Mark} s=${p.n} q=${typed}/><small>${p.cat==="cafe"?"كافيه":"مطعم"} · ${p.addr.split("،")[0]}</small></span></button>`)}</div>`}
+          ${phrases.length>0&&h`<p class="gt">إكمال</p><div class="grp">${phrases.map(s=>h`<button class="it" key=${s} role="option" onClick=${()=>fillPhrase(s)}><${Search}/><span><${Mark} s=${s} q=${typed}/></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7 7 17M7 9v8h8"/></svg></button>`)}</div>`}
+          ${!matches.length&&!phrases.length&&h`<p class="hint">اضغط إرسال وسهيل يدوّر لك.</p>`}`}
+      </div></section>
+
+    <div class="controls" ref=${bar} style=${{transform:`translateY(${barY}px)`}}>
+      <${Glass} interactive className="ask" ...${glass} style=${{borderRadius:geo.barH>60?26:999}} onClick=${focusBar}>
+        <textarea ref=${ta} rows="1" value=${q} dir="auto" enterkeyhint="send" autocomplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder=${placeholder}
+          onFocus=${onFocus} onBlur=${()=>{if(!touch)setTimeout(()=>{if(document.activeElement!==ta.current)setKb(false);},0);}}
+          onInput=${e=>setQ(e.target.value)}
+          onKeyDown=${e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();submit();}if(e.key==="Escape")cancel();}}></textarea>
+        <span class=${"send"+(!homeView&&!typed?" off":"")}><${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل"
+          ...${homeView?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{tint:"#1D1F42",style:{color:"#FFFFFF"}}} onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
+      <${Glass} interactive className="flt" ...${photoGlass}><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
+      ${!homeView&&h`<button class="cancel" type="button" onClick=${cancel}>${view==="results"&&!res?.editing?"إغلاق":"إلغاء"}</button>`}
+    </div>
+
+    <article class=${"place"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
+      <div class="back"><${Button} icon=${h`<${Back}/>`} aria-label="رجوع للنتائج" onClick=${()=>setPlace(null)}/></div>
+      <div class="ph"><img src=${ROOT+placeObj.img.replace("cover_card","cover_full")} alt=${placeObj.n}/></div>
+      <div class="pb"><h2>${placeObj.n}</h2><p class="addr">${placeObj.addr}</p><p>${placeObj.desc}</p>
+        ${placeObj.pos.length>0&&h`<div><b>يمدحون فيه</b><ul>${placeObj.pos.map(s=>h`<li key=${s}>${s}</li>`)}</ul></div>`}
+        ${spend(placeObj)&&h`<p>الصرف للشخص: ${spend(placeObj)} ر.س <span class="est">تقديري</span></p>`}
+        <p style=${{color:"var(--muted)",fontSize:13}}>صفحة المكان الكاملة خارج نطاق هذه التجربة.</p></div>`}</article>
+
+    ${!touch&&h`<${Keyboard} on=${kb&&!place} can=${!!typed} type=${(s,word)=>{setQ(p=>word?norm(p+s)+" ":p+s);}} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
+    <div class="homebar"></div>
+  </div>`;}
+
+/* ---------- review page ---------- */
+function App(){
+  const qs=new URLSearchParams(location.search);const full=qs.get("full");
+  const [city,setCity]=useState(qs.get("city")||"riyadh");const [scenario,setScenario]=useState("ok");const [lat,setLat]=useState("900");const [show,setShow]=useState("both");const [k,setK]=useState(0);
+  if(full){document.body.classList.add("full");return h`<${Proto} model=${full} city=${city} full=${true}/>`;}
+  const items=show==="both"?["A","B"]:[show];
+  return h`<h1 class="b">سهيل · من الضغط على الشريط إلى النتائج (A/B)</h1>
+  <p class="b">نموذجان للمقارنة على نفس البيانات ونفس السيناريوهات. الشريط نفسه ينتقل فوق لوحة المفاتيح في الاثنين (أسلوب سفاري)، والفرق في الخلفية: (A) تختفي الرئيسية وتظهر خلفية هادئة، و(B) تبقى الرئيسية خلف طبقة خفيفة. لوحة المفاتيح هنا مرسومة؛ على iPhone افتح رابط ملء الشاشة لتجربة لوحة المفاتيح الحقيقية.</p>
+  <div class="b ctl">
+    <div style=${{display:"flex",alignItems:"center"}}><label>العرض</label><div dir="ltr"><${SegmentedControl} aria-label="العرض" value=${show} onValueChange=${setShow} items=${[{value:"B",label:"B فقط"},{value:"A",label:"A فقط"},{value:"both",label:"جنب بعض"}]}/></div></div>
+    <div style=${{display:"flex",alignItems:"center"}}><label>المدينة</label><div dir="ltr"><${SegmentedControl} aria-label="المدينة" value=${city} onValueChange=${v=>{setCity(v);setK(k+1);}} items=${[{value:"makkah",label:"مكة"},{value:"jeddah",label:"جدة"},{value:"riyadh",label:"الرياض"}]}/></div></div>
+    <div style=${{display:"flex",alignItems:"center"}}><label>رد الخادم (اختبار)</label><div dir="ltr"><${SegmentedControl} aria-label="سيناريو الرد" value=${scenario} onValueChange=${setScenario} items=${[{value:"error",label:"خطأ اتصال"},{value:"empty",label:"لا نتائج"},{value:"ok",label:"طبيعي"}]}/></div></div>
+    <div style=${{display:"flex",alignItems:"center"}}><label>زمن الرد (محاكاة)</label><div dir="ltr"><${SegmentedControl} aria-label="زمن الرد" value=${lat} onValueChange=${setLat} items=${[{value:"2500",label:"بطيء"},{value:"900",label:"عادي"}]}/></div></div>
+    <${Button} size="sm" onClick=${()=>setK(k+1)}>إعادة الضبط<//>
+    <a href="?full=A">A بملء الشاشة</a><a href="?full=B">B بملء الشاشة</a>
+  </div>
+  <div class="script"><b>سيناريو الاختبار نفسه للنموذجين:</b><ol>
+    <li>اضغط الشريط → اقتراحات المدينة وآخر الطلبات. اضغط «تم» في لوحة المفاتيح: يبقى وضع البحث والنص.</li>
+    <li>اكتب «قه» → إكمالات (السهم يملأ الحقل ولا يرسل). في الرياض اكتب «إكسير» أو في جدة «برو» → مكان مطابق يفتح صفحته مباشرة.</li>
+    <li>اكتب وصفاً طويلاً مثل «أبغى قهوة هادية أقدر أشتغل فيها وقريبة مني» → الحقل يتمدد حتى ٤ أسطر وتختفي الاقتراحات غير الضرورية. اضغط إرسال.</li>
+    <li>النتائج: رد سهيل ثم البطاقات تظهر تباعاً. افتح بطاقة ثم ارجع: نفس موضع التمرير. اكتب «أبغى أقرب» في الشريط السفلي أو اضغط الزر.</li>
+    <li>«تعديل» يرجع طلبك للشريط. «إغلاق» يرجعك للرئيسية بنفس موضع التمرير. جرّب «لا نتائج» و«خطأ اتصال» من الأعلى.</li></ol></div>
+  <div class="row" key=${k}>${items.map(m=>h`<div class="col" key=${m+city+scenario+lat}><h3>${m==="A"?"A · وضع بحث مركّز":"B · طبقة فوق الرئيسية"}</h3>
+    <${Proto} model=${m} city=${city} scenario=${scenario} latency=${+lat}/>
+    <p>${m==="A"?"تتلاشى الرئيسية كلها وتظهر خلفية عاجية هادئة. الاقتراحات قائمة بيضاء فوق الشريط مباشرة. أبسط وأوضح، لكن المستخدم يفقد رؤية الرئيسية مؤقتاً.":"تبقى الرئيسية في مكانها خلف تغبيش خفيف وطبقة عاجية شفافة. الاقتراحات في سطح أبيض مستقل يكبر للأعلى حسب الحاجة. إحساس أقوى بالاستمرار، وكلفة أعلى بسبب التغبيش الحي."}</p></div>`)}</div>
+
+  <div class="notes">
+    <h3>المراجع المدروسة</h3>
+    <table><tr><th>المرجع</th><th>ما تحققت منه</th><th>ما أخذناه</th></tr>
+      <tr><td><a href="https://apps.apple.com/us/app/perplexity-ai-ask-anything/id1668000334">Perplexity (iOS)</a></td><td>شريط «Ask anything» أسفل الشاشة، وعند الضغط تظهر أدوات فوق لوحة المفاتيح، وفي الإجابة نفس الحقل للمتابعة مع حفظ السياق، واقتراحات متابعة تحت الإجابة (<a href="https://perplexityaimagazine.com/perplexity-hub/how-to-use-perplexity-ai-on-iphone-2/">دليل</a>، <a href="https://www.digitaltrends.com/?p=3311818">Digital Trends</a>). <b>تعذّر</b> مشاهدة تسجيل رسمي للحركة.</td><td>حقل واحد للبحث والسؤال، الشريط السفلي يبقى للمتابعة، أزرار متابعة جاهزة.</td></tr>
+      <tr><td><a href="https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/">Google Maps · Ask Maps</a></td><td>إعلان Google الرسمي (مارس ٢٠٢٦): أسئلة طبيعية عن الأماكن بـGemini، والتوصيات من بيانات الخرائط فقط. المدخل زر قريب من شريط البحث (<a href="https://techcrunch.com/2026/03/12/google-maps-is-getting-an-ai-ask-maps-feature-and-upgraded-immersive-navigation/">TechCrunch</a>). <b>تعذّر</b> التحقق من شكل شاشة النتائج بالتفصيل.</td><td>رد مختصر يشرح ما فهمه ثم أماكن حقيقية من بياناتنا فقط، بلا اختراع.</td></tr>
+      <tr><td><a href="https://www.macstories.net/reviews/arc-search-for-iphone/">Arc Search</a></td><td>مراجعة MacStories: أدوات سفلية تبقى بعيدة حتى تُستدعى، وزر البحث الأكثر استخداماً، و«Browse for Me» يجمع الإجابة في صفحة واحدة (<a href="https://techcrunch.com/2024/01/28/arcs-new-iphone-browser-wants-to-be-your-search-companion">TechCrunch</a>).</td><td>صفحة نتائج واحدة مختصرة بدل قائمة طويلة، والشريط في متناول الإبهام.</td></tr>
+      <tr><td>Safari في iOS 26</td><td>شريط العنوان والبحث أسفل الشاشة داخل حاوية Liquid Glass، ويرتفع فوق لوحة المفاتيح عند الكتابة (<a href="https://developer.apple.com/forums/thread/799216">Apple Forums</a>، <a href="https://nilcoalescing.com/blog/SwiftUISearchEnhancementsIniOSAndiPadOS26">Nil Coalescing</a>).</td><td>نمط الشريط فوق لوحة المفاتيح في A وB، كما طلبت.</td></tr>
+    </table>
+    <p style=${{marginTop:8,color:"var(--muted)",fontSize:".85rem"}}>ChatGPT وApple Spotlight وApple Music وAirbnb: ما وجدت لها مصدراً مرئياً أو رسمياً يوثّق الفلو في هذه الجلسة، فلم أبنِ عليها. وMobbin يحتاج اشتراكاً، ومكتبة screenrove المتاحة ما فيها فلو بحث للجوال.</p>
+
+    <h3>مقارنة أولية (من التجربة على المتصفح، ليست اختبار جهاز)</h3>
+    <table><tr><th></th><th>A · وضع مركّز</th><th>B · طبقة سياقية</th></tr>
+      <tr><td>الجمال البصري</td><td>هادئ ونظيف، لكنه قطع واضح عن الصورة</td><td>أجمل في الاستمرار، والرئيسية ظاهرة خلف الاقتراحات</td></tr>
+      <tr><td>سهولة الاستخدام</td><td>أوضح: لا شيء يشتت</td><td>واضح، والسطح الأبيض يفصل الاقتراحات جيداً</td></tr>
+      <tr><td>سرعة الانتقال</td><td>أخف: opacity وtransform فقط</td><td>أثقل: تغبيش حي لكامل الشاشة أثناء الحركة</td></tr>
+      <tr><td>استقرار لوحة المفاتيح</td><td colspan="2">نفس المنطق في الاثنين (نفس الحقل + visualViewport). يحتاج iPhone حقيقي.</td></tr>
+      <tr><td>وضوح النتائج</td><td colspan="2">متطابق: نفس صفحة النتائج على خلفية عاجية.</td></tr></table>
+    <p style=${{marginTop:8}}><b>توصية مبدئية:</b> A، لأنه أخف في الأداء على سفاري، وصفحة النتائج تأتي بعده بلا قطع جديد. B يستحق الاختيار إذا ثبت على iPhone أن التغبيش الخفيف لا يُسقط إطارات. القرار النهائي بعد التجربة على الجهاز.</p>
+
+    <h3>سلوك سفاري المطبّق في الكود</h3><ul>
+      <li>نفس <code>textarea</code> من الرئيسية للنتائج، والتركيز داخل لمسة المستخدم مباشرة (<code>focus({preventScroll:true})</code>)، والحركة بـ<code>transform</code> فقط.</li>
+      <li>على الجوال: لوحة مفاتيح iOS الحقيقية، وموضع الشريط من <code>visualViewport</code> (<code>resize</code> و<code>scroll</code>)، ومنطقة الأمان من <code>env(safe-area-inset-bottom)</code>. لا اعتماد على <code>100vh</code>.</li>
+      <li>خط ١٦ بكسل، <code>dir="auto"</code>، <code>enterkeyhint="send"</code>، Enter يرسل إلا مع Shift أو أثناء التركيب (<code>isComposing</code>)، والحقل يتمدد حتى ٤ أسطر ثم يتمرر.</li>
+      <li>«تم» أو الضغط على الخلفية يغلق لوحة المفاتيح فقط، والنص ووضع البحث باقيان. «إلغاء/إغلاق» يرجع للرئيسية بنفس التمرير.</li>
+      <li>الرئيسية خلف البحث لا تستقبل لمس ولا تمرير، وقوائم الاقتراحات والنتائج تتمرر وحدها (<code>overscroll-behavior: contain</code>).</li>
+      <li>كل طلب له رقم، والرد الأقدم يُتجاهل. التأخير هنا محاكاة لزمن الخادم فقط، ويُختار من الأعلى.</li>
+      <li>«تقليل الحركة» يلغي الانتقالات والتنفس والوميض.</li></ul>
+
+    <h3>البيانات</h3><ul>
+      <li>الأماكن والصور والأسعار من <code>data/places/suhail-places.json</code>. الأسعار كلها «تقديري» لأن حالتها في البيانات estimated أو unverified، والمجهولة لا تُعرض.</li>
+      <li><b>وقت الوصول بيانات اختبار:</b> لا توجد مسافات في البيانات بعد، فالدقائق مشتقة من رقم المكان وتظهر «تقديري». في البناء تأتي من الموقع الحي.</li>
+      <li>حالة الفتح لا تظهر لأن الساعات غير متوفرة في البيانات.</li>
+      <li>الرد من سهيل منطق محلي بسيط لفهم النوع والصفات، وليس المساعد الحي.</li></ul>
+
+    <h3>ما يحتاج iPhone حقيقي (لم يُختبر)</h3><ul>
+      <li>ظهور لوحة المفاتيح وارتفاعها وحركة الشريط معها، وشريط سفاري، وتكرار الفتح والإغلاق، والإطارات الساقطة في B.</li>
+      <li>للتجربة: يلزم تشغيل الخادم على الشبكة (<code>0.0.0.0</code> بدل <code>127.0.0.1</code>) ثم فتح <code>?full=A</code> و<code>?full=B</code> من سفاري على الجوال.</li></ul>
+  </div>`;}
+createRoot(document.getElementById("app")).render(h`<${App}/>`);
+</script>
+</body>
+</html>
