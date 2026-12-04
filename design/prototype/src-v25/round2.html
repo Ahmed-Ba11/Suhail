@@ -47,7 +47,12 @@ h2.sec{max-width:1280px;margin:8px auto 18px;font:700 1.375rem/1.5 "Thmanyah Ser
 .hero .top{position:absolute;inset:14px 14px auto;display:flex;justify-content:flex-start}
 .greet{position:absolute;inset:58px 20px auto;color:#fff;text-shadow:0 1px 18px rgba(6,10,30,.35)}
 .greet h2{font:700 2.375rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";padding-block:.05em .1em}
-.greet h2 span{display:block;font-size:1.5rem;line-height:1.55;opacity:.94}
+.greet .hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.92}
+.greet h2{font-size:2.75rem;line-height:1.45}
+/* city switch: blur-up develop (screenrove interior-blur-up-image: 650ms, blur 18, sat .6, scale 1.06) */
+@keyframes dev{from{opacity:0;filter:blur(18px) saturate(.6);scale:1.06}}
+.hero img:not(.melt){animation:dev .65s cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none}}
 .subl{margin:6px 22px 0;font-size:.9375rem;line-height:1.6;color:var(--muted);font-weight:500}
 .hero .bar{position:absolute;inset:auto 12px 12px;z-index:3}
 .barb{margin:14px 12px 0}
@@ -66,7 +71,7 @@ h2.sec{max-width:1280px;margin:8px auto 18px;font:700 1.375rem/1.5 "Thmanyah Ser
 .wc:active{scale:.97}
 .wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,.3),rgba(14,12,10,0) 38%,rgba(14,12,10,.62))}
-.wc .n{position:absolute;inset:auto 12px 64px;font-size:.8125rem;line-height:1.5;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.wc .n{position:absolute;inset:12px 12px auto;font-size:.8125rem;line-height:1.5;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 /* the fix: generous line-height + positive bottom, so kashida and descenders never clip */
 .wc .w{position:absolute;inset-inline:10px 4px;bottom:2px;font:700 2.25rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;
   color:transparent;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;
@@ -163,9 +168,9 @@ const Chev=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 /* city → photo (user's own, local) + greeting + context line. No religious landmarks. */
 const CITIES={
-  riyadh:{name:"الرياض",hood:"العليا",photo:"hero-photos/riyadh-elephant-rock.jpg",pos:"50% 55%",g1:"مسـاء الخير",g2:"نوّرت الريـاض",ctx:"١٩° · ليلة مناسبة لمشوار على الأقدام"},
-  jeddah:{name:"جدة",hood:"الشاطئ",photo:"hero-photos/jeddah-coast.jpg",pos:"50% 50%",g1:"مسـاء الخير",g2:"نوّرت جـدة",ctx:"٢٧° · نسمة البحر طيبة الليلة"},
-  makkah:{name:"مكة",hood:"العزيزية",photo:"hero-photos/makkah-mountains.jpg",pos:"50% 60%",g1:"مسـاء الخير",g2:"نوّرت مكـة",ctx:"٢٤° · جو لطيف لعشاء برّا"}};
+  riyadh:{name:"الرياض",hood:"العليا",photo:"hero-photos/riyadh-elephant-rock.jpg",pos:"50% 55%",g2:"نوّرت الريـاض",ctx:"١٩° · ليلة مناسبة لمشوار على الأقدام"},
+  jeddah:{name:"جدة",hood:"الشاطئ",photo:"hero-photos/jeddah-coast.jpg",pos:"50% 50%",g2:"نوّرت جـدة",ctx:"٢٧° · نسمة البحر طيبة الليلة"},
+  makkah:{name:"مكة",hood:"العزيزية",photo:"hero-photos/makkah-mountains.jpg",pos:"50% 60%",g2:"نوّرت مكـة",ctx:"٢٤° · جو لطيف لعشاء برّا"}};
 
 const CATS=[{s:"قهوة و",w:"حلـا",img:V24+"ratio-latte.jpg"},{s:"٣٢ مكان",w:"مطاعـم",img:V24+"christo-corner.jpg"},
   {s:"هالأسبوع",w:"فعاليـات",img:V24+"revelation-exhibition.jpg"},{s:"معالم و",w:"تجـارب",img:V24+"ain-zubaida.jpg"}];
@@ -219,7 +224,7 @@ function Home({city,place,sub}){
       <div class="sky"></div><div class="ivory"></div>
       <div class="top"><${Button} size="sm" icon=${h`<${Pin}/>`} onClick=${()=>setOpen(true)}>
         ${c.hood}، ${c.name} <span style=${{display:"inline-flex",width:12,marginInlineStart:2,opacity:.7}}><${Chev}/></span><//></div>
-      <div class="greet"><h2>${c.g1}<span>${c.g2}</span></h2></div>
+      <div class="greet"><span class="hi">أهلاً،</span><h2>${c.g2}</h2></div>
       ${place==="a"&&h`<div class="bar"><${AskBar}/></div>`}
     </header>
     ${sub==="ctx"&&h`<p class="subl">${c.ctx}</p>`}
