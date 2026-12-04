@@ -22,7 +22,7 @@
 @font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--line:rgba(31,29,26,.1);--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
-  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+  --lg-fill:rgba(255,255,255,.92);--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:clip}
@@ -116,10 +116,10 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .hc .info{padding:10px 10px 6px}
 .hit{position:absolute;inset:0;z-index:2;border:0;background:none;border-radius:var(--r-card);cursor:pointer}
 .go2{pointer-events:auto;position:relative;z-index:3;flex:none;border-radius:999px}
-.go2>a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;color:#fff;font-size:.875rem;font-weight:700;text-decoration:none;border-radius:999px}
+.go2>a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;color:var(--navy);font-size:.875rem;font-weight:700;text-decoration:none;border-radius:999px}
 .go2>a:active{scale:.96}
 .go2 svg{width:16px;height:16px}
-.go2>a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.go2>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .sh small{display:block;font-size:.8125rem;color:var(--muted);font-weight:500}
 
 /* category list */
@@ -135,7 +135,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .chips{display:flex;gap:6px}
 .chip{height:36px;padding-inline:14px;border-radius:999px;border:0;background:rgba(255,255,255,.7);box-shadow:var(--rim);font-size:.8125rem;font-weight:500;color:var(--muted2);position:relative}
 .chip::after{content:"";position:absolute;inset:-4px 0}
-.chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.chip[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--navy),0 3px 8px -4px rgba(31,29,26,.3)}
 /* segmented: one control for the whole list; indicator slides (transform only) */
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:rgba(31,29,26,.06);box-shadow:inset 0 1px 2px rgba(31,29,26,.08)}
 .seg button{position:relative;z-index:1;height:36px;min-width:72px;border:0;background:none;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--muted2);transition:color .2s}
@@ -143,15 +143,15 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .seg i{position:absolute;inset-block:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:999px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.88));box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 2px 8px -2px rgba(31,29,26,.22),0 0 0 .5px rgba(31,29,26,.06);transition:translate .34s var(--spring)}
 .seg.x i{translate:-100% 0}
 .lbody{display:grid;gap:var(--gap-card);padding:2px var(--gut) 120px}
-.ab{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:-96px auto 22px;width:max-content;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(29,31,66,.86);color:#fff;font-size:.75rem;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.ab button{height:32px;min-width:44px;border:0;border-radius:999px;background:none;color:#fff;font-weight:700;font-size:.8125rem}
-.ab button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.ab{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:-96px auto 22px;width:max-content;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.8);color:var(--muted2);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(31,29,26,.12),0 8px 20px -10px rgba(31,29,26,.35);font-size:.75rem;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.ab button{height:32px;min-width:44px;padding-inline:8px;border:0;border-radius:999px;background:none;color:var(--muted2);font-weight:700;font-size:.8125rem}
+.ab button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 0 0 1px rgba(29,31,66,.18),0 2px 6px -2px rgba(31,29,26,.3)}.ab i{width:1px;height:18px;background:var(--line);margin-inline:4px}
 
 /* shared list card bits */
 .lc{position:relative;border-radius:var(--r-card);transition:scale .16s var(--out)}
 .lc:has(.hit:active){scale:.985}
 .save{position:absolute;top:12px;inset-inline-end:12px;z-index:3;border-radius:50%}
-.save>button{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:#fff;border-radius:50%;position:relative}
+.save>button{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:var(--ink);border-radius:50%;position:relative}
 .save>button::after{content:"";position:absolute;inset:-2px}
 .save svg{width:18px;height:18px;transition:scale .2s var(--spring)}
 .save>button[aria-pressed="true"] svg{fill:currentColor;scale:1.12}
@@ -218,7 +218,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .askp .ah small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
 .askf{display:flex;align-items:center;gap:8px;height:48px;padding-inline:16px 6px;border:0;border-radius:999px;background:rgba(31,29,26,.05);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.08);color:var(--muted);font-size:.9375rem;text-align:right;width:100%}
 .askf span{flex:1}
-.askf i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal}
+.askf i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(29,31,66,.22),0 3px 8px -4px rgba(31,29,26,.35);font-style:normal}
 .askf i svg{width:16px;height:16px}
 .askc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
 .askc::-webkit-scrollbar{display:none}
@@ -251,7 +251,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
   background:linear-gradient(180deg,rgba(244,239,230,0),rgba(244,239,230,.92) 40%);translate:0 120%;transition:translate .38s var(--spring)}
 .phone:not(.full) .dock{padding-bottom:30px}
 .dock.on{translate:0 0;transition-delay:.12s}
-.dock .cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;background:linear-gradient(180deg,#2B2E5C,#17193A);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -12px rgba(31,29,26,.5)}
+.dock .ctag{flex:1;border-radius:999px}.cta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;color:var(--navy);font-weight:700;font-size:1rem;text-decoration:none}
 .dock .cta:active{scale:.98}
 .dock .cta svg{width:18px;height:18px}
 .dock .mini{border-radius:50%;flex:none}
@@ -322,7 +322,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .card:active{scale:.985}
 .ph{position:relative;height:176px;border-radius:22px;overflow:hidden;background:#E9E2D6}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.lab{position:absolute;top:10px;right:10px;border-radius:999px;color:#fff;font-size:.8125rem;font-weight:700;padding:5px 12px}
+.lab{position:absolute;top:10px;right:10px;border-radius:999px;color:var(--ink);font-size:.8125rem;font-weight:700;padding:5px 12px}
 .cb{padding:12px 10px 8px;display:grid;gap:6px}
 .cb h3{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif}
 .why{font-size:.875rem;line-height:1.65}
@@ -386,7 +386,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lc.b .info{padding:9px 12px;border-radius:calc(var(--r-card) - 10px);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.22)}
 .lc.b .bd{padding:132px 10px 10px}
 .lc.b .ttl,.lc.b .sub,.lc.b .more{padding-inline:6px}
-.segw{flex:none}
+.segw{flex:none}.segw .lg-tab-bar-glass{--lg-glass:rgba(255,255,255,.8)}
 @media (prefers-reduced-transparency:reduce){.shell>.amb{display:none}.shell::before{background:#FBF8F2}.lc.b .veil{-webkit-backdrop-filter:none;backdrop-filter:none}.lc.b .veil::after{background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.85) 45%)}}
 @media (prefers-contrast:more){.inner,.lc.b .info{box-shadow:inset 0 0 0 1px rgba(31,29,26,.5)}.info small{color:var(--ink)}}
 
@@ -395,6 +395,15 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .info b,.info small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .lc h3,.hc .cap2 h3{white-space:normal;text-wrap:balance;overflow:visible}
 .lc .sub,.hc .cap2 p{white-space:normal;overflow:visible}
+
+/* light glass rule (user, 2026-12-05): glass is never dark. Over photos the controls use light FROSTED glass with dark glyphs:
+   white glyphs on clear light glass measured 1.5–1.9:1 over bright photos (fails AA), frosted light glass reads over any photo. */
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.save,.go2,.lc .det{background:rgba(255,255,255,.94)!important}}
+
+/* ivory v2 (proposal, needs approval): base stays #F4EFE6. A warm light falls from the top (lighter ivory) and the base deepens
+   a little toward the bottom, so light glass and white inner cards separate from the page instead of reading grey on flat ivory. */
+:root{--bg-iv2:radial-gradient(120% 55% at 85% -5%,rgba(255,251,244,.95),rgba(255,251,244,0) 62%),radial-gradient(90% 50% at 0% 105%,rgba(226,210,186,.42),rgba(226,210,186,0) 70%),linear-gradient(180deg,#F7F3EC 0%,#F4EFE6 38%,#EFE8DC 100%)}
+.iv2 .phone,.iv2 .list,.iv2 .place{background:var(--bg-iv2)}
 
 /* rails: cards settle with a gentle focus as they snap (scroll-driven, compositor-only, Safari 26+) */
 /* opt-in: the settle scale runs only when the user has not asked for reduced motion */
@@ -462,13 +471,13 @@ function Info({d}){const s=spend(d),o=openState(d.hours,new Date()),[ov,oc]=o.st
     ${s?h`<span><b>${s.replace(" إلى ","–")} <span class="cur">ر.س</span></b><small>للشخص تقريبًا</small></span>`:h`<span class="dim"><b>—</b><small>الصرف غير متوفر</small></span>`}
     <span><b class=${"st "+o.state}>${ov}</b><small>${oc}</small></span></div>`;}
 function SaveBtn({id,saved,toggle,n}){const on=saved.has(id);
-  return h`<${Glass} interactive className="save" variant="clear" tint="rgba(20,16,12,.28)"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
+  return h`<${Glass} interactive className="save" variant="regular" tint="rgba(255,255,255,.72)"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
 /* home place card (R01). Body → details; «دلّني» → directions only (separate hit areas, no nesting) */
 function HomeCard({d,onOpen,why}){
   return h`<article class="hc shell"><img class="amb" src=${cardD(d)} alt="" aria-hidden="true" loading="lazy"/><button type="button" class="hit" aria-label=${"تفاصيل "+d.n} onClick=${()=>onOpen(d.id)}></button>
     <div class="media"><img data-glisse-backdrop="" src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205"/>
       <div class="cap2"><div><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div>
-        ${d.nav&&h`<${Glass} interactive className="go2" variant="clear" tint="rgba(20,16,12,.3)"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div></div>
+        ${d.nav&&h`<${Glass} interactive className="go2" variant="regular" tint="rgba(255,255,255,.72)"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div></div>
     <div class="inner info-wrap"><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
 /* list card: model A (light layered) or B (immersive glass); x = expanded */
 function ListCard({d,model,x,onOpen,saved,toggle}){
@@ -476,7 +485,7 @@ function ListCard({d,model,x,onOpen,saved,toggle}){
       ${d.about&&h`<p class="ab2">${d.about}</p>`}
       ${d.items.length>0&&h`<p class="its"><b>${d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه"}:</b> ${d.items.join("، ")}</p>`}
       ${d.fit.length>1&&h`<div class="tags">${d.fit.slice(1,2).map(t=>h`<span class="tg" key=${t}>${t}</span>`)}</div>`}</div></div>`;
-  const head=h`<div class="ttl"><h3>${d.n}</h3><${Glass} interactive className="det" variant="regular" tint=${model==="A"?"rgba(255,255,255,.55)":"rgba(255,255,255,.78)"}><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>`;
+  const head=h`<div class="ttl"><h3>${d.n}</h3><${Glass} interactive className="det" variant="regular" tint=${model==="A"?"rgba(255,255,255,.55)":"rgba(255,255,255,.72)"}><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>`;
   const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
   if(model==="A")return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}><img class="amb" src=${cardD(d)} alt="" aria-hidden="true" loading="lazy"/>${hit}
     <div class="media"><img data-glisse-backdrop="" src=${cardD(d)} alt="" loading="lazy" decoding="async"/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
@@ -490,7 +499,7 @@ const AR_DATE=s=>{if(!s)return null;const [y,m,d]=s.split("-").map(Number);retur
 function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,photoGlass,city}){
   const o=openState(d.hours,new Date()),links=actions(d).filter(a=>a.k==="web"||a.k==="reserve");
   const [copied,setCopied]=useState(false),[week,setWeek]=useState(false),today=todayLine(d.hours,new Date());
-  return h`<div class="back"><${IconBtn} label="رجوع" onClick=${onBack} light=${true} glass=${photoGlass}/></div>
+  return h`<div class="back"><${IconBtn} label="رجوع" onClick=${onBack} glass=${{variant:"regular",tint:"rgba(255,255,255,.72)"}}/></div>
     <div class="psave"><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
     <div class="gal"><img data-glisse-backdrop="" src=${fullD(d)} alt=${"صورة "+d.n} decoding="async"/></div>
     <div class="pb">
@@ -519,7 +528,7 @@ function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,photoGlass,city}){
     </div>`;}
 function Card({r,onOpen}){const p=r.p,s=spend(p);
   return h`<button type="button" class="card" onClick=${()=>onOpen(p.id)} aria-label=${(r.lab?r.lab+": ":"")+p.n}>
-    <div class="ph"><img src=${card(p)} alt="" loading="lazy"/>${r.lab&&h`<${Glass} className="lab" variant="clear" tint="rgba(24,18,12,.38)">${r.lab}<//>`}</div>
+    <div class="ph"><img src=${card(p)} alt="" loading="lazy"/>${r.lab&&h`<${Glass} className="lab" variant="regular" tint="rgba(255,255,255,.82)">${r.lab}<//>`}</div>
     <div class="cb"><h3>${p.n}</h3><p class="why">${why(p,r.lab)}</p>
       <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
         ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
@@ -537,7 +546,8 @@ function App({full,touch}){
   const [view,setView]=useState("home");        /* home | search | results */
   const [q,setQ]=useState("");const [kbOn,setKbOn]=useState(false); /* kbOn: drawn keyboard (desktop) */
   const [res,setRes]=useState(null);const [place,setPlace]=useState(null);const [sheet,setSheet]=useState(false);
-  const [cat,setCat]=useState(null);const [x,setX]=useState(false);const [model,setModel]=useState("A");const [sort,setSort]=useState("near");
+  const [cat,setCat]=useState(null);const [x,setX]=useState(false);const [model,setModel]=useState("A");const [ivory,setIvory]=useState(()=>new URLSearchParams(location.search).get("ivory")==="2");
+  useEffect(()=>{document.documentElement.classList.toggle("iv2",ivory);},[ivory]);const [sort,setSort]=useState("near");
   const [saved,setSaved]=useState(()=>new Set());const listRef=useRef(),placeRef=useRef();
   const toggleSave=id=>setSaved(s=>{const n=new Set(s);n.has(id)?n.delete(id):n.add(id);return n;});
   const ph=useRef(),ta=useRef(),bar=useRef(),scr=useRef(),sugg=useRef(),sab=useRef(),reqId=useRef(0);
@@ -666,7 +676,7 @@ function App({full,touch}){
         ${res.status==="empty"&&h`<div class="state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع.</p>
           <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<button type="button" class="fup" key=${s} onClick=${()=>pickIdea(s)}>${s}</button>`)}</div></div>`}
         ${res.status==="error"&&h`<div class="state" role="alert"><h3>انقطع الاتصال</h3><p>طلبك محفوظ، وتقدر تعيد المحاولة.</p>
-          <div class="retry"><${Button} variant="filled" size="lg" onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
+          <div class="retry"><${Button} variant="filled" size="lg" tint="rgba(255,255,255,.92)" style=${{color:"#1D1F42"}} onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
       </div>`}</section>
 
     <section class="sugg" ref=${sugg} aria-hidden=${view!=="search"} onClick=${e=>{if(e.target===e.currentTarget||e.target.classList.contains("sheet"))dismissKb();}}>
@@ -685,7 +695,7 @@ function App({full,touch}){
           onFocus=${onFocus} onBlur=${onBlur} onInput=${e=>setQ(e.target.value)}
           onKeyDown=${e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();}}></textarea>
         <span class=${"send"+(!homeView&&!typed?" off":"")}><${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل" onPointerDown=${homeView?undefined:keep}
-          ...${homeView?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{tint:"#1D1F42",style:{color:"#FFFFFF"}}} onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
+          ...${homeView?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{tint:"rgba(255,255,255,.92)",style:{color:"#1D1F42"}}} onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
       <${Glass} interactive className="flt" ...${photoGlass}><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
       ${!homeView&&h`<button type="button" class="cancel" onPointerDown=${keep} onClick=${cancel}>${view==="results"&&!res?.editing?"إغلاق":"إلغاء"}</button>`}
     </div>
@@ -696,18 +706,18 @@ function App({full,touch}){
         <div class="tools"><div class="chips">${[["near","الأقرب"],["cheap","الأوفر"]].map(([k,t])=>h`<button type="button" class="chip" key=${k} aria-pressed=${sort===k} onClick=${()=>setSort(k)}>${t}</button>`)}</div>
           <${Seg} x=${x} setX=${switchX}/></div></div>
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} model=${model} x=${x} onOpen=${openPlace} saved=${saved} toggle=${toggleSave}/>`)}</div>
-      <div class="ab" role="group" aria-label="نموذج البطاقة للمراجعة فقط"><span>للمراجعة</span>${["A","B"].map(m=>h`<button type="button" key=${m} aria-pressed=${model===m} onClick=${()=>setModel(m)}>${m}</button>`)}</div>`}</section>
+      <div class="ab" role="group" aria-label="نموذج البطاقة للمراجعة فقط"><span>للمراجعة</span>${["A","B"].map(m=>h`<button type="button" key=${m} aria-pressed=${model===m} onClick=${()=>setModel(m)}>${m}</button>`)}<i></i><span>الخلفية</span>${[["now","الحالية"],["v2","المقترحة"]].map(([k,t])=>h`<button type="button" key=${k} aria-pressed=${(k==="v2")===ivory} onClick=${()=>setIvory(k==="v2")}>${t}</button>`)}</div>`}</section>
 
     <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} key=${placeObj.id} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} photoGlass=${photoGlass} city=${c.name}/>`}</article>
     <div class=${"dock"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
-      ${placeObj.nav&&h`<a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a>`}
+      ${placeObj.nav&&h`<${Glass} interactive className="ctag" variant="regular" tint="rgba(255,255,255,.9)"><a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a><//>`}
       ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="mini" key=${a.k} ...${lightGlass}><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
 
     ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
     <div class="homebar"></div>
     <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
       <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
-        ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" variant=${k===city?"filled":undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${v.name}<//>`)}</div><//>
+        ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" aria-current=${k===city?"true":undefined} tint=${k===city?"rgba(255,255,255,.95)":undefined} style=${k===city?{color:"#1D1F42",fontWeight:700}:undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city?"✓ ":""}${v.name}<//>`)}</div><//>
   </div>`;}
 
 const touch=matchMedia("(pointer:coarse)").matches,full=touch||new URLSearchParams(location.search).has("full");
