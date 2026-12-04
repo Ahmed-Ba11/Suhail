@@ -394,7 +394,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 <script>
 const IMG='../../../data/images/';
-const cats=[['قهوة وحلا','jeddah_brew92_khalidiyah'],['مطاعم','riyadh_roka_midtown'],['فعاليات','riyadh_event_aldirah'],['معالم وتجارب','riyadh_visit_bujairi']];
+const cats=[['قهوة وحلا','../img/ratio-latte.jpg'],['مطاعم','../img/christo-corner.jpg'],['فعاليات','../img/revelation-exhibition.jpg'],['معالم وتجارب','../img/ain-zubaida.jpg']];
 const places=[
  {id:'jeddah_brew92_khalidiyah',n:'برو ٩٢',a:'الخالدية، جدة',d:'٧',p:'٢٥–٤٠',c:'١٢ م',t:'محمصة مختصة بجلسات هادئة، يمدحون الكورتادو والكرواسون الطازج. زحمة بعد العصر.',f:['مفتوح الحين','جلسات خارجية','واي فاي']},
  {id:'jeddah_cup_couch_salamah',n:'كب آند كاوتش',a:'السلامة، جدة',d:'١١',p:'٢٠–٣٥',c:'١ ص',t:'كافيه عائلي واسع، حلاه مشهور وقهوته متوسطة. مناسب للجلسات الطويلة.',f:['يقفل متأخر','عائلي','مواقف']},
@@ -402,7 +402,7 @@ const places=[
 const tabs='<span class="on"><i></i>الرئيسية</span><span><i></i>الخريطة</span><span><i></i>مشاويري</span><span><i></i>المحفوظ</span>';
 const sheet='<div class="grab"></div><h3>زائر ولا من أهل جدة؟</h3><p>نرتب لك الأماكن حسب جوابك، وتقدر تغيّره بعدين.</p><div class="opts"><button class="press" data-close>زائر</button><button class="press" data-close>من أهل جدة</button></div><button class="later" data-close>بعدين</button>';
 const near=places.map(p=>`<article class="mini"><img src="${IMG+p.id}/cover_card.webp" alt=""><img class="melt" src="${IMG+p.id}/cover_card.webp" alt=""><div class="txt"><h4>${p.n}</h4><div class="chips"><span class="chip glass-photo">${p.d} د بالسيارة</span><span class="chip glass-photo">لين ${p.c}</span></div></div></article>`).join('');
-const body=`<div class="sec-h"><h3>على ويـن اليوم؟</h3></div><div class="cats" data-layout="${window.CATLAYOUT||'rail'}">${cats.map(([t,id])=>`<a class="cat" href="#"><img src="${IMG+id}/cover_card.webp" alt=""><img class="melt" src="${IMG+id}/cover_card.webp" alt=""><b>${t}</b></a>`).join('')}</div>
+const body=`<div class="sec-h"><h3>على ويـن اليوم؟</h3></div><div class="cats" data-layout="${window.CATLAYOUT||'rail'}">${cats.map(([t,id])=>`<a class="cat" href="#"><img src="${id}" alt=""><img class="melt" src="${id}" alt=""><b>${t}</b></a>`).join('')}</div>
 <div class="sec-h"><h3>قريب منك</h3><a href="#">الكل</a></div><div class="near">${near}</div>
 <div class="sec-h"><h3>مفتوح الحين</h3><a href="#">الكل</a></div><div class="near">${near}</div>`;
 document.querySelectorAll('[data-body]').forEach(e=>{e.innerHTML=body;if(e.hasAttribute('data-grid'))e.querySelector('.cats').dataset.layout='grid'});
