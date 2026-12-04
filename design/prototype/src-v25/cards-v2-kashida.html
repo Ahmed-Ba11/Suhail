@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سهيل · بطاقات التصنيف قبل/بعد</title>
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+body{margin:0;padding:24px 0 40px;background:#F4EFE6;color:#1F1D1A;font-family:"Thmanyah Sans",sans-serif}
+h1{font:700 1.5rem/1.5 "Thmanyah Serif Display",serif;padding:0 20px;margin:0 0 4px}
+p.n{padding:0 20px;margin:0 0 18px;color:#6E675E;font-size:.875rem;line-height:1.7}
+h2{font:500 .9375rem/1.5 "Thmanyah Sans";padding:0 20px;margin:20px 0 8px;color:#5A564E}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px}
+.wc{position:relative;flex:none;height:176px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62))}
+.w{font:700 2.25rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+/* before: v25 as shipped */
+.old .wc{width:138px}.old .w{position:absolute;inset-inline:10px 4px;bottom:2px;text-align:right}
+/* after: text in flow with its own padding box, card grows to the word */
+.new .wc{min-width:138px;display:flex;align-items:flex-end}.new .w{padding:0 14px 10px;line-height:1.6}
+.guide .w{outline:1px dashed rgba(255,255,255,.7);outline-offset:-1px}
+</style></head><body>
+<h1>بطاقات التصنيف: قبل وبعد</h1>
+<p class="n">الخط وحجمه (٢٫٢٥rem) والكشيدة كما هي. تغيّر صندوق النص فقط: صار له حشو ١٤px من الجانبين و١٠px من الأسفل، والبطاقة تتمدد بعرض الكلمة. «قهوة وحلا» صارت تسمية واحدة بحجم واحد وخط أساس واحد، و«حلا» تُكتب بالربط الطبيعي «لا» بدل «حلـا» التي تكسر ربط اللام بالألف.</p>
+<h2>قبل (v25 الحالي)</h2>
+<div class="rail old">
+ <div class="wc"><img src="assets/img/ratio-latte.jpg" alt=""><span class="w">حلـا</span></div>
+ <div class="wc"><img src="assets/img/christo-corner.jpg" alt=""><span class="w">مطاعـم</span></div>
+ <div class="wc"><img src="assets/img/revelation-exhibition.jpg" alt=""><span class="w">فعاليـات</span></div>
+ <div class="wc"><img src="assets/img/ain-zubaida.jpg" alt=""><span class="w">تجـارب</span></div></div>
+<h2>بعد (مقترح)</h2>
+<div class="rail new">
+ <div class="wc"><img src="assets/img/ratio-latte.jpg" alt=""><span class="w">قهـوة وحلا</span></div>
+ <div class="wc"><img src="assets/img/christo-corner.jpg" alt=""><span class="w">مطاعـم</span></div>
+ <div class="wc"><img src="assets/img/revelation-exhibition.jpg" alt=""><span class="w">فعاليـات</span></div>
+ <div class="wc"><img src="assets/img/ain-zubaida.jpg" alt=""><span class="w">تجـارب</span></div></div>
+<h2>بعد، مع حدود صندوق النص (للفحص)</h2>
+<div class="rail new guide">
+ <div class="wc"><img src="assets/img/ratio-latte.jpg" alt=""><span class="w">قهـوة وحلا</span></div>
+ <div class="wc"><img src="assets/img/revelation-exhibition.jpg" alt=""><span class="w">فعاليـات</span></div></div>
+</body></html>
