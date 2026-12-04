@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سهيل · أعلى الرئيسية · الجولة الثالثة</title>
+<!-- Atmospheric Liquid Glass hero (round 3). Real glass via glisse@1.0.2.
+     Serve from repo root: node design/prototype/src-v25/_serve.mjs . 8770
+     → http://127.0.0.1:8770/design/prototype/src-v25/hero-r3.html
+     hero-photos/ (incl. soft/) is the user's own, local and git-ignored. Rebuild soft/: python -I _soft.py -->
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Thmanyah Sans";src:url(../fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Thmanyah Serif Display";src:url(../fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--r:32px;
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+*{box-sizing:border-box;margin:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);padding:40px 24px 80px}
+button,input{font:inherit;color:inherit}
+.b{max-width:1280px;margin-inline:auto}
+h1.b{margin-bottom:6px;font:700 1.75rem/1.5 "Thmanyah Serif Display",serif}
+p.b{margin-bottom:20px;color:var(--muted);line-height:1.7;max-width:900px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-bottom:12px}
+.ctl label{font-size:.85rem;color:var(--muted);margin-inline-end:8px}
+.vdesc{max-width:1280px;margin:0 auto 28px;background:#fff;border-radius:24px;padding:16px 22px;line-height:1.75;font-size:.9375rem}
+.vdesc b{font-family:"Thmanyah Serif Display",serif;font-size:1.1rem}
+.row{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;margin-bottom:56px}
+.col{width:390px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.col>h3{font:700 1.2rem/1.5 "Thmanyah Serif Display",serif}
+.phone{position:relative;width:390px;height:844px;border-radius:55px;background:var(--bg);overflow:hidden;
+  box-shadow:0 0 0 11px #1a1a1c,0 0 0 12px #3a3a3e,0 40px 80px rgba(31,29,26,.28)}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:124px;height:36px;border-radius:20px;background:#000;z-index:50}
+.status{position:absolute;inset:0 0 auto;height:54px;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;color:#fff;
+  font:600 16px/1 system-ui,-apple-system,sans-serif;direction:ltr;pointer-events:none}
+.status svg{height:12px}
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+
+/* ===== HERO: edge-to-edge, behind the status bar, rounded only at the bottom ===== */
+.hero{position:relative;height:392px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:#fff;
+  box-shadow:0 14px 30px -18px rgba(31,29,26,.35)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+@keyframes dev{from{opacity:0;filter:blur(10px) saturate(.7);scale:1.05}}
+.hero>img{animation:dev .6s cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.hero>img{animation:none}}
+.hin{position:absolute;inset:58px 16px 16px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-start}
+.copy{margin-top:auto;padding-inline:6px}
+.hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.9}
+.g2{font:700 2.75rem/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;padding-block:.02em .08em;
+  text-shadow:0 1px 22px rgba(6,10,30,.28)}
+.tag{margin-top:2px;font-size:.9375rem;line-height:1.6;font-weight:500;opacity:.86}
+.controls{display:flex;gap:8px;align-items:center;margin-top:20px}
+
+/* location pill (glass, lighter weight than greeting and bar) */
+.loc{border-radius:999px}
+.loc>button{display:flex;align-items:center;gap:6px;height:36px;padding-inline:12px 10px;border:0;background:none;cursor:pointer;font-size:.875rem;font-weight:500}
+.loc svg{width:16px;height:16px;flex:none}
+.loc .chev{width:12px;height:12px;opacity:.7}
+
+/* ask bar + filter */
+.ask{flex:1;border-radius:999px;display:flex;align-items:center;height:52px;padding-inline:18px 6px;gap:8px}
+.ask input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;font-weight:500}
+.ask input::placeholder{color:currentColor;opacity:.82}
+.flt{border-radius:50%;flex:none}
+.flt>button{position:relative;display:grid;place-items:center;width:52px;height:52px;border:0;background:none;cursor:pointer;border-radius:50%}
+.flt svg{width:20px;height:20px}
+.flt .dot{position:absolute;top:13px;left:13px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(29,31,66,.5)}
+.loc>button:focus-visible,.flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+.ask:focus-within{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+
+/* variant B: frosted milk glass, ink content */
+.vB .ask,.vB .loc,.vB .flt{color:var(--ink)}
+.vB .flt .dot{background:var(--navy);box-shadow:none}
+.vB .ask:focus-within{outline-color:var(--navy)}
+/* variant C: centred editorial */
+.vC .top{justify-content:center}
+.vC .copy{text-align:center}
+
+/* ===== rest of the page (unchanged from round 2, shown only to judge the transition) ===== */
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.sh h4{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif}
+.sh a{font-size:.8125rem;color:var(--muted);text-decoration:none}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.wc{position:relative;flex:none;width:138px;height:176px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;border:0;padding:0;box-shadow:0 10px 22px rgba(31,29,26,.12)}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,.3),rgba(14,12,10,0) 38%,rgba(14,12,10,.62))}
+.wc .n{position:absolute;inset:12px 12px auto;font-size:.8125rem;line-height:1.5;font-weight:500;text-align:right}
+.wc .w{position:absolute;inset-inline:10px 4px;bottom:2px;font:700 2.25rem/1.5 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;text-align:right;
+  color:transparent;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 10px rgba(0,0,0,.3))}
+.near{position:relative;margin:0 20px 40px;height:230px;border-radius:var(--r);overflow:hidden}
+.near img{width:100%;height:100%;object-fit:cover}
+
+.notes{max-width:1000px;margin:0 auto;background:#fff;border-radius:28px;padding:24px 28px;line-height:1.8;font-size:.9375rem}
+.notes h3{font:700 1.2rem/1.5 "Thmanyah Serif Display",serif;margin:14px 0 4px}
+.notes ul{padding-inline-start:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import React,{useState,useLayoutEffect,useRef} from "https://esm.sh/react@18.3.1";
+import {createRoot} from "https://esm.sh/react-dom@18.3.1/client";
+import htm from "https://esm.sh/htm@3.1.1";
+import {Glass,Button,SegmentedControl,Sheet} from "https://esm.sh/glisse@1.0.2?deps=react@18.3.1,react-dom@18.3.1";
+const h=htm.bind(React.createElement);
+const V24="../img/";
+
+const Pin=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const Chev=()=>h`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+const Arrow=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>`;
+const Sliders=()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>`;
+const Status=()=>h`<div class="status" aria-hidden="true"><span>9:41</span><span style=${{display:"flex",gap:6,alignItems:"center"}}>
+  <svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></svg></span></div>`;
+
+/* one generic photo per city. Riyadh uses the new Madain Saleh photo at the user's request. */
+const CITIES={
+  riyadh:{name:"الرياض",hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},
+  jeddah:{name:"جدة",hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},
+  makkah:{name:"مكة",hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
+
+const VARIANTS={
+  A:{title:"أ · ضباب صافٍ",blur:"m",glass:{variant:"clear",tint:"rgba(255,255,255,.2)"},send:"light",
+     desc:"أقرب نموذج للمرجع: المشهد بتركيز ناعم يبقى معه المعلم واضح الشكل، والنصوص يمين. الشريط والتصفية والموقع زجاج شفاف فاتح ونصه أبيض، فتظهر ألوان المشهد من خلاله، وزر الإرسال دائرة بيضاء بسهم كحلي."},
+  B:{title:"ب · زجاج حليبي",blur:"l",glass:{variant:"regular",tint:"rgba(255,255,255,.45)"},send:"navy",
+     desc:"تغبيش أعمق قليلاً على المعلم، والمشهد ما زال مقروءاً. الشريط زجاج متجمّد فاتح يشبه حقل البحث في iOS، ونصه داكن وزر الإرسال كحلي. الشريط هنا أوضح عنصر في القسم، لكنه أبعد قليلاً عن شفافية المرجع."},
+  C:{title:"ج · تكوين وسطي",blur:"s",glass:{variant:"clear",tint:"rgba(255,255,255,.16)"},send:"light",
+     desc:"تغبيش أخف تبقى معه أشكال المشهد مقروءة (الصخور، الساحل، الجبال). الترحيب والعبارة والموقع في المنتصف بطابع افتتاحية مجلة، والشريط بنفس زجاج (أ)."}};
+
+const CATS=[{s:"قهوة و",w:"حلـا",img:V24+"ratio-latte.jpg"},{s:"٣٢ مكان",w:"مطاعـم",img:V24+"christo-corner.jpg"},
+  {s:"هالأسبوع",w:"فعاليـات",img:V24+"revelation-exhibition.jpg"},{s:"معالم و",w:"تجـارب",img:V24+"ain-zubaida.jpg"}];
+
+/* keep the kashida title on one line: shrink only if a longer city name would overflow */
+function Fit({text}){const r=useRef();
+  useLayoutEffect(()=>{const el=r.current;if(!el)return;el.style.fontSize="";
+    const max=el.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth>max&&fs>30){fs-=1;el.style.fontSize=fs+"px";}},[text]);
+  return h`<h2 class="g2" ref=${r}>${text}</h2>`;}
+
+function Hero({city,v,blur}){
+  const c=CITIES[city],V=VARIANTS[v];const lvl=blur==="auto"?V.blur:blur;
+  const [open,setOpen]=useState(false);const [q,setQ]=useState("");const [flt,setFlt]=useState(false);
+  const light=V.glass.variant==="clear";
+  return h`<div class="phone"><div class="island"></div><${Status}/><div class="screen">
+    <header class=${"hero v"+v}>
+      <img key=${city+lvl} data-glisse-backdrop="" src=${"hero-photos/soft/"+city+"-"+lvl+".jpg?v=3b"} alt="" style=${{objectPosition:c.pos}}/>
+      <div class="hin">
+        <div class="top"><${Glass} interactive className="loc" ...${V.glass}>
+          <button type="button" onClick=${()=>setOpen(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة أو الحي"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//></div>
+        <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div>
+        <div class="controls">
+          <${Glass} interactive className="ask" ...${V.glass}>
+            <input value=${q} onInput=${e=>setQ(e.target.value)} placeholder="اوصف لي طلعتك، وأنا أدلّك" aria-label="اوصف لي طلعتك، وأنا أدلّك" enterkeyhint="send"/>
+            <${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل"
+              ...${V.send==="light"?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{}}/><//>
+          <${Glass} interactive className="flt" ...${V.glass}>
+            <button type="button" aria-label="التصفية" aria-pressed=${flt} onClick=${()=>setFlt(!flt)}><${Sliders}/>${flt&&h`<span class="dot"></span>`}</button><//>
+        </div>
+      </div>
+    </header>
+    <div class="sh"><h4>على ويـن اليوم؟</h4></div>
+    <div class="rail">${CATS.map(k=>h`<button class="wc" key=${k.w}><img src=${k.img} alt=""/><span class="n">${k.s}</span><span class="w">${k.w}</span></button>`)}</div>
+    <div class="sh"><h4>قريب منك</h4><a href="#">الكل</a></div>
+    <div class="near"><img src=${V24+"christo-corner.jpg"} alt=""/></div>
+  </div>
+  <${Sheet} open=${open} onOpenChange=${setOpen} title=${"زائر ولا من أهل "+c.name+"؟"}>
+    <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
+      <p style=${{textAlign:"center",color:"var(--muted)",fontSize:14,lineHeight:1.6}}>نرتب لك الأماكن حسب جوابك، وتقدر تغيّره بعدين.</p>
+      <${Button} variant="filled" size="lg" onClick=${()=>setOpen(false)}>زائر<//>
+      <${Button} size="lg" onClick=${()=>setOpen(false)}>${"من أهل "+c.name}<//></div><//></div>`;}
+
+function App(){
+  const q=new URLSearchParams(location.search);
+  const [v,setV]=useState(q.get("v")||"A");const [blur,setBlur]=useState("auto");
+  return h`<h1 class="b">سهيل · أعلى الرئيسية · الجولة الثالثة</h1>
+  <p class="b">ثلاثة نماذج لأعلى الرئيسية بزجاج glisse الفعلي، كل نموذج على الرياض وجدة ومكة. الصورة تمتد خلف شريط الحالة، والتغبيش مطبّق على كامل الصورة، والشريط والتصفية داخل المشهد. اضغط الموقع لفتح سؤال زائر/مقيم، واكتب في الشريط، واضغط التصفية لترى حالتها. باقي الصفحة كما هو في الجولة الثانية، وظاهر هنا فقط للحكم على الانتقال.</p>
+  <div class="b ctl">
+    <div style=${{display:"flex",alignItems:"center"}}><label>النموذج</label><div dir="ltr"><${SegmentedControl} aria-label="النموذج" value=${v} onValueChange=${x=>{setV(x);setBlur("auto")}}
+      items=${[{value:"C",label:"ج · وسطي"},{value:"B",label:"ب · حليبي"},{value:"A",label:"أ · ضباب صافٍ"}]}/></div></div>
+    <div style=${{display:"flex",alignItems:"center"}}><label>التغبيش</label><div dir="ltr"><${SegmentedControl} aria-label="درجة التغبيش" value=${blur} onValueChange=${setBlur}
+      items=${[{value:"l",label:"قوي"},{value:"m",label:"متوسط"},{value:"s",label:"خفيف"},{value:"auto",label:"حسب النموذج"}]}/></div></div>
+  </div>
+  <div class="vdesc"><b>${VARIANTS[v].title}</b> — ${VARIANTS[v].desc}</div>
+  <div class="row">
+    ${["riyadh","jeddah","makkah"].map(c=>h`<div class="col" key=${c}><h3>${CITIES[c].name}</h3><${Hero} city=${c} v=${v} blur=${blur}/></div>`)}
+  </div>
+  <div class="notes">
+    <h3>ما تغيّر عن الجولة الثانية</h3><ul>
+      <li>الصورة بعرض الشاشة من أعلاها خلف شريط الحالة والجزيرة، بلا هامش علوي أو جانبي، وحوافها السفلية فقط دائرية (٣٤). ارتفاع القسم ٣٩٢ ويشمل الشريط، وهو قريب من مجموع الصورة والشريط في الحالي.</li>
+      <li>Soft Focus بدل التغبيش الثقيل: الملمس الحاد يختفي ويبقى شكل المعلم (مدائن صالح، الساحل، الجبال). التغبيش تدريجي حسب العناصر: أقوى خلف شريط الحالة والموقع، وناعم جداً على المعلم والترحيب، ومتوسط خلف الشريط. ومعه توهج خفيف يعطي إحساس العدسة الناعمة.</li><li>لا تعتيم أسفل الصورة، بل ضباب خفيف من لون الأفق نفسه. وتعتيم ناعم أعلى الصورة فقط لحماية شريط الحالة والموقع.</li><li>المعالجة مخبوزة في الصورة نفسها (ملف _soft.py)، فيكسر الزجاج نفس المشهد الذي تراه العين، ولا يكلّف المتصفح فلتر تغبيش حي.</li>
+      <li>حُذف الطقس وسطر الحال وتحيات الوقت ونجمة سهيل من الشريط. النص «اوصف لي طلعتك، وأنا أدلّك»، وتحت الترحيب «وين ما تبي تروح، سهيل يدلّك.».</li>
+      <li>الشريط ٥٢ بدل ٥٦، والتصفية دائرة ٥٢ بنفس الزجاج على خط الشريط نفسه، والموقع كبسولة ٣٦ بنفس المادة وأخف وزناً.</li>
+      <li>الترحيب يبقى بخط ثمانية والكشيدة، وإذا طال اسم المدينة يصغر الخط تلقائياً حتى لا ينقص.</li></ul>
+    <h3>نقد ذاتي</h3><ul>
+      <li>(أ) الأقرب للمرجع والأخف. وضوح نص الشريط الأبيض يعتمد على أن الأرض أسفل الصور الثلاث داكنة بطبيعتها؛ صورة بأرض فاتحة تحتاج زجاج (ب).</li>
+      <li>(ب) الأوضح والأقرب لحقل البحث في iOS، لكنه أثقل بصرياً، وزر الإرسال الكحلي يرجّح الشريط على الترحيب.</li>
+      <li>(ج) يُظهر المكان أكثر، لكن التوسيط يكسر محاذاة اليمين مع عناوين الأقسام تحت.</li>
+      <li>مدائن صالح معلم محدد، واستُخدم للرياض بطلبك، ويبقى معروفاً بعد المعالجة كما طلبت.</li>
+      <li>على WebKit في ويندوز تظهر الحافة والإضاءة دون انكسار كامل. على iPhone يكون الزجاج أوضح.</li></ul>
+  </div>`;}
+createRoot(document.getElementById("app")).render(h`<${App}/>`);
+</script>
+</body>
+</html>
