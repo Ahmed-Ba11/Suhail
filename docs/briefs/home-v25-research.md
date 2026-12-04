@@ -16,6 +16,22 @@
 | R9 | [iOS 27 top blur heavier than iOS 26](https://developer.apple.com/forums/thread/845732) | تحذير: لا نثقّل الطبقة العلوية؛ نتبع نعومة iOS 26 |
 | R10 | screenrove `interior-blur-up-image`، `interior-sticky-header` (search_motion) | ظهور الصورة من blur إلى حدة، وترويسة تلتصق مع blur عند السكرول |
 | R11 | screenrove search_screens (travel home hero) | المكتبة بلا تطبيقات سفر؛ أقرب النتائج لوحات SaaS (Maze, Eventbrite home) لا تفيد الـHero. سُجّل كفجوة |
+| R12 | [Apple New Design Gallery 2026 (AllTrails, Polarsteps)](https://developer.apple.com/design/new-design-gallery-2026) | صورة Hero تنطوي بنعومة إلى شريط Liquid Glass مضغوط عند السكرول؛ Polarsteps مثال سفر معتمد من Apple |
+| R13 | [Apple Newsroom: Liquid Glass](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/) | الزجاج طبقة تحكم وظيفية فوق المحتوى، لونه من المحيط، و«يتشكّل» حسب الحاجة؛ أساس فكرة اللوح المتداخل (البديل ج) |
+| R14 | [Dribbble: Liquid Glass iOS collection](https://dribbble.com/InnaYakobson/collections/7667195-Liquid-Glass-IOS)، [Dribbble Travel collection](https://dribbble.com/joashp/collections/7975533-Travel) | الشريط العائم والزوايا الكبيرة؛ أغلب لقطات السفر صورة + بحث، فنتعمد القص الإبداعي لنختلف |
+| R15 | [Kittl: grainy blur 2026](https://www.kittl.com/blogs/?p=18380)، [Abduzeedo: Figma progressive blur](https://abduzeedo.com/node/88822) | ضبابية متدرجة ناعمة بطابع سينمائي؛ أخذنا التدرج وتركنا الحبيبات (تُثقل على الجوال) |
+| R16 | [Aceternity expandable card](https://ui.aceternity.com/blocks/cards/expandable-card-on-click)، [21st.dev liquid glass card](https://21st.dev/@uiable/components/liquid-glass) | توسيع البطاقة في مكانها بانتقال مشترك؛ طبّقناه بـgrid-template-rows 0fr→1fr بدل height:auto |
+| R17 | screenrove `search_screens` (hero/home) و`search_motion` (blur-up، sticky header) | لا تطبيقات سفر في المكتبة؛ استفدنا من الحركة فقط |
+
+ملاحظة: بحث Pinterest وBehance المباشر غير متاح بأدواتنا (لا نتائج من النطاقين)، فاعتمدنا Dribbble ومعرض Apple والمراجع ٢٢–٢٨.
+
+## النماذج المطبّقة (2026-12-04)
+`design/prototype/src-v25/showcase.html` + لقطات WebKit في `design/prototype/src-v25/shots/`.
+- **أ سماء سهيل (فجر فاتح):** كثبان SVG بثلاث طبقات parallax، نجم سهيل يطلع عند التحميل، ضبابية متدرجة تذوب في الأرضية، الشريط على خط الذوبان.
+- **ب نافذة الأفق (نهار):** مشهد مقصوص بقوس أفق، الشريط يطفو نصفه على القوس.
+- **ج اللوح الزجاجي (عصر ذهبي):** لوح متداخل يجمع الحالة والترحيب والشريط و«من موقعك الحالي».
+- **البطاقات:** ١ ذوبان كامل · ٢ بطاقة داخل بطاقة · ٣ زجاج عائم، كلها بوضعين وزر «التفاصيل».
+- **اكتشاف أثناء الفحص:** WebKit في Playwright (ويندوز) لا يرسم backdrop-filter؛ الذوبان صار نسخة ضبابية من نفس الصورة (طريقة DESIGN.md) فيعمل في كل المحركات.
 
 ## تحليل وتصنيف الأفكار
 **أ. التكوين (Hero):** الصورة كجزء من التكوين (R1, R3) · ذوبان أسفل الصورة في لون الصفحة (R3, R4, R6) · الشريط مدموج في حافة الصورة (R1).
@@ -26,4 +42,4 @@
 **مستبعد:** خلفية ملء الشاشة (تطغى، ضد الموجز) · معالم معمارية · زجاج فوق صفحة بيضاء مسطحة (glisse: الزجاج يحتاج ما خلفه).
 
 ## بدائل الـHero (بانتظار اختيار المستخدم)
-انظر تقرير الجلسة. لا تنفيذ قبل الاختيار.
+مطبّقة في showcase.html؛ لا اعتماد قبل اختيار المستخدم.
