@@ -43,3 +43,25 @@
 
 ## بدائل الـHero (بانتظار اختيار المستخدم)
 مطبّقة في showcase.html؛ لا اعتماد قبل اختيار المستخدم.
+
+## الجولة الثالثة: screenrove كاملاً + صور حقيقية (2026-12-04)
+**screenrove (التواريخ تاريخ الالتقاط):**
+| الأداة | المعرّف | التاريخ | ما أُخذ |
+|---|---|---|---|
+| build_recipe | `airbnb-product-home` | 2026-09-21 | صف تصنيفات بالصور، نسبة الصورة للنص في البطاقة (~٦٨٪ صورة) |
+| build_recipe | `airbnb-product-experiences` | 2026-09-21 | شارة الوقت على زاوية الصورة (طبّقناها: التقييم في الزاوية، والوقت في الإحصاءات) |
+| build_recipe | `airbnb-product-listing` | 2026-09-21 | ما يفتحه «التفاصيل»: عنوان، معرض صور، سطر حقائق، وصف قصير |
+| check_my_ui | `taskade-home-empty`، `wanderlog-marketing-budget` | 2026-10 | الأقرب لبنيتنا: ترحيب + حقل AI كبير + تصنيفات؛ لا مرجع سفر للجوال بالمكتبة |
+| get_motion | `interior-segmented-control` (MIT) | — | نابض 520/34/0.45، استقرار 409ms بلا ارتداد → طُبّق على المقطّع مختصر/موسّع |
+| get_motion | `interior-blur-up-image` (MIT) | — | ظهور الصورة من blur(18px) وsaturate(.6) وscale 1.06 خلال 650ms → طُبّق على صورة الـHero |
+| get_motion | `dgui-1812129101823832146` | — | توسيع بطاقة بمراحل: الحاوية ثم المحتوى، والإغلاق يُخفي المحتوى أولاً → قاعدة للبناء |
+| suggest_polish | `vaul-drawer`، `interior-text-reveal` | — | الورقة بمنحنى iOS ‏500ms ‏cubic-bezier(.32,.72,0,1)؛ النص يظهر من blur(8px) و10px → طُبّق |
+| search_screens / find_related | hero, card-grid, carousel | — | المكتبة SaaS غالباً؛ Airbnb الوحيد القريب |
+
+**صور الـHero (فوتوغرافية حقيقية، رخصة Unsplash، مرتبطة مباشرة لا مخزنة في المستودع):**
+- أ: [نفود حائل، Rabah Al Shammary](https://unsplash.com/photos/7vOpzRF33Zo) (2019-02-24) — كثبان وجبال جرانيتية بنهار صافٍ.
+- ب: [صحراء حسمى، NEOM](https://unsplash.com/photos/sandstone-rock-formations-in-hisma-desert-Iy59i0M7oP4) — صخور رملية بشمس منخفضة ذهبية (أغمق؛ النص أبيض).
+- ج: [كثبان وجبال نيوم، NEOM](https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-in-the-desert-El92hmAt91o) (2024-02-07) — غروب ضبابي ناعم.
+- مستبعد: «Sand dunes at sunrise» لـBenoît Deschasaux لأن موقعها غير سعودي (وسم المغرب).
+- لم تُستعمل أدوات توليد الصور إطلاقاً (تصحيح المستخدم: صور حقيقية فقط).
+- للتسليم: يُفضّل تنزيل النسخة المعتمدة وحفظها محلياً بإسنادها بعد موافقة المستخدم على التنزيل.

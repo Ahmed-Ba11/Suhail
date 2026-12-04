@@ -136,11 +136,26 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .hC .actions button{height:34px;padding:0 14px;border-radius:99px;font:500 .8125rem/1 TS;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff}
 .hC .actions button.on{background:var(--navy);color:#fff;box-shadow:none}
 
+
+/* real photos (Unsplash License, credited below each frame) */
+.photo{position:absolute;inset:-30px 0 auto;width:100%;height:calc(100% + 60px);object-fit:cover;filter:saturate(1.05) contrast(1.02)}
+@media (prefers-reduced-motion:no-preference){.photo{animation:develop .65s cubic-bezier(.23,1,.32,1) both}
+ @keyframes develop{from{opacity:0;filter:blur(18px) saturate(.6);scale:1.06}}}
+.hA .photo{object-position:50% 70%;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 98%);mask:linear-gradient(180deg,#000 55%,transparent 98%)}
+.hA::before{content:"";position:absolute;inset:0 0 auto;height:180px;z-index:1;background:linear-gradient(180deg,rgba(244,239,230,.75),rgba(244,239,230,0))}
+.hB .photo{object-position:50% 60%}
+.hB .win::after{content:"";position:absolute;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(20,14,8,.45),rgba(20,14,8,0))}
+.hB .in{color:#fff}.hB .greet{text-shadow:0 1px 12px rgba(0,0,0,.25)}.hB .loc{color:var(--ink)}
+.hB .in{z-index:2}
+.hC .photo{object-position:50% 55%}
+.credit-ph{font:400 .75rem/1.5 TS;color:var(--muted);align-self:stretch}
+.credit-ph a{color:inherit}
+
 /* entrance: one orchestrated moment, opt-in */
 @media (prefers-reduced-motion:no-preference){
-  .enter{animation:rise .6s var(--spring) both}
+  .enter{animation:rise .6s cubic-bezier(.23,1,.32,1) both}
   .enter.d1{animation-delay:.1s}.enter.d2{animation-delay:.2s}.enter.d3{animation-delay:.3s}
-  @keyframes rise{from{opacity:0;translate:0 12px;filter:blur(4px)}}
+  @keyframes rise{from{opacity:0;translate:0 10px;filter:blur(8px)}}
   .hA .star{animation:starIn 1.2s .35s var(--spring) both}
   @keyframes starIn{from{opacity:0;scale:.4;translate:0 18px}}
 }
@@ -153,7 +168,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .list{padding:0 16px 130px;display:flex;flex-direction:column;gap:16px}
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;height:34px;padding:3px;border-radius:99px;font:500 .8125rem/1 TS}
 .seg button{position:relative;z-index:1;padding:0 14px;border-radius:99px;transition:color .2s ease-out}
-.seg .thumb{position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:translate .4s var(--spring)}
+.seg .thumb{position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:translate 409ms linear(0,.1081,.2796,.4544,.5973,.7067,.7836,.8441,.8879,.9195,.9411,.9577,.9697,.9783,.9841,.9886,.9918,.994,.9957,.9969,.9978,.9984,.9988,.9992,.9994,.9996,1)}
 .seg[data-v="wide"] .thumb{translate:-100% 0}
 .seg.dark button{color:rgba(255,255,255,.85)}
 .seg.dark button[aria-pressed="true"]{color:var(--ink)}
@@ -222,7 +237,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 /* sheet: visitor / resident */
 .sheet-scrim{position:absolute;inset:0;background:rgba(20,18,30,.22);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s ease-out}
-.sheet{position:absolute;inset:auto 8px 8px;border-radius:38px;padding:10px 20px 24px;z-index:71;translate:0 110%;transition:translate .45s var(--spring)}
+.sheet{position:absolute;inset:auto 8px 8px;border-radius:38px;padding:10px 20px 24px;z-index:71;translate:0 110%;transition:translate .5s cubic-bezier(.32,.72,0,1)}
 .open .sheet-scrim{opacity:1;pointer-events:auto}.open .sheet{translate:0 0}
 .sheet.glass{background-color:rgba(250,247,241,.94)}
 .sheet .grab{width:36px;height:5px;border-radius:3px;background:rgba(31,29,26,.16);margin:0 auto 14px}
@@ -238,7 +253,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 </head>
 <body>
 <h1 class="board-h">سهيل · بدائل الرئيسية v25</h1>
-<p class="board-p">ثلاثة أساليب للجزء العلوي، كل واحد على إطار iPhone 16 بالمحتوى الفعلي تحته. مرّر داخل الإطار لترى الحركة. والصف الثاني فيه ثلاثة أساليب لبطاقات صفحة قائمة الأماكن، كل بطاقة فيها وضعان (مختصر وموسّع) وزر «التفاصيل». المشاهد مرسومة بالكود (SVG وتدرجات)، فلا صور مملوكة لغيرنا، وصور الأماكن من مكتبتنا.</p>
+<p class="board-p">ثلاثة أساليب للجزء العلوي، كل واحد على إطار iPhone 16 بالمحتوى الفعلي تحته. مرّر داخل الإطار لترى الحركة. والصف الثاني فيه ثلاثة أساليب لبطاقات صفحة قائمة الأماكن، كل بطاقة فيها وضعان (مختصر وموسّع) وزر «التفاصيل». صور الـHero فوتوغرافية حقيقية من Unsplash بإسناد كامل (مرتبطة مباشرة، غير مخزنة في المستودع)، وصور الأماكن من مكتبتنا.</p>
 
 <!-- ================= HEROES ================= -->
 <div class="row">
@@ -249,13 +264,9 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
    <div class="screen" data-par>
     <header class="hA">
-     <div class="sky"></div><div class="dust"></div>
+     
      <div class="star" data-depth=".15"><img src="../img/suhail-star-clean.webp" alt=""></div>
-     <svg class="dunes" data-depth=".25" viewBox="0 0 390 190" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 92 C70 64 120 70 190 86 S320 60 390 74 V190 H0Z" fill="#E9D0B0" opacity=".75"/>
-      <path d="M0 120 C80 96 150 112 220 122 S340 104 390 110 V190 H0Z" fill="#E3C49C"/>
-      <path d="M0 150 C90 132 170 146 250 150 S350 140 390 144 V190 H0Z" fill="#EAD7BC"/>
-     </svg>
+     <img class="photo" data-depth=".25" src="https://images.unsplash.com/photo-1551031749-9257c3aee0df?w=1200&q=80&auto=format&fit=crop" alt="">
      <div class="pblur"></div>
      <div class="top">
       <button class="loc glass rim press enter" data-sheet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الشاطئ، جدة</button>
@@ -272,6 +283,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="sheet-scrim" data-close></div>
    <div class="sheet glass rim" role="dialog" aria-label="زائر ولا من أهل المدينة"></div>
   </div>
+  <p class="credit-ph">الصورة: نفود حائل، تصوير <a href="https://unsplash.com/photos/7vOpzRF33Zo">Rabah Al Shammary</a> على Unsplash (رخصة Unsplash)</p>
   <p><b>الفكرة:</b> فجر هادئ، ونجم سهيل يطلع فوق الأفق، والكثبان طبقات تتحرك ببطء مختلف مع السكرول (parallax). أسفل المشهد ضبابية متدرجة تذوب في أرضية الصفحة، وشريط سهيل يجلس على خط الذوبان. يكمل لغة الترحيب: سماء ضبابية فاتحة فوق وأرض دافئة تحت.</p>
  </div>
 
@@ -282,13 +294,9 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="screen" data-par>
     <header class="hB">
      <div class="win">
-      <div class="sky"></div><div class="sun" data-depth=".12"></div>
+      
       <img class="star" src="../img/suhail-star-clean.webp" alt="" data-depth=".12">
-      <svg class="dunes" data-depth=".22" viewBox="0 0 390 160" preserveAspectRatio="none" aria-hidden="true">
-       <path d="M0 70 C90 40 160 52 230 66 S340 46 390 58 V160 H0Z" fill="#E6C79C"/>
-       <path d="M0 104 C70 84 170 98 260 104 S360 92 390 96 V160 H0Z" fill="#D9B080"/>
-       <path d="M0 132 C110 118 200 128 300 132 S370 126 390 128 V160 H0Z" fill="#CF9F6C"/>
-      </svg>
+      <img class="photo" data-depth=".22" src="https://images.unsplash.com/photo-1682687218608-5e2522b04673?w=1200&q=80&auto=format&fit=crop" alt="">
       <div class="pblur"></div>
       <div class="in">
        <button class="loc glass rim press enter" data-sheet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الشاطئ، جدة</button>
@@ -305,6 +313,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="sheet-scrim" data-close></div>
    <div class="sheet glass rim" role="dialog" aria-label="زائر ولا من أهل المدينة"></div>
   </div>
+  <p class="credit-ph">الصورة: صحراء حسمى، تصوير <a href="https://unsplash.com/photos/sandstone-rock-formations-in-hisma-desert-Iy59i0M7oP4">NEOM</a> على Unsplash (رخصة Unsplash)</p>
   <p><b>الفكرة:</b> المشهد نافذة مقصوصة، حافتها السفلية قوس مثل خط الأفق، والشريط يطفو على القوس، نصفه داخل المشهد ونصفه خارجه. ضوء نهار وشمس ناعمة ونجم صغير. الأقل طغياناً، وصفحة المحتوى تبدأ من أول الشاشة تقريباً.</p>
  </div>
 
@@ -314,11 +323,8 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
    <div class="screen" data-par>
     <header class="hC">
-     <div class="scene"><div class="sky"></div><div class="haze" data-depth=".1"></div>
-      <svg class="dunes" data-depth=".25" viewBox="0 0 390 220" preserveAspectRatio="none" aria-hidden="true">
-       <path d="M0 80 C80 40 170 60 240 76 S350 50 390 62 V220 H0Z" fill="#E2BE92"/>
-       <path d="M0 130 C100 100 190 120 270 128 S360 112 390 118 V220 H0Z" fill="#D7A976"/>
-      </svg></div>
+     <div class="scene">
+      <img class="photo" data-depth=".25" src="https://images.unsplash.com/photo-1707343844152-6d33a0bb32c3?w=1200&q=80&auto=format&fit=crop" alt=""></div>
      <div class="panel glass rim enter">
       <div class="handle" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="status"><span>١٢ مكان مفتوح قريب منك</span></div>
@@ -334,6 +340,7 @@ button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
    <div class="sheet-scrim" data-close></div>
    <div class="sheet glass rim" role="dialog" aria-label="زائر ولا من أهل المدينة"></div>
   </div>
+  <p class="credit-ph">الصورة: كثبان نيوم، تصوير <a href="https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-in-the-desert-El92hmAt91o">NEOM</a> على Unsplash (رخصة Unsplash)</p>
   <p><b>الفكرة:</b> مشهد عصر ذهبي ضبابي، يطفو فوقه لوح زجاجي متداخل مثل أدوات iOS 26 (المرجعان ٢٣ و٢٤). اللوح يجمع الحالة والترحيب والشريط وزر الموقع في تكوين واحد. هو الأقرب لروح Apple، والأثقل بصرياً.</p>
  </div>
 </div>
