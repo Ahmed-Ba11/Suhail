@@ -39,7 +39,7 @@ export function MapScreen({ places }: { places: PlaceVM[] }) {
   const pins = useRef(new Map<string, GMarker>());
   const rail = useRef<HTMLDivElement>(null);
   /** a pin tap scrolls the rail; that scroll must not re-select while it settles */
-  const quiet = useRef(0);
+  const quiet = useRef(0); // 1 while a scroll we started (pin tap) is under way
 
   const items = useMemo(() => mapList(places, cityId, cats, live), [places, cityId, cats, live]);
   const located = items.filter((d) => live[d.id]?.loc);
@@ -68,7 +68,8 @@ export function MapScreen({ places }: { places: PlaceVM[] }) {
     for (const d of located) {
       const pos = live[d.id]!.loc!;
       b.extend(pos);
-      if (pins.current.has(d.id)) continue;
+      const had = pins.current.get(d.id);
+      if (had) { had.position = pos; continue; } // live data refreshed: keep the pin, move it
       const el = document.createElement("div");
       el.className = "pin";
       el.textContent = pinLabel(d);
@@ -90,24 +91,48 @@ export function MapScreen({ places }: { places: PlaceVM[] }) {
   function pick(id: string, fromPin: boolean) {
     setSel(id);
     if (!fromPin) return;
-    quiet.current = Date.now() + 700;
+    // the scroll this starts is ours: when it settles it must not pick a card it passed on the way
+    quiet.current = 1;
     const card = rail.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
     card?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", inline: "center", block: "nearest" });
   }
 
-  // a card settled in the rail's middle lights its pin
+  // when the user's scroll of the rail settles, the card nearest its middle lights its pin
   useEffect(() => {
     const r = rail.current;
     if (!r) return;
-    const io = new IntersectionObserver((es) => {
-      if (Date.now() < quiet.current) return;
-      const hit = es.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      const id = (hit?.target as HTMLElement | undefined)?.dataset.id;
+    let t = 0;
+    const settle = () => {
+      clearTimeout(t);
+      if (quiet.current) { quiet.current = 0; return; }
+      const mid = r.getBoundingClientRect().left + r.clientWidth / 2;
+      let best: HTMLElement | null = null, gap = Infinity;
+      r.querySelectorAll<HTMLElement>("[data-id]").forEach((el) => {
+        const b = el.getBoundingClientRect(), g = Math.abs(b.left + b.width / 2 - mid);
+        if (g < gap) { gap = g; best = el; }
+      });
+      const id = (best as HTMLElement | null)?.dataset.id;
       if (id) setSel(id);
-    }, { root: r, threshold: [0.75] });
-    r.querySelectorAll("[data-id]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [items]);
+    };
+    // scrollend where supported; a short pause after the last scroll elsewhere
+    const onScroll = () => { clearTimeout(t); t = window.setTimeout(settle, 160); };
+    r.addEventListener("scroll", onScroll, { passive: true });
+    r.addEventListener("scrollend", settle);
+    return () => { clearTimeout(t); r.removeEventListener("scroll", onScroll); r.removeEventListener("scrollend", settle); };
+  }, [items.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the map ends where the bottom rail starts, so Google's logo and credits stay visible (Google terms)
+  const bottom = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const b = bottom.current, m = box.current;
+    if (!b || !m) return;
+    const set = () => m.style.setProperty("--mb", innerHeight - b.getBoundingClientRect().top + "px");
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(b);
+    addEventListener("resize", set);
+    return () => { ro.disconnect(); removeEventListener("resize", set); };
+  }, []);
 
   const ask = (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,7 +164,7 @@ export function MapScreen({ places }: { places: PlaceVM[] }) {
         </div>
       </div>
 
-      <div className="mbottom">
+      <div className="mbottom" ref={bottom}>
         <div className="mmeta">
           <span className="mcount" role="status">{ready ? placesCount(items.length) : ""}</span>
           {fromGoogle && <span className="src">التقييم والدوام من خرائط Google</span>}

@@ -1,6 +1,6 @@
 /* Map (prototype v24 map). Full-screen Google map; ask bar + kind chips on top; count + card rail above the tab bar. */
 .mapv { position: fixed; inset: 0; height: 100dvh; overflow: hidden; background: var(--map-bg, #F3EFE7); isolation: isolate; }
-.mapc { position: absolute; inset: 0; z-index: 0; }
+.mapc { position: absolute; inset: 0 0 var(--mb, 0px); z-index: 0; }
 .nomap { position: absolute; inset-inline: var(--gut); top: 42%; text-align: center; font-size: var(--fs-sm); line-height: 1.7; color: var(--muted); }
 
 .mtopbar { position: absolute; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 5; display: grid; gap: var(--s2); pointer-events: none; }
@@ -28,6 +28,9 @@
 /* price pin (Advanced Marker content) */
 .pin { height: 32px; padding: 0 12px; display: flex; align-items: center; border-radius: var(--r-pill); background: var(--white); color: var(--ink); font-size: .8125rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px rgba(31,29,26,.18); transition: scale var(--dur-base) var(--spring), background-color var(--dur-fast), color var(--dur-fast); }
 .pin.on { background: var(--navy); color: var(--white); scale: 1.1; }
+/* HTML pin wrapper (no Map ID: OverlayView). A real button with a 44px hit area; the pin inside carries the look. */
+.pinw { position: absolute; left: 0; top: 0; padding: 6px; border: 0; background: none; cursor: pointer; }
+.pinw:focus-visible { outline: 2px solid var(--navy); outline-offset: 0; border-radius: var(--r-pill); }
 
 @media (prefers-reduced-motion: reduce) {
   .mslot, .pin { transition: none; }

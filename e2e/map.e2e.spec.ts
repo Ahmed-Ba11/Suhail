@@ -22,7 +22,17 @@ async function stubGoogle(page: Page) {
       addListener(_e: string, fn: () => void) { this.content.addEventListener("click", fn); }
     }
     class B { extend() {} }
-    (window as any).google = { maps: { importLibrary: async (n: string) => (n === "maps" ? { Map: M } : n === "marker" ? { AdvancedMarkerElement: K } : { LatLngBounds: B }) } };
+    class L { constructor(public lat: number, public lng: number) {} }
+    // OverlayView: what the app uses when there is no Map ID (pins are its own buttons)
+    class O {
+      m: any = null; onAdd?: () => void; draw?: () => void; onRemove?: () => void;
+      setMap(m: any) { if (m && !this.m) { this.m = m; this.onAdd?.(); this.draw?.(); } else if (!m && this.m) { this.m = null; this.onRemove?.(); } }
+      getMap() { return this.m; }
+      getPanes() { return { overlayMouseTarget: this.m.el }; }
+      getProjection() { return { fromLatLngToDivPixel: () => ({ x: 0, y: 0 }) }; }
+    }
+    (window as any).google = { maps: { importLibrary: async (n: string) =>
+      (n === "maps" ? { Map: M, OverlayView: O } : n === "marker" ? { AdvancedMarkerElement: K } : { LatLngBounds: B, LatLng: L }) } };
   });
   // live positions for the city's places (Google's, live in the real app)
   await page.route("**/api/places/feed", async (r) => {
@@ -64,7 +74,7 @@ test.describe("map", () => {
     await page.route("**/api/suhail", (r) => r.fulfill({ status: 503, contentType: "application/json", body: "{}" }));
     await seed(page);
     await page.goto("/map");
-    await expect(page.locator(".mrail .hc").first()).toBeVisible(); // hydrated
+    await expect(page.locator(".mcount")).not.toBeEmpty(); // hydrated (the count is client-only; the cards are server-rendered)
     await page.getByRole("textbox", { name: "اوصف لي المكان اللي تبيه" }).fill("قهوة هادية");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/\?q=/);
@@ -75,12 +85,16 @@ test.describe("map", () => {
     await seed(page);
     await page.goto("/map");
     const pins = page.locator(".mapc .pin");
-    if (!(await page.locator(".mapc .pin").first().isVisible().catch(() => false))) {
-      await page.waitForTimeout(1500);
-      test.skip((await pins.count()) === 0, "this build has no browser map key, so the map never loads");
+    await expect(pins.first()).toBeAttached({ timeout: 10_000 });
+    // without a Map ID (this build) the pins are buttons named after their place
+    if (await page.locator(".mapc .pinw").count()) {
+      await expect(page.locator(".mapc .pinw").first()).toHaveAttribute("aria-label", /.+/);
+      await expect(page.locator(".mapc .pinw").first()).toHaveJSProperty("tagName", "BUTTON");
     }
+    // Google terms: the map (with its logo and credits) ends above the card rail, never under it
+    expect(await page.evaluate(() => document.querySelector(".mapc")!.getBoundingClientRect().bottom - document.querySelector(".mbottom")!.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
     const third = pins.nth(2);
-    const title = await third.getAttribute("data-title");
+    const title = (await third.getAttribute("data-title")) || (await third.locator("..").getAttribute("aria-label"));
     await third.dispatchEvent("click"); // the stub lays pins out in flow, under the top bar
     await expect(third).toHaveClass(/\bon\b/);
     const card = page.locator(".mslot.on");
