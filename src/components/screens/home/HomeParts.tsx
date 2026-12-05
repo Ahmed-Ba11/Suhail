@@ -1,9 +1,9 @@
 "use client";
 /** Pieces of the home screen: hero, suggestions above the bar, and the results body. State lives in Home. */
-import { useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { AG, Chip, EmptyState, Icon, PlaceCard, Skeleton } from "@/components/ui";
 import { tone } from "@/lib/design/adaptive-glass";
-import type { CityMeta } from "@/lib/view/cities";
+import { HERO_SIZES, heroSet, type CityMeta } from "@/lib/view/cities";
 import { CATS } from "@/lib/view/cats";
 import { why, type Ranked } from "@/lib/view/search-local";
 import type { LiveMap, PlaceVM } from "@/lib/view/types";
@@ -25,11 +25,19 @@ function Fit({ text }: { text: string }) {
   return <h1 className="g2" ref={r}>{text}</h1>;
 }
 
+
 export function Hero({ c, backdrop, onCity }: { c: CityMeta; backdrop: boolean; onCity: () => void }) {
+  const img = useRef<HTMLImageElement>(null);
+  // the photo may finish before hydration attaches onLoad: tone the glass on it once it is there
+  useEffect(() => { const i = img.current; if (i?.complete && i.naturalWidth) tone({ currentTarget: i }); }, [c.id]);
   return (
     <header className="hero" data-ag-host="hero">
-      <img key={c.id} src={c.hero} alt="" data-glisse-backdrop={backdrop ? "" : undefined} style={{ objectPosition: c.heroPos }}
-        fetchPriority="high" decoding="async" onLoad={tone} />
+      <picture key={c.id}>
+        <source type="image/avif" srcSet={heroSet(c.hero, "avif")} sizes={HERO_SIZES} />
+        <img ref={img} src={c.hero + "-900.webp"} srcSet={heroSet(c.hero, "webp")} sizes={HERO_SIZES} alt="" width={900} height={672}
+          data-glisse-backdrop={backdrop ? "" : undefined} style={{ objectPosition: c.heroPos }}
+          fetchPriority="high" decoding="async" onLoad={tone} />
+      </picture>
       <div className="hin">
         <AG kind="photo" className="loc">
           <button type="button" onClick={onCity} aria-haspopup="dialog" aria-label={"المدينة: " + c.name + "، غيّرها"}>

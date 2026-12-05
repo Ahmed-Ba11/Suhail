@@ -51,5 +51,5 @@ design/prototype/src-v25/shots/r2-home-*.png
 references/cards-v2/
 docs/briefs/cards-v2-shots/
 
-# hero photos: local until approved for the repo (asked coordinator 2026-12-05)
-public/hero/
+# hero photos: approved 2026-12-05; only the compressed avif/webp ship, the source jpgs stay local
+public/hero/*.jpg

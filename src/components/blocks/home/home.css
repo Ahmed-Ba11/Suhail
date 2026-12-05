@@ -15,7 +15,8 @@
 
 /* hero A · blur l (baked soft focus; glisse refracts the real pixels) */
 .hero { position: relative; height: var(--hero-h); border-radius: 0 0 var(--r-hero) var(--r-hero); overflow: hidden; isolation: isolate; color: var(--white); box-shadow: var(--sh-hero); background: var(--photo-wait); }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.hero > picture { display: contents; }
+.hero > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .hin { position: absolute; inset: calc(env(safe-area-inset-top, 0px) + 6px) var(--s4) var(--s4); display: flex; flex-direction: column; }
 .hin .loc { align-self: flex-start; }
 .loc > button { display: flex; align-items: center; gap: 6px; height: var(--hit); padding-inline: var(--s3) 10px; border: 0; background: none; font-size: var(--fs-sm); font-weight: 500; color: inherit; }
@@ -85,7 +86,7 @@
 .cards > * { --i: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero > img { animation: dev .6s var(--out); }
+  .hero > picture > img { animation: dev .6s var(--out); }
   .cancel { animation: fin var(--dur-base) var(--out) both; }
   .say.wait img { animation: breathe 1.6s ease-in-out infinite; }
   .cards > * { animation: rise .35s var(--out) both; animation-delay: calc(var(--i) * 120ms); }

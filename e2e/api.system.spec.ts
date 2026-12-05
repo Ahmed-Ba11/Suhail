@@ -5,7 +5,7 @@
 import { expect, test } from "@playwright/test";
 
 test("feed from the browser: Riyadh places with Diriyah kept as its own city", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/~offline"); // a page that stays put ("/" redirects a first visit, which would cut the fetch)
   const j = await page.evaluate(async () => (await fetch("/api/places/feed", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ city: "riyadh", category: "tourism", limit: 30 }) })).json());
   expect(j.items.length).toBeGreaterThan(0);
   expect(j.items.some((i: { place: { actualCityAr: string } }) => i.place.actualCityAr === "الدرعية")).toBe(true);

@@ -90,8 +90,8 @@ export function DesignSystem({ full }: { full: PlaceVM }) {
         </div>
         <SectionHeader title="الفئات" />
         <div className="rail">
-          <CategoryCard word="قهـوة وحلا" label="قهوة وحلا" img="/img/ratio-latte.jpg" onOpen={noop} />
-          <CategoryCard word="مطاعـم" label="مطاعم" img="/img/christo-corner.jpg" onOpen={noop} />
+          <CategoryCard word="قهوة" small="وحلا" label="قهوة وحلا" img="/img/ratio-latte.jpg" onOpen={noop} />
+          <CategoryCard word="مطاعم" small="وجلسات" label="مطاعم" img="/img/christo-corner.jpg" onOpen={noop} />
         </div>
       </section>
 

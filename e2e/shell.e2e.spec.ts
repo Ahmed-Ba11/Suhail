@@ -1,11 +1,25 @@
 /** E2E: the app shell as Safari on iPhone sees it (no screens built yet — shell, PWA, security, a11y basics). */
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** a returning visitor (city chosen), so "/" stays put instead of redirecting to the first run mid-check */
+async function homeSettled(page: Page) {
+  // seeded before any page script runs: no extra navigation that could cut a service-worker registration short
+  await page.addInitScript(() => localStorage.setItem("suhail:v1", JSON.stringify({ city: "riyadh", seen: { welcome: true, locNotice: true, who: true } })));
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+}
 
 test("loads in Arabic RTL with Thmanyah and no console errors", async ({ page }) => {
   const errors: string[] = [];
+  // tab-bar screens not built yet: their prefetch 404s until each lands (steps 6–8). Delete each entry as it ships.
+  const PENDING = ["/map", "/khutak", "/suhail", "/settings"];
+  let pending404 = 0;
+  page.on("response", (r) => { if (r.status() === 404 && PENDING.includes(new URL(r.url()).pathname)) pending404++; });
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await homeSettled(page);
+  // each pending 404 logs exactly one "Failed to load resource"; anything beyond that is a real error
+  for (let i = 0; i < pending404; i++) { const at = errors.findIndex((e) => e.includes("status of 404")); if (at >= 0) errors.splice(at, 1); }
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   // next/font registers Thmanyah under a generated family; check that the local woff2 actually loaded.
@@ -32,7 +46,7 @@ test("strict security headers and nonce CSP on pages", async ({ request }) => {
 });
 
 test("inline scripts all carry the nonce", async ({ page }) => {
-  await page.goto("/");
+  await homeSettled(page);
   const missing = await page.$$eval("script", (s) => s.filter((x) => !x.nonce && !x.getAttribute("nonce") && !x.src).length);
   expect(missing).toBe(0);
 });
@@ -45,7 +59,7 @@ test("PWA: manifest, icons, service worker file", async ({ request }) => {
 });
 
 test("viewport is iPhone-safe (cover, no zoom lock)", async ({ page }) => {
-  await page.goto("/");
+  await homeSettled(page);
   const vp = await page.getAttribute('meta[name="viewport"]', "content");
   expect(vp).toContain("viewport-fit=cover");
   expect(vp).not.toContain("user-scalable=no");
@@ -56,7 +70,7 @@ test("curated photos are served same-origin", async ({ request }) => {
 });
 
 test("service worker registers and controls the page", async ({ page, browserName }) => {
-  await page.goto("/");
+  await homeSettled(page);
   const state = await page.evaluate(async () => {
     if (!("serviceWorker" in navigator)) return "unsupported";
     const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 10_000))]);
@@ -74,7 +88,7 @@ test("offline fallback page renders in Arabic", async ({ page }) => {
 });
 
 test("offline fallback is precached by the service worker", async ({ page }) => {
-  await page.goto("/");
+  await homeSettled(page);
   const hasSw = await page.evaluate(() => "serviceWorker" in navigator);
   test.skip(!hasSw, "no service worker support in this browser build");
   const body = await page.evaluate(async () => {
@@ -97,7 +111,7 @@ test("security headers also on API responses", async ({ request }) => {
 });
 
 test("mobile-native baseline: viewport, inputs that do not zoom, instant taps, unselectable controls", async ({ page }) => {
-  await page.goto("/");
+  await homeSettled(page);
   const vp = await page.locator('meta[name="viewport"]').getAttribute("content");
   expect(vp).toContain("viewport-fit=cover");
   // Android-only key: Safari (our reference) logs a console error for it and iOS ignores it.

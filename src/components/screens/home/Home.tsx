@@ -29,11 +29,11 @@ import "@/components/blocks/home/home.css";
 
 type View = "home" | "search" | "results";
 const HERO_Y = 324; // bar top inside the 392 hero: 392 - 16 - 52
-const CAT_RAIL: { cat: Category; word: string; img: string }[] = [
-  { cat: "cafe", word: "قهـوة وحلا", img: "/img/ratio-latte.jpg" },
-  { cat: "restaurant", word: "مطاعـم", img: "/img/christo-corner.jpg" },
-  { cat: "event", word: "فعاليـات", img: "/img/revelation-exhibition.jpg" },
-  { cat: "tourism", word: "تجـارب", img: "/img/ain-zubaida.jpg" },
+const CAT_RAIL: { cat: Category; word: string; small: string; img: string }[] = [
+  { cat: "cafe", word: "قهوة", small: "وحلا", img: "/img/ratio-latte.jpg" },
+  { cat: "restaurant", word: "مطاعم", small: "وجلسات", img: "/img/christo-corner.jpg" },
+  { cat: "event", word: "فعاليات", small: "ومعارض", img: "/img/revelation-exhibition.jpg" },
+  { cat: "tourism", word: "تجارب", small: "ومعالم", img: "/img/ain-zubaida.jpg" },
 ];
 /** longest request we keep (the store's recent list holds ≤300 characters each) */
 const MAX_Q = 280;
@@ -268,7 +268,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
         <Hero c={c} backdrop={homeView} onCity={() => setSheet(true)} />
         <SectionHeader title="على ويـن اليوم؟" />
         <div className="rail">
-          {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} label={CATS[k.cat].t} img={k.img} onOpen={() => router.push("/list/" + k.cat)} />)}
+          {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} small={k.small} label={CATS[k.cat].t} img={k.img} onOpen={() => router.push("/list/" + k.cat)} />)}
         </div>
         <SectionHeader title={canNear ? "قريب منك" : "مختارات من " + c.name}
           note={canNear ? "الأقرب أولًا · أوقات الوصول تقديرية" : loc.status === "denied" ? "اسمح بالموقع من إعدادات المتصفح عشان نرتّبها حسب الأقرب" : "قهوة وأكل يستاهلون مشوارك"} />
