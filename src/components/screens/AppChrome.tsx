@@ -17,6 +17,7 @@ const TABS = [
   { value: "/khutak", label: "خطاك", icon: <Icon name="steps" /> },
   { value: "/settings", label: "ملفي", icon: <Icon name="user" /> },
 ];
+const RTL_TABS = [...TABS].reverse().map((t) => ({ ...t, href: t.value }));
 /** Where the bar shows: the top-level screens. Detail pages, Suhail and the welcome are full-screen. */
 export const TAB_PATHS = ["/", "/map", "/khutak", "/settings"];
 
@@ -29,7 +30,9 @@ export function AppChrome() {
       <Toaster />
       {show && (
         <nav className="tabbar" aria-label="التنقل">
-          <TabBar items={TABS.map((t) => ({ ...t, href: t.value }))} value={path} link={Link} />
+          {/* glisse moves its selection by index from the left: it runs left-to-right here with the tabs
+              reversed, so home stays on the right and the selection sits on the current tab. */}
+          <TabBar dir="ltr" items={RTL_TABS} value={path} link={Link} />
         </nav>
       )}
     </>

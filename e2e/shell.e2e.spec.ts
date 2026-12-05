@@ -12,7 +12,7 @@ async function homeSettled(page: Page) {
 test("loads in Arabic RTL with Thmanyah and no console errors", async ({ page }) => {
   const errors: string[] = [];
   // tab-bar screens not built yet: their prefetch 404s until each lands (steps 6–8). Delete each entry as it ships.
-  const PENDING = ["/settings"];
+  const PENDING: string[] = [];
   let pending404 = 0;
   page.on("response", (r) => { if (r.status() === 404 && PENDING.includes(new URL(r.url()).pathname)) pending404++; });
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -133,3 +133,21 @@ test("mobile-native baseline: viewport, inputs that do not zoom, instant taps, u
   expect(s.select).toBe("none");
   expect(s.overscroll).toBe("none");
 });
+
+// glisse places its selection by index from the left; in our RTL bar it drifted off-screen for every tab but home
+for (const [path, label] of [["/", "الرئيسية"], ["/map", "الخريطة"], ["/khutak", "خطاك"], ["/settings", "ملفي"]] as const) {
+  test(`tab bar: the selection sits on «${label}» on ${path}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("suhail:v1", JSON.stringify({ city: "riyadh", seen: { welcome: true, locNotice: true, who: true } })));
+    await page.goto(path);
+    const tab = page.locator(".tabbar > .lg-tab-bar > .lg-tab-labels:not(.lg-tab-lensed) > a.lg-tab", { hasText: label });
+    await expect(tab).toHaveAttribute("aria-current", "page");
+    await expect.poll(async () => {
+      const t = await tab.boundingBox(), lens = await page.locator(".tabbar > .lg-tab-bar > .lg-tab-lens").boundingBox();
+      return t && lens ? Math.abs(t.x + t.width / 2 - (lens.x + lens.width / 2)) : 999;
+    }).toBeLessThan(8);
+    // the order still reads from the right: home is the rightmost tab
+    const home = await page.locator(".tabbar > .lg-tab-bar > .lg-tab-labels:not(.lg-tab-lensed) > a.lg-tab", { hasText: "الرئيسية" }).boundingBox();
+    const me = await page.locator(".tabbar > .lg-tab-bar > .lg-tab-labels:not(.lg-tab-lensed) > a.lg-tab", { hasText: "ملفي" }).boundingBox();
+    expect(home!.x).toBeGreaterThan(me!.x);
+  });
+}
