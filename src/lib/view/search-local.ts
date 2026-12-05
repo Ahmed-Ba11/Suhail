@@ -89,8 +89,14 @@ export function reply(it: Intent, city: string, labs: Ranked["lab"][], sort: Sor
 }
 
 /** A follow-up typed in the bar after results: «أقرب» re-sorts by arrival time, «أرخص» by spend. */
+const FOLLOW_FILL = new Set(["أبغى", "ابغى", "أبي", "ابي", "أبغي", "ابغي", "بغيت", "شي", "شيء", "شوي", "لي", "واحد", "مكان", "خيار", "يكون", "الحين", "بليز", "طيب", "و"]);
+/** A follow-up typed in the bar after results: «أقرب» re-sorts by arrival time, «أرخص» by spend.
+ *  Only a bare follow-up counts; anything else in the text («أقرب مطعم بحري») makes it a new request. */
 export function followSort(t: string): Sort {
-  return /قرب|أقرب|اقرب/.test(t) ? "near" : /رخص|أرخص|ارخص|اوفر|أوفر/.test(t) ? "cheap" : null;
+  const words = norm(t).replace(/[؟?!.،]/g, "").split(" ").filter((w) => w && !FOLLOW_FILL.has(w));
+  if (words.length !== 1) return null;
+  const w = words[0]!;
+  return /^(ال)?(أقرب|اقرب|قريب)$/.test(w) ? "near" : /^(ال)?(أرخص|ارخص|أوفر|اوفر|رخيص)$/.test(w) ? "cheap" : null;
 }
 
 export function suggest(q: string, pool: PlaceVM[]) {

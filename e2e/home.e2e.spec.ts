@@ -81,6 +81,48 @@ test.describe("home", () => {
     await expect(page.locator(".res .card h3")).toHaveText(picks.map((p) => p.nameAr)); // its order; unknown ids dropped
   });
 
+  test("typed «الأقرب» without location keeps the results and asks for location instead of claiming an order", async ({ page }) => {
+    await home(page);
+    await bar(page).click();
+    await page.getByRole("button", { name: "قهوة هادية أقدر أشتغل فيها" }).click();
+    const cards = page.locator(".res .card");
+    await expect(cards.first()).toBeVisible();
+    const before = await cards.locator("h3").allTextContents();
+    await bar(page).click();
+    await bar(page).fill("الأقرب");
+    await bar(page).press("Enter");
+    await expect(page.getByText(/اسمح بالموقع/)).toBeVisible();
+    await expect(page.getByText("رتبت لك نفس الطلب حسب الأقرب لك.")).toHaveCount(0);
+    expect(await cards.locator("h3").allTextContents()).toEqual(before);
+  });
+
+  test("back gesture, a new search, then «إغلاق» stays on home", async ({ page }) => {
+    await home(page);
+    await bar(page).click();
+    await page.getByRole("button", { name: "قهوة هادية أقدر أشتغل فيها" }).click();
+    await expect(page).toHaveURL(/\?q=/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await bar(page).click();
+    await bar(page).fill("عشاء");
+    await bar(page).press("Enter");
+    await expect(page).toHaveURL(/\?q=/);
+    await page.getByRole("button", { name: "إغلاق" }).click();
+    await expect(page).toHaveURL(/localhost:\d+\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test("focus lands on the request heading when results load, and back on the greeting after closing", async ({ page }) => {
+    await home(page);
+    await bar(page).click();
+    await bar(page).fill("عشاء");
+    await bar(page).press("Enter");
+    await expect(page.locator(".res .card").first()).toBeVisible();
+    await expect(page.locator(".rq b")).toBeFocused();
+    await page.getByRole("button", { name: "إغلاق" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  });
+
   test("360px and no horizontal overflow; the greeting fits on one line", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await home(page);

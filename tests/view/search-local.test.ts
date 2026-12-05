@@ -68,6 +68,13 @@ describe("copy", () => {
     expect(followSort("أبغى أقرب")).toBe("near");
     expect(followSort("شي أرخص")).toBe("cheap");
     expect(followSort("بجلسات برا")).toBeNull();
+    expect(followSort("الأقرب")).toBe("near");
+    expect(followSort("أبغى شي أوفر")).toBe("cheap");
+  });
+
+  it("a new request that mentions «أقرب» is a new request, not a re-sort", () => {
+    expect(followSort("أقرب مطعم بحري")).toBeNull();
+    expect(followSort("كافيه أرخص فيه جلسات")).toBeNull();
   });
 });
 

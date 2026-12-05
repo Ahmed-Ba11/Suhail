@@ -34,7 +34,10 @@ const CAT_RAIL: { cat: Category; word: string; img: string }[] = [
   { cat: "event", word: "فعاليـات", img: "/img/revelation-exhibition.jpg" },
   { cat: "tourism", word: "تجـارب", img: "/img/ain-zubaida.jpg" },
 ];
-/** results already shown, by query: the way back from a place page shows them again without asking twice (memory only) */
+/** longest request we keep (the store's recent list holds ≤300 characters each) */
+const MAX_Q = 280;
+const NEED_LOC = "أحتاج موقعك عشان أرتّبها حسب الأقرب. اسمح بالموقع من إعدادات المتصفح، وأرتّبها لك.";
+/** results already shown, by city and query: the way back from a place page shows them again without asking twice (memory only) */
 const SNAP = new Map<string, ResState>();
 
 export function Home({ places }: { places: PlaceVM[] }) {
@@ -57,6 +60,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
   const [touch, setTouch] = useState(false);
 
   const root = useRef<HTMLDivElement>(null), ta = useRef<HTMLTextAreaElement>(null), bar = useRef<HTMLDivElement>(null);
+  const rqRef = useRef<HTMLElement>(null);
   const scr = useRef<HTMLDivElement>(null), sugg = useRef<HTMLElement>(null), sab = useRef<HTMLSpanElement>(null);
   const reqId = useRef(0);
   const st = useRef({ view: view as View, pendingKb: false, mode: null as null | "none" | "kb" | "view", raf: 0, timer: 0 as unknown as ReturnType<typeof setTimeout> });
@@ -117,7 +121,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
   useLayoutEffect(() => {
     if (!mounted.current) { mounted.current = true; return; }
     // leaving search with the keyboard still up: the keyboard-close event moves the bar once
-    if (view === "results" && touch && geo().kb > 0) { setTimeout(() => place("kb"), 500); return; }
+    if (view === "results" && touch && geo().kb > 0) { const t = setTimeout(() => place("kb"), 500); return () => clearTimeout(t); }
     place("view");
   }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
@@ -141,6 +145,11 @@ export function Home({ places }: { places: PlaceVM[] }) {
     if (st.current.view === "home") setView("search");
   };
   const focusBar = () => ta.current?.focus({ preventScroll: true });
+  /** back on home: the greeting takes focus (never left on the hidden results) */
+  const focusGreeting = () => requestAnimationFrame(() => {
+    const h = root.current?.querySelector<HTMLElement>(".screen h1");
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  });
   const dismissKb = () => ta.current?.blur();
 
   /* ---- results: the URL is the source (?q=), SNAP keeps what was already shown ---- */
@@ -149,13 +158,21 @@ export function Home({ places }: { places: PlaceVM[] }) {
     const url = query ? "/?q=" + encodeURIComponent(query) : "/";
     if (push) { window.history.pushState(null, "", url); pushed.current = true; } else window.history.replaceState(null, "", url);
   };
-  const keepRes = (r: ResState) => { SNAP.set(r.query, r); return r; };
+  const snapKey = (query: string) => cityId + "|" + query;
+  const keepRes = (r: ResState) => { SNAP.set(snapKey(r.query), r); return r; };
+  const canNear = pool.some((p) => live[p.id]?.etaMin != null);
 
-  const run = useCallback(async (query: string, sort: Sort = null, base: ResState | null = null) => {
+  const run = useCallback(async (raw: string, sort: Sort = null, base: ResState | null = null) => {
+    const query = raw.slice(0, MAX_Q);
     const id = ++reqId.current;
     clearPending();
     ta.current?.blur();
     setView("results");
+    // no arrival times → never claim an order by distance; keep what is shown and say what would make it possible
+    if (base && sort === "near" && !canNear) {
+      setRes(keepRes({ ...base, status: "done", note: NEED_LOC, follow: null, editing: false }));
+      return;
+    }
     const shownQuery = base ? base.query : query;
     setRes({ query: shownQuery, status: "loading", items: [], reply: "", note: null, follow: base ? query : null, sortable: true });
     const it = intent(shownQuery, pool);
@@ -179,20 +196,24 @@ export function Home({ places }: { places: PlaceVM[] }) {
       reply: items.length ? reply(it, c.name, items.map((x) => x.lab), null) : "",
       note: items.length ? (a.why === "offline" ? "ما فيه اتصال الحين، فاخترت لك من دليلنا مباشرة." : "سهيل مشغول شوي، فاخترت لك من دليلنا مباشرة.") : null,
     }));
-  }, [pool, live, c.name, cityId, s.who]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pool, live, c.name, cityId, s.who, canNear]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the URL decides the view: back from a place page shows the results again; back from results shows home
   useEffect(() => {
     if (urlQ) {
       // already shown or being asked (our own pushState also lands here): never ask the same thing twice
       if (res?.query === urlQ) { setView("results"); return; }
-      const snap = SNAP.get(urlQ);
+      const snap = SNAP.get(snapKey(urlQ));
       if (snap) { setRes(snap); setView("results"); return; }
       if (ready) void run(urlQ);
-    } else if (view === "results") {
-      reqId.current++;
-      setRes(null);
-      setView("home");
+    } else {
+      pushed.current = false; // back at "/" (our «إغلاق» or the system back gesture): the next search pushes again
+      if (view === "results") {
+        reqId.current++;
+        setRes(null);
+        setView("home");
+        focusGreeting();
+      }
     }
   }, [urlQ, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -207,7 +228,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
     setUrl(t, !pushed.current && view !== "results");
     void run(t);
   };
-  const pickIdea = (t: string) => { setQ(""); setUrl(t, view !== "results"); void run(t); };
+  const pickIdea = (t: string) => { setQ(""); setUrl(t, !pushed.current && view !== "results"); void run(t); };
   const fillPhrase = (t: string) => { setQ(t + " "); focusBar(); };
   const cancel = () => {
     reqId.current++;
@@ -218,12 +239,17 @@ export function Home({ places }: { places: PlaceVM[] }) {
     if (view === "results") setUrl(null, false);
     setRes(null);
     setView("home");
+    if (view === "results") focusGreeting();
   };
   const openPlace = (id: string) => { clearPending(); ta.current?.blur(); router.push("/place/" + id); };
   const editQuery = () => { if (!res) return; setQ(res.query); setRes({ ...res, editing: true }); focusBar(); };
 
+  // results arrived: focus their heading (screen readers hear the request; the keyboard is closed)
+  useEffect(() => {
+    if (view === "results" && res?.status === "done" && !res.editing) rqRef.current?.focus({ preventScroll: true });
+  }, [view, res?.status, res?.editing, res?.note]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const S = suggest(q, pool), typed = S.t;
-  const canNear = pool.some((p) => live[p.id]?.etaMin != null);
   const nearby = useMemo(() => {
     const eats = pool.filter((d) => d.cat === "cafe" || d.cat === "restaurant");
     if (!canNear) return eats.slice(0, 5);
@@ -255,7 +281,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
         {res && <>
           <div className="rhead">
             <IconButton label="رجوع للرئيسية" icon="back" onClick={cancel} />
-            <div className="rq"><small>طلبك</small><b>{res.query}</b></div>
+            <div className="rq"><small>طلبك</small><b ref={rqRef} tabIndex={-1}>{res.query}</b></div>
             <button type="button" className="edit" onClick={editQuery}>تعديل</button>
           </div>
           <div className="rbody" aria-live="polite">
@@ -275,7 +301,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
 
       <div className="controls" ref={bar}>
         <AG kind={homeView ? "photo" : "surface"} over={homeView ? "hero" : undefined} className="ask" data-tall={tall ? "" : undefined} onClick={focusBar}>
-          <textarea ref={ta} rows={1} value={q} dir="auto" enterKeyHint="send" autoComplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder={placeholder}
+          <textarea ref={ta} rows={1} value={q} dir="auto" maxLength={MAX_Q} enterKeyHint="send" autoComplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder={placeholder}
             onFocus={onFocus} onBlur={onBlur} onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
