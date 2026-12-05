@@ -6,9 +6,10 @@
 import { TabBar } from "glisse";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Icon, Toaster } from "@/components/ui";
-import { probeLocation } from "@/lib/client/location";
+import { probeLocation, resetStartForCity } from "@/lib/client/location";
+import { useStore } from "@/lib/client/store";
 
 const TABS = [
   { value: "/", label: "الرئيسية", icon: <Icon name="home" /> },
@@ -24,6 +25,10 @@ export const TAB_PATHS = ["/", "/map", "/khutak", "/settings"];
 export function AppChrome() {
   const path = usePathname();
   useEffect(() => { void probeLocation(); }, []);
+  // one start point for every screen: a neighbourhood belongs to its city, so a new city drops it
+  const city = useStore().city;
+  const lastCity = useRef(city);
+  useEffect(() => { if (lastCity.current && lastCity.current !== city) resetStartForCity(); lastCity.current = city; }, [city]);
   const show = TAB_PATHS.includes(path);
   return (
     <>

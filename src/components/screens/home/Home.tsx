@@ -23,7 +23,7 @@ import { norm } from "@/lib/view/format";
 import { journeyCard, nextKinds, recentVisit } from "@/lib/view/journey";
 import { followSort, fromAgent, IDEAS, intent, reply, results, suggest, type Sort } from "@/lib/view/search-local";
 import type { PlaceVM } from "@/lib/view/types";
-import { CitySheet } from "../CitySheet";
+import { StartSheet } from "../StartSheet";
 import { FirstRun } from "../FirstRun";
 import { Hero, keep, ResultsBody, Suggestions, type ResState } from "./HomeParts";
 import "@/components/blocks/home/home.css";
@@ -279,7 +279,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
       <span className="sab" ref={sab} aria-hidden="true" />
       <div className="screen" ref={scr} onScroll={() => { if (st.current.view === "home") place("none"); }}
         aria-hidden={!homeView || undefined} inert={!homeView || undefined}>
-        <Hero c={c} backdrop={homeView} onCity={() => setSheet(true)} />
+        <Hero c={c} backdrop={homeView} start={loc.source === "hood" ? loc.label : loc.source === "gps" ? "موقعك الحالي" : null} onStart={() => setSheet(true)} />
         {jr && (
           <AG className="jcard" still>
             <a href={"/journey?from=" + jr.prev.id} onClick={(e) => { e.preventDefault(); pushInApp(router, "/journey?from=" + jr.prev.id); }}>
@@ -293,7 +293,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
           {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} small={k.small} label={CATS[k.cat].t} img={k.img} onOpen={() => pushInApp(router, "/list/" + k.cat)} />)}
         </div>
         <SectionHeader title={canNear ? "قريب منك" : "مختارات من " + c.name}
-          note={canNear ? "الأقرب أولًا · أوقات الوصول تقديرية" : loc.status === "denied" ? "اسمح بالموقع من إعدادات المتصفح عشان نرتّبها حسب الأقرب" : "قهوة وأكل يستاهلون مشوارك"} />
+          note={canNear ? "الأقرب أولًا · أوقات الوصول تقديرية" : loc.status === "denied" ? "اسمح بالموقع من إعدادات Safari، أو اختر حيّك من فوق" : loc.source === "hood" && !loc.origin ? "اخترت " + loc.label + "، وأوقات الوصول تظهر لما يتوفر موقعه" : "قهوة وأكل يستاهلون مشوارك"} />
         <div className="hrail">
           {nearby.map((d, i) => <PlaceCard key={d.id} size="rail" d={d} live={live[d.id]} now={now} onOpen={openPlace} backdrop={homeView} priority={i === 0} />)}
         </div>
@@ -342,9 +342,8 @@ export function Home({ places }: { places: PlaceVM[] }) {
         {!homeView && <button type="button" className="cancel" onPointerDown={keep} onClick={cancel}>{view === "results" && !res?.editing ? "إغلاق" : "إلغاء"}</button>}
       </div>
 
-      <CitySheet open={sheet} onOpenChange={setSheet} value={cityId} context="app"
-        onPick={(id) => { setSheet(false); if (id !== cityId) update((x) => ({ ...x, city: id })); }} />
-      <FirstRun />
+      <StartSheet open={sheet} onOpenChange={setSheet} cityName={c.name} pool={pool} live={live} />
+      <FirstRun onNeedStart={() => setSheet(true)} />
     </div>
   );
 }

@@ -17,13 +17,36 @@ async function home(page: Page, city = "riyadh", suhail: "busy" | { text_ar: str
 const bar = (page: Page) => page.getByRole("textbox", { name: "اوصف لي طلعتك، وأنا أدلّك" });
 
 test.describe("home", () => {
-  test("hero greets the chosen city; the city sheet switches it", async ({ page }) => {
+  test("hero greets the chosen city; its pin opens «وين أنت؟» (start point), not the city picker (§5.3)", async ({ page }) => {
     await home(page, "jeddah");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("نوّرت جـدة");
-    await page.getByRole("button", { name: /^المدينة: جدة/ }).click();
-    await page.getByRole("radio", { name: "مكة" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("نوّرت مكـة");
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("suhail:v1")!).city)).toBe("makkah");
+    await page.getByRole("button", { name: /^نقطة الانطلاق: جدة/ }).click();
+    const start = page.getByRole("dialog", { name: "وين أنت؟" });
+    await expect(start).toBeVisible();
+    await expect(start.getByRole("button", { name: "موقعي الحين" })).toBeVisible();
+    await expect(start.getByRole("radio", { name: "مكة" })).toHaveCount(0);
+  });
+
+  test("«وين أنت؟» lists only this city's neighbourhoods; picking one shows it and stores nothing (§5.3)", async ({ page }) => {
+    await home(page, "riyadh");
+    await page.getByRole("button", { name: /^نقطة الانطلاق: / }).click();
+    const start = page.getByRole("dialog", { name: "وين أنت؟" });
+    const rows = start.getByRole("radio");
+    await expect(rows.first()).toBeVisible();
+    const name = (await rows.first().innerText()).trim();
+    await start.getByRole("searchbox").fill(name.replace(/^ال/, ""));
+    await expect(rows.first()).toHaveText(name);
+    await rows.first().click();
+    await expect(start).toBeHidden();
+    await expect(page.getByRole("button", { name: "نقطة الانطلاق: " + name + "، غيّرها" })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("suhail:v1"))).not.toContain(name);
+  });
+
+  test("location allowed: the pin says «موقعك الحالي» (never a guessed neighbourhood name)", async ({ page, context }) => {
+    await context.grantPermissions(["geolocation"]);
+    await context.setGeolocation({ latitude: 24.71, longitude: 46.67 });
+    await home(page, "riyadh");
+    await expect(page.getByRole("button", { name: "نقطة الانطلاق: موقعك الحالي، غيّرها" })).toBeVisible();
   });
 
   test("a category card opens its list", async ({ page }) => {

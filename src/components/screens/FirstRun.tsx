@@ -6,14 +6,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui";
-import { requestLocation } from "@/lib/client/location";
+import { needsStartPick, requestLocation } from "@/lib/client/location";
 import { getState, update, useHydrated, useStore } from "@/lib/client/store";
 import { cityMeta } from "@/lib/view/cities";
 import { motion, prefersReducedMotion } from "@/lib/motion";
 import { LocationNotice } from "./LocationNotice";
 import { VisitorDialog } from "./VisitorDialog";
 
-export function FirstRun() {
+export function FirstRun({ onNeedStart }: { onNeedStart: () => void }) {
   const s = useStore();
   const ready = useHydrated();
   const router = useRouter();
@@ -44,7 +44,8 @@ export function FirstRun() {
     update((x) => ({ ...x, seen: { ...x.seen, locNotice: true } }));
     if (!allowed) { toast(later); return; }
     void requestLocation().then((l) => {
-      if (l.status !== "granted") { toast(later); return; }
+      // §5.2/§5.3: a real failure opens «وين أنت؟» with what happened; never a fake success
+      if (l.status !== "granted") { if (needsStartPick(l.status)) onNeedStart(); else toast(later); return; }
       const now = getState();
       if (!now.who && !now.seen.who) setWho(true);
     });

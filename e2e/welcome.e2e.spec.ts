@@ -40,12 +40,13 @@ test.describe("first run", () => {
     expect((await stored(page)).city).toBe("riyadh");
   });
 
-  test("«تمام» but the system prompt is refused → the city keeps working, no visitor question", async ({ page }) => {
+  test("«تمام» but the system refuses → «وين أنت؟» says what happened; the city keeps working, no visitor question", async ({ page }) => {
     await throughWelcome(page);
     await page.getByRole("dialog", { name: "إذن الموقع" }).getByRole("button", { name: "تمام" }).click();
-    await expect(page.getByRole("status")).toContainText("أوقات الوصول تظهر لما تسمح بالموقع");
-    await page.waitForTimeout(600);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const start = page.getByRole("dialog", { name: "وين أنت؟" });
+    await expect(start).toBeVisible();
+    await expect(start.getByRole("status")).toContainText(/اختر حيّك/);
+    await expect(page.getByRole("dialog", { name: "نوّرت الرياض" })).toHaveCount(0);
     expect((await stored(page)).seen.locNotice).toBe(true);
   });
 

@@ -32,7 +32,8 @@ export function feedToLive(items: unknown[]): LiveMap {
 
 export function useLive(city: CityId | null): LiveMap {
   const loc = useLocation();
-  const origin = loc.status === "granted" ? loc.origin : null;
+  // one start point for every screen: the GPS fix or the neighbourhood picked (null = no arrival times)
+  const origin = loc.origin;
   const [live, setLive] = useState<LiveMap>({});
   useEffect(() => {
     if (!city) return;

@@ -210,3 +210,10 @@
 @media (prefers-reduced-motion: no-preference) { .toast { animation: toast-in var(--dur-base) var(--out); } }
 @keyframes toast-in { from { opacity: 0; translate: 0 -12px; } }
 .tabbar .lg-tab-label { direction: rtl; }
+
+/* ===== «وين أنت؟» start sheet (§5.3) ===== */
+.start > .lg-button { min-height: var(--hit-lg); font-size: var(--fs-body); gap: var(--s2); }
+.start > .lg-button svg { width: 18px; height: 18px; }
+.start-msg:empty { display: none; }
+.start-q input { width: 100%; min-height: var(--hit-lg); padding: 0 var(--s4); border-radius: var(--r-md); border: 1px solid var(--line); background: var(--white); color: var(--ink); font: inherit; font-size: max(16px, var(--fs-base)); }
+.start-list { max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-md); }

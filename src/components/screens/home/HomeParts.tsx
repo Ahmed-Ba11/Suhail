@@ -26,7 +26,8 @@ function Fit({ text }: { text: string }) {
 }
 
 
-export function Hero({ c, backdrop, onCity }: { c: CityMeta; backdrop: boolean; onCity: () => void }) {
+/** §5.3: the pin opens «وين أنت؟» (start point in this city), never the city picker. `start` = what we know, never a guess. */
+export function Hero({ c, backdrop, start, onStart }: { c: CityMeta; backdrop: boolean; start: string | null; onStart: () => void }) {
   const img = useRef<HTMLImageElement>(null);
   // the photo may finish before hydration attaches onLoad: tone the glass on it once it is there
   useEffect(() => { const i = img.current; if (i?.complete && i.naturalWidth) tone({ currentTarget: i }); }, [c.id]);
@@ -40,8 +41,8 @@ export function Hero({ c, backdrop, onCity }: { c: CityMeta; backdrop: boolean; 
       </picture>
       <div className="hin">
         <AG kind="photo" className="loc">
-          <button type="button" onClick={onCity} aria-haspopup="dialog" aria-label={"المدينة: " + c.name + "، غيّرها"}>
-            <Icon name="pin" />{c.name}<Icon name="chev" />
+          <button type="button" onClick={onStart} aria-haspopup="dialog" aria-label={"نقطة الانطلاق: " + (start ?? c.name) + "، غيّرها"}>
+            <Icon name="pin" />{start ?? c.name}<Icon name="chev" />
           </button>
         </AG>
         <div className="copy">
