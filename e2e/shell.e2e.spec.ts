@@ -63,6 +63,10 @@ test("viewport is iPhone-safe (cover, no zoom lock)", async ({ page }) => {
   const vp = await page.getAttribute('meta[name="viewport"]', "content");
   expect(vp).toContain("viewport-fit=cover");
   expect(vp).not.toContain("user-scalable=no");
+  // §6: the home-screen icon on iOS comes from apple-touch-icon only
+  const apple = await page.getAttribute('link[rel="apple-touch-icon"]', "href");
+  expect(apple).toBe("/icons/apple-touch-icon.png");
+  expect((await page.request.get(apple!)).ok()).toBe(true);
 });
 
 test("curated photos are served same-origin", async ({ request }) => {
@@ -151,3 +155,61 @@ for (const [path, label] of [["/", "الرئيسية"], ["/map", "الخريطة
     expect(home!.x).toBeGreaterThan(me!.x);
   });
 }
+
+/* ===== B1 (post-build QA): §5.1 edges, §6 tab bar, §9 back ===== */
+test("§5.1 edges: html, body and theme-color share the page colour (no band above or below)", async ({ page }) => {
+  await homeSettled(page);
+  const c = await page.evaluate(() => ({
+    html: getComputedStyle(document.documentElement).backgroundColor,
+    body: getComputedStyle(document.body).backgroundColor,
+    theme: document.querySelector('meta[name="theme-color"]')?.getAttribute("content")?.toLowerCase(),
+  }));
+  expect(c.html).toBe(c.body);
+  expect(c.body).toBe("rgb(244, 239, 230)");
+  expect(c.theme).toBe("#f4efe6");
+});
+
+test("§6 tab bar: centred on the screen, five equal tabs, home rightmost, khutak is the pin with a tick", async ({ page }) => {
+  await homeSettled(page);
+  const g = await page.evaluate(() => {
+    const nav = document.querySelector("nav.tabbar")!;
+    const tabs = [...nav.querySelectorAll("a")].filter((a, i, all) => all.findIndex((b) => b.textContent === a.textContent) === i).map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent?.trim(), l: r.left, w: r.width }; });
+    const bar = nav.querySelector(".lg-tab-bar")!.getBoundingClientRect();
+    const left = bar.left, right = bar.right;
+    const khutak = nav.querySelector('a[href="/khutak"] svg path')?.getAttribute("d");
+    return { vw: innerWidth, left, right, tabs, khutak };
+  });
+  expect(Math.abs((g.left + g.right) / 2 - g.vw / 2)).toBeLessThanOrEqual(1);
+  expect(g.left).toBeGreaterThanOrEqual(8);
+  expect(g.tabs).toHaveLength(5);
+  const widths = g.tabs.map((t) => t.w);
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  const byX = [...g.tabs].sort((a, b) => b.l - a.l).map((t) => t.t);
+  expect(byX[0]).toContain("الرئيسية");
+  expect(byX[2]).toContain("سهيل");
+  expect(g.khutak).toMatch(/^M12 21s/); // pin, not feet
+});
+
+test("§9 home → category → place → back returns to the category; its back returns home without a new entry", async ({ page }) => {
+  await homeSettled(page);
+  const start = await page.evaluate(() => history.length);
+  await page.getByRole("button", { name: "قهوة وحلا", exact: true }).click();
+  await expect(page).toHaveURL(/\/list\/cafe/);
+  await page.getByRole("button", { name: /^التفاصيل، / }).first().click();
+  await expect(page).toHaveURL(/\/place\//);
+  await page.getByRole("button", { name: "رجوع", exact: true }).click();
+  await expect(page).toHaveURL(/\/list\/cafe/);
+  await page.getByRole("button", { name: "رجوع", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  // going back walked history; it did not push a fresh "/" on top of it
+  expect(await page.evaluate(() => history.length)).toBe(start + 2);
+});
+
+test("§6 tab bar fits a 375px screen too (no overflow past the margins)", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await homeSettled(page);
+  const r = await page.evaluate(() => { const b = document.querySelector("nav.tabbar .lg-tab-bar")!.getBoundingClientRect(); return { l: b.left, r: b.right, vw: innerWidth }; });
+  expect(r.l).toBeGreaterThanOrEqual(15);
+  expect(r.vw - r.r).toBeGreaterThanOrEqual(15);
+  expect(Math.abs((r.l + r.r) / 2 - r.vw / 2)).toBeLessThanOrEqual(1);
+});

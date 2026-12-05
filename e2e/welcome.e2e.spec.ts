@@ -78,11 +78,12 @@ test.describe("first run", () => {
     await page.keyboard.press("Enter"); // skips the splash
     await page.getByRole("button", { name: "يلا نبدأ" }).click();
     await page.getByRole("button", { name: /^المدينة: / }).click();
-    const sheet = page.getByRole("dialog", { name: "وين مشوارك؟" });
+    const sheet = page.getByRole("dialog", { name: "اختر مدينتك" });
     await expect(page.getByRole("radio", { name: "الرياض" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("radio", { name: "جدة" })).toBeFocused();
     await expect(sheet).toBeVisible();
+    await expect(sheet).not.toContainText("مدن أكثر"); // §5.1
     await page.keyboard.press("Enter");
     await expect(sheet).toBeHidden();
     await expect(page.getByRole("button", { name: "استكشف جدة" })).toBeVisible();
@@ -91,7 +92,10 @@ test.describe("first run", () => {
   test("focus follows the stages (never left on a hidden view)", async ({ page }) => {
     await page.goto("/welcome");
     await page.getByRole("region", { name: "سهيل" }).click();
-    await expect(page.getByRole("heading", { name: "أهلاً، أنا سهيل" })).toBeFocused();
+    const hello = page.getByRole("heading", { name: "أهلاً، أنا سهيل" });
+    await expect(hello).toBeFocused();
+    // §5.1: no frame around the focused heading (outline or box-shadow)
+    expect(await hello.evaluate((e) => { const c = getComputedStyle(e); return [c.outlineStyle, c.boxShadow]; })).toEqual(["none", "none"]);
     await page.getByRole("button", { name: "يلا نبدأ" }).click();
     await expect(page.getByRole("heading", { name: /سهيل يدلّك على/ })).toBeFocused();
   });

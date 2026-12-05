@@ -9,7 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AG, Chip, IconButton, Icon, PlaceCard, Sheet, Skeleton } from "@/components/ui";
 import { useLive } from "@/lib/client/live";
-import { pushInApp } from "@/lib/client/nav";
+import { goBack, pushInApp } from "@/lib/client/nav";
 import { update, useHydrated, useStore } from "@/lib/client/store";
 import type { Category } from "@/lib/data/types";
 import { CATS } from "@/lib/view/cats";
@@ -70,7 +70,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
     <div className="list">
       <header className="lhead">
         <div className="lrow">
-          <IconButton label="رجوع للرئيسية" icon="back" onClick={() => router.push("/")} />
+          <IconButton label="رجوع" icon="back" onClick={() => goBack(router, "/")} />
           <h1 tabIndex={-1}>{CATS[cat].t}{ready && s.city && <small>{placesCount(items.length)} في {c.name}</small>}</h1>
         </div>
         <div className="tools">
@@ -98,7 +98,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
             <h2>{catItems.length ? "ما فيه أماكن بهالتصفية" : "ما عندنا أماكن هنا بعد"}</h2>
             <p>{catItems.length ? "خفّف الاختيارات وتطلع لك أماكن أكثر." : "نضيف أماكن جديدة باستمرار، وسهيل يدلّك على طلعتك."}</p>
             {nAct > 0 && <AG className="fclrg"><button type="button" className="fclr" onClick={clear}>امسح التصفية</button></AG>}
-            {!catItems.length && <AG className="fclrg"><button type="button" className="fclr" onClick={() => router.push("/suhail")}>اسأل سهيل</button></AG>}
+            {!catItems.length && <AG className="fclrg"><button type="button" className="fclr" onClick={() => pushInApp(router, "/suhail")}>اسأل سهيل</button></AG>}
           </div>
         )}
       </div> : <div className="lbody" aria-busy="true"><Skeleton /><Skeleton /></div>}

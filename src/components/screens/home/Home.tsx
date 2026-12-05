@@ -290,7 +290,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
         )}
         <SectionHeader title="على ويـن اليوم؟" />
         <div className="rail">
-          {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} small={k.small} label={CATS[k.cat].t} img={k.img} onOpen={() => router.push("/list/" + k.cat)} />)}
+          {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} small={k.small} label={CATS[k.cat].t} img={k.img} onOpen={() => pushInApp(router, "/list/" + k.cat)} />)}
         </div>
         <SectionHeader title={canNear ? "قريب منك" : "مختارات من " + c.name}
           note={canNear ? "الأقرب أولًا · أوقات الوصول تقديرية" : loc.status === "denied" ? "اسمح بالموقع من إعدادات المتصفح عشان نرتّبها حسب الأقرب" : "قهوة وأكل يستاهلون مشوارك"} />

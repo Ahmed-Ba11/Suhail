@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   applicationName: "سهيل",
   appleWebApp: { capable: true, title: "سهيل", statusBarStyle: "default" },
   formatDetection: { telephone: false },
+  // §6: iOS reads the home-screen icon from <link rel="apple-touch-icon">, not the manifest; without it, a screenshot
+  icons: { icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }] },
 };
 
 export const viewport: Viewport = {

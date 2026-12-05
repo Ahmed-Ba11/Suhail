@@ -64,8 +64,8 @@ test.describe("category list", () => {
     await cards(page).first().getByRole("button", { name: /^التفاصيل، / }).click();
     await expect(page).toHaveURL(/\/place\//);
     await list(page);
-    await page.getByRole("button", { name: "رجوع للرئيسية" }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await page.getByRole("button", { name: "رجوع", exact: true }).click();
+    await expect(page).toHaveURL(/\/$/); // opened directly: the fallback
   });
 
   test("filter: the sheet shows a live count; applying narrows the list, badges the button, and clears", async ({ page }) => {

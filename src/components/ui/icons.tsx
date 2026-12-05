@@ -28,7 +28,8 @@ export const icons = {
   tick: () => <S sw={2.4}><path d="M5 12.5l4.2 4.2L19 7" /></S>,
   map: () => <S sw={1.8}><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z" /><path d="M9 4.5v13M15 6.5v13" /></S>,
   home: () => <S sw={1.9}><path d="M4 10.5 12 4l8 6.5V20h-5v-5.5H9V20H4z" /></S>,
-  steps: () => <S sw={1.9}><path d="M7 20c-1.7 0-3-1.6-3-3.6S5.3 12 7 12s2.5 1.6 2.5 3.4S8.7 20 7 20zM17 12c-1.7 0-2.5-1.6-2.5-3.4S15.3 4 17 4s3 1.6 3 3.6-1.3 4.4-3 4.4z" /></S>,
+  /** خطاك: a place pin with a tick inside (decision 02: the feet icon was withdrawn) */
+  steps: () => <S sw={1.9}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><path d="m9.4 10 1.9 1.9 3.4-3.6" /></S>,
   user: () => <S sw={1.9}><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" /></S>,
   swap: () => <S sw={2}><path d="M7 7h11l-3-3M17 17H6l3 3" /></S>,
   trash: () => <S sw={1.8}><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13" /></S>,

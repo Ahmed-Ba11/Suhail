@@ -13,7 +13,8 @@
   --lg-glass-dispersion: .9;
 }
 
-html { background: var(--ground); overscroll-behavior: none; }
+/* §5.1: html = page colour, so the overscroll and safe areas carry no darker band (was --ground) */
+html { background: var(--bg); overscroll-behavior: none; }
 /* mobile-native baseline: iOS zooms into inputs under 16px; instant taps; controls are not text. */
 input, textarea, select { font-size: max(16px, 1em); }
 button, a, [role="button"], label { touch-action: manipulation; }

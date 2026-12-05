@@ -195,7 +195,10 @@
 .dlg-later { min-height: var(--hit); border: 0; background: none; font: inherit; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; width: 100%; }
 
 /* ===== tab bar (glisse TabBar) pinned above the home indicator; Suhail's star sits in a raised bubble ===== */
-.tabbar { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s3)); z-index: 20; }
+.tabbar { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s3)); z-index: 20; display: flex; justify-content: center; }
+/* §6: glisse sizes each tab at a fixed 72px (5 × 72 + insets = 368px), wider than a 393px screen less its margins,
+   so the bar overflowed and hugged one edge. Five equal tabs that fit the screen, the bar centred on it. */
+.tabbar .lg-tab-bar { --lg-tab-width: min(72px, (100vw - 2 * var(--s4) - 2 * var(--lg-tab-inset)) / 5); }
 .tb-star { width: 30px; height: 30px; filter: drop-shadow(0 4px 8px rgba(23,25,58,.22)); }
 /* glisse 1.0.2 moves its selection lens by an inline translateX from the left, LTR only: AppChrome runs the bar
    left-to-right with the tabs reversed (home stays rightmost), so no override is needed here */
