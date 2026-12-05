@@ -193,6 +193,10 @@
 /* ===== tab bar (glisse TabBar) pinned above the home indicator; Suhail's star sits in a raised bubble ===== */
 .tabbar { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s3)); z-index: 20; }
 .tb-star { width: 30px; height: 30px; filter: drop-shadow(0 4px 8px rgba(23,25,58,.22)); }
+/* glisse 1.0.2 places the selection lens and its tinted copy for LTR only (left + translateX(+i)); in RTL the tabs
+   run right-to-left, so the lens is mirrored: anchored right, moving left, with the tinted row moving back under it */
+[dir="rtl"] .lg-tab-bar :is(.lg-tab-lens, .lg-tab-tint) { left: auto; right: calc(var(--lg-tab-inset) + var(--lg-thumb-inset)); transform: translateX(calc(var(--lg-tab-width) * var(--lg-index, 0) * -1)); }
+[dir="rtl"] .lg-tab-bar .lg-tab-row { margin: calc(var(--lg-thumb-inset) * -1) calc(var(--lg-thumb-inset) * -1) 0 0; transform: translateX(calc(var(--lg-tab-width) * var(--lg-index, 0))); transform-origin: 100% 0; }
 
 /* ===== toast: one line on glass, top centre, under the status bar ===== */
 .toast-wrap { position: fixed; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + var(--s3)); z-index: 70; display: flex; justify-content: center; pointer-events: none; padding-inline: var(--gut); }
