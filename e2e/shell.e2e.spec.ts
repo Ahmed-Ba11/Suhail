@@ -12,7 +12,7 @@ async function homeSettled(page: Page) {
 test("loads in Arabic RTL with Thmanyah and no console errors", async ({ page }) => {
   const errors: string[] = [];
   // tab-bar screens not built yet: their prefetch 404s until each lands (steps 6–8). Delete each entry as it ships.
-  const PENDING = ["/map", "/khutak", "/suhail", "/settings"];
+  const PENDING = ["/khutak", "/suhail", "/settings"];
   let pending404 = 0;
   page.on("response", (r) => { if (r.status() === 404 && PENDING.includes(new URL(r.url()).pathname)) pending404++; });
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));

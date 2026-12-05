@@ -1,0 +1,34 @@
+/* Map (prototype v24 map). Full-screen Google map; ask bar + kind chips on top; count + card rail above the tab bar. */
+.mapv { position: fixed; inset: 0; height: 100dvh; overflow: hidden; background: var(--map-bg, #F3EFE7); isolation: isolate; }
+.mapc { position: absolute; inset: 0; z-index: 0; }
+.nomap { position: absolute; inset-inline: var(--gut); top: 42%; text-align: center; font-size: var(--fs-sm); line-height: 1.7; color: var(--muted); }
+
+.mtopbar { position: absolute; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 5; display: grid; gap: var(--s2); pointer-events: none; }
+.mtopbar > * { pointer-events: auto; }
+.mask { margin-inline: var(--s4); border-radius: var(--r-pill); color: var(--ink); }
+.mask form { display: flex; align-items: center; gap: var(--s2); min-height: var(--hit-lg); padding: 6px; padding-inline-start: 14px; }
+.mask img { flex: none; }
+.mask input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; font-weight: 500; color: inherit; -webkit-appearance: none; appearance: none; }
+.mask input::placeholder { color: currentColor; opacity: .7; }
+.mask:focus-within { box-shadow: 0 0 0 2px rgba(29,31,66,.22); }
+.mchips { gap: var(--s2); padding: 2px var(--gut) 4px; }
+
+.mbottom { position: absolute; inset-inline: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); z-index: 5; display: grid; gap: var(--s2); pointer-events: none; }
+.mbottom > * { pointer-events: auto; }
+.mmeta { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding-inline: var(--gut); pointer-events: none; }
+.mcount { padding: 6px 12px; border-radius: var(--r-pill); background: var(--white); box-shadow: var(--rim); font-size: var(--fs-sm); font-weight: 500; color: var(--ink); }
+.mcount:empty { visibility: hidden; }
+.mmeta .src { font-size: .6875rem; color: var(--muted); background: color-mix(in srgb, var(--white) 80%, transparent); padding: 2px 8px; border-radius: var(--r-pill); }
+.mrail { padding-bottom: 4px; }
+.mrail .hc .media { aspect-ratio: 16 / 7; }
+.mslot { flex: none; display: flex; scroll-snap-align: center; border-radius: var(--r-card); transition: translate var(--dur-base) var(--out); }
+.mslot.on { translate: 0 -4px; }
+.mempty { margin-inline: var(--gut); background: var(--white); border-radius: var(--r-card); box-shadow: var(--rim); }
+
+/* price pin (Advanced Marker content) */
+.pin { height: 32px; padding: 0 12px; display: flex; align-items: center; border-radius: var(--r-pill); background: var(--white); color: var(--ink); font-size: .8125rem; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px rgba(31,29,26,.18); transition: scale var(--dur-base) var(--spring), background-color var(--dur-fast), color var(--dur-fast); }
+.pin.on { background: var(--navy); color: var(--white); scale: 1.1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mslot, .pin { transition: none; }
+}

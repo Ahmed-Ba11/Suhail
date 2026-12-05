@@ -147,10 +147,15 @@ export function Home({ places }: { places: PlaceVM[] }) {
   };
   const focusBar = () => ta.current?.focus({ preventScroll: true });
   /** back on home: the greeting takes focus (never left on the hidden results) */
-  const focusGreeting = () => requestAnimationFrame(() => {
+  /** back from results: the greeting takes focus once the home view is committed (an earlier frame lost it to <body>) */
+  const greet = useRef(false);
+  const focusGreeting = () => { greet.current = true; };
+  useEffect(() => {
+    if (view !== "home" || !greet.current) return;
+    greet.current = false;
     const h = root.current?.querySelector<HTMLElement>(".screen h1");
     if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  });
+  }, [view]);
   const dismissKb = () => ta.current?.blur();
 
   /* ---- results: the URL is the source (?q=), SNAP keeps what was already shown ---- */

@@ -14,4 +14,11 @@ export function mapList(pool: PlaceVM[], city: CityId, cats: Category[], live: L
   return out.some((d) => eta(d) !== Infinity) ? [...out].sort((a, b) => eta(a) - eta(b)) : out;
 }
 
+/** where the map opens before any place has a position (city centres, public knowledge) */
+export const CITY_CENTER: Record<CityId, { lat: number; lng: number }> = {
+  riyadh: { lat: 24.7136, lng: 46.6753 },
+  jeddah: { lat: 21.5433, lng: 39.1728 },
+  makkah: { lat: 21.3891, lng: 39.8579 },
+};
+
 export const toggleCat = (cats: Category[], c: Category): Category[] => (cats.includes(c) ? cats.filter((x) => x !== c) : [...cats, c]);
