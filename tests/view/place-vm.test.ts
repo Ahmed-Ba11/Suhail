@@ -30,6 +30,18 @@ describe("toPlaceVM over the real dataset", () => {
       expect(p.img?.card).toMatch(/^\/places\/[^/]+\/.+\.webp$/);
     }
   });
+  it("every photo carries its credit; a credit link is http(s) only", () => {
+    for (const p of all) {
+      expect(p.img?.credit?.length).toBeGreaterThan(0);
+      if (p.img?.creditUrl) expect(p.img.creditUrl).toMatch(/^https?:\/\//);
+    }
+  });
+  it("«دلّني» is a real http(s) link or nothing", () => {
+    const raw = dataset().places[0]!;
+    expect(toPlaceVM({ ...raw, navigationUrl: "javascript:alert(1)" }).nav).toBeNull();
+    expect(toPlaceVM({ ...raw, navigationUrl: "https://maps.example.com/x" }).nav).toBeNull();
+    for (const p of all) if (p.nav) expect(p.nav).toMatch(/^https:\/\//);
+  });
   it("carries no Google details (only place_id)", () => {
     const keys = Object.keys(all[0]!);
     expect(keys).not.toContain("rating");

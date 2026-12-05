@@ -1,4 +1,5 @@
 import type { Place, SpendView } from "../data/types";
+import { real } from "./facts";
 import type { PlaceVM } from "./types";
 
 /** The spend a card may show: current estimates and published prices only; archived or uncertain → hidden. */
@@ -30,9 +31,9 @@ export function toPlaceVM(p: Place): PlaceVM {
     web: p.officialWebsite,
     menu: p.menuUrl,
     reserve: p.bookingUrl,
-    nav: p.navigationUrl,
+    nav: real(p.navigationUrl) ? p.navigationUrl : null,
     gpid: p.googlePlaceId,
     sub: p.subcategories,
-    img: cover ? { card: cover.card, full: cover.full } : null,
+    img: cover ? { card: cover.card, full: cover.full, credit: cover.creditAr, creditUrl: real(cover.sourcePageUrl) ? cover.sourcePageUrl : null } : null,
   };
 }

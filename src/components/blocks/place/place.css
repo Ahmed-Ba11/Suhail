@@ -3,6 +3,8 @@
 .place { position: relative; min-height: 100dvh; background: var(--bg); }
 .place .gal { position: relative; height: var(--gallery-h, 300px); overflow: hidden; border-radius: 0 0 30px 30px; background: var(--photo-wait); }
 .place .gal img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.place .gal .cred { position: absolute; inset-inline-end: 14px; bottom: 10px; z-index: 1; max-width: 60%; font-size: .6875rem; line-height: 1.4; color: var(--white); opacity: .85; text-shadow: var(--sh-text-photo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.place .gal .cred a { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding-block: 6px; }
 .place .back { position: absolute; top: calc(env(safe-area-inset-top, 0px) + var(--s2)); inset-inline-start: var(--s4); z-index: 5; }
 .place .psave { position: absolute; top: calc(env(safe-area-inset-top, 0px) + var(--s2)); inset-inline-end: var(--s4); z-index: 5; display: flex; gap: 8px; }
 .place .psave .save { position: static; }
@@ -62,7 +64,9 @@
 .prac2 { display: grid; gap: 12px; }
 .prac2 .hrow { display: flex; align-items: baseline; gap: 12px; padding: 12px 14px; border-radius: 20px; background: var(--surf); box-shadow: var(--rim); font-size: .9375rem; }
 .prac2 .hrow dt { flex: none; color: var(--muted); font-size: .8125rem; }
-.prac2 .hrow dd { flex: 1; margin: 0; line-height: 1.6; }
+.prac2 .hrow dd { flex: 1; margin: 0; line-height: 1.6; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+.prac2 .hrow dd .copyg { grid-column: 2; grid-row: 1; }
+.prac2 .hrow dd .wk { grid-column: 1 / -1; }
 .prac2 .copy2 { flex: none; min-height: var(--hit); margin-block: -12px; padding-inline: 10px; border: 0; border-radius: var(--r-pill); background: none; color: var(--navy); font-size: .8125rem; font-weight: 700; }
 .prac2 .wk[hidden] { display: none; }
 .prac2 .wk { display: grid; gap: 2px; margin-top: 6px; font-size: .8125rem; color: var(--muted2); }

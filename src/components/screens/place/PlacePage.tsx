@@ -50,6 +50,8 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
   const toggleSave = (id: string) => update((x) => ({ ...x, saved: x.saved.includes(id) ? x.saved.filter((v) => v !== id) : [...x.saved, id] }));
   const askSuhail = (q: string) => pushInApp(router, "/?q=" + encodeURIComponent(q));
   const fromGoogle = l?.rating != null || l?.openNow != null;
+  // the similar cards show Google ratings too: they carry their own attribution
+  const simGoogle = similar.some((x) => live[x.id]?.rating != null);
 
   return (
     <article className="place" aria-labelledby="pname" data-ag-host="place">
@@ -61,6 +63,11 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
       </div>
       <div className="gal">
         {d.img && <img ref={photo} data-glisse-backdrop="" src={d.img.full} alt={"صورة " + d.name} width={390} height={300} decoding="async" fetchPriority="high" onLoad={tone} />}
+        {d.img?.credit && (
+          <small className="cred">
+            {d.img.creditUrl ? <a href={d.img.creditUrl} target="_blank" rel="noopener noreferrer">{d.img.credit}</a> : d.img.credit}
+          </small>
+        )}
       </div>
 
       <div className="pb">
@@ -114,14 +121,14 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
               <dl>
                 <div className="hrow">
                   <dt>{hv.label}</dt>
-                  <dd>{hv.value}
+                  <dd><span className="hv">{hv.value}</span>
                     {lines.length > 0 && <span id="wk" className="wk" hidden={!week}>{lines.map((x) => <span key={x}>{x}</span>)}</span>}
+                    {lines.length > 0 && (
+                      <AG className="copyg">
+                        <button type="button" className="copy2" aria-expanded={week} aria-controls="wk" onClick={() => setWeek((w) => !w)}>{week ? "إخفاء" : "الأسبوع"}</button>
+                      </AG>
+                    )}
                   </dd>
-                  {lines.length > 0 && (
-                    <AG className="copyg">
-                      <button type="button" className="copy2" aria-expanded={week} aria-controls="wk" onClick={() => setWeek((w) => !w)}>{week ? "إخفاء" : "الأسبوع"}</button>
-                    </AG>
-                  )}
                 </div>
               </dl>
             )}
@@ -139,12 +146,13 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
 
         {similar.length > 0 && (
           <section className="sim" aria-labelledby="simT">
-            <h2 id="simT">أماكن تشبهه<small>{CATS[d.cat].t} في {city}{canNear ? "، الأقرب أولًا" : ""}</small></h2>
+            <h2 id="simT">أماكن تشبهه{" "}<small>{CATS[d.cat].t} في {city}{canNear ? "، الأقرب أولًا" : ""}</small></h2>
             <div className="hrail">
               {similar.map((x) => (
                 <PlaceCard key={x.id} size="rail" d={x} live={live[x.id]} now={now} why={simReason(d, x)} onOpen={(id) => pushInApp(router, "/place/" + id)} />
               ))}
             </div>
+            {simGoogle && <p className="src">التقييم من خرائط Google</p>}
           </section>
         )}
       </div>

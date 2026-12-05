@@ -24,7 +24,7 @@ export function mergeLive(p: Place, live: LivePlace | null) {
   return {
     place: p,
     live: live
-      ? { rating: live.rating, userRatingCount: live.userRatingCount, openNow: live.openNow, nextCloseTime: live.nextCloseTime, businessStatus: live.businessStatus, googleMapsUri: live.googleMapsUri, displayName: live.displayName, priceRange: live.priceRange }
+      ? { rating: live.rating, userRatingCount: live.userRatingCount, openNow: live.openNow, nextCloseTime: live.nextCloseTime, businessStatus: live.businessStatus, googleMapsUri: live.googleMapsUri, displayName: live.displayName, priceRange: live.priceRange, location: live.location ?? null }
       : null,
     fallback: live ? null : { openingHoursAr: p.fallback.openingHoursAr, verified: false as const },
   };

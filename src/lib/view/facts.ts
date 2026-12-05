@@ -24,7 +24,8 @@ export function factCells(d: PlaceVM, live: LiveVM | null | undefined, now: Date
   return out;
 }
 
-const real = (u: string | null): u is string => typeof u === "string" && /^https?:\/\//.test(u) && !/\.example(\/|$)|example\.com/.test(u);
+/** a real http(s) link, never a placeholder */
+export const real = (u: string | null | undefined): u is string => typeof u === "string" && /^https?:\/\//.test(u) && !/\.example(\/|$)|example\.com/.test(u);
 export type ActionKey = "call" | "menu" | "reserve" | "web";
 /** Only real links, never placeholders. */
 export function actions(d: Pick<PlaceVM, "phone" | "menu" | "reserve" | "web" | "cat">): { k: ActionKey; href: string; label: string }[] {

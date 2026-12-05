@@ -9,7 +9,9 @@ import type { CityId } from "../data/types";
 import type { LiveMap } from "../view/types";
 import { useLocation } from "./location";
 
-type Item = { place?: { id?: unknown }; live?: { rating?: unknown; openNow?: unknown } | null; etaMin?: unknown };
+type Item = { place?: { id?: unknown }; live?: { rating?: unknown; openNow?: unknown; location?: { lat?: unknown; lng?: unknown } | null } | null; etaMin?: unknown };
+const latLng = (l: { lat?: unknown; lng?: unknown } | null | undefined) =>
+  l && Number.isFinite(l.lat) && Number.isFinite(l.lng) ? { lat: l.lat as number, lng: l.lng as number } : null;
 
 export function feedToLive(items: unknown[]): LiveMap {
   const out: LiveMap = {};
@@ -22,6 +24,7 @@ export function feedToLive(items: unknown[]): LiveMap {
       etaMin: typeof it.etaMin === "number" ? it.etaMin : null,
       openNow: typeof it.live?.openNow === "boolean" ? it.live.openNow : null,
       rating: typeof it.live?.rating === "number" ? it.live.rating : null,
+      loc: latLng(it.live?.location),
     };
   }
   return out;

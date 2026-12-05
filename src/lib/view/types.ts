@@ -25,7 +25,8 @@ export interface PlaceVM {
   nav: string | null;
   gpid: string | null;
   sub: string[];
-  img: { card: string; full: string } | null;
+  /** credit: who took the photo (shown on the place page); creditUrl: its source page, http(s) only */
+  img: { card: string; full: string; credit?: string; creditUrl?: string | null } | null;
 }
 
 /** Live values from /api/places/feed (Google, fetched live, never stored). */
@@ -33,6 +34,8 @@ export interface LiveVM {
   etaMin: number | null;
   openNow: boolean | null;
   rating: number | null;
+  /** Google's live position, for the map only (held in memory, never stored) */
+  loc?: { lat: number; lng: number } | null;
 }
 export type LiveMap = Record<string, LiveVM | undefined>;
 

@@ -24,6 +24,8 @@ test.describe("place page", () => {
     await page.goto("/place/" + p.id);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.nameAr);
     await expect(page.locator(".facts")).toBeVisible();
+    await expect(page.locator(".gal .cred")).not.toBeEmpty(); // the photo credits who took it
+    await expect(page.locator(".prac2 dl > div > :not(dt):not(dd)")).toHaveCount(0); // valid definition list
     await expect(page.getByText("بالسيارة")).toHaveCount(0); // no location → no arrival time
     // the glass over the photo follows the photo (adaptive glyph), even when the photo loaded before hydration
     await expect(page.locator(".psave [data-glyph]").first()).toBeAttached();
