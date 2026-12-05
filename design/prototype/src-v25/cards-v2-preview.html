@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<title>سهيل · معاينة البطاقات v2 (للاعتماد)</title>
+<!-- Approved home (hero A, blur l) + search model A, merged, with the section-5 fixes of
+     docs/briefs/home-hero-search-approved.md. Paths are artifact paths: build with
+     node design/prototype/src-v25/_build-artifact.mjs <out> and serve <out>.
+     Full screen on touch devices (real iOS keyboard); phone frame + drawn keyboard on desktop (review only). -->
+<script type="importmap">{"imports":{
+  "react":"./vendor/react-shim.js","react/jsx-runtime":"./vendor/jsx-shim.js","react-dom":"./vendor/react-dom-shim.js",
+  "glisse":"https://cdn.jsdelivr.net/npm/glisse@1.0.2/dist/index.js","htm":"https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.module.js"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<style>
+/* VOICE calm, local, warm · IDEA a phone screen: the hero photo is the picture · COLOUR ivory #F4EFE6, navy #1D1F42, white glass
+   TYPE Thmanyah Sans + Serif Display · LAYOUT one 390-wide phone (framed on desktop, full screen on touch) */
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--line:rgba(31,29,26,.1);--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:clip}
+body.full{padding:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;-webkit-touch-callout:none}
+.boot{font-size:15px;color:var(--muted)}
+.cap{max-width:390px;margin-top:22px;font-size:13px;line-height:1.7;color:var(--muted);text-align:center}
+
+.phone{position:relative;width:390px;height:844px;border-radius:55px;background:var(--bg);overflow:hidden;overflow:clip;isolation:isolate;
+  box-shadow:0 0 0 11px #1a1a1c,0 0 0 12px #3a3a3e,0 40px 80px rgba(31,29,26,.28)}
+.phone.full{position:fixed;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:124px;height:36px;border-radius:20px;background:#000;z-index:90}
+.status{position:absolute;inset:0 0 auto;height:54px;z-index:85;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 34px;
+  font:600 16px/1 system-ui,-apple-system,sans-serif;direction:ltr;pointer-events:none;color:#fff;transition:color .25s}
+.status svg{height:12px;fill:currentColor}
+.phone:not(.home) .status,.phone.inlist .status{color:var(--ink)}
+.full .island,.full .status,.full .homebar{display:none}
+.homebar{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:134px;height:5px;border-radius:3px;background:#000;z-index:95;pointer-events:none}
+
+/* home layer: fades out in search (opacity only) and keeps its scroll for the way back */
+.screen{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .3s var(--out)}
+.screen::-webkit-scrollbar{display:none}
+.phone:not(.home) .screen{overflow:hidden;pointer-events:none;opacity:0}
+.calm{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s var(--out);background:linear-gradient(180deg,#F7F3EC,var(--bg) 40%)}
+.phone:not(.home) .calm{opacity:1}
+.search .calm{pointer-events:auto}
+
+/* hero A · blur l (baked soft focus; glisse refracts the real pixels) */
+.hero{position:relative;height:392px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:#fff;box-shadow:0 14px 30px -18px rgba(31,29,26,.35)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:dev .6s var(--out)}
+@keyframes dev{from{opacity:0;scale:1.04}}
+.hin{position:absolute;inset:58px 16px 16px;display:flex;flex-direction:column}
+.full .hin{top:calc(env(safe-area-inset-top,0px) + 6px)}
+.copy{margin-top:auto;padding-inline:6px;padding-bottom:72px}
+.hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.9}
+.g2{font:700 2.75rem/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;padding-block:.02em .08em;text-shadow:0 1px 22px rgba(6,10,30,.28)}
+.tag{margin-top:2px;font-size:.9375rem;line-height:1.6;font-weight:500;opacity:.86}
+.loc{border-radius:999px;align-self:flex-start}
+.loc>button{display:flex;align-items:center;gap:6px;height:36px;padding-inline:12px 10px;border:0;background:none;font-size:.875rem;font-weight:500;color:#fff}
+.loc svg{width:16px;height:16px}.loc .chev{width:12px;height:12px;opacity:.7}
+.loc>button:focus-visible,.flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.sh h4{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+/* category card (shared: home + خطاك). v2 fix: the word lives in flow with its own padding box and the card
+   grows to fit it (min 138). The image is clipped, the text box never is. Font size and kashida unchanged. */
+.wc{position:relative;flex:none;min-width:138px;height:176px;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;border:0;padding:0;scroll-snap-align:start;
+  display:flex;align-items:flex-end;transition:scale .14s var(--out)}
+.wc:active{scale:.97}
+.wc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.wc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62))}
+.wc .w{display:block;padding:0 var(--wc-pad-inline) var(--wc-pad-bottom);font:700 2.25rem/1.6 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";white-space:nowrap;text-align:right;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.wc:focus-visible,.hit:focus-visible,.seg button:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+/* ===== v2 tokens (documented in DESIGN.md § بطاقات v2) ===== */
+:root{--wc-pad-inline:14px;--wc-pad-bottom:10px;--gut:20px;--gap-card:12px;--r-card:26px;--pad-card:6px;--r-media:calc(var(--r-card) - var(--pad-card));
+  --sp-in:10px;--sp-grp:16px;--sp-sec:26px;--ok:#3F9A55;--ok-text:#2F6B3D;--soon-text:#8A4B16;--crit:#C8783A;--muted2:#5A564E;
+  --mat-light:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.86));
+  --rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(31,29,26,.08);--lift:0 12px 28px -18px rgba(31,29,26,.34),0 2px 6px -3px rgba(31,29,26,.08)}
+
+/* info row: one baseline, no capsule per number */
+.info{display:grid;grid-template-columns:1fr 1.15fr 1fr;font-size:.75rem;line-height:1.45;color:var(--muted2)}
+.info>span{display:grid;align-content:start;gap:1px;padding-inline:10px;min-width:0}
+.info>span:first-child{padding-inline-start:0}.info>span:last-child{padding-inline-end:0}
+.info>span+span{border-inline-start:1px solid var(--line)}
+.info b{font-size:.9375rem;line-height:1.5;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info b .cur{font-size:.75rem;font-weight:500;color:var(--muted2)}
+.info small{font-size:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .dim b{color:var(--muted);font-weight:500}
+.st{display:inline-flex;align-items:center;gap:5px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;translate:0 -1px}
+.st.open{color:var(--ok-text)}.st.open::before{background:var(--ok)}
+.st.closed{color:var(--soon-text)}.st.closed::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--crit)}
+.st.unknown{color:var(--muted)}.st.unknown::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+
+/* home place card (R01 anatomy) */
+.hrail{display:flex;gap:var(--gap-card);overflow-x:auto;padding:4px var(--gut) 10px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+.hrail::-webkit-scrollbar{display:none}
+.hc{position:relative;flex:none;width:min(310px,calc(100vw - 72px));scroll-snap-align:start;border-radius:var(--r-card);padding:var(--pad-card);transition:scale .16s var(--out)}
+.phone:not(.full) .hc{width:310px}
+.hc:has(.hit:active){scale:.98}
+.hc .media{position:relative;aspect-ratio:16/11;border-radius:var(--r-media);overflow:hidden;background:#E9E2D6}
+.hc .media img{width:100%;height:100%;object-fit:cover;display:block}
+.hc .media::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(180deg,rgba(14,12,10,0),rgba(14,12,10,.42) 45%,rgba(14,12,10,.72));pointer-events:none}
+.hc .cap2{position:absolute;inset-inline:14px 14px;bottom:10px;z-index:1;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
+.hc .cap2 h3{font:700 1.5rem/1.5 "Thmanyah Serif Display",serif;text-shadow:0 1px 12px rgba(0,0,0,.3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc .cap2 p{font-size:.8125rem;line-height:1.5;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc .cap2>div{min-width:0}
+.hc .info{padding:10px 10px 6px}
+.hit{position:absolute;inset:0;z-index:2;border:0;background:none;border-radius:var(--r-card);cursor:pointer}
+.go2{pointer-events:auto;position:relative;z-index:3;flex:none;border-radius:999px}
+.go2>a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;color:var(--navy);font-size:.875rem;font-weight:700;text-decoration:none;border-radius:999px}
+.go2>a:active{scale:.96}
+.go2 svg{width:16px;height:16px}
+.go2>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.sh small{display:block;font-size:.8125rem;color:var(--muted);font-weight:500}
+
+/* category list */
+.list{position:absolute;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;translate:-100% 0;visibility:hidden;transition:translate .42s var(--spring),visibility 0s .42s}
+.list.on{translate:0 0;visibility:visible;transition:translate .42s var(--spring)}
+.list::-webkit-scrollbar{display:none}
+.lhead{position:sticky;top:0;z-index:4;padding:56px var(--gut) 10px;background:linear-gradient(180deg,var(--bg) 82%,rgba(244,239,230,0));display:grid;gap:10px}
+.full .lhead{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.lrow{display:flex;align-items:center;gap:10px}
+.lrow h2{flex:1;font:700 1.5rem/1.5 "Thmanyah Serif Display",serif}
+.lrow small{display:block;font:500 .8125rem/1.4 "Thmanyah Sans",sans-serif;color:var(--muted)}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.chips{display:flex;gap:6px}
+.chip{height:36px;padding-inline:14px;border-radius:999px;border:0;background:rgba(255,255,255,.7);box-shadow:var(--rim);font-size:.8125rem;font-weight:500;color:var(--muted2);position:relative}
+.chip::after{content:"";position:absolute;inset:-4px 0}
+.chip[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--navy),0 3px 8px -4px rgba(31,29,26,.3)}
+/* segmented: one control for the whole list; indicator slides (transform only) */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:rgba(31,29,26,.06);box-shadow:inset 0 1px 2px rgba(31,29,26,.08)}
+.seg button{position:relative;z-index:1;height:36px;min-width:72px;border:0;background:none;border-radius:999px;font-size:.8125rem;font-weight:500;color:var(--muted2);transition:color .2s}
+.seg button[aria-checked="true"]{color:var(--ink);font-weight:700}
+.seg i{position:absolute;inset-block:3px;inset-inline-start:3px;width:calc(50% - 3px);border-radius:999px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.88));box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 2px 8px -2px rgba(31,29,26,.22),0 0 0 .5px rgba(31,29,26,.06);transition:translate .34s var(--spring)}
+.seg.x i{translate:-100% 0}
+.lbody{display:grid;gap:var(--gap-card);padding:2px var(--gut) 120px}
+.ab{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:-96px auto 22px;width:max-content;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.8);color:var(--muted2);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(31,29,26,.12),0 8px 20px -10px rgba(31,29,26,.35);font-size:.75rem;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.ab button{height:32px;min-width:44px;padding-inline:8px;border:0;border-radius:999px;background:none;color:var(--muted2);font-weight:700;font-size:.8125rem}
+.ab button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 0 0 1px rgba(29,31,66,.18),0 2px 6px -2px rgba(31,29,26,.3)}.ab i{width:1px;height:18px;background:var(--line);margin-inline:4px}
+
+/* shared list card bits */
+.lc{position:relative;border-radius:var(--r-card);transition:scale .16s var(--out)}
+.lc:has(.hit:active){scale:.985}
+.save{position:absolute;top:12px;inset-inline-end:12px;z-index:3;border-radius:50%}
+.save>button{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:var(--ink);border-radius:50%;position:relative}
+.save>button::after{content:"";position:absolute;inset:-2px}
+.save svg{width:18px;height:18px;transition:scale .2s var(--spring)}
+.save>button[aria-pressed="true"] svg{fill:currentColor;scale:1.12}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--spring),opacity .24s;opacity:0}
+.more>div{overflow:hidden;min-height:0}
+.x .more{grid-template-rows:1fr;opacity:1}
+.lc .tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-size:.75rem;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(31,29,26,.05);color:var(--muted2);font-weight:500}
+.lc .ab2{font-size:.875rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lc .its{font-size:.8125rem;line-height:1.6;color:var(--muted2)}
+.lc .its b{font-weight:700;color:var(--ink)}
+.lc .ttl{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.lc h3{font:700 1.375rem/1.5 "Thmanyah Serif Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .sub{font-size:.8125rem;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* A · Light Layered: photo set into a polished light surface; stats on one baseline right under it */
+.lc.a{padding:var(--pad-card)}
+.lc.a .media{position:relative;height:150px;border-radius:var(--r-media);overflow:hidden;background:#E9E2D6;transition:height .34s var(--spring)}
+.lc.a.x .media{height:176px}
+.lc.a .media img{width:100%;height:100%;object-fit:cover;display:block}
+.lc.a .media::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.18));pointer-events:none}
+.lc.a .bd{padding:10px 10px 6px;display:grid;gap:8px}
+.lc.a .sub{color:var(--muted)}
+.lc.a .more>div{display:grid;gap:8px}
+
+/* B · Immersive Glass: the photo carries the card; one local soft-focus veil under the text (no stacked blurs) */
+.lc.b{overflow:hidden;isolation:isolate;color:#fff;background:#2A241E;box-shadow:var(--lift)}
+.lc.b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+.lc.b .bd{padding:132px 16px 14px;display:grid;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.lc.b.x{--veil:100%}
+.lc.b .sub{opacity:.9}
+.lc.b .info{color:rgba(255,255,255,.9)}.lc.b .info b{color:#fff}.lc.b .info>span+span{border-color:rgba(255,255,255,.22)}
+.lc.b .st.open{color:#BFF0C9}.lc.b .st.closed{color:#FFD7B0}.lc.b .st.unknown{color:rgba(255,255,255,.8)}
+.lc.b .tg{background:rgba(255,255,255,.16);color:#fff}
+.lc.b .its,.lc.b .its b{color:#fff}
+.lc.b .more>div{display:grid;gap:8px}
+
+/* place page v2 (R07 order) */
+.place .gal{position:relative;height:286px;overflow:hidden;border-radius:0 0 30px 30px;background:#E9E2D6}
+.place .gal img{width:100%;height:100%;object-fit:cover;display:block}
+.place .back{position:absolute;top:58px;right:16px;z-index:3}
+.place .psave{position:absolute;top:58px;left:16px;z-index:3}
+.full .place .psave{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.psave .save{position:static}
+.pb{padding:16px var(--gut) calc(112px + env(safe-area-inset-bottom,0px));display:grid;gap:var(--sp-sec);line-height:1.7}
+.pb section{display:grid;gap:var(--sp-in)}
+.pb h4{font:700 1.125rem/1.5 "Thmanyah Serif Display",serif}
+.ptop{display:grid;gap:6px}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.75);box-shadow:var(--rim)}
+.pill small{color:var(--muted);font-weight:400}
+.pb h2{font:700 1.875rem/1.45 "Thmanyah Serif Display",serif}
+.pb .addr{color:var(--muted);font-size:.875rem}
+.pb .about{font-size:.9375rem;line-height:1.8}
+.facts{padding:12px 14px;border-radius:20px;background:var(--mat-light);box-shadow:var(--rim),0 6px 18px -14px rgba(31,29,26,.3)}
+.facts .info{flex-wrap:wrap;row-gap:4px}
+.fitrow{display:flex;flex-wrap:wrap;gap:6px}
+.askp{display:grid;gap:10px;padding:14px;border-radius:22px;background:linear-gradient(180deg,#fff,#FBF8F2);box-shadow:var(--rim),0 8px 22px -16px rgba(29,31,66,.35)}
+.askp .ah{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9375rem}
+.askp .ah img{width:26px;height:26px}
+.askp .ah small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.askf{display:flex;align-items:center;gap:8px;height:48px;padding-inline:16px 6px;border:0;border-radius:999px;background:rgba(31,29,26,.05);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.08);color:var(--muted);font-size:.9375rem;text-align:right;width:100%}
+.askf span{flex:1}
+.askf i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(29,31,66,.22),0 3px 8px -4px rgba(31,29,26,.35);font-style:normal}
+.askf i svg{width:16px;height:16px}
+.askc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+.askc::-webkit-scrollbar{display:none}
+.askc button{flex:none;height:36px;padding-inline:12px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:.8125rem;font-weight:500}
+.askc button:active,.askf:active{scale:.97}
+.vox{display:grid;gap:8px}
+.vox ul{list-style:none;padding:0;display:grid;gap:6px}
+.vox li{display:flex;gap:8px;align-items:baseline;font-size:.9375rem}
+.vox li b{flex:none;font-size:.75rem;font-weight:500;color:var(--muted);min-width:52px}
+.vox .src{font-size:.75rem;color:var(--muted);line-height:1.6}
+.vox a,.prac a{color:var(--navy)}
+.prac{display:grid;border-radius:20px;background:var(--mat-light);box-shadow:var(--rim)}
+.prac>div{display:flex;gap:12px;align-items:baseline;padding:11px 14px;font-size:.875rem}
+.prac>div+div{border-top:1px solid var(--line)}
+.prac dt{flex:none;width:64px;color:var(--muted);font-size:.8125rem}
+.prac dd{flex:1;margin:0}
+.lk{display:flex;flex-wrap:wrap;gap:8px}
+/* details pass (R06b/R06c): today + week expand, visitors on one card, reason on similar cards */
+.prac .wk[hidden]{display:none}.prac .wk{display:grid;gap:2px;margin-top:6px;font-size:.8125rem;color:var(--muted2)}
+.prac>div{align-items:center}.prac dd{line-height:1.6}
+.voxc{display:grid;gap:8px;padding:12px 14px;border-radius:20px;background:var(--mat-light);box-shadow:var(--rim)}
+.hc .why{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.8125rem;font-weight:500;color:var(--navy)}
+.hc .why img{width:14px;height:14px;flex:none}
+.lk a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:var(--rim),0 2px 8px -4px rgba(31,29,26,.18);color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:500;position:relative}
+.lk a::after{content:"";position:absolute;inset:-2px 0}
+.lk svg{width:16px;height:16px}
+.meta2{font-size:.75rem;color:var(--muted);line-height:1.7}
+.sim .hrail{margin-inline:calc(var(--gut) * -1)}
+.dock{position:absolute;inset:auto 0 0;z-index:55;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;
+  background:linear-gradient(180deg,rgba(244,239,230,0),rgba(244,239,230,.92) 40%);translate:0 120%;transition:translate .38s var(--spring)}
+.phone:not(.full) .dock{padding-bottom:30px}
+.dock.on{translate:0 0;transition-delay:.12s}
+.dock .ctag{flex:1;border-radius:999px}.cta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;color:var(--navy);font-weight:700;font-size:1rem;text-decoration:none}
+.dock .cta:active{scale:.98}
+.dock .cta svg{width:18px;height:18px}
+.dock .mini{border-radius:50%;flex:none}
+.dock .mini>a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink)}
+.dock .mini svg{width:20px;height:20px}
+.dock .cta:focus-visible,.dock .mini>a:focus-visible,.lk a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.copy2{border:0;background:none;color:var(--navy);font-size:.8125rem;font-weight:500;min-height:44px;margin-block:-12px;padding-inline:4px}
+
+/* the one bar: same textarea from home to results. Position is written by JS (transform only) */
+.controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .44s var(--spring)}
+.ask{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px;padding-inline-start:18px;transition:color .25s}
+.ask textarea{flex:1;border:0;background:none;outline:none;resize:none;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;
+  scrollbar-width:none;color:inherit;caret-color:currentColor;overscroll-behavior:contain}
+.ask textarea::-webkit-scrollbar{display:none}
+.ask textarea::placeholder{color:currentColor;opacity:.78}
+.home .ask{color:#fff}
+.phone:not(.home) .ask{color:var(--ink)}
+.home .ask:focus-within{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.phone:not(.home) .ask:focus-within{box-shadow:0 0 0 2px rgba(29,31,66,.18)}
+.send{flex:none;transition:opacity .2s}
+.send.off{opacity:.4;pointer-events:none}
+.flt{border-radius:50%;flex:none;overflow:hidden;width:52px;transition:opacity .2s,width .3s var(--spring),margin .3s var(--spring)}
+.flt>button{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:#fff}
+.flt svg{width:20px;height:20px}
+.phone:not(.home) .flt{opacity:0;width:0;margin-inline-start:-8px;pointer-events:none}
+.cancel{flex:none;border:0;background:none;font-size:1rem;font-weight:500;color:var(--navy);height:52px;min-width:44px;padding-inline:4px;animation:fin .25s var(--out) both}
+@keyframes fin{from{opacity:0;translate:-8px 0}}
+
+/* suggestions: white lists right above the bar; height is written by JS with the bar */
+.sugg{position:absolute;inset-inline:0;top:0;height:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
+  padding:62px 16px 10px;opacity:0;pointer-events:none;transition:opacity .22s var(--out)}
+.sugg>.sheet{margin-top:auto}
+.full .sugg{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.sugg::-webkit-scrollbar{display:none}
+.search .sugg{opacity:1;pointer-events:auto;transition-delay:.08s}
+.grp{background:#fff;border-radius:22px;overflow:hidden}
+.gt{font-size:.8125rem;font-weight:500;color:var(--muted);margin:12px 10px 6px}
+.gt:first-child{margin-top:4px}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;text-align:right;font-size:.9375rem;line-height:1.45}
+.it+.it{border-top:1px solid var(--line)}
+.it:active{background:rgba(31,29,26,.06)}
+.it svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.it .th{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none}
+.it small{display:block;font-size:.75rem;color:var(--muted)}
+.it .go{margin-inline-start:auto;width:14px;height:14px;opacity:.5}
+.hl{font-weight:700}
+.hint{font-size:.875rem;line-height:1.7;color:var(--muted);text-align:center;padding:8px 18px}
+
+/* results */
+.res{position:absolute;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
+.res::-webkit-scrollbar{display:none}
+.results .res{opacity:1;pointer-events:auto}
+.rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:58px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
+.full .rhead{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+.ib{border-radius:50%;flex:none}.ib>button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%}.ib svg{width:20px;height:20px}
+.rq{flex:1}
+.rq small{display:block;font-size:.75rem;color:var(--muted)}
+.rq b{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.edit{border:0;background:none;color:var(--navy);font-size:.875rem;font-weight:500;height:44px;padding-inline:6px;flex:none}
+.rbody{padding:0 16px var(--barSpace,140px)}
+.say{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.75;margin:4px 2px 16px}
+.say img{width:22px;height:22px;flex:none;margin-top:3px}
+.say.wait img{animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.12;rotate:12deg}}
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:28px;padding:8px;box-shadow:0 12px 30px -14px rgba(31,29,26,.18);border:0;width:100%;text-align:right;display:block;animation:rise .35s var(--out) both;transition:scale .12s var(--out)}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.card:active{scale:.985}
+.ph{position:relative;height:176px;border-radius:22px;overflow:hidden;background:#E9E2D6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;top:10px;right:10px;border-radius:999px;color:var(--ink);font-size:.8125rem;font-weight:700;padding:5px 12px}
+.cb{padding:12px 10px 8px;display:grid;gap:6px}
+.cb h3{font:700 1.25rem/1.45 "Thmanyah Serif Display",serif}
+.why{font-size:.875rem;line-height:1.65}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8125rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.meta svg{width:15px;height:15px}
+.est{font-size:.6875rem;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--muted)}
+.skel{background:#fff;border-radius:28px;padding:8px}
+.skel .ph{background:linear-gradient(100deg,#EEE8DE 30%,#F6F2EB 50%,#EEE8DE 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.skel i{display:block;height:14px;border-radius:7px;margin:14px 10px 0;background:#EEE8DE}
+.skel i+i{width:60%;margin-top:10px;margin-bottom:12px}
+@keyframes sh{to{background-position:-200% 0}}
+.fups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.fup{border:1px solid var(--line);background:#fff;border-radius:999px;height:44px;padding-inline:16px;font-size:.875rem;font-weight:500}
+.fup:active{background:#F1ECE3}
+.state{text-align:center;padding:40px 18px;line-height:1.75}
+.state h3{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif;margin-bottom:4px}
+.state p{color:var(--muted);font-size:.9375rem}
+.state .fups{justify-content:center}
+.retry{margin-top:16px}
+
+/* place page: pushed over results; results stay mounted and keep their scroll */
+.place{position:absolute;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;translate:-100% 0;transition:translate .42s var(--spring);visibility:hidden}
+.place.on{translate:0 0;visibility:visible}
+.full .place .back{top:calc(env(safe-area-inset-top,0px) + 8px)}
+
+/* drawn keyboard: desktop review only */
+.kb{position:absolute;inset:auto 0 0;height:336px;z-index:40;translate:0 100%;transition:translate .44s var(--spring);
+  background:rgba(209,212,219,.94);border-radius:26px 26px 0 0;font-family:system-ui,-apple-system,sans-serif;color:#000}
+.kb.on{translate:0 0}
+.acc{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px}
+.acc button{border:0;background:none;font-weight:600;font-size:16px;color:#0a64d6;min-height:44px}
+.keys{padding:8px 3px 0;display:grid;gap:11px}
+.kr{display:flex;justify-content:center;gap:5px}
+.k{flex:1;max-width:32px;height:42px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.28);font-size:20px;display:grid;place-items:center}
+.k:active{background:#c9ccd3}
+.k.fn{max-width:none;flex:none;width:48px;background:#abb0ba;font-size:15px}
+.k.sp{max-width:none;flex:1;font-size:15px}
+.k.ret{max-width:none;flex:none;width:88px;font-size:15px;background:#0a64d6;color:#fff}
+.k svg{width:22px;height:22px}
+.sab{position:absolute;bottom:0;height:env(safe-area-inset-bottom,0px);width:1px;pointer-events:none;visibility:hidden}
+
+/* ===== material v2 (R04): outer shell = light content material tinted by the card's own photo
+   (Apple "background extension": the image extended + blurred), inner card = facts, glass = controls only ===== */
+.shell{position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-card);padding:var(--pad-card);
+  background:#F7F4EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 .5px rgba(31,29,26,.1),0 14px 30px -18px rgba(31,29,26,.38),0 2px 6px -3px rgba(31,29,26,.1)}
+.shell>.amb{position:absolute;inset:-30px;z-index:-2;width:calc(100% + 60px);height:calc(100% + 60px);max-width:none;object-fit:cover;filter:blur(26px) saturate(1.5);opacity:.5;transform:translateZ(0);pointer-events:none}
+.shell::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.7) 60%,rgba(255,255,255,.78))}
+.inner{border-radius:calc(var(--r-card) - var(--pad-card));background:rgba(255,255,255,.74);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(31,29,26,.06),0 4px 12px -8px rgba(31,29,26,.25)}
+.hc.shell .info-wrap{margin-top:var(--pad-card);padding:9px 12px}
+.hc.shell .info{padding:0}
+.lc.a .bd{margin-top:var(--pad-card);padding:10px 12px}
+.det{position:relative;z-index:3;border-radius:999px;flex:none}
+.det>button{height:34px;padding-inline:12px 8px;border:0;background:none;display:inline-flex;align-items:center;gap:2px;font-size:.8125rem;font-weight:700;color:var(--ink);border-radius:999px;position:relative}
+.det>button::after{content:"";position:absolute;inset:-5px -2px}
+.det svg{width:14px;height:14px;rotate:180deg}
+.det>button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.lc.b .det>button:focus-visible{outline-color:#fff}
+.lc .ttl{align-items:center}
+/* B: facts sit on one inner glass card over the single veil (no second blur) */
+.lc.b .info{padding:9px 12px;border-radius:calc(var(--r-card) - 10px);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.22)}
+.lc.b .bd{padding:132px 10px 10px}
+.lc.b .ttl,.lc.b .sub,.lc.b .more{padding-inline:6px}
+@media (prefers-reduced-transparency:reduce){.shell>.amb{display:none}.shell::before{background:#FBF8F2}.x-unused{}.lc.b .veil::after{background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.85) 45%)}}
+@media (prefers-contrast:more){.inner,.lc.b .info{box-shadow:inset 0 0 0 1px rgba(31,29,26,.5)}.info small{color:var(--ink)}}
+
+/* large text (Dynamic Type / browser zoom): wrap instead of truncating. Columns are em-based, so they drop to rows as text grows */
+.info{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.2em),1fr));row-gap:6px}
+.info b,.info small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.lc h3,.hc .cap2 h3{white-space:normal;text-wrap:balance;overflow:visible}
+.lc .sub,.hc .cap2 p{white-space:normal;overflow:visible}
+
+/* light glass rule (user, 2026-12-05): glass is never dark. Over photos the controls use light FROSTED glass with dark glyphs:
+   white glyphs on clear light glass measured 1.5–1.9:1 over bright photos (fails AA), frosted light glass reads over any photo. */
+
+/* ===== unified card v3 (user feedback 2026-12-05): ONE piece. The photo fills the card's top edge and its lower edge
+   dissolves into the card's own light material (tinted by the same photo), no second panel, no seam. ===== */
+.lc.a.shell,.hc.shell{padding:0}
+.shell::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.8) 55%,rgba(255,255,255,.86))}
+.lc.a .media,.hc .media{border-radius:var(--r-card) var(--r-card) 0 0;background:none}
+.lc.a .media img,.hc .media img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent)}
+.lc.a .media::after{display:none}
+.lc.a .bd.inner,.hc .info-wrap.inner{background:none;box-shadow:none;border-radius:0}
+.lc.a .bd{margin-top:-10px;position:relative;z-index:2;padding:0 14px 14px}
+.hc.shell .info-wrap{margin-top:-14px;position:relative;z-index:2;padding:0 14px 12px}
+/* home caption stays on the photo: its scrim fades out with the photo, so the blend has no dark line */
+.hc .media::after{inset:22% 0 14px;background:linear-gradient(180deg,rgba(14,12,10,0),rgba(14,12,10,.52) 40%,rgba(14,12,10,.64) 78%,rgba(14,12,10,0))}
+.hc .cap2{bottom:46px}
+.hc .media img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 66px),transparent calc(100% - 14px));mask-image:linear-gradient(180deg,#000 calc(100% - 66px),transparent calc(100% - 14px))}
+/* one glass family: 40px capsules, same rim — sort, «المزيد», «التفاصيل», save */
+.acts{display:flex;gap:6px;flex:none;align-items:center}
+.det>button{height:40px;padding-inline:14px 10px;font-size:.8125rem}
+.det.xt svg.chev{width:14px;height:14px;opacity:1;rotate:0deg;transition:rotate .3s var(--spring)}
+.det.xt>button[aria-expanded="true"] svg.chev{rotate:180deg}
+/* body sits above the card-wide .hit: taps on text fall through to it, controls stay tappable */
+.lc.a .bd,.hc.shell .info-wrap{pointer-events:none}
+.lc.a .bd :is(button,a,[tabindex]),.hc.shell .info-wrap :is(button,a){pointer-events:auto}
+.lc .ttl{gap:8px 10px;flex-wrap:wrap}
+.lc .ttl h3{flex:1 1 5em;min-width:0}
+.lc .acts{margin-inline-start:auto}
+.ab{max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+.tools{justify-content:flex-start}
+/* ===== round 6 (proposal): R02 — text never on the photo; one light surface; details is the primary pill ===== */
+.hc .media::after{display:none}
+.hc .media img{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 40px),transparent)}
+.hc .media{aspect-ratio:16/10}
+.hc.shell .info-wrap{margin-top:-6px;padding:0 14px 12px}
+.hc .hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;min-width:0;margin-bottom:6px}
+.hc .hd h3{font:700 1.25rem/1.35 "Thmanyah Serif Display",serif;color:var(--ink);flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc .hd p{font-size:.8125rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc .go2{position:absolute;bottom:14px;inset-inline-end:12px}
+.det.pri>button{padding-inline:18px 12px;color:var(--navy);font-weight:800;font-size:.875rem}
+.det.xt{border-radius:50%}
+.det.xt>button{width:40px;padding:0;justify-content:center}
+.det.xt svg.chev{width:16px;height:16px;color:var(--muted)}
+.lc.b .det.xt svg.chev{color:var(--ink)}
+
+/* ivory v2 (proposal, needs approval): base stays #F4EFE6. A warm light falls from the top (lighter ivory) and the base deepens
+   a little toward the bottom, so light glass and white inner cards separate from the page instead of reading grey on flat ivory. */
+:root{--bg-iv2:radial-gradient(120% 55% at 85% -5%,rgba(255,251,244,.95),rgba(255,251,244,0) 62%),radial-gradient(90% 50% at 0% 105%,rgba(226,210,186,.42),rgba(226,210,186,0) 70%),linear-gradient(180deg,#F7F3EC 0%,#F4EFE6 38%,#EFE8DC 100%)}
+.iv2 .phone,.iv2 .list,.iv2 .place{background:var(--bg-iv2)}
+
+/* ===================== V4 (docs/briefs/Suhail-UI-UX-Refinement-v4.md) ===================== */
+/* spacing tokens (V4 §4.2): inside a group 8–12 · heading → content 10 · section → section 32 · side gutter 20 */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--sp-in:10px;--sp-sec:32px;--navy-top:#2B2E5C;--navy-bot:#17193A;--surf:#FFFDF9}
+
+/* rails (V4 §4.1/§5.3): the card itself never fades or shrinks. Motion lives in the photo: as a card crosses the rail
+   its photo eases from a slight zoom to rest, so the settled card is at full clarity. Compositor-only, opt-in. */
+.rail,.hrail{scroll-snap-type:x proximity}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .hrail>.hc .media img{animation:settle linear both;animation-timeline:view(inline);animation-range:cover 0% cover 100%}
+  @keyframes settle{0%{scale:1.08}35%,65%{scale:1}100%{scale:1.08}}}}
+
+/* category cards (V4 §5.1): one width for every category, from the screen width; the word scales a little on narrow phones */
+.wc{min-width:0;width:clamp(150px,43vw,172px)}
+.phone:not(.full) .wc{width:168px}
+.wc .w{font-size:clamp(2rem,9.2vw,2.25rem)}
+.phone:not(.full) .wc .w{font-size:2.25rem}
+
+/* one card anatomy (V4 §5.2/§6.2): clear photo, no mask, no scrim; a light info surface joined to it on one straight edge
+   inside one outer radius. No blurred photo behind the text. */
+.shell{background:var(--surf)}
+.shell>.amb,.shell::before{display:none}
+.hc .media img,.lc.a .media img{-webkit-mask-image:none;mask-image:none}
+.lc.a .media,.hc .media{border-radius:var(--r-card) var(--r-card) 0 0}
+.lc.a .media{height:148px}.lc.a.x .media{height:148px}
+.hc.shell .info-wrap{margin-top:0;padding:12px 14px 14px}
+.lc.a .bd{margin-top:0;padding:12px 14px 14px;gap:10px}
+.hc .hd{margin-bottom:8px}
+.lc .ttl h3{font-size:1.3125rem}
+/* facts strip: as many columns as facts we can back, no empty cells or dividers */
+.info{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.info .apx{font-weight:500;color:var(--muted2);margin-inline-end:1px}
+@media (min-resolution:0dppx){.info b,.info small{white-space:normal}}
+
+/* light glass family (V4 §4.3) — controls only, never dark, never flat white */
+.save>button,.go2>a{color:var(--ink)}
+.place .back .ib>button,.place .psave .save>button{color:var(--ink)}
+
+/* in-card controls, review variants (user, 2026-12-05). Both: details on the LEFT, density control on the RIGHT, same 40px height */
+.cacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;margin-top:2px;position:relative;z-index:3;pointer-events:auto}
+.cacts .det{width:100%}
+.cacts .det>button{width:100%;justify-content:center;height:40px;gap:6px}
+.det.pri>button{padding-inline:14px 12px}
+.det.xw>button{color:var(--ink);font-weight:600;font-size:.8125rem;padding-inline:12px}
+.det.xw svg.chev{width:15px;height:15px;color:var(--muted2);rotate:0deg;transition:rotate .3s var(--spring)}
+/* card body rhythm: name+type are one group, facts the next, actions last; the collapsed «more» takes no gap */
+.lc.a .bd{gap:0}
+.lc.a .sub{margin-top:0}
+.lc.a .info{margin-top:10px}
+.lc.a .more>div{padding-top:10px}
+.lc.a .cacts{margin-top:14px}
+.det.xw>button[aria-expanded="true"] svg.chev{rotate:180deg}
+.lc .acts{display:none}
+
+/* review bar: one row, light glass */
+
+/* filter (V4 §6.1) */
+.ftb{border-radius:999px;flex:none}
+.ftb>button{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;border:0;background:none;border-radius:999px;font-size:.875rem;font-weight:700;color:var(--ink)}
+.ftb svg{width:16px;height:16px}
+.ftb b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding-inline:5px;border-radius:999px;background:var(--navy);color:#fff;font-size:.6875rem}
+.fclr{height:36px;padding-inline:12px;border:0;border-radius:999px;background:none;color:var(--navy);font-size:.8125rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fsheet{padding:4px 20px 24px;display:grid;gap:18px}
+.fsheet h5{font-size:.8125rem;font-weight:700;color:var(--muted2);margin-bottom:8px}
+.fsheet .fo{display:flex;flex-wrap:wrap;gap:8px}
+.fsheet .fgo{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fsheet .fgo .show{flex:1;height:48px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--navy-top),var(--navy-bot));background-color:var(--navy);color:#fff;font-weight:700;font-size:.9375rem}
+.lempty{padding:40px 8px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--muted2)}
+.lempty h3{font:700 1.125rem/1.5 "Thmanyah Serif Display",serif;color:var(--ink)}
+
+/* place page IA (V4 §7, R01 order) */
+.pb{gap:var(--sp-sec);padding-top:20px}
+.pb section{gap:var(--sp-in)}
+.ptop{gap:4px}
+.ptop .addr{font-size:.875rem;color:var(--muted)}
+.ptop .about{margin-top:8px}
+.ptop+.facts{margin-top:-14px}
+.fitp{display:grid;gap:4px;font-size:.875rem;line-height:1.7;color:var(--muted2)}
+.fitp b{color:var(--ink);font-weight:700}
+.place .gal{height:300px}
+/* scroll edge: as the photo leaves, a soft ivory edge fades in under the status area so text never runs under it */
+.pedge{position:sticky;top:0;z-index:4;height:0}
+.pedge::before{content:"";position:absolute;inset:0 0 auto;height:calc(54px + env(safe-area-inset-top,0px));background:linear-gradient(180deg,var(--bg) 55%,rgba(244,239,230,0));opacity:0;pointer-events:none}
+.full .pedge::before{height:calc(env(safe-area-inset-top,0px) + 18px)}
+@supports (animation-timeline:scroll()){.pedge::before{animation:edge linear both;animation-timeline:scroll(nearest);animation-range:220px 300px}
+  @keyframes edge{to{opacity:1}}}
+.pedge+.back,.pedge~.psave{z-index:5}
+
+/* «اسألني عن المكان» — the approved v24 component, unchanged look (src-v24/base-index.html .aq) */
+.aq{position:relative;border-radius:28px;padding:var(--s5) var(--s4) var(--s4);display:flex;flex-direction:column;gap:var(--s3);
+  background:radial-gradient(120% 70% at 88% 0%,rgba(242,181,68,.24),rgba(242,181,68,0) 62%),linear-gradient(180deg,#FFFDF8,#FFFFFF);border:1px solid rgba(29,31,66,.12);box-shadow:0 14px 36px rgba(29,31,66,.12);scroll-margin-top:110px}
+.aq-head{display:flex;align-items:center;gap:var(--s3)}
+.aq-orb{position:relative;width:60px;height:60px;flex:none;display:flex;align-items:center;justify-content:center}
+.aq-orb img{width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(242,181,68,.45))}
+@media (prefers-reduced-motion:no-preference){.aq-orb img{animation:float 6s ease-in-out infinite}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+.aq-head h2{margin:0;font:700 22px/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";padding-block:.04em .1em}
+.aq-head p{margin:0;font-size:13px;line-height:1.5;color:#6E6A62}
+.aq-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.aq-chips .chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:400;color:var(--ink);box-shadow:none;display:inline-flex;align-items:center}
+.aq-chips .chip::after{display:none}
+.aq-chips .chip:active{scale:.97}
+.aq-in{display:flex;align-items:center;gap:var(--s2);height:52px;padding:0 6px 0 var(--s4);border-radius:999px;background:#fff;border:1px solid rgba(29,31,66,.2)}
+.aq-in:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,31,66,.07)}
+.aq-in input{flex:1;min-width:0;border:none;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink)}
+.aq-in input::placeholder{color:#6E6A62}
+.aq-in .send{width:44px;height:44px;margin-inline-end:-2px;border-radius:999px;border:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--navy-top),var(--navy-bot));background-color:var(--navy);color:#fff;flex:none;opacity:1;pointer-events:auto}
+.aq-in .send svg{width:20px;height:20px}
+.aq-in .send:focus-visible,.aq-chips .chip:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* «وش يقول الزوار» (V4 §7.3): editorial, no dots or colour codes */
+.vox .voxc{display:grid;gap:12px;padding:14px 16px;margin:0}
+.vox .voxc>div{display:grid;gap:2px}
+.vox dt{font-size:.8125rem;font-weight:700;color:var(--ink)}
+.vox dd{margin:0;font-size:.9375rem;line-height:1.7;color:var(--muted2)}
+
+/* practical info + links (V4 §7.4) */
+.prac2{display:grid;gap:12px}
+.prac2 .hrow{display:flex;align-items:baseline;gap:12px;padding:12px 14px;border-radius:20px;background:var(--surf);box-shadow:var(--rim),0 4px 14px -12px rgba(31,29,26,.3);font-size:.9375rem}
+.prac2 .hrow dt{flex:none;color:var(--muted);font-size:.8125rem}
+.prac2 .hrow dd{flex:1;margin:0;line-height:1.6}
+.prac2 .copy2{flex:none;height:32px;padding-inline:10px;border:0;border-radius:999px;background:none;color:var(--navy);font-size:.8125rem;font-weight:700}
+.prac2 .wk[hidden]{display:none}.prac2 .wk{display:grid;gap:2px;margin-top:6px;font-size:.8125rem;color:var(--muted2)}
+.lk{gap:8px}
+.lk .lkg{border-radius:999px}
+.lk .lkg>a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600}
+.lk .lkg>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* dock (V4 §7.6): the one primary action is navy, as before (R02); call/menu are light glass */
+.dock .cta{background:linear-gradient(180deg,var(--navy-top),var(--navy-bot));background-color:var(--navy);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px -12px rgba(23,25,58,.65);height:54px}
+.dock .cta:focus-visible{outline-color:var(--navy);outline-offset:3px}
+.dock .ctag{flex:1;display:flex;border-radius:999px}
+.dock .ctag .cta{flex:1}
+.dock .mini>a{width:54px;height:54px}
+.pb{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+
+@media (prefers-reduced-motion:reduce){.controls,.kb,.place,.screen,.calm,.res,.sugg,.status,.list,.dock,.seg i,.more,.lc,.hc,.wc,.lc.a .media,.save svg,.det.xw svg.chev{transition-duration:.01s!important}
+  .card,.cancel,.hero>img,.say.wait img,.skel .ph,.hrail>.hc,.hrail>.hc .media img,.pedge::before{animation:none!important}}
+/* ===== V4 notes (2026-12-05): clear Liquid Glass controls, maps icon, rating, rhythm ===== */
+/* one rule for every non-primary control: clear glass tinted by what is behind it, capsule/circle, ≥44px, bold high-contrast text.
+   glisse "interactive" gives the light under the finger + elastic stretch; only the dock «دلّني» stays filled navy. */
+.save>button,.gmapg>a{width:44px;height:44px}
+.gmapg{border-radius:50%;flex:none}
+.gmapg>a{display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.gmapg svg{width:19px;height:19px}
+.gmapg>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mtop{position:absolute;top:12px;inset-inline:12px;z-index:3;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.mgrp{display:flex;gap:8px;margin-inline-start:auto}
+.mtop .save,.psave .save{position:relative;top:auto;inset:auto}
+.rate{border-radius:999px;flex:none}
+.rate>span{display:inline-flex;align-items:center;height:36px;padding-inline:12px;font-size:.875rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.go2>a{height:44px;font-weight:800;color:var(--ink)}
+.cacts .det>button,.det>button{height:44px}
+.det.pri>button{font-weight:800;color:var(--navy)}
+.det.xw>button{font-weight:700;color:var(--ink)}
+.ftb>button{height:44px;font-weight:800}
+.lk .lkg>a{height:44px;font-weight:700}
+.place .psave{display:flex;gap:8px}
+/* place page rhythm: 32px between sections; the photo-identity group (name → facts) stays tight at 20 */
+.ptop+.facts{margin-top:-12px}
+/* V4 review fixes: wrap the filter row at 360px; category word capped in px so 200% text never clips it;
+   card controls and facts reflow under large text */
+.tools{flex-wrap:wrap;row-gap:8px}
+.wc .w{font-size:min(clamp(2rem,9.2vw,2.25rem),36px)}
+.phone:not(.full) .wc .w{font-size:36px}
+.info{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.2em),1fr))}
+.cacts .det>button,.det>button{height:auto;min-height:44px;white-space:normal;line-height:1.3;padding-block:6px}
+.lc.a .bd{container-type:inline-size}
+@container (max-width:16em){.cacts{grid-template-columns:minmax(0,1fr)}}
+/* glyphs on clear glass follow the photo behind them (set by tone()) */
+/* ===== notes batch 2 (2026-12-05) ===== */
+/* filter: icon-only glass circle, count badge on its rim */
+.ftb{border-radius:50%}
+.ftb>button{width:44px;height:44px;padding:0;justify-content:center;position:relative;gap:0}
+.ftb svg{width:20px;height:20px}
+.ftb b{position:absolute;top:1px;inset-inline-end:1px;min-width:18px;height:18px;padding-inline:4px;font-size:.6875rem;line-height:1;box-shadow:0 0 0 2px var(--surf)}
+/* filter sheet: grouped cards, chips ≥44, sticky actions */
+.fsheet{padding:0 16px;gap:0}
+/* one glass piece (2026-12-05): no cards inside the sheet; groups are set apart by type, space and one hairline */
+.fgrps{display:grid;padding:4px 4px 8px}
+.fgrp{padding:18px 0 20px;background:none;box-shadow:none;border-radius:0}
+.fgrp+.fgrp{border-top:.5px solid rgba(31,29,26,.12)}
+.fgrp:first-child{padding-top:6px}
+.fgrp h5{font:700 1rem/1.4 "Thmanyah Sans",sans-serif;color:var(--ink);margin:0 0 12px}
+/* unselected options: a quiet tinted pill on the sheet's own material, not a second slab of glass */
+.fsheet .lg-glass.fog:not([data-on]),.lg-glass.cityg:not([data-on]){--lg-glass-clear:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
+.fsheet .fo{gap:8px}
+.fsheet .fo button svg{width:0;height:16px;opacity:0;transition:width .2s var(--spring),opacity .15s}
+.fsheet .fo button[aria-pressed="true"] svg{width:16px;opacity:1}
+.fsheet .fgo{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;align-items:center;margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surf) 78%,transparent) 30%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fsheet .fgo .show{height:48px}
+@media (prefers-reduced-motion:reduce){.fsheet .fo button,.fsheet .fo button svg{transition:none}}
+/* ADAPTIVE LIQUID GLASS over photos: material + glyph set per control by tone(); local blur, brighter rim and dispersion */
+/* glass over flat or scrolling content: frosted, tinted from the page surface (cream), never white */
+/* the filter sheet sits over busy cards: a denser frosted cream so its own cards never stack on a see-through layer */
+.fsheet button:focus-visible,.cityg>button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surf),0 0 0 4px var(--navy)!important}
+/* ===== AG tokens — the one adaptive Liquid Glass system (see AG() in the script). Nothing else styles a glass background. ===== */
+:root{--ag-blur:10px;--ag-surface:color-mix(in srgb,#FFFDF9 56%,transparent);--ag-sheet:color-mix(in srgb,#FFFDF9 97%,transparent);--ag-smoke:rgba(96,92,88,.42)}
+.lg-glass[data-ag]{--lg-blur:var(--ag-blur);--lg-rim-shine:1;--lg-glass-dispersion:.9}
+.lg-glass[data-ag=surface]{--lg-glass-clear:var(--ag-surface);--ag-g:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -12px rgba(14,12,10,.3)}
+.lg-glass[data-ag=photo]{--lg-glass-clear:var(--ag-tint,var(--ag-smoke));--ag-g:var(--ag-glyph,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -10px rgba(0,0,0,.4)}
+.lg-glass[data-ag=photo][data-glyph=ink]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -10px rgba(14,12,10,.3)}
+/* primary = filled, like glisse's own filled Button: solid navy fill under the glass rim, refraction and press light */
+.lg-glass[data-ag=primary]{background-color:var(--navy)!important;background-image:linear-gradient(180deg,var(--navy-top),var(--navy-bot));--ag-g:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 24px -12px rgba(23,25,58,.6)}
+.lg-glass[data-ag]>:is(a,button,span){color:var(--ag-g)!important}
+.lg-glass[data-ag=photo]:not([data-glyph=ink])>:is(a,button,span){filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+/* glisse components join the same system */
+.lg-sheet-panel.lg-glass{--lg-glass:var(--ag-sheet);--lg-blur:28px}
+.lg-segmented,.segw .lg-tab-bar-glass{--lg-glass:var(--ag-surface)}
+/* control anatomy inside AG (layout only, no backgrounds) */
+.loc>button{height:44px}
+.chipg,.fog,.fclrg,.fclr2g,.copyg{border-radius:999px;flex:none;display:inline-flex}
+.sendg{border-radius:50%;flex:none;display:inline-flex}.showg{border-radius:999px;flex:1;display:flex}
+.chip,.aq-chips .chip,.fup,.fsheet .fo button,.fclr,.fsheet .fclr2,.prac2 .copy2,.aq-in .send,.fsheet .fgo .show{background:none!important;border:0!important;box-shadow:none!important}
+.chip,.aq-chips .chip,.fup{height:44px;padding-inline:16px;font-weight:600;color:var(--ink)}
+.fsheet .fo button{display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;font-size:.875rem;font-weight:600;border-radius:999px}
+.fsheet .fo button svg{width:0;height:16px;opacity:0;transition:width .2s var(--spring),opacity .15s}
+/* selected token: same glass, navy-tinted fill + navy rim + navy glyph (not colour alone: ✓ and weight too) */
+.fsheet .lg-glass.fog[data-on],.lg-glass.cityg[data-on]{--lg-glass-clear:color-mix(in srgb,var(--navy) 9%,#FFFDF9 80%);--ag-g:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy),0 1px 3px rgba(29,31,66,.12)}
+.fsheet .fog[data-on]>button{font-weight:800}
+.cityg{display:flex;border-radius:999px}.cityg>button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:52px;border:0;background:none;font-size:1rem;font-weight:600;border-radius:999px}.cityg[data-on]>button{font-weight:800}.cityg svg{width:16px;height:16px}
+.fsheet .fo button[aria-pressed="true"] svg{width:16px;opacity:1}
+.fsheet .fclr2{height:48px;padding-inline:20px;font-weight:700;font-size:.9375rem;border-radius:999px}
+.fsheet .fgo .show{flex:1;height:48px;border-radius:999px;font-weight:700;font-size:.9375rem}
+/* the sticky footer is a scroll-edge fade over the sheet's own glass, not a second glass layer (Apple: never stack light glass) */
+.fsheet .fgo{background:linear-gradient(180deg,transparent,var(--surf) 38%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fclr{height:44px;padding-inline:14px;text-decoration:none;border-radius:999px}
+.prac2 .copy2{height:44px;margin-block:-6px;padding-inline:14px;border-radius:999px;font-weight:700}
+.aq-in .send{width:44px;height:44px;border-radius:50%;margin:0!important}
+.sendg{min-width:44px;min-height:44px}
+.dock .ctag{flex:1;display:flex;border-radius:999px}
+.dock .cta{background:none!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.fsheet .fo button svg{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><p class="boot">يجهّز سهيل الشاشة…</p></div>
+<script type="module">
+import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "react";
+import {createRoot} from "./vendor/react-dom-client-shim.js";
+import htm from "htm";
+import {Glass,Button,Sheet,SegmentedControl} from "glisse";
+import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel,typeOf,typeOpts,sortOpts} from "./app-core-v2.js";
+import {DETAILS} from "./place-data.js";
+const h=htm.bind(React.createElement);
+const A="assets/",STAR=A+"img/suhail-star-clean.webp",STAR3D=A+"img/suhail-star.png";
+const pid=p=>p.img.split("/")[2];
+const card=p=>A+"places/"+pid(p)+"-card.webp",fullImg=p=>A+"places/"+pid(p)+"-full.webp";
+const HERO_Y=324; /* bar top inside the 392 hero: 392 - 16 - 52 */
+
+const I=(d,sw=2)=>()=>h`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const Pin=I(h`<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>`);
+const Chev=()=>h`<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+const Arrow=I(h`<path d="M19 12H5m6-6-6 6 6 6"/>`,2.2);
+const Sliders=I(h`<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>`);
+const Clock=I(h`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`);
+const Search=I(h`<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>`);
+const Spark=I(h`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>`,1.8);
+const Car=I(h`<path d="M5 16h14M6.5 16l1.4-5.2A2 2 0 0 1 9.8 9.3h4.4a2 2 0 0 1 1.9 1.5L17.5 16M6 16v2.5M18 16v2.5"/>`);
+const Wallet=I(h`<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M16 12.5h2"/>`);
+const Back=I(h`<path d="m9 6 6 6-6 6"/>`,2.2);
+const Del=I(h`<path d="M21 6H9l-6 6 6 6h12z"/><path d="m12 9.5 5 5m0-5-5 5"/>`,1.8);
+const Status=()=>h`<div class="status" aria-hidden="true"><span>9:41</span><span style=${{display:"flex",gap:6,alignItems:"center"}}>
+  <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/></svg></span></div>`;
+
+function Fit({text}){const r=useRef();useLayoutEffect(()=>{const el=r.current;el.style.fontSize="";const max=el.parentElement.clientWidth;let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&fs>30){fs-=1;el.style.fontSize=fs+"px";}},[text]);return h`<h1 class="g2" ref=${r}>${text}</h1>`;}
+const Mark=({s,q})=>{const i=q?s.indexOf(q):-1;return i<0?s:h`${s.slice(0,i)}<span class="hl">${q}</span>${s.slice(i+q.length)}`;};
+/* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
+const keep=e=>e.preventDefault();
+const Opt=({onPick,children,label})=>h`<button type="button" class="it" role="option" aria-selected="false" aria-label=${label} onPointerDown=${keep} onMouseDown=${keep} onClick=${onPick}>${children}</button>`;
+/* ===== AG — the one adaptive Liquid Glass system (2026-12-05). Every glass element on every page goes through AG:
+   kind="photo"   over a photo: material, blur and glyph sampled from the pixels under it (sampleHost)
+   kind="surface" over the page or scrolling content: frosted cream from the page, never white
+   kind="primary" the one filled action per screen: navy-tinted glass, white text
+   Tokens live in CSS under "AG tokens"; glisse supplies refraction, rim light and the press (light + stretch). */
+const NAVY="#1D1F42";
+function AG({kind="surface",still,over,className="",children,...p}){
+  return h`<${Glass} interactive=${!still} className=${className} variant=${kind==="primary"?"regular":"clear"} data-ag=${kind} data-ag-over=${over} ...${kind==="primary"?{tint:NAVY}:{}} ...${p}>${children}<//>`;}
+const IconBtn=({label,onClick,kind="surface"})=>h`<${AG} kind=${kind} className="ib"><button type="button" aria-label=${label} onClick=${onClick}><${Back}/></button><//>`;
+const Skel=()=>h`<div class="skel" aria-hidden="true"><div class="ph"></div><i></i><i></i></div>`;
+
+/* ===== v2: cards, lists, place page ===== */
+const Nav=()=>h`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5 3.8 10.4c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1z"/></svg>`;
+const Mark2=I(h`<path d="M7 4h10v16l-5-3.6L7 20z"/>`,1.9);
+const Phone=I(h`<path d="M5 4h3.5l1.5 4-2.2 1.4a11 11 0 0 0 6.8 6.8L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>`,1.8);
+const Menu=I(h`<path d="M7 3.5h8l3.5 3.5v13.5H7z"/><path d="M10 11h6M10 14.5h6M10 18h3"/>`,1.8);
+const Globe=I(h`<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>`,1.7);
+const Ticket=I(h`<path d="M4 7.5h16v3a2 2 0 0 0 0 3v3H4v-3a2 2 0 0 0 0-3z"/><path d="M14 7.5v9" stroke-dasharray="2 2"/>`,1.7);
+const ICON={call:Phone,menu:Menu,web:Globe,reserve:Ticket};
+const CATS={cafe:{t:"قهوة وحلا",one:"كافيه"},restaurant:{t:"مطاعم",one:"مطعم"},event:{t:"فعاليات",one:"فعالية"},tourism:{t:"تجارب",one:"تجربة"}};
+const ASK={cafe:["فيه جلسات برا؟","يناسب الشغل؟","وش أطلب؟"],restaurant:["يناسب العائلة؟","يحتاج حجز؟","وش أشهر طبق؟"],event:["يناسب الأطفال؟","وين أوقف؟","كم التذكرة؟"],tourism:["متى أفضل وقت؟","كم أحتاج له؟","يناسب الأطفال؟"]};
+const cardD=d=>A+"places/"+d.id+"-card.webp",fullD=d=>A+"places/"+d.id+"-full.webp";
+const hood=d=>d.addr.split("،")[0];
+/* the 3 decision facts, same order everywhere: arrival · spend · hours (honest when unknown) */
+function Info({d}){const c=factCells(d,new Date());
+  return h`<div class="info" style=${{"--n":c.length}}>${c.map(f=>h`<span key=${f.key}><b class=${f.key==="hours"?"st "+f.state:undefined}>${f.value}${f.key==="spend"?h` <span class="cur">ر.س</span>`:""}</b>${f.label&&h`<small>${f.label}</small>`}</span>`)}</div>`;}
+/* clear glass lets the photo through, so the glyphs on it follow the photo (Apple: content-aware glyphs). Sample the top and
+   bottom bands of the decoded photo once and mark its host; CSS turns glyphs white over dark areas. Same-origin images only. */
+/* ADAPTIVE LIQUID GLASS (design-system rule, 2026-12-05): every glass control over a photo samples the pixels under its own rect,
+   then gets a material tinted from them (darkened for light glyphs, lifted for ink glyphs — never white, never solid), a local blur
+   that hides detail but keeps colour and light, and the glyph colour with the higher contrast. Contrast is raised until it passes
+   (4.5:1 text, 3:1 icons). Same-origin photos only; runs once per decoded photo. */
+const L=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+const CR=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const INK=[31,29,26],WHITE=[255,255,255],GA=.5;
+function material(avg,text){const need=text?5:3.6,light=CR(WHITE,avg)>CR(INK,avg),g=light?WHITE:INK;
+  let k=light?.3:.32,tint,comp;
+  for(let i=0;i<8;i++){tint=light?avg.map(v=>v*(1-k)):avg.map(v=>v+(255-v)*k);
+    /* over near-black photos the glass reads as smoked glass, never a heavy black button */
+    for(let j=0;light&&L(tint)<.025&&j<12;j++)tint=tint.map(v=>v+(255-v)*.05);comp=avg.map((v,j)=>GA*tint[j]+(1-GA)*v);if(CR(g,comp)>=need)break;k=Math.min(light?.8:.62,k+.08);}
+  return{tint:"rgba("+tint.map(Math.round).join(",")+","+GA+")",glyph:light?"#fff":"#1F1D1A",light};}
+/* sample every AG photo glass over this photo: inside its host, or tagged data-ag-over=<host key> (the home ask bar over the hero) */
+function sampleHost(host,img){if(!host||!img||!img.naturalWidth)return;
+  try{const ir=img.getBoundingClientRect();if(!ir.width)return;const c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});
+    /* object-fit:cover, centred: map screen px → photo px */
+    const k=Math.max(ir.width/img.naturalWidth,ir.height/img.naturalHeight),ox=(ir.width-img.naturalWidth*k)/2,oy=(ir.height-img.naturalHeight*k)/2;
+    const avgAt=r=>{const pad=12,X=Math.max(0,(r.left-pad-ir.left-ox)/k),Y=Math.max(0,(r.top-pad-ir.top-oy)/k);x.clearRect(0,0,12,12);
+      x.drawImage(img,X,Y,Math.min(img.naturalWidth-X,(r.width+pad*2)/k),Math.min(img.naturalHeight-Y,(r.height+pad*2)/k),0,0,12,12);
+      const d=x.getImageData(0,0,12,12).data;let s=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];n++;}return s.map(v=>v/n);};
+    const band=t=>avgAt({left:ir.left,top:t?ir.top:ir.bottom-ir.height*.3,width:ir.width-24,height:ir.height*.3-24});
+    host.dataset.top=L(band(true))<.2?"dark":"light";host.dataset.bot=L(band(false))<.2?"dark":"light";
+    const key=host.dataset.agHost,list=[...host.querySelectorAll("[data-ag=photo]"),...(key?document.querySelectorAll(`[data-ag-over="${key}"][data-ag=photo]`):[])];
+    for(const g of list){const r=g.getBoundingClientRect();if(!r.width)continue;const hit=r.bottom>ir.top&&r.top<ir.bottom;if(!hit)continue;
+      const m=material(avgAt(r),!!g.querySelector("a,button,span")?.textContent.trim());
+      g.style.setProperty("--ag-tint",m.tint);g.style.setProperty("--ag-glyph",m.glyph);g.dataset.glyph=m.light?"light":"ink";}}catch{}}
+const tone=e=>{const img=e.currentTarget;sampleHost(img.closest("[data-ag-host]")||img.closest(".place"),img);};
+const Tick=I(h`<path d="M5 12.5l4.2 4.2L19 7"/>`,2.4);
+const MapI=I(h`<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>`,1.8);
+/* V4 note 3: Google Maps from the stored place_id only (no Google details kept or shown here) */
+function GMap({d}){const u=mapsUrl(d);return u&&h`<${AG} kind="photo" className="gmapg"><a class="gmap" href=${u} target="_blank" rel="noopener" aria-label=${"افتح "+d.n+" في خرائط قوقل"} onClick=${e=>e.stopPropagation()}><${MapI}/></a><//>`;}
+/* V4 note 6: rating capsule, same clear material, only when a real rating exists */
+function Rate({d}){const t=ratingLabel(d.rating);return t&&h`<${AG} kind="photo" still className="rate"><span aria-label=${"التقييم "+t+" من ٥"}><span aria-hidden="true">★ ${t}</span></span><//>`;}
+function SaveBtn({id,saved,toggle,n}){const on=saved.has(id);
+  return h`<${AG} kind="photo" className="save"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
+/* home place card (R01). Body → details; «دلّني» → directions only (separate hit areas, no nesting) */
+function HomeCard({d,onOpen,why,bd=true}){
+  return h`<article class="hc shell"><button type="button" class="hit" aria-label=${"تفاصيل "+d.n} onClick=${()=>onOpen(d.id)}></button>
+    <div class="media" data-ag-host="hc"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205" onLoad=${tone}/>
+      <div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/></div></div>
+      ${d.nav&&h`<${AG} kind="photo" className="go2"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
+    <div class="inner info-wrap"><div class="hd"><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
+/* list card, model A (approved 2026-12-05). In-card controls: variant A approved (2026-12-05) —
+   «عرض المزيد ⌄» / «عرض أقل ⌃» expandable button right, «التفاصيل» left. */
+function ListCard({d,onOpen,saved,toggle,bd=true}){
+  const [x,setX]=useState(false);
+  const extra=h`<div class="more" id=${"more-"+d.id} aria-hidden=${!x}><div>
+      ${d.about&&h`<p class="ab2">${d.about}</p>`}
+      ${d.items.length>0&&h`<p class="its"><b>${d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه"}:</b> ${d.items.join("، ")}</p>`}
+      ${d.fit.length>1&&h`<p class="its"><b>يناسب:</b> ${d.fit.slice(1).join("، ")}</p>`}</div></div>`;
+  const det=h`<${AG} className="det pri"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>`;
+  const dens=h`<${AG} className="det xw"><button type="button" class="xa" aria-expanded=${x} aria-controls=${"more-"+d.id} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"عرض أقل":"عرض المزيد"}<${Chev}/></button><//>`;
+  const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
+  return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}>${hit}
+    <div class="media" data-ag-host="lc"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" onLoad=${tone}/><div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div></div></div>
+    <div class="bd inner"><div class="ttl"><h3>${d.n}</h3></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>
+      <${Info} d=${d}/>${extra}<div class="cacts">${dens}${det}</div></div></article>`;}
+const itemsLabel=d=>d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه";
+/* «اسألني عن المكان» — the approved v24 block, restored as it was; wired to the same Suhail ask flow */
+function AskPlace({d,ask}){const [v,setV]=useState("");
+  return h`<section class="aq" aria-labelledby="aqT"><div class="aq-head"><span class="aq-orb"><img src=${STAR3D} alt=""/></span><div><h2 id="aqT">اسألني عن المكان</h2><p>أقرا المراجعات وأدوّر لك، وأقول لك مصدري.</p></div></div>
+    <div class="aq-chips">${ASK[d.cat].map(q=>h`<${AG} className="chipg" key=${q}><button type="button" class="chip" onClick=${()=>ask(d,q)}>${q}</button><//>`)}</div>
+    <form class="aq-in" onSubmit=${e=>{e.preventDefault();const t=v.trim();t?ask(d,t):ask(d);}}><input aria-label="سؤالك عن المكان" placeholder="اكتب سؤالك…" autocomplete="off" maxlength="160" enterkeyhint="send" value=${v} onInput=${e=>setV(e.target.value)}/>
+      <${AG} kind="primary" className="sendg"><button class="send" aria-label="أرسل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><//></form></section>`;}
+/* place page, V4 §7 (R01 order): photo → who/what → about → facts → fit → ask → visitors → practical → similar. Actions live in the dock. */
+function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,city}){
+  const links=actions(d).filter(a=>a.k==="web"||a.k==="reserve");
+  const [week,setWeek]=useState(false),hv=hoursView(d.hours,new Date()),lines=hv?hv.lines:[];
+  const hoursKnown=lines.length>0;
+  return h`<div class="pedge" aria-hidden="true"></div><div class="back"><${IconBtn} label="رجوع" onClick=${onBack} kind="photo"/></div>
+    <div class="psave"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
+    <div class="gal"><img data-glisse-backdrop="" src=${fullD(d)} alt=${"صورة "+d.n} decoding="async" onLoad=${tone}/></div>
+    <div class="pb">
+      <section class="ptop"><h2>${d.n}</h2><p class="addr">${CATS[d.cat].one} · ${hood(d)}، ${city}</p>${(d.about||d.desc)&&h`<p class="about">${d.about||d.desc}</p>`}</section>
+      <section class="facts" aria-label="قبل ما تطلع"><${Info} d=${d}/></section>
+      ${(d.fit.length>0||d.items.length>0)&&h`<section class="fitp">
+        ${d.fit.length>0&&h`<p><b>يناسب:</b> ${d.fit.join("، ")}</p>`}
+        ${d.items.length>0&&h`<p><b>${itemsLabel(d)}:</b> ${d.items.join("، ")}</p>`}</section>`}
+      <${AskPlace} d=${d} ask=${ask}/>
+      ${(d.pos.length>0||d.neg.length>0)&&h`<section class="vox"><h4>وش يقول الزوار</h4><dl class="voxc">
+        ${d.pos.length>0&&h`<div><dt class="vh">يمدحون</dt><dd>${d.pos.join("، ")}</dd></div>`}
+        ${d.neg.length>0&&h`<div><dt class="vh">ينتقدون</dt><dd>${d.neg.join("، ")}</dd></div>`}</dl></section>`}
+      ${(hv||links.length>0)&&h`<section class="prac2"><h4>معلومات المكان</h4>
+        ${hv&&h`<dl><div class="hrow"><dt>${hv.label}</dt><dd>${hv.value}
+          ${hoursKnown&&h`<span id="wk" class="wk" hidden=${!week}>${lines.map(l=>h`<span key=${l}>${l}</span>`)}</span>`}</dd>
+          ${hoursKnown&&h`<${AG} className="copyg"><button type="button" class="copy2" aria-expanded=${week} aria-controls="wk" onClick=${()=>setWeek(w=>!w)}>${week?"إخفاء":"الأسبوع"}</button><//>`}</div></dl>`}
+        ${links.length>0&&h`<div class="lk">${links.map(a=>{const Ic=ICON[a.k];return h`<${AG} className="lkg" key=${a.k}><a href=${a.href} target="_blank" rel="noopener"><${Ic}/>${a.k==="web"?"الموقع الرسمي":a.label}</a><//>`;})}</div>`}</section>`}
+      ${similar.length>0&&h`<section class="sim"><h4>أماكن تشبهه<small style=${{display:"block",font:"400 .8125rem/1.5 'Thmanyah Sans'",color:"var(--muted)"}}>${CATS[d.cat].t} في ${city}، الأقرب أولًا</small></h4>
+        <div class="hrail">${similar.map(s=>h`<${HomeCard} key=${s.id} d=${s} onOpen=${onOpen} why=${simReason(d,s)}/>`)}</div></section>`}
+    </div>`;}
+function Card({r,onOpen}){const p=r.p,s=spend(p);
+  return h`<button type="button" class="card" onClick=${()=>onOpen(p.id)} aria-label=${(r.lab?r.lab+": ":"")+p.n}>
+    <div class="ph" data-ag-host="ph"><img src=${card(p)} alt="" loading="lazy" onLoad=${tone}/>${r.lab&&h`<${AG} kind="photo" still className="lab"><span>${r.lab}</span><//>`}</div>
+    <div class="cb"><h3>${p.n}</h3><p class="why">${why(p,r.lab)}</p>
+      <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
+        ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
+        <span>${p.addr.split("،")[0]}</span></div></div></button>`;}
+const KEYS=[["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج"],["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط"],["ئ","ء","ؤ","ر","ى","ة","و","ز","ظ"]];
+function Keyboard({on,type,back,submit,done}){
+  return h`<div class=${"kb"+(on?" on":"")} aria-hidden="true" onMouseDown=${keep} onPointerDown=${keep}>
+    <div class="acc"><button onClick=${done} tabindex="-1">تم</button></div>
+    <div class="keys">${KEYS.map((r,i)=>h`<div class="kr" key=${i}>${r.map(c=>h`<button class="k" tabindex="-1" key=${c} onClick=${()=>type(c)}>${c}</button>`)}${i===2&&h`<button class="k fn" tabindex="-1" onClick=${back}><${Del}/></button>`}</div>`)}
+      <div class="kr"><button class="k fn" tabindex="-1">123</button><button class="k sp" tabindex="-1" onClick=${()=>type(" ")}>مسافة</button><button class="k ret" tabindex="-1" onClick=${submit}>إرسال</button></div></div></div>`;}
+
+function App({full,touch}){
+  const [city,setCity]=useState(()=>{const c=location.hash.slice(1);return CITIES[c]?c:"riyadh";});
+  const c=CITIES[city];
+  const [view,setView]=useState("home");        /* home | search | results */
+  const [q,setQ]=useState("");const [kbOn,setKbOn]=useState(false); /* kbOn: drawn keyboard (desktop) */
+  const [res,setRes]=useState(null);const [place,setPlace]=useState(null);const [sheet,setSheet]=useState(false);
+  const [cat,setCat]=useState(null);
+  const [flt,setFlt]=useState({type:[],budget:false,open:false});const [fOpen,setFOpen]=useState(false);const [draft,setDraft]=useState(null);const [ivory,setIvory]=useState(()=>new URLSearchParams(location.search).get("ivory")==="2");
+  useEffect(()=>{document.documentElement.classList.toggle("iv2",ivory);},[ivory]);const [sort,setSort]=useState("near");
+  const [saved,setSaved]=useState(()=>new Set());const listRef=useRef(),placeRef=useRef();
+  const toggleSave=id=>setSaved(s=>{const n=new Set(s);n.has(id)?n.delete(id):n.add(id);return n;});
+  const ph=useRef(),ta=useRef(),bar=useRef(),scr=useRef(),sugg=useRef(),sab=useRef(),reqId=useRef(0);
+  const st=useRef({view:"home",kbOn:false,pendingKb:false,mode:null,raf:0,timer:0});
+  st.current.view=view;st.current.kbOn=kbOn;
+  const homeView=view==="home";
+
+  /* ---- bar position: ONE source (visualViewport) → transform, written in rAF ---- */
+  const geo=()=>{const frameH=ph.current.clientHeight,barH=bar.current.offsetHeight,s=st.current;
+    let kb=0,vvTop=0,vvH=frameH;
+    if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}}
+    else if(s.kbOn){kb=336;vvH=frameH-336;}
+    const safe=full?(sab.current?.offsetHeight||0)+10:34;
+    return{view:s.view,heroY:HERO_Y,scrollTop:scr.current?.scrollTop||0,frameH,barH,kb,vvTop,vvH,safe};};
+  const apply=()=>{const s=st.current;s.raf=0;const mode=s.mode;s.mode=null;
+    if(s.pendingKb)return; /* wait for the keyboard so the bar moves once, not twice */
+    const g=geo(),y=barY(g),b=bar.current;
+    b.style.transition=mode==="none"?"none":mode==="kb"?"transform .25s cubic-bezier(.23,1,.32,1)":"";
+    b.style.transform=`translate3d(0,${y}px,0)`;
+    sugg.current.style.height=Math.max(0,y-6)+"px";
+    ph.current.style.setProperty("--barSpace",(g.frameH-y+24)+"px");};
+  const RANK={none:0,kb:1,view:2};
+  const place_=useCallback(mode=>{const s=st.current;if(s.mode==null||RANK[mode]>RANK[s.mode])s.mode=mode;if(!s.raf)s.raf=requestAnimationFrame(apply);},[]);
+
+  useEffect(()=>{const vv=window.visualViewport;
+    const onVV=()=>{const s=st.current;
+      if(s.pendingKb&&kbHeight(window.innerHeight,vv)>0){s.pendingKb=false;clearTimeout(s.timer);place_("view");return;}
+      place_("kb");};
+    vv?.addEventListener("resize",onVV);vv?.addEventListener("scroll",onVV);
+    const onWin=()=>place_("none");window.addEventListener("resize",onWin);
+    const ro=new ResizeObserver(()=>place_("none"));ro.observe(bar.current);
+    place_("none");
+    return()=>{vv?.removeEventListener("resize",onVV);vv?.removeEventListener("scroll",onVV);window.removeEventListener("resize",onWin);ro.disconnect();};},[]);
+  const mounted=useRef(false);
+  const clearPending=()=>{const s=st.current;s.pendingKb=false;clearTimeout(s.timer);};
+  useLayoutEffect(()=>{if(!mounted.current){mounted.current=true;return;}
+    /* leaving search with the keyboard still up: let the keyboard-close event move the bar once */
+    if(view==="results"&&touch&&geo().kb>0){setTimeout(()=>place_("kb"),500);return;}
+    place_("view");},[view,kbOn]);
+  useLayoutEffect(()=>{const t=ta.current;t.style.height="40px";t.style.height=Math.min(t.scrollHeight,112)+"px";
+    if(mounted.current&&!st.current.pendingKb){st.current.mode="none";cancelAnimationFrame(st.current.raf);apply();}},[q]);
+  useEffect(()=>{if(location.hash.slice(1)!==city)history.replaceState(null,"","#"+city);},[city]);
+  useEffect(()=>{const f=()=>{const k=location.hash.slice(1);if(CITIES[k])setCity(k);};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f);},[]);
+
+  /* iOS 26: offsetTop may stay >0 after the keyboard closes → re-measure after blur */
+  const onBlur=()=>{if(!touch)setTimeout(()=>{if(document.activeElement!==ta.current)setKbOn(false);},0);
+    place_("kb");setTimeout(()=>place_("kb"),320);};
+  const onFocus=()=>{if(touch&&st.current.view==="home"&&kbHeight(window.innerHeight,window.visualViewport)===0){
+      const s=st.current;s.pendingKb=true;clearTimeout(s.timer);s.timer=setTimeout(()=>{s.pendingKb=false;place_("view");},900);}
+    if(!touch)setKbOn(true);if(st.current.view==="home")setView("search");};
+  const focusBar=()=>ta.current.focus({preventScroll:true});
+  const dismissKb=()=>{ta.current.blur();if(!touch)setKbOn(false);};
+  const cancel=()=>{reqId.current++;clearPending();ta.current.blur();setKbOn(false);setQ("");setRes(null);setPlace(null);setView("home");};
+
+  const run=useCallback((query,sortBy=null,base=null)=>{
+    const id=++reqId.current;clearPending();const it=base?base.it:intent(query,city);
+    ta.current.blur();setKbOn(false);setView("results");setPlace(null);
+    setRes({query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null});
+    const scen=new URLSearchParams(location.search).get("scenario");
+    setTimeout(()=>{if(id!==reqId.current)return; /* stale reply ignored */
+      if(scen==="error")return setRes(r=>({...r,status:"error"}));
+      const items=scen==="empty"?[]:results(it,city,sortBy);
+      if(!items.length)return setRes(r=>({...r,status:"empty"}));
+      setRes(r=>({...r,status:"done",items,reply:reply(it,city,items.length,sortBy),shown:1}));
+      items.slice(1).forEach((_,i)=>setTimeout(()=>{if(id===reqId.current)setRes(r=>r&&({...r,shown:i+2}));},180*(i+1)));
+    },900);},[city]);
+  const submit=()=>{const t=norm(q);if(!t)return;
+    if(view==="results"&&res&&res.status==="done"&&!res.editing){
+      const sortBy=/قرب|أقرب|اقرب/.test(t)?"near":/رخص|أرخص|ارخص|اوفر|أوفر/.test(t)?"cheap":null;
+      setQ("");return run(t,sortBy,sortBy?res:null);}
+    setQ("");run(t);};
+  const pickIdea=s=>{setQ("");run(s);};
+  const fillPhrase=s=>{setQ(s+" ");focusBar();};
+  const openPlace=id=>{clearPending();if(!place)opener.current.place=document.activeElement;const p=PLACES.find(x=>x.id===id);ta.current.blur();setKbOn(false);setPlace(id);if(placeRef.current)placeRef.current.scrollTop=0;
+    if(view==="search"){setView("results");setRes(r=>r||{query:p.n,status:"done",it:{kind:"name",place:p},items:[{p,lab:"المطابق"}],shown:1,reply:""});}};
+  const editQuery=()=>{setQ(res.query);setRes(r=>({...r,editing:true}));focusBar();};
+
+  const S=suggest(q,city),typed=S.t;
+  const placeObj=place&&DETAILS[place];
+  const all=Object.values(DETAILS).filter(d=>d.city===city);
+  const nearby=all.filter(d=>d.cat==="cafe"||d.cat==="restaurant").sort((a,b)=>mins(a)-mins(b)).slice(0,5);
+  const catItems=cat?all.filter(d=>d.cat===cat).sort(sort==="near"?(a,b)=>mins(a)-mins(b):sort==="rated"?(a,b)=>(b.rating??-1)-(a.rating??-1):(a,b)=>(a.low??1e9)-(b.low??1e9)):[];
+  /* filter = narrow the chosen category (2026-12-05): its main types, «مفتوح الحين» and a budget line, each only when the data can split the list.
+     Sort stays outside (الأقرب/الأوفر). Ambience, seating and «يناسب مين» are for the place page and asking Suhail, not the filter. */
+  const tOpts=typeOpts(catItems);
+  const known=d=>factCells(d,new Date());
+  const budgetCap=100,hasBudget=catItems.some(d=>known(d).some(f=>f.key==="spend")),hasOpen=catItems.some(d=>known(d).some(f=>f.key==="hours"));
+  const passes=(d,f)=>(!f.type.length||typeOf(d).some(t=>f.type.includes(t)))&&(!f.budget||(d.low!=null&&d.low<budgetCap&&known(d).some(x=>x.key==="spend")))&&(!f.open||known(d).some(x=>x.key==="hours"&&x.state==="open"));
+  const listItems=catItems.filter(d=>passes(d,flt));
+  const nAct=flt.type.length+(flt.budget?1:0)+(flt.open?1:0);
+  const ftbRef=useRef(null);/* the sheet is a modal <dialog> that animates out; focus can only land once it has closed */
+  const backToFilter=()=>{let n=0;const go=()=>{if(document.querySelector("dialog[open]")&&n++<90){requestAnimationFrame(go);return;}ftbRef.current?.focus({preventScroll:true});};requestAnimationFrame(go);};
+  const clearF=()=>setFlt({type:[],budget:false,open:false});const clearFocus=()=>{clearF();backToFilter();};
+  const similar=placeObj?all.filter(d=>d.cat===placeObj.cat&&d.id!==placeObj.id).sort((a,b)=>mins(a)-mins(b)).slice(0,4):[];
+  const openCat=k=>{opener.current.cat=document.activeElement;setCat(k);clearF();if(listRef.current)listRef.current.scrollTop=0;};
+  /* Ask Suhail from a place: the same approved bar + keyboard, with the place as context */
+  const askAbout=(d,chip)=>{opener.current.skip=true;setPlace(null);setCat(null);if(chip)return run(chip+" "+d.n);
+    /* a question about this place is a new request, never a near/cheap re-sort of the old one */
+    setRes(r=>r&&{...r,editing:true});setQ("عن "+d.n+": ");bar.current.removeAttribute("inert");focusBar();};
+  /* focus: into the overlay on open, back to what opened it on close */
+  const opener=useRef({place:null,cat:null,skip:false});
+  const prevPlace=useRef(null),prevCat=useRef(null);
+  useEffect(()=>{const o=opener.current;
+    if(place&&place!==prevPlace.current)requestAnimationFrame(()=>placeRef.current?.querySelector(".back button")?.focus({preventScroll:true}));
+    if(!place&&prevPlace.current&&!o.skip)o.place?.focus?.({preventScroll:true});
+    if(cat&&!prevCat.current)requestAnimationFrame(()=>listRef.current?.querySelector(".lhead button")?.focus({preventScroll:true}));
+    if(!cat&&prevCat.current&&!o.skip)o.cat?.focus?.({preventScroll:true});
+    if(!place&&!cat)o.skip=false;prevPlace.current=place;prevCat.current=cat;},[place,cat]);
+  const placeholder=view==="results"&&!res?.editing?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
+  const tall=q.length>28||q.includes("\n");
+
+  /* glisse picks the closest marked image that contains a glass; a screen hidden under another must not offer its photos,
+     or a pill on the top screen paints the hidden photo (found 2026-12-05: grey «المزيد» over the home hero) */
+  const homeOn=homeView&&!cat&&!placeObj;
+  return h`<div class=${["phone",view,full?"full":"",cat&&!place?"inlist":""].join(" ")} ref=${ph}><div class="island"></div><${Status}/><span class="sab" ref=${sab}></span>
+    <div class="screen" ref=${scr} onScroll=${()=>{if(st.current.view==="home")place_("none");}} aria-hidden=${!homeView||!!(cat||placeObj)} inert=${homeView&&!cat&&!placeObj?undefined:""}>
+      <header class="hero" data-ag-host="hero"><img data-glisse-backdrop=${homeOn?"":undefined} src=${A+"hero-"+city+".jpg"} key=${city} alt="" style=${{objectPosition:c.pos}} onLoad=${tone}/>
+        <div class="hin"><${AG} kind="photo" className="loc"><button type="button" onClick=${()=>setSheet(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
+          <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div></div></header>
+      <div class="sh"><h2 class="h4" style=${{font:"700 1.25rem/1.5 'Thmanyah Serif Display',serif"}}>على ويـن اليوم؟</h2></div>
+      <div class="rail">${[["قهـوة وحلا","ratio-latte.jpg","cafe"],["مطاعـم","christo-corner.jpg","restaurant"],["فعاليـات","revelation-exhibition.jpg","event"],["تجـارب","ain-zubaida.jpg","tourism"]].map(([w,i,k])=>h`<button type="button" class="wc" key=${w} onClick=${()=>openCat(k)} aria-label=${CATS[k].t}><img src=${A+"img/"+i} alt=""/><span class="w">${w}</span></button>`)}</div>
+      <div class="sh"><h2 style=${{font:"700 1.25rem/1.5 'Thmanyah Serif Display',serif"}}>قريب منك<small>الأقرب أولًا · أوقات الوصول تقديرية</small></h2></div>
+      <div class="hrail" style=${{paddingBottom:120}}>${nearby.map(d=>h`<${HomeCard} key=${d.id} d=${d} onOpen=${openPlace} bd=${homeOn}/>`)}</div>
+    </div>
+    <div class="calm" onPointerDown=${()=>{if(view==="search")dismissKb();}}></div>
+
+    <section class="res" aria-hidden=${view!=="results"||!!placeObj} inert=${view==="results"&&!placeObj?undefined:""} aria-label="نتائج سهيل">${res&&h`
+      <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel}/>
+        <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button type="button" class="edit" onClick=${editQuery}>تعديل</button></div>
+      <div class="rbody" aria-live="polite">
+        ${res.status==="loading"&&h`<p class="say wait" role="status"><img src=${STAR} alt=""/>${res.follow?`أطبّق «${res.follow}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="cards"><${Skel}/><${Skel}/></div>`}
+        ${res.status==="done"&&h`${res.reply&&h`<p class="say"><img src=${STAR} alt=""/>${res.reply}</p>`}
+          <div class="cards">${res.items.slice(0,res.shown).map(r=>h`<${Card} key=${r.p.id} r=${r} onOpen=${openPlace}/>`)}${res.shown<res.items.length&&h`<${Skel}/>`}</div>
+          ${res.shown>=res.items.length&&res.it.kind!=="name"&&h`<div class="fups">${["أبغى أقرب","شي أرخص"].map(s=>h`<button type="button" class="fup" key=${s} onPointerDown=${keep} onClick=${()=>run(s,s.includes("أقرب")?"near":"cheap",res)}>${s}</button>`)}</div>`}`}
+        ${res.status==="empty"&&h`<div class="state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع.</p>
+          <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<${AG} className="chipg" key=${s}><button type="button" class="fup" onClick=${()=>pickIdea(s)}>${s}</button><//>`)}</div></div>`}
+        ${res.status==="error"&&h`<div class="state" role="alert"><h3>انقطع الاتصال</h3><p>طلبك محفوظ، وتقدر تعيد المحاولة.</p>
+          <div class="retry"><${Button} variant="filled" size="lg" onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
+      </div>`}</section>
+
+    <section class="sugg" ref=${sugg} aria-hidden=${view!=="search"} onClick=${e=>{if(e.target===e.currentTarget||e.target.classList.contains("sheet"))dismissKb();}}>
+      <div class="sheet" role="listbox" aria-label="اقتراحات">
+      ${!typed?h`<p class="gt">جرّب تسأل سهيل في ${c.name}</p><div class="grp">${IDEAS[city].map(s=>h`<${Opt} key=${s} onPick=${()=>pickIdea(s)}><${Spark}/>${s}<//>`)}</div>
+          <p class="gt">آخر طلباتك</p><div class="grp">${["مطعم نجدي قريب","كافيه بجلسات خارجية"].map(s=>h`<${Opt} key=${s} onPick=${()=>pickIdea(s)}><${Clock}/>${s}<//>`)}</div>`
+      :S.long?h`<p class="hint">اكتب طلبك مثل ما تقوله لصاحبك، واضغط إرسال وسهيل يفهمه.</p>`
+      :h`${S.places.length>0&&h`<p class="gt">أماكن</p><div class="grp">${S.places.map(p=>h`<${Opt} key=${p.id} onPick=${()=>openPlace(p.id)}><img class="th" src=${card(p)} alt=""/><span><${Mark} s=${p.n} q=${typed}/><small>${p.cat==="cafe"?"كافيه":"مطعم"} · ${p.addr.split("،")[0]}</small></span><//>`)}</div>`}
+          ${S.phrases.length>0&&h`<p class="gt">إكمال</p><div class="grp">${S.phrases.map(s=>h`<${Opt} key=${s} label=${"إكمال: "+s} onPick=${()=>fillPhrase(s)}><${Search}/><span><${Mark} s=${s} q=${typed}/></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><//>`)}</div>`}
+          ${!S.places.length&&!S.phrases.length&&h`<p class="hint">اضغط إرسال وسهيل يدوّر لك.</p>`}`}
+      </div></section>
+
+    <div class="controls" ref=${bar} inert=${cat||placeObj?"":undefined}>
+      <${AG} kind=${homeView?"photo":"surface"} over="hero" className="ask" style=${{borderRadius:tall?26:999}} onClick=${focusBar}>
+        <textarea ref=${ta} rows="1" value=${q} dir="auto" enterkeyhint="send" autocomplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder=${placeholder}
+          onFocus=${onFocus} onBlur=${onBlur} onInput=${e=>setQ(e.target.value)}
+          onKeyDown=${e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();}}></textarea>
+        <span class=${"send"+(!homeView&&!typed?" off":"")}><${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل" onPointerDown=${homeView?undefined:keep}
+           onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
+      <${AG} kind="photo" over="hero" className="flt"><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
+      ${!homeView&&h`<button type="button" class="cancel" onPointerDown=${keep} onClick=${cancel}>${view==="results"&&!res?.editing?"إغلاق":"إلغاء"}</button>`}
+    </div>
+
+    <section class=${"list"+(cat?" on":"")} ref=${listRef} aria-hidden=${!cat} inert=${cat&&!placeObj?undefined:""} aria-label=${cat?CATS[cat].t:""}>${cat&&h`
+      <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)}/>
+        <h2>${CATS[cat].t}<small>${AR(listItems.length)} أماكن في ${c.name}</small></h2></div>
+        <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${sortOpts(catItems)}/></div>
+          <${AG} className="ftb"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
+          ${nAct>0&&h`<${AG} className="fclrg"><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button><//>`}</div></div>
+      <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} bd=${!placeObj}/>`)}
+        ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><${AG} className="fclrg"><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button><//></div>`}</div>
+      <div class="ab" role="group" aria-label="للمراجعة فقط"><span>للمراجعة</span>
+        <span>الخلفية</span>${[["now","الحالية"],["v2","المقترحة"]].map(([k,t])=>h`<button type="button" key=${k} aria-pressed=${(k==="v2")===ivory} onClick=${()=>setIvory(k==="v2")}>${t}</button>`)}</div>`}</section>
+
+    <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} key=${placeObj.id} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} city=${c.name}/>`}</article>
+    <div class=${"dock"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
+      ${placeObj.nav&&h`<${AG} kind="primary" className="ctag"><a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a><//>`}
+      ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${AG} className="mini" key=${a.k}><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
+
+    ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
+    <div class="homebar"></div>
+    <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${draft&&h`<div class="fsheet"><div class="fgrps">
+      ${tOpts.length>0&&h`<section class="fgrp"><h5>النوع</h5><div class="fo">${tOpts.map(t=>h`<${AG} className="fog" key=${t} data-on=${draft.type.includes(t)||undefined}><button type="button" data-fopt aria-pressed=${draft.type.includes(t)} onClick=${()=>setDraft(f=>({...f,type:f.type.includes(t)?f.type.filter(x=>x!==t):[...f.type,t]}))}><${Tick}/>${t}</button><//>`)}</div></section>`}
+      ${(hasOpen||hasBudget)&&h`<section class="fgrp"><h5>${hasOpen&&hasBudget?"الوقت والميزانية":hasOpen?"الوقت":"الميزانية"}</h5><div class="fo">
+        ${hasOpen&&h`<${AG} className="fog" data-on=${draft.open||undefined}><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button><//>`}
+        ${hasBudget&&h`<${AG} className="fog" data-on=${draft.budget||undefined}><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button><//>`}</div></section>`}</div>
+      <div class="fgo"><${AG} className="fclr2g"><button type="button" class="fclr2" onClick=${()=>setDraft({type:[],budget:false,open:false})}>مسح</button><//>
+        <${AG} kind="primary" className="showg"><button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>عرض النتائج (${AR(catItems.filter(d=>passes(d,draft)).length)})</button><//></div></div>`}<//>
+    <${Sheet} open=${sheet} onOpenChange=${setSheet} aria-label="اختيار المدينة">
+      <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
+        ${Object.entries(CITIES).map(([k,v])=>h`<${AG} key=${k} className="cityg" data-on=${k===city||undefined}><button type="button" aria-current=${k===city?"true":undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city&&h`<${Tick}/>`}${v.name}</button><//>`)}</div><//>
+  </div>`;}
+
+document.documentElement.dataset.theme="light"; /* glisse follows the system dark mode otherwise (V4 §6.1 bug) */
+const touch=matchMedia("(pointer:coarse)").matches,full=touch||new URLSearchParams(location.search).has("full");
+if(full)document.body.classList.add("full");
+const root=createRoot(document.getElementById("app"));
+root.render(full?h`<${App} full touch=${touch}/>`:h`<${React.Fragment}><${App} full=${false} touch=${false}/>
+  <p class="cap">بروتوتايب للمراجعة: اضغط الشريط واكتب بلوحة المفاتيح المرسومة أو بلوحة جهازك. على الجوال تفتح الشاشة كاملة بلوحة المفاتيح الحقيقية. النتائج من بيانات اختبار، وأوقات الوصول تقديرية.</p><//>`);
+</script>
+</body>
+</html>

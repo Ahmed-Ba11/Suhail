@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<title>سهيل · المصادر</title>
+<!-- Settings → «المصادر» (V4 note 1: the only place sources appear; no link from place pages). V4 §9: the place data's sources, check dates and confidence, per place and field. Kept out of the cards and place page. -->
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#5A564E;--navy:#1D1F42;--line:rgba(31,29,26,.12)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px 48px;max-width:720px;margin-inline:auto}
+h1{font:700 1.75rem/1.5 "Thmanyah Serif Display",serif}
+.lead{color:var(--muted);font-size:.9375rem;margin:4px 0 20px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8125rem;color:var(--muted);margin-bottom:24px}
+article{padding:16px;border-radius:20px;background:#FFFDF9;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:12px;scroll-margin-top:16px}
+article:target{box-shadow:inset 0 0 0 2px var(--navy)}
+h2{font:700 1.25rem/1.5 "Thmanyah Serif Display",serif}
+h2 small{font:400 .8125rem "Thmanyah Sans",sans-serif;color:var(--muted);margin-inline-start:6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:8px;font-size:.875rem}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+a{color:var(--navy)}
+.st{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(29,31,66,.07);margin-inline-start:6px}
+</style>
+</head>
+<body>
+<h1>من أين نجيب المعلومات؟</h1>
+<p class="lead">لكل مكان: مصدر كل معلومة، وتاريخ آخر تحقق، ومدى ثقتنا فيها. في التطبيق نعرض المؤكد كما هو، والتقديري بعلامة «≈»، ونخفي اللي ما نقدر نثبته.</p>
+<p class="key"><span>مؤكد: منشور من المكان نفسه</span><span>تقديري: محسوب من مراجعات أو قوائم أسعار</span><span>غير معروف: لا يظهر في التطبيق</span></p>
+<main id="list"></main>
+<script type="module">
+import {DETAILS} from "./place-data.js";
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const SPEND={estimated:"تقديري",unverified:"تقديري، غير متحقق منه",unknown:"غير معروف",archived_check_before_display:"قديم، يحتاج تحقق قبل العرض",published_ticket:"مؤكد: سعر التذكرة المنشور"};
+const CITY={riyadh:"الرياض",jeddah:"جدة",makkah:"مكة"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,"");}catch{return null;}};
+const link=u=>{const h=u&&/^https?:\/\//.test(u)&&hostOf(u);return h?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`:"";};
+/* rows with nothing to say are left out (no «—» filler) */
+const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
+/* hours provenance comes from the text itself: hedged text is labelled as needing confirmation, never «من المكان» */
+const hoursTag=t=>/يحتاج تأكيد|تقرير صحفي|غير واضح|راجع/.test(t)?"يحتاج تأكيد":"منشور";
+document.getElementById("list").innerHTML=Object.values(DETAILS).map(d=>`<article id="${esc(d.id)}"><h2>${esc(d.n)}<small>${esc(CITY[d.city]||d.city)}</small></h2><dl>
+  ${row("آخر تحقق",d.checked?esc(AR(d.checked)):"")}
+  ${row("الدوام",d.hours?esc(d.hours)+'<span class="st">'+hoursTag(d.hours)+'</span>':'غير معروف<span class="st">لا يظهر</span>')}
+  ${row("الصرف للشخص",d.low!=null?AR(Math.round(d.low))+(d.high&&d.high!==d.low?"–"+AR(Math.round(d.high)):"")+" ر.س":"")}
+  ${row("حالة الصرف",SPEND[d.spendStatus]||esc(d.spendStatus||""))}
+  ${row("الموقع الرسمي",link(d.web))}${row("المنيو",link(d.menu))}${row("الحجز",link(d.reserve))}
+  ${row("آراء الزوار",d.reviewSrc?link(d.reviewSrc)+(d.reviewNote?" · "+esc(d.reviewNote):""):"")}
+</dl></article>`).join("");
+if(location.hash){try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();}catch{}}
+</script>
+</body>
+</html>
