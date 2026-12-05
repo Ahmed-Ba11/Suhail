@@ -568,7 +568,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .vox .voxc>div{display:grid;gap:2px}
 .vox dt{font-size:.8125rem;font-weight:700;color:var(--ink)}
 .vox dd{margin:0;font-size:.9375rem;line-height:1.7;color:var(--muted2)}
-.vox .vnote{font-size:.75rem;color:var(--muted)}
 
 /* practical info + links (V4 §7.4) */
 .prac2{display:grid;gap:12px}
@@ -581,8 +580,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lk .lkg{border-radius:999px}
 .lk .lkg>a{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:12px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600}
 .lk .lkg>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.srcl{font-size:.75rem;color:var(--muted)}
-.srcl a{color:var(--navy);font-weight:600}
 
 /* dock (V4 §7.6): the one primary action is navy, as before (R02); call/menu are light glass */
 .dock .cta{background:linear-gradient(180deg,var(--navy-top),var(--navy-bot));background-color:var(--navy);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px -12px rgba(23,25,58,.65);height:54px}
@@ -594,6 +591,43 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 
 @media (prefers-reduced-motion:reduce){.controls,.kb,.place,.screen,.calm,.res,.sugg,.status,.list,.dock,.seg i,.more,.lc,.hc,.wc,.lc.a .media,.save svg,.det.xw svg.chev{transition-duration:.01s!important}
   .card,.cancel,.hero>img,.say.wait img,.skel .ph,.hrail>.hc,.hrail>.hc .media img,.pedge::before{animation:none!important}}
+/* ===== V4 notes (2026-12-05): clear Liquid Glass controls, maps icon, rating, rhythm ===== */
+/* one rule for every non-primary control: clear glass tinted by what is behind it, capsule/circle, ≥44px, bold high-contrast text.
+   glisse "interactive" gives the light under the finger + elastic stretch; only the dock «دلّني» stays filled navy. */
+:is(.save,.gmapg,.go2,.det,.ftb,.lkg,.mini,.rate,.place .back .ib).lg-glass{--lg-rim-shine:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -10px rgba(14,12,10,.35)}
+.save>button,.gmapg>a{width:44px;height:44px}
+.gmapg{border-radius:50%;flex:none}
+.gmapg>a{display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.gmapg svg{width:19px;height:19px}
+.gmapg>a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mtop{position:absolute;top:12px;inset-inline:12px;z-index:3;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.mtop>*{pointer-events:auto}
+.mgrp{display:flex;gap:8px;margin-inline-start:auto}
+.mtop .save,.psave .save{position:relative;top:auto;inset:auto}
+.rate{border-radius:999px;flex:none}
+.rate>span{display:inline-flex;align-items:center;height:36px;padding-inline:12px;font-size:.875rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.go2>a{height:44px;font-weight:800;color:var(--ink)}
+.cacts .det>button,.det>button{height:44px}
+.det.pri>button{font-weight:800;color:var(--navy)}
+.det.xw>button{font-weight:700;color:var(--ink)}
+.ftb>button{height:44px;font-weight:800}
+.lk .lkg>a{height:44px;font-weight:700}
+.place .psave{display:flex;gap:8px}
+/* place page rhythm: 32px between sections; the photo-identity group (name → facts) stays tight at 20 */
+.ptop+.facts{margin-top:-12px}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.gmapg,.rate,.det,.ftb,.lkg,.mini{background:rgba(255,255,255,.94)!important}}
+/* V4 review fixes: wrap the filter row at 360px; category word capped in px so 200% text never clips it;
+   card controls and facts reflow under large text */
+.tools{flex-wrap:wrap;row-gap:8px}
+.wc .w{font-size:min(clamp(2rem,9.2vw,2.25rem),36px)}
+.phone:not(.full) .wc .w{font-size:36px}
+.info{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.2em),1fr))}
+.cacts .det>button,.det>button{height:auto;min-height:44px;white-space:normal;line-height:1.3;padding-block:6px}
+.lc.a .bd{container-type:inline-size}
+@container (max-width:16em){.cacts,.cacts.seg2{grid-template-columns:minmax(0,1fr)}.kseg{justify-self:stretch}.kseg .lg-segmented{min-width:0}}
+/* glyphs on clear glass follow the photo behind them (set by tone()) */
+[data-top=dark] :is(.mtop .save>button,.mtop .gmap,.rate>span,.back .ib>button,.psave .save>button,.psave .gmap){color:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+[data-bot=dark] .go2>a{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
@@ -603,7 +637,7 @@ import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "react
 import {createRoot} from "./vendor/react-dom-client-shim.js";
 import htm from "htm";
 import {Glass,Button,Sheet,SegmentedControl} from "glisse";
-import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursLines,todayLine,simReason,factCells} from "./app-core-v2.js";
+import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel,isDarkArea} from "./app-core-v2.js";
 import {DETAILS} from "./place-data.js";
 const h=htm.bind(React.createElement);
 const A="assets/",STAR=A+"img/suhail-star-clean.webp",STAR3D=A+"img/suhail-star.png";
@@ -650,33 +684,43 @@ const hood=d=>d.addr.split("،")[0];
 /* the 3 decision facts, same order everywhere: arrival · spend · hours (honest when unknown) */
 function Info({d}){const c=factCells(d,new Date());
   return h`<div class="info" style=${{"--n":c.length}}>${c.map(f=>h`<span key=${f.key}><b class=${f.key==="hours"?"st "+f.state:undefined}>${f.value}${f.key==="spend"?h` <span class="cur">ر.س</span>`:""}</b>${f.label&&h`<small>${f.label}</small>`}</span>`)}</div>`;}
+/* clear glass lets the photo through, so the glyphs on it follow the photo (Apple: content-aware glyphs). Sample the top and
+   bottom bands of the decoded photo once and mark its host; CSS turns glyphs white over dark areas. Same-origin images only. */
+const tone=e=>{const img=e.currentTarget,host=img.closest(".media")||img.closest(".place");if(!host||!img.naturalWidth)return;
+  try{const w=48,hh=Math.max(4,Math.round(w*img.naturalHeight/img.naturalWidth)),c=document.createElement("canvas");c.width=w;c.height=hh;
+    const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,hh);const band=Math.max(1,Math.round(hh*.3));
+    host.dataset.top=isDarkArea(x.getImageData(0,0,w,band).data)?"dark":"light";host.dataset.bot=isDarkArea(x.getImageData(0,hh-band,w,band).data)?"dark":"light";}catch{}};
+const MapI=I(h`<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>`,1.8);
+/* V4 note 3: Google Maps from the stored place_id only (no Google details kept or shown here) */
+function GMap({d}){const u=mapsUrl(d);return u&&h`<${Glass} interactive className="gmapg" variant="clear"><a class="gmap" href=${u} target="_blank" rel="noopener" aria-label=${"افتح "+d.n+" في خرائط قوقل"} onClick=${e=>e.stopPropagation()}><${MapI}/></a><//>`;}
+/* V4 note 6: rating capsule, same clear material, only when a real rating exists */
+function Rate({d}){const t=ratingLabel(d.rating);return t&&h`<${Glass} className="rate" variant="clear"><span aria-label=${"التقييم "+t+" من ٥"}><span aria-hidden="true">★ ${t}</span></span><//>`;}
 function SaveBtn({id,saved,toggle,n}){const on=saved.has(id);
-  return h`<${Glass} interactive className="save" variant="regular" tint="rgba(255,255,255,.88)"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
+  return h`<${Glass} interactive className="save" variant="clear"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
 /* home place card (R01). Body → details; «دلّني» → directions only (separate hit areas, no nesting) */
 function HomeCard({d,onOpen,why,bd=true}){
   return h`<article class="hc shell"><button type="button" class="hit" aria-label=${"تفاصيل "+d.n} onClick=${()=>onOpen(d.id)}></button>
-    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205"/>
-      ${d.nav&&h`<${Glass} interactive className="go2" variant="regular" tint="rgba(255,255,255,.88)"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
+    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205" onLoad=${tone}/>
+      <div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/></div></div>
+      ${d.nav&&h`<${Glass} interactive className="go2" variant="clear"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
     <div class="inner info-wrap"><div class="hd"><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
 /* list card, model A (approved 2026-12-05). In-card controls come in two review variants (user, 2026-12-05):
    "btn" = «عرض المزيد ⌄» / «عرض أقل ⌃» button · "seg" = segmented «مختصر | موسّع». Both: «التفاصيل» left, density right, 40px. */
 function ListCard({d,ctl,onOpen,saved,toggle,bd=true}){
-  const [x,setX]=useState(false);const tint="rgba(255,255,255,.62)";
+  const [x,setX]=useState(false);
   const extra=h`<div class="more" id=${"more-"+d.id} aria-hidden=${!x}><div>
       ${d.about&&h`<p class="ab2">${d.about}</p>`}
       ${d.items.length>0&&h`<p class="its"><b>${d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه"}:</b> ${d.items.join("، ")}</p>`}
       ${d.fit.length>1&&h`<p class="its"><b>يناسب:</b> ${d.fit.slice(1).join("، ")}</p>`}</div></div>`;
-  const det=h`<${Glass} interactive className="det pri" variant="regular" tint="rgba(255,255,255,.7)"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>`;
+  const det=h`<${Glass} interactive className="det pri" variant="clear"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>`;
   const dens=ctl==="seg"
     ?h`<div class="kseg" dir="ltr" onClick=${e=>e.stopPropagation()}><${SegmentedControl} aria-label=${"كثافة "+d.n} size="lg" value=${x?"x":"c"} onValueChange=${v=>setX(v==="x")} items=${[{value:"x",label:"موسّع"},{value:"c",label:"مختصر"}]}/></div>`
-    :h`<${Glass} interactive className="det xw" variant="regular" tint=${tint}><button type="button" class="xa" aria-expanded=${x} aria-controls=${"more-"+d.id} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"عرض أقل":"عرض المزيد"}<${Chev}/></button><//>`;
+    :h`<${Glass} interactive className="det xw" variant="clear"><button type="button" class="xa" aria-expanded=${x} aria-controls=${"more-"+d.id} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"عرض أقل":"عرض المزيد"}<${Chev}/></button><//>`;
   const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
   return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}>${hit}
-    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async"/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
+    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" onLoad=${tone}/><div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div></div></div>
     <div class="bd inner"><div class="ttl"><h3>${d.n}</h3></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>
       <${Info} d=${d}/>${extra}<div class=${"cacts"+(ctl==="seg"?" seg2":"")}>${dens}${det}</div></div></article>`;}
-/* reviews age note: «آراء من ٢٠٢١–٢٠٢٤» only when the data says they are old; never counts or domains (V4 §7.3) */
-const ageNote=n=>{const m=n&&n.match(/(\d{4})\s*[–-]\s*(\d{4})/);return m?"آراء من "+AR(m[1])+"–"+AR(m[2]):null;};
 const itemsLabel=d=>d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه";
 /* «اسألني عن المكان» — the approved v24 block, restored as it was; wired to the same Suhail ask flow */
 function AskPlace({d,ask}){const [v,setV]=useState("");
@@ -687,13 +731,11 @@ function AskPlace({d,ask}){const [v,setV]=useState("");
 /* place page, V4 §7 (R01 order): photo → who/what → about → facts → fit → ask → visitors → practical → similar. Actions live in the dock. */
 function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,city}){
   const links=actions(d).filter(a=>a.k==="web"||a.k==="reserve");
-  const [week,setWeek]=useState(false),today=todayLine(d.hours,new Date()),lines=hoursLines(d.hours);
-  const hoursKnown=!!today||(lines.length>1);
-  const age=ageNote(d.reviewNote);
-  const src=h`<p class="srcl">من أين نجيب المعلومات؟ <a href=${"sources.html#"+d.id} target="_blank" rel="noopener">المصادر</a></p>`;
-  return h`<div class="pedge" aria-hidden="true"></div><div class="back"><${IconBtn} label="رجوع" onClick=${onBack} glass=${{variant:"regular",tint:"rgba(255,255,255,.86)"}}/></div>
-    <div class="psave"><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
-    <div class="gal"><img data-glisse-backdrop="" src=${fullD(d)} alt=${"صورة "+d.n} decoding="async"/></div>
+  const [week,setWeek]=useState(false),hv=hoursView(d.hours,new Date()),lines=hv?hv.lines:[];
+  const hoursKnown=lines.length>0;
+  return h`<div class="pedge" aria-hidden="true"></div><div class="back"><${IconBtn} label="رجوع" onClick=${onBack} glass=${{variant:"clear"}}/></div>
+    <div class="psave"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
+    <div class="gal"><img data-glisse-backdrop="" src=${fullD(d)} alt=${"صورة "+d.n} decoding="async" onLoad=${tone}/></div>
     <div class="pb">
       <section class="ptop"><h2>${d.n}</h2><p class="addr">${CATS[d.cat].one} · ${hood(d)}، ${city}</p>${(d.about||d.desc)&&h`<p class="about">${d.about||d.desc}</p>`}</section>
       <section class="facts" aria-label="قبل ما تطلع"><${Info} d=${d}/></section>
@@ -703,17 +745,14 @@ function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,city}){
       <${AskPlace} d=${d} ask=${ask}/>
       ${(d.pos.length>0||d.neg.length>0)&&h`<section class="vox"><h4>وش يقول الزوار</h4><dl class="voxc">
         ${d.pos.length>0&&h`<div><dt class="vh">يمدحون</dt><dd>${d.pos.join("، ")}</dd></div>`}
-        ${d.neg.length>0&&h`<div><dt class="vh">ينتقدون</dt><dd>${d.neg.join("، ")}</dd></div>`}
-        ${age&&h`<p class="vnote">${age}</p>`}</dl></section>`}
-      ${(d.hours||links.length>0)&&h`<section class="prac2"><h4>معلومات المكان</h4>
-        ${d.hours&&h`<dl><div class="hrow"><dt>${today?"اليوم":"الدوام"}</dt><dd>${today||"يختلف حسب اليوم"}
+        ${d.neg.length>0&&h`<div><dt class="vh">ينتقدون</dt><dd>${d.neg.join("، ")}</dd></div>`}</dl></section>`}
+      ${(hv||links.length>0)&&h`<section class="prac2"><h4>معلومات المكان</h4>
+        ${hv&&h`<dl><div class="hrow"><dt>${hv.label}</dt><dd>${hv.value}
           ${hoursKnown&&h`<span id="wk" class="wk" hidden=${!week}>${lines.map(l=>h`<span key=${l}>${l}</span>`)}</span>`}</dd>
           ${hoursKnown&&h`<button type="button" class="copy2" aria-expanded=${week} aria-controls="wk" onClick=${()=>setWeek(w=>!w)}>${week?"إخفاء":"الأسبوع"}</button>`}</div></dl>`}
-        ${links.length>0&&h`<div class="lk">${links.map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="lkg" key=${a.k} variant="regular" tint="rgba(255,255,255,.62)"><a href=${a.href} target="_blank" rel="noopener"><${Ic}/>${a.k==="web"?"الموقع الرسمي":a.label}</a><//>`;})}</div>`}
-        ${src}</section>`}
+        ${links.length>0&&h`<div class="lk">${links.map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="lkg" key=${a.k} variant="clear"><a href=${a.href} target="_blank" rel="noopener"><${Ic}/>${a.k==="web"?"الموقع الرسمي":a.label}</a><//>`;})}</div>`}</section>`}
       ${similar.length>0&&h`<section class="sim"><h4>أماكن تشبهه<small style=${{display:"block",font:"400 .8125rem/1.5 'Thmanyah Sans'",color:"var(--muted)"}}>${CATS[d.cat].t} في ${city}، الأقرب أولًا</small></h4>
         <div class="hrail">${similar.map(s=>h`<${HomeCard} key=${s.id} d=${s} onOpen=${onOpen} why=${simReason(d,s)}/>`)}</div></section>`}
-      ${!(d.hours||links.length>0)&&src}
     </div>`;}
 function Card({r,onOpen}){const p=r.p,s=spend(p);
   return h`<button type="button" class="card" onClick=${()=>onOpen(p.id)} aria-label=${(r.lab?r.lab+": ":"")+p.n}>
@@ -827,7 +866,9 @@ function App({full,touch}){
   const passes=(d,f)=>(!f.fit.length||f.fit.every(t=>d.fit.includes(t)))&&(!f.budget||(d.low!=null&&d.low<budgetCap&&known(d).some(x=>x.key==="spend")))&&(!f.open||known(d).some(x=>x.key==="hours"&&x.state==="open"));
   const listItems=catItems.filter(d=>passes(d,flt));
   const nAct=flt.fit.length+(flt.budget?1:0)+(flt.open?1:0);
-  const clearF=()=>setFlt({fit:[],budget:false,open:false});
+  const ftbRef=useRef(null);/* the sheet is a modal <dialog> that animates out; focus can only land once it has closed */
+  const backToFilter=()=>{let n=0;const go=()=>{if(document.querySelector("dialog[open]")&&n++<90){requestAnimationFrame(go);return;}ftbRef.current?.focus({preventScroll:true});};requestAnimationFrame(go);};
+  const clearF=()=>setFlt({fit:[],budget:false,open:false});const clearFocus=()=>{clearF();backToFilter();};
   const similar=placeObj?all.filter(d=>d.cat===placeObj.cat&&d.id!==placeObj.id).sort((a,b)=>mins(a)-mins(b)).slice(0,4):[];
   const openCat=k=>{opener.current.cat=document.activeElement;setCat(k);clearF();if(listRef.current)listRef.current.scrollTop=0;};
   /* Ask Suhail from a place: the same approved bar + keyboard, with the place as context */
@@ -901,10 +942,10 @@ function App({full,touch}){
       <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)} glass=${lightGlass}/>
         <h2>${CATS[cat].t}<small>${AR(listItems.length)} أماكن في ${c.name}</small></h2></div>
         <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${[{value:"cheap",label:"الأوفر"},{value:"near",label:"الأقرب"}]}/></div>
-          <${Glass} interactive className="ftb" variant="regular" tint="rgba(255,255,255,.62)"><button type="button" aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>تصفية${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
-          ${nAct>0&&h`<button type="button" class="fclr" onClick=${clearF}>امسح التصفية</button>`}</div></div>
+          <${Glass} interactive className="ftb" variant="clear"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>تصفية${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
+          ${nAct>0&&h`<button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button>`}</div></div>
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} ctl=${ctl} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} bd=${!placeObj}/>`)}
-        ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><button type="button" class="fclr" onClick=${clearF}>امسح التصفية</button></div>`}</div>
+        ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button></div>`}</div>
       <div class="ab" role="group" aria-label="للمراجعة فقط"><span>للمراجعة</span>
         <span class="vsw" role="radiogroup" aria-label="شكل أزرار البطاقة (للمراجعة)">${[["btn","زر"],["seg","مقسّم"]].map(([k,t])=>h`<button type="button" role="radio" key=${k} aria-checked=${ctl===k} aria-pressed=${ctl===k} onClick=${()=>setCtl(k)}>${t}</button>`)}</span><i></i>
         <span>الخلفية</span>${[["now","الحالية"],["v2","المقترحة"]].map(([k,t])=>h`<button type="button" key=${k} aria-pressed=${(k==="v2")===ivory} onClick=${()=>setIvory(k==="v2")}>${t}</button>`)}</div>`}</section>
@@ -912,16 +953,16 @@ function App({full,touch}){
     <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} key=${placeObj.id} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} city=${c.name}/>`}</article>
     <div class=${"dock"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
       ${placeObj.nav&&h`<div class="ctag"><a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a></div>`}
-      ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="mini" key=${a.k} variant="regular" tint="rgba(255,255,255,.55)"><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
+      ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="mini" key=${a.k} variant="clear"><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
 
     ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
     <div class="homebar"></div>
-    <${Sheet} open=${fOpen} onOpenChange=${setFOpen} title="تصفية">${fOpen&&draft&&h`<div class="fsheet">
+    <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${fOpen&&draft&&h`<div class="fsheet">
       ${fitOpts.length>0&&h`<div><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<button type="button" data-fopt key=${t} aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}>${t}</button>`)}</div></div>`}
       ${hasBudget&&h`<div><h5>الميزانية</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}>أقل من ${AR(budgetCap)} ر.س للشخص</button></div></div>`}
       ${hasOpen&&h`<div><h5>الوقت</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}>مفتوح الحين</button></div></div>`}
       <div class="fgo"><button type="button" class="fclr" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button>
-        <button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);}}>اعرض ${AR(catItems.filter(d=>passes(d,draft)).length)} أماكن</button></div></div>`}<//>
+        <button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>اعرض ${AR(catItems.filter(d=>passes(d,draft)).length)} أماكن</button></div></div>`}<//>
     <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
       <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
         ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" aria-current=${k===city?"true":undefined} tint=${k===city?"rgba(255,255,255,.95)":undefined} style=${k===city?{color:"#1D1F42",fontWeight:700}:undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city?"✓ ":""}${v.name}<//>`)}</div><//>

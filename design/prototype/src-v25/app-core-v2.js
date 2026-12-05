@@ -68,7 +68,15 @@ function dayset(s){s=s.replace(/من|إلى/g,m=>m==="إلى"?"–":"").trim();
   if(r){const a=DAYS.indexOf(r[1]),b=DAYS.indexOf(r[2]);if(a<0||b<0)return undefined;const out=[];for(let i=a;;i=(i+1)%7){out.push(i);if(i===b)break;}return out;}
   const ds=s.split(/\s*و\s*|\s+/).map(x=>DAYS.indexOf(x.replace(/^و/,"")));
   return ds.length&&ds.every(d=>d>=0)?ds:undefined;}
-export function hoursToday(text,date){
+/* V4 review #4/#5: hours as the UI may show them. Confidence hedges («يحتاج تأكيد», «تقرير صحفي») → not shown at all;
+   other bracketed side notes are dropped; Arabic 12h times («9 صباحًا», «4 م», «1 ظهرًا») become 24h before parsing. */
+const UNCONF=/يحتاج تأكيد|تقرير صحفي/;
+const AMPM=/(\d{1,2})(?::(\d\d))?\s*(صباحًا|صباحا|ص|ظهرًا|ظهرا|مساءً|مساء|م)(?![ء-ي])/g;
+function cleanHours(text){
+  if(!text||UNCONF.test(text))return null;
+  return text.replace(/\s*\([^)]*\)\.?/g,"").replace(/منتصف الليل/g,"00:00").replace(AMPM,(_,h,m="00",p)=>{h=+h%12;if(/^(م|مساء|ظهر)/.test(p))h+=12;return String(h).padStart(2,"0")+":"+m;})
+    .replace(/\s*–\s*/g,"–").trim();}
+export function hoursToday(raw,date){const text=cleanHours(raw);
   if(!text||VAGUE.test(text))return null;
   const day=date.getDay();let base=null,hit=null;
   for(const seg of text.split("؛").map(s=>s.replace(/يوميًا|يوميا/g,"").trim())){
@@ -100,7 +108,7 @@ export function actions(d){return[
   real(d.reserve)&&{k:"reserve",href:d.reserve,label:d.cat==="event"?"التذاكر":"احجز"},
   real(d.web)&&{k:"web",href:d.web,label:"الموقع"}].filter(Boolean);}
 /* hours text → readable lines (12h, Arabic digits). Unparsed text is returned as-is, never rewritten. */
-export function hoursLines(text){
+export function hoursLines(raw){const text=cleanHours(raw)??raw;
   if(!text)return[];
   const t=s=>{const [h,m]=s.split(":");return clock(mm(h,m));};
   const segs=text.split("؛").map(s=>s.trim()).filter(Boolean);
@@ -127,3 +135,20 @@ export function factCells(d,now){
   const o=openState(d.hours,now);
   if(o.state!=="unknown"){const [v,l=""]=o.label.split(" · ");out.push({key:"hours",value:v,label:l,state:o.state,approx:false});}
   return out;}
+/* Google Maps link built only from the stored place_id (Google terms: we keep place_id, Maps shows the rest live) */
+export function mapsUrl(d){return d&&d.gpid?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.n||"")+"&query_place_id="+encodeURIComponent(d.gpid):null;}
+/* rating capsule text, only for a real 1–5 rating; nothing when the data has none */
+export function ratingLabel(r){return typeof r==="number"&&r>=1&&r<=5?AR(r.toFixed(1)).replace(".","٫"):null;}
+/* the hours row on the place page: {label,value,lines} or null (row hidden). Never states what the data does not say. */
+export function hoursView(raw,date){
+  const today=todayLine(raw,date);
+  const week=[0,1,2,3,4,5,6].some(i=>hoursToday(raw,new Date(date.getTime()+i*864e5)));
+  const lines=week?hoursLines(raw):[];
+  if(today)return{label:"اليوم",value:today,lines};
+  if(week)return{label:"اليوم",value:"مغلق اليوم",lines};
+  if(raw&&!UNCONF.test(raw)&&/حسب اليوم/.test(raw))return{label:"الدوام",value:"يختلف حسب اليوم",lines:[]};
+  return null;}
+/* clear glass shows the photo through it, so glyph colour follows the photo: mean relative luminance of the sampled area < .2 → dark */
+export function isDarkArea(rgba){if(!rgba||rgba.length<4)return false;let s=0,n=0;
+  const lin=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;};
+  for(let i=0;i+3<rgba.length;i+=16){s+=.2126*lin(rgba[i])+.7152*lin(rgba[i+1])+.0722*lin(rgba[i+2]);n++;}return n>0&&s/n<.2;}

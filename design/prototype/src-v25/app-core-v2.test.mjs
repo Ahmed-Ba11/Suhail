@@ -53,7 +53,7 @@ import {hoursLines} from "./app-core-v2.js";
 test("hoursLines turns 24h ranges into readable Arabic lines",()=>{
   assert.deepEqual(hoursLines("السبت–الأربعاء 06:00–00:00؛ الجمعة 08:00–00:30"),["السبت–الأربعاء: ٦:٠٠ ص إلى ١٢:٠٠ ص","الجمعة: ٨:٠٠ ص إلى ١٢:٣٠ ص"]);
   assert.deepEqual(hoursLines("13:00–23:30؛ الخميس والجمعة حتى 00:30"),["يوميًا: ١:٠٠ م إلى ١١:٣٠ م","الخميس والجمعة: حتى ١٢:٣٠ ص"]);
-  assert.deepEqual(hoursLines("9 صباحًا–11 مساءً يوميًا"),["9 صباحًا–11 مساءً يوميًا"]);
+  assert.deepEqual(hoursLines("9 صباحًا–11 مساءً يوميًا"),["يوميًا: ٩:٠٠ ص إلى ١١:٠٠ م"]);
 });
 test("hoursLines keeps unparseable segments as raw text instead of throwing",()=>{
   assert.deepEqual(hoursLines("13:00–23:30؛ الغداء 13:00"),["13:00–23:30؛ الغداء 13:00"]);
@@ -111,3 +111,34 @@ test("factCells hours: open → state + closing time; vague text → no cell, ne
   assert.equal(v.some(x=>x.key==="hours"),false);
   assert.equal(JSON.stringify(v).includes("غير مؤكد"),false);
 });
+
+import {mapsUrl,ratingLabel} from "./app-core-v2.js";
+test("mapsUrl: Google Maps search URL from the stored place_id only",()=>{
+  assert.equal(mapsUrl({n:"روكا",gpid:"ChIJabc"}),"https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%88%D9%83%D8%A7&query_place_id=ChIJabc");
+  assert.equal(mapsUrl({n:"روكا",gpid:null}),null);
+  assert.equal(mapsUrl({n:"x",gpid:"a b&c"}),"https://www.google.com/maps/search/?api=1&query=x&query_place_id=a%20b%26c");});
+test("ratingLabel: shown only when a numeric rating exists",()=>{
+  assert.equal(ratingLabel(4.6),"٤٫٦");assert.equal(ratingLabel(4),"٤٫٠");
+  assert.equal(ratingLabel(null),null);assert.equal(ratingLabel(undefined),null);assert.equal(ratingLabel(0),null);assert.equal(ratingLabel(7),null);});
+
+import {hoursView} from "./app-core-v2.js";
+const FRI=new Date(2026,11,4,12,0),SAT=new Date(2026,11,5,12,0);
+test("hoursView: same 12h hours every day → today's line, week toggle",()=>{
+  const v=hoursView("9 صباحًا–11 مساءً يوميًا",SAT);assert.equal(v.value,"٩:٠٠ ص – ١١:٠٠ م");assert.equal(v.label,"اليوم");assert.ok(v.lines.length>=1);});
+test("hoursView: parsed schedule that skips today → «مغلق اليوم», not «يختلف»",()=>{
+  const v=hoursView("السبت–الخميس 08:00–23:00",FRI);assert.equal(v.value,"مغلق اليوم");assert.ok(v.lines.length>=1);});
+test("hoursView: only text that says it varies by day shows «يختلف حسب اليوم»",()=>{
+  assert.equal(hoursView("الغداء 13:00؛ العشاء حتى 00:00 أو 00:30 حسب اليوم؛ راجع جدول الصفحة.",SAT).value,"يختلف حسب اليوم");
+  assert.equal(hoursView("4 م–2 ص بحسب تقرير صحفي؛ يحتاج تأكيد المنظم",SAT),null);
+  assert.equal(hoursView("11 صباحًا–2 صباحًا؛ الجمعة 1 ظهرًا–2 صباحًا (بطاقة النشاط، يحتاج تأكيد رسمي)",SAT),null);
+  assert.equal(hoursView(null,SAT),null);});
+test("hoursView/openState: a side note in brackets never reaches the UI or hides clear hours",()=>{
+  const t="السبت–الأربعاء 11:00–00:00؛ الخميس والجمعة 11:00–01:30 (الموقع يعرض توقيتًا إضافيًا غير واضح).";
+  const v=hoursView(t,SAT);assert.equal(v.value,"١١:٠٠ ص – ١٢:٠٠ ص");assert.ok(v.lines.every(l=>!/غير واضح|\(/.test(l)),v.lines.join("|"));
+  assert.notEqual(openState(t,SAT).state,"unknown");});
+
+import {isDarkArea} from "./app-core-v2.js";
+test("isDarkArea: glyphs go white only over a dark photo area",()=>{
+  const px=(r,g,b,n=16)=>Uint8ClampedArray.from({length:n*4},(_,i)=>[r,g,b,255][i%4]);
+  assert.equal(isDarkArea(px(10,10,12)),true);assert.equal(isDarkArea(px(240,235,225)),false);assert.equal(isDarkArea(px(128,128,128)),false);
+  assert.equal(isDarkArea(px(70,60,55)),true);assert.equal(isDarkArea(new Uint8ClampedArray(0)),false);});
