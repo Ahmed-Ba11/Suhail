@@ -11,6 +11,17 @@ export function clock(m: number): string {
   return AR(h % 12 || 12) + ":" + AR(String(mi).padStart(2, "0")) + (h < 12 ? " ص" : " م");
 }
 
+/** «٣ أماكن» / «١١ مكانًا» / «١٠٠ مكان»: the counted noun agrees with the number. */
+export function placesCount(n: number): string {
+  if (n <= 0) return "ما فيه أماكن";
+  if (n === 1) return "مكان واحد";
+  if (n === 2) return "مكانان";
+  const r = n % 100;
+  if (r >= 3 && r <= 10) return AR(n) + " أماكن";
+  if (r >= 11 && r <= 99) return AR(n) + " مكانًا";
+  return AR(n) + " مكان";
+}
+
 /** Spend range in prose («١٠٠ إلى ١٤٠»): words, so RTL never flips the numbers. */
 export function spendProse(s: { low: number; high: number | null } | null): string | null {
   if (!s) return null;

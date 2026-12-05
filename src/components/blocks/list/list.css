@@ -1,0 +1,40 @@
+/* Category list + filter sheet (prototype v25 cards-v2-preview: .list .lhead .tools .ftb .fsheet). Tokens only for colour. */
+.list { min-height: 100dvh; background: var(--bg); }
+.lhead { position: sticky; top: 0; z-index: 4; padding: calc(env(safe-area-inset-top, 0px) + var(--s2)) var(--gut) 10px; display: grid; gap: 10px;
+  background: linear-gradient(180deg, var(--bg) 82%, color-mix(in srgb, var(--bg) 0%, transparent)); }
+.lrow { display: flex; align-items: center; gap: 10px; }
+.lrow h1 { flex: 1; min-width: 0; font: 700 1.5rem/1.5 var(--font-serif); }
+.lrow h1:focus { outline: none; }
+.lrow small { display: block; font: 500 .8125rem/1.4 var(--font-sans); color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; row-gap: 8px; gap: 8px; align-items: center; justify-content: flex-start; }
+.segw { flex: none; }
+
+/* filter: icon-only glass circle, count badge on its rim */
+.ftb { border-radius: 50%; flex: none; display: inline-flex; }
+.ftb > button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--hit); height: var(--hit); padding: 0; border: 0; background: none; border-radius: 50%; color: var(--ink); }
+.ftb svg { width: 20px; height: 20px; }
+.ftb b { position: absolute; top: 1px; inset-inline-end: 1px; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 4px; border-radius: var(--r-pill);
+  background: var(--navy); color: var(--white); font-size: .6875rem; line-height: 1; box-shadow: 0 0 0 2px var(--surf); font-variant-numeric: tabular-nums; }
+.fclr { height: var(--hit); padding-inline: 14px; border: 0; background: none; border-radius: var(--r-pill); color: var(--navy); font-size: .8125rem; font-weight: 700; }
+
+.lbody { display: grid; gap: var(--gap-card); padding: 2px var(--gut) calc(var(--s7) + env(safe-area-inset-bottom, 0px)); }
+.lempty { padding: 40px 8px; text-align: center; display: grid; gap: 8px; justify-items: center; color: var(--muted2); }
+.lempty h2 { font: 700 1.125rem/1.5 var(--font-serif); color: var(--ink); }
+
+/* filter sheet: one glass piece; groups set apart by type, space and one hairline; sticky actions */
+.fsheet { display: grid; padding: 0 16px; }
+.fgrps { display: grid; padding: 4px 4px 8px; }
+.fgrp { padding: 18px 0 20px; }
+.fgrp + .fgrp { border-top: .5px solid var(--line); }
+.fgrp:first-child { padding-top: 6px; }
+.fgrp h3 { font: 700 1rem/1.4 var(--font-sans); color: var(--ink); margin: 0 0 12px; }
+.fo { display: flex; flex-wrap: wrap; gap: 8px; }
+.fsheet .lg-glass.chipg:not([data-on]) { --lg-glass-clear: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; }
+.fsheet .lg-glass.chipg[data-on] { --lg-glass-clear: color-mix(in srgb, var(--navy) 9%, var(--surf) 80%); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.fgo { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 10px; align-items: center; margin-inline: -16px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, color-mix(in srgb, var(--surf) 0%, transparent), var(--surf) 38%); }
+.fclr2g { border-radius: var(--r-pill); flex: none; display: inline-flex; }
+.fclr2 { height: 48px; padding-inline: 20px; border: 0; background: none; border-radius: var(--r-pill); font-weight: 700; font-size: .9375rem; color: var(--ink); }
+.showg { flex: 1; display: flex; }
+.show { flex: 1; height: 48px; border: 0; background: none; border-radius: var(--r-pill); font-weight: 700; font-size: .9375rem; color: var(--white); }
+.fsheet button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surf), 0 0 0 4px var(--navy); }
