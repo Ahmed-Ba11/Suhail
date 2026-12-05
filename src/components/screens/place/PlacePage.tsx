@@ -11,13 +11,13 @@ import { useLive } from "@/lib/client/live";
 import { tone } from "@/lib/design/adaptive-glass";
 import { goBack, pushInApp } from "@/lib/client/nav";
 import { update, useHydrated, useStore } from "@/lib/client/store";
-import { hasVisit, recordVisit } from "@/lib/client/visits";
 import { ASK, CATS, itemsLabel } from "@/lib/view/cats";
 import { cityMeta } from "@/lib/view/cities";
 import { actions, simReason, type ActionKey } from "@/lib/view/facts";
 import { hoursView } from "@/lib/view/hours";
 import { askQuery, similarTo } from "@/lib/view/place-page";
 import type { PlaceVM } from "@/lib/view/types";
+import { WentPanel, wentOnNav, type Went } from "@/components/blocks/journey/WentPanel";
 import "@/components/blocks/place/place.css";
 
 const ICON: Record<ActionKey, IconName> = { call: "phone", menu: "menu", web: "globe", reserve: "ticket" };
@@ -35,9 +35,9 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
   const photo = useRef<HTMLImageElement>(null);
   const city = cityMeta(d.city).name;
   // after «دلّني»: ask whether they went (خطاك holds only what the user records), then offer the next stop
-  const [went, setWent] = useState<null | "ask" | "done">(null);
+  const [went, setWent] = useState<Went>(null);
   useEffect(() => { setWent(null); }, [d.id]);
-  const onNav = () => setWent(hasVisit(d.id) ? "done" : "ask");
+  const onNav = () => setWent(wentOnNav(d.id));
 
   // a new place (opened from «أماكن تشبهه»): start at its top, focus its name
   useEffect(() => { window.scrollTo(0, 0); h1.current?.focus({ preventScroll: true }); }, [d.id]);
@@ -162,29 +162,7 @@ export function PlacePage({ d, pool }: { d: PlaceVM; pool: PlaceVM[] }) {
         )}
       </div>
 
-      {went && (
-        <AG className="went" still>
-          <div role="group" aria-labelledby="wentT">
-            {went === "ask" ? (
-              <>
-                <p id="wentT">رحت لـ{d.name}؟</p>
-                <div className="went-b">
-                  <button type="button" className="wb pri" onClick={() => { recordVisit(d.id); setWent("done"); }}>سجّله في خطاك</button>
-                  <button type="button" className="wb" onClick={() => setWent(null)}>ما رحت</button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p id="wentT" role="status">في خطاك. وش بعده؟</p>
-                <div className="went-b">
-                  <a className="wb pri" href={"/journey?from=" + d.id} onClick={(e) => { e.preventDefault(); pushInApp(router, "/journey?from=" + d.id); }}>كمّل مشوارك</a>
-                  <button type="button" className="wb" onClick={() => setWent(null)}>لاحقًا</button>
-                </div>
-              </>
-            )}
-          </div>
-        </AG>
-      )}
+      <WentPanel id={d.id} name={d.name} went={went} setWent={setWent} />
 
       {(d.nav || dockActs.length > 0) && (
         <div className="dock">

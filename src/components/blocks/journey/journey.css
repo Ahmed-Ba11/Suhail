@@ -38,3 +38,4 @@
 .jr-dock .cta { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: var(--hit-lg); font-weight: 700; color: var(--white); }
 .jr-dock .cta svg { width: 18px; height: 18px; }
 .jr-lost { display: grid; gap: var(--s2); align-content: center; justify-items: start; padding: var(--gut); }
+.jr-sheet > .src { margin-top: var(--s3); font-size: var(--fs-xs, .75rem); color: var(--muted); }

@@ -49,6 +49,7 @@ test.describe("journey", () => {
     expect(k).toHaveLength(1);
     expect(k[0].id).toBe(p.id);
     expect(JSON.stringify(k)).not.toMatch(/lat|lng/);
+    await expect(page.getByRole("link", { name: "كمّل مشوارك" })).toBeFocused();
     await page.getByRole("link", { name: "كمّل مشوارك" }).click();
     await expect(page).toHaveURL(new RegExp("/journey\\?from=" + p.id));
     await expect(page.getByRole("heading", { level: 1, name: "كمّل مشوارك" })).toBeVisible();

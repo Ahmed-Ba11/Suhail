@@ -6,7 +6,7 @@
  */
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AG, Chip, Icon, IconButton } from "@/components/ui";
 import { useLive } from "@/lib/client/live";
 import { goBack, pushInApp } from "@/lib/client/nav";
@@ -17,6 +17,7 @@ import { AR, spendProse } from "@/lib/view/format";
 import { openState } from "@/lib/view/hours";
 import { journeyCard, kindPhrase, nextKinds, nextStops } from "@/lib/view/journey";
 import type { PlaceVM } from "@/lib/view/types";
+import { WentPanel, wentOnNav, type Went } from "@/components/blocks/journey/WentPanel";
 import "@/components/blocks/journey/journey.css";
 
 export function Journey({ places }: { places: PlaceVM[] }) {
@@ -31,9 +32,17 @@ export function Journey({ places }: { places: PlaceVM[] }) {
   const [kind, setKind] = useState<Category | null>(null);
   const k = kind ?? kinds[0] ?? null;
   const stops = useMemo(() => (prev && k ? nextStops(prev, places, live, now, k) : []), [prev, k, places, live, now]);
-  const [swap, setSwap] = useState(false);
-  const next = stops[swap ? 1 : 0] ?? null;
-  const alt = stops[swap ? 0 : 1] ?? null;
+  // «بدّل» remembers the place chosen, not a position: live arrival times may re-sort the stops
+  const [pick, setPick] = useState<string | null>(null);
+  const next = stops.find((x) => x.id === pick) ?? stops[0] ?? null;
+  const alt = stops.find((x) => x !== next) ?? null;
+  const [went, setWent] = useState<Went>(null);
+  const nowLi = useRef<HTMLButtonElement>(null);
+  const h1 = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  // after «بدّل» or the other kind, focus follows the stop now shown (or the heading when none fits)
+  useEffect(() => { if (moved.current) { moved.current = false; (nowLi.current ?? h1.current)?.focus(); } }, [k, pick]);
+  useEffect(() => { setWent(null); }, [next?.id]);
 
   // a link with no place (or before any city) has nothing to continue: home
   useEffect(() => { if (ready && (!prev || !s.city)) router.replace("/"); }, [ready, prev, s.city]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -48,7 +57,10 @@ export function Journey({ places }: { places: PlaceVM[] }) {
   const other = kinds.find((x) => x !== k) ?? null;
   const l = next ? live[next.id] : undefined;
   const eta = l?.etaMin != null ? AR(Math.round(l.etaMin)) + " د بالسيارة" : null;
-  const os = next ? openState(next.hours, now) : null;
+  // Google's live open state wins over our hours when present (same rule as the place card)
+  const os = next ? (l?.openNow != null ? { state: l.openNow ? "open" : "closed", label: l.openNow ? "مفتوح الحين" : "مغلق الحين" } : openState(next.hours, now)) : null;
+  // the stops were chosen with Google's open state: say so
+  const fromGoogle = Object.values(live).some((v) => v?.openNow != null);
   const spend = next?.spend ? spendProse(next.spend) : null;
 
   return (
@@ -62,7 +74,7 @@ export function Journey({ places }: { places: PlaceVM[] }) {
       </div>
 
       <div className="jr-sheet">
-        <h1 id="jrT">كمّل مشوارك</h1>
+        <h1 id="jrT" ref={h1} tabIndex={-1}>كمّل مشوارك</h1>
         <p className="jr-lead">{journeyCard(prev, k)}</p>
 
         <ol className="tl">
@@ -75,7 +87,7 @@ export function Journey({ places }: { places: PlaceVM[] }) {
           {next ? (
             <li className="stop now">
               <span className="dot ring" aria-hidden="true" />
-              <button type="button" className="li" onClick={() => pushInApp(router, "/place/" + next.id)}>
+              <button ref={nowLi} type="button" className="li" onClick={() => pushInApp(router, "/place/" + next.id)}>
                 {next.img && <img src={next.img.card} alt="" width={72} height={72} loading="lazy" decoding="async" />}
                 <span className="txt">
                   <b>{next.name}</b>
@@ -89,15 +101,15 @@ export function Journey({ places }: { places: PlaceVM[] }) {
               {alt && (
                 <div className="altr">
                   <span>البديل الجاهز: {alt.name}{live[alt.id]?.etaMin != null ? " · " + AR(Math.round(live[alt.id]!.etaMin!)) + " د" : ""}</span>
-                  <button type="button" className="lnk" onClick={() => setSwap((v) => !v)}>بدّل</button>
+                  <button type="button" className="lnk" onClick={() => { moved.current = true; setPick(alt.id); }}>بدّل</button>
                 </div>
               )}
             </li>
           ) : (
-            <li className="stop none" role="status">
+            <li className="stop none">
               <span className="dot dash" aria-hidden="true" />
               <p>ما لقيت {kindPhrase(k)} مفتوح الحين.{other ? ` تبي ${kindPhrase(other)} بدالها؟` : ""}</p>
-              {other && <Chip onClick={() => { setKind(other); setSwap(false); }}>{CATS[other].t}</Chip>}
+              {other && <Chip onClick={() => { moved.current = true; setKind(other); setPick(null); }}>{CATS[other].t}</Chip>}
             </li>
           )}
 
@@ -109,12 +121,15 @@ export function Journey({ places }: { places: PlaceVM[] }) {
             </button>
           </li>
         </ol>
+        {fromGoogle && <p className="src">حالة الدوام من خرائط Google</p>}
       </div>
+
+      {next && <WentPanel id={next.id} name={next.name} went={went} setWent={setWent} />}
 
       {next?.nav && (
         <div className="jr-dock">
           <AG kind="primary" className="ctag">
-            <a className="cta" href={next.nav} target="_blank" rel="noopener"><Icon name="nav" />دلّني على {next.name}</a>
+            <a className="cta" href={next.nav} target="_blank" rel="noopener" onClick={() => setWent(wentOnNav(next.id))}><Icon name="nav" />دلّني على {next.name}</a>
           </AG>
         </div>
       )}
