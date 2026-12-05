@@ -31,7 +31,8 @@
 .day-top { position: absolute; inset: 12px 12px auto; display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
 .day-tag { padding: 4px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; background: color-mix(in srgb, black 42%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-variant-numeric: tabular-nums; }
 .day-chev { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, black 42%, transparent); }
-.day-chev svg { width: 16px; height: 16px; transition: rotate var(--dur-fast) var(--spring); }
+.day-chev svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: no-preference) { .day-chev svg { transition: rotate var(--dur-fast) var(--spring); } }
 .day.open .day-chev svg { rotate: 180deg; }
 .day-word { position: absolute; inset-inline-start: 14px; bottom: -.12em; font: 700 4.25rem/1 var(--font-serif); color: var(--white); opacity: .86; text-shadow: var(--sh-text-photo); }
 .day-hero:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }

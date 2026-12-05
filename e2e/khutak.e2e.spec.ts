@@ -60,6 +60,7 @@ test.describe("khutak", () => {
     await input.fill("٧٥");
     await picker.getByRole("button", { name: "سجّل", exact: true }).click();
     await expect(page.getByText("٧٥ ر.س للشخص")).toBeVisible();
+    await expect(page.locator(".kli-main").first()).toBeFocused();
     const k = (await store(page)).khutak;
     expect(k).toEqual([{ id: a!.id, at, paid: 75 }]);
   });
@@ -74,6 +75,7 @@ test.describe("khutak", () => {
     expect((await store(page)).khutak).toEqual([]);
     await page.getByRole("button", { name: "تراجع" }).click();
     await expect(page.locator(".kli-main b", { hasText: a!.name })).toBeVisible();
+    await expect(page.locator(".kli-main").first()).toBeFocused();
     expect((await store(page)).khutak).toHaveLength(1);
   });
 

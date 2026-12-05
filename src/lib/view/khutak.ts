@@ -10,7 +10,7 @@ export type KhutakItem = { visit: Visit; place: PlaceVM; time: string };
 export type KhutakDay = { key: string; word: string; items: KhutakItem[]; paid: number; missing: boolean; tag: string };
 
 const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-const dayKey = (t: number) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+export const dayKey = (t: number) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
 export const riyal = (n: number) => AR(Math.round(n)) + " ر.س";
 
 function dayWord(t: number, now: number): string {
@@ -50,11 +50,18 @@ export function khutakLine(days: KhutakDay[]): string {
   return placesCount(n) + (paid > 0 ? " · صرفت " + riyal(paid) : "");
 }
 
-const r5 = (n: number) => Math.max(5, Math.round(n / 5) * 5);
-/** three likely amounts per person from the place's range */
+const r5 = (n: number) => Math.max(0, Math.round(n / 5) * 5);
+/** one price: it and its neighbours, a step of about a fifth (at least 5); a free place starts at zero */
+function around(p: number): number[] {
+  if (p <= 0) return [0, 10, 20];
+  const c = Math.max(5, r5(p)), step = Math.max(5, r5(p * 0.2));
+  return [...new Set([Math.max(0, c - step), c, c + step])];
+}
+/** two or three distinct likely amounts per person from the place's range */
 export function paidChoices(spend: { low: number; high: number | null; exact?: boolean } | null): number[] {
   if (!spend) return [30, 60, 100];
-  const lo = spend.low, hi = spend.high ?? spend.low;
-  if (hi <= lo) return [r5(lo * 0.8), r5(lo), r5(lo * 1.2)];
-  return [...new Set([r5(lo), r5((lo + hi) / 2), r5(hi)])];
+  const lo = Math.max(0, spend.low), hi = Math.max(lo, spend.high ?? lo);
+  if (hi === lo) return around(lo);
+  const c = [...new Set([r5(lo), r5((lo + hi) / 2), r5(hi)])];
+  return c.length >= 2 ? c : around((lo + hi) / 2);
 }

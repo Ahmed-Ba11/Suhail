@@ -41,4 +41,15 @@ describe("paidChoices: three likely amounts from the place's range, rounded to 5
   it("spreads low, middle and high", () => expect(paidChoices({ low: 30, high: 60, exact: false })).toEqual([30, 45, 60]));
   it("a single price gives it and its neighbours", () => expect(paidChoices({ low: 50, high: null, exact: true })).toEqual([40, 50, 60]));
   it("no range: common amounts", () => expect(paidChoices(null)).toEqual([30, 60, 100]));
+  it("a free place offers zero first, never the same amount twice", () => {
+    expect(paidChoices({ low: 0, high: null })).toEqual([0, 10, 20]);
+    expect(paidChoices({ low: 0, high: 30 })).toEqual([0, 15, 30]);
+  });
+  it("a cheap place gives distinct amounts", () => {
+    for (const s of [{ low: 3, high: null }, { low: 1, high: 3 }, { low: 5, high: 6 }]) {
+      const c = paidChoices(s);
+      expect(new Set(c).size).toBe(c.length);
+      expect(c.length).toBeGreaterThanOrEqual(2);
+    }
+  });
 });

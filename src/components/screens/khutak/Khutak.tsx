@@ -14,7 +14,7 @@ import { removeVisit, setPaid } from "@/lib/client/visits";
 import { CATS } from "@/lib/view/cats";
 import { cityMeta } from "@/lib/view/cities";
 import { journeyCard, nextKinds, recentVisit } from "@/lib/view/journey";
-import { khutakDays, khutakLine, paidChoices, riyal, type KhutakDay, type KhutakItem, type Visit } from "@/lib/view/khutak";
+import { dayKey, khutakDays, khutakLine, paidChoices, riyal, type KhutakDay, type KhutakItem, type Visit } from "@/lib/view/khutak";
 import type { PlaceVM } from "@/lib/view/types";
 import "@/components/blocks/khutak/khutak.css";
 
@@ -30,12 +30,26 @@ export function Khutak({ places, onSummaryPress }: { places: PlaceVM[]; onSummar
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [editing, setEditing] = useState<string | null>(null);
   const [removed, setRemoved] = useState<{ v: Visit; name: string } | null>(null);
-  const [said, setSaid] = useState("");
+  const [said, setSaidRaw] = useState("");
+  // the same sentence twice in a row must still be announced: alternate an invisible trailing mark
+  const setSaid = (t: string) => setSaidRaw((o) => (o === t ? t + "\u200b" : t));
   const h1 = useRef<HTMLHeadingElement>(null);
+  // after a save or an undo the control that had focus is gone: focus the place's row instead
+  const focusTo = useRef<string | null>(null);
+  useEffect(() => {
+    const k = focusTo.current;
+    if (!k) return;
+    focusTo.current = null;
+    document.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`)?.focus();
+  });
 
-  // the newest day starts open
-  const first = days[0]?.key;
-  useEffect(() => { if (first) setOpen((o) => (o.size ? o : new Set([first]))); }, [first]);
+  // the newest day starts open; days that no longer exist are dropped, and when none is left open the newest opens
+  const keys = days.map((d) => d.key).join(",");
+  useEffect(() => {
+    if (!keys) return;
+    const live = keys.split(",");
+    setOpen((o) => { const kept = [...o].filter((k) => live.includes(k)); return new Set(kept.length ? kept : [live[0]!]); });
+  }, [keys]);
 
   const rv = ready ? recentVisit(s.khutak, now) : null;
   const prev = rv ? places.find((p) => p.id === rv.id && p.city === city) : undefined;
@@ -43,9 +57,15 @@ export function Khutak({ places, onSummaryPress }: { places: PlaceVM[]; onSummar
   const go = (href: string) => pushInApp(router, href);
 
   const toggle = (k: string) => setOpen((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
-  const pay = (it: KhutakItem, amount: number) => { setPaid(it.visit.id, it.visit.at, amount); setEditing(null); setSaid(`سجّلت ${riyal(amount)} في ${it.place.name}.`); };
+  const pay = (it: KhutakItem, amount: number) => {
+    setPaid(it.visit.id, it.visit.at, amount);
+    setEditing(null);
+    focusTo.current = vkey(it.visit);
+    setSaid(`سجّلت ${riyal(amount)} في ${it.place.name}.`);
+  };
   const remove = (it: KhutakItem) => {
     removeVisit(it.visit.id, it.visit.at);
+    if (editing === vkey(it.visit)) setEditing(null);
     setRemoved({ v: it.visit, name: it.place.name });
     setSaid(`حذفت ${it.place.name} من خطاك.`);
     h1.current?.focus();
@@ -54,6 +74,8 @@ export function Khutak({ places, onSummaryPress }: { places: PlaceVM[]; onSummar
     if (!removed) return;
     const v = removed.v;
     update((x) => ({ ...x, khutak: [...x.khutak, v].sort((a, b) => a.at - b.at) }));
+    focusTo.current = vkey(v);
+    setOpen((o) => new Set([...o, dayKey(v.at)]));
     setSaid(`رجّعت ${removed.name}.`);
     setRemoved(null);
   };
@@ -109,7 +131,7 @@ export function Khutak({ places, onSummaryPress }: { places: PlaceVM[]; onSummar
                     const k = vkey(it.visit);
                     return (
                       <li key={k} className="kli">
-                        <button type="button" className="kli-main" onClick={() => go("/place/" + it.place.id)}>
+                        <button type="button" className="kli-main" data-k={k} onClick={() => go("/place/" + it.place.id)}>
                           {it.place.img && <img src={it.place.img.card} alt="" width={56} height={56} loading="lazy" decoding="async" />}
                           <span className="txt">
                             <b>{it.place.name}</b>
@@ -169,7 +191,7 @@ function PaidPicker({ it, onPay, onCancel }: { it: KhutakItem; onPay: (it: Khuta
           <input id={id} ref={inp} inputMode="numeric" autoComplete="off" enterKeyHint="done" placeholder="٧٥" value={val}
             aria-invalid={err || undefined} aria-describedby={err ? id + "-e" : undefined} onChange={(e) => { setVal(e.target.value); setErr(false); }} />
           <button className="wb pri">سجّل</button>
-          {err && <p id={id + "-e"} className="pp-err">اكتب رقم من ٠ إلى ١٠٠٠٠٠.</p>}
+          {err && <p id={id + "-e"} className="pp-err" role="alert">اكتب رقم من ٠ إلى ١٠٠٠٠٠.</p>}
         </form>
       )}
       <p className="pp-note">المبلغ ينحفظ في خطاك على جوالك بس.</p>
