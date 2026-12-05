@@ -9,6 +9,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AG, Chip, IconButton, Icon, PlaceCard, Sheet, Skeleton } from "@/components/ui";
 import { useLive } from "@/lib/client/live";
+import { pushInApp } from "@/lib/client/nav";
 import { update, useHydrated, useStore } from "@/lib/client/store";
 import type { Category } from "@/lib/data/types";
 import { CATS } from "@/lib/view/cats";
@@ -61,7 +62,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
   };
   const clear = () => { setFlt(NO_FILTER); backToFilter(); };
   const toggleSave = (id: string) => update((x) => ({ ...x, saved: x.saved.includes(id) ? x.saved.filter((v) => v !== id) : [...x.saved, id] }));
-  const openPlace = (id: string) => router.push("/place/" + id);
+  const openPlace = (id: string) => pushInApp(router, "/place/" + id);
   const toggleType = (t: string) => setDraft((f) => ({ ...f, type: f.type.includes(t) ? f.type.filter((x) => x !== t) : [...f.type, t] }));
   const timeBudget = avail.hasOpen && avail.hasBudget ? "الوقت والميزانية" : avail.hasOpen ? "الوقت" : "الميزانية";
 

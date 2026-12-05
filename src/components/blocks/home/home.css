@@ -33,7 +33,7 @@
 .ask { flex: 1; display: flex; align-items: flex-end; gap: var(--s2); min-height: var(--hit-lg); padding: 6px; padding-inline-start: 18px; border-radius: var(--r-pill); transition: color var(--dur-base); }
 .ask[data-tall] { border-radius: var(--r-card); }
 .ask textarea { flex: 1; -webkit-appearance: none; appearance: none; border-radius: 0; box-shadow: none; border: 0; background: none; outline: none; resize: none; font-size: 16px; line-height: 24px; font-weight: 500; padding: var(--s2) 0; height: 40px; max-height: 112px; overflow-y: auto; scrollbar-width: none; color: inherit; caret-color: currentColor; overscroll-behavior: contain; }
-.rq b[tabindex="-1"]:focus, .screen h1[tabindex="-1"]:focus { outline: none; }
+.rq b[tabindex="-1"]:is(:focus, :focus-visible), .screen h1[tabindex="-1"]:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
 .ask textarea::-webkit-scrollbar { display: none; }
 .ask textarea::placeholder { color: currentColor; opacity: .78; }
 .home[data-view="home"] .ask { color: var(--white); }

@@ -11,6 +11,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { AG, CategoryCard, Icon, IconButton, PlaceCard, SectionHeader } from "@/components/ui";
 import { barY, kbHeight } from "@/lib/client/bar-geometry";
 import { useLive } from "@/lib/client/live";
+import { pushInApp } from "@/lib/client/nav";
 import { useLocation } from "@/lib/client/location";
 import { update, useHydrated, useStore } from "@/lib/client/store";
 import { askSuhail } from "@/lib/client/suhail-client";
@@ -241,7 +242,7 @@ export function Home({ places }: { places: PlaceVM[] }) {
     setView("home");
     if (view === "results") focusGreeting();
   };
-  const openPlace = (id: string) => { clearPending(); ta.current?.blur(); router.push("/place/" + id); };
+  const openPlace = (id: string) => { clearPending(); ta.current?.blur(); pushInApp(router, "/place/" + id); };
   const editQuery = () => { if (!res) return; setQ(res.query); setRes({ ...res, editing: true }); focusBar(); };
 
   // results arrived: focus their heading (screen readers hear the request; the keyboard is closed)

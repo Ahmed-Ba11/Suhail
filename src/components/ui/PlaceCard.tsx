@@ -8,7 +8,7 @@
  * The body opens details; controls have their own hit areas (no nesting). onOpen gets the photo element
  * so the caller can morph it into the place page (View Transitions).
  */
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { tone } from "@/lib/design/adaptive-glass";
 import { CATS, itemsLabel } from "@/lib/view/cats";
 import { AR, spendProse } from "@/lib/view/format";
@@ -37,9 +37,12 @@ type Props = {
 };
 
 function Photo({ d, w, h, backdrop, priority }: { d: PlaceVM; w: number; h: number; backdrop?: boolean; priority?: boolean }) {
+  const ref = useRef<HTMLImageElement>(null);
+  // a photo that loaded before hydration never fires onLoad for React: tone its glass once mounted
+  useEffect(() => { const i = ref.current; if (i?.complete && i.naturalWidth) tone({ currentTarget: i }); }, [d.id]);
   if (!d.img) return null;
   return (
-    <img data-glisse-backdrop={backdrop ? "" : undefined} src={d.img.card} alt="" width={w} height={h}
+    <img ref={ref} data-glisse-backdrop={backdrop ? "" : undefined} src={d.img.card} alt="" width={w} height={h}
       loading={priority ? "eager" : "lazy"} decoding="async" onLoad={tone} />
   );
 }
