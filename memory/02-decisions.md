@@ -305,3 +305,4 @@ Google Maps JS API بتصميم مخصص (Map ID) بألوان سهيل، نخف
 - المرجع التفاعلي المعتمد للبناء: https://claude.ai/artifact/13kC57iFwUPjYKGKzedZ8f (المصدر `design/prototype/src-v25/app.html` + `app-core.js`). يحل محل عرض hero-r3 وsearch-r2 للمراجعة.
 - قاعدة التنفيذ: موضع الشريط دالة واحدة `barY()` من `visualViewport`، يُكتب بـtransform في rAF، وينتظر لوحة المفاتيح ليتحرك مرة واحدة.
 - صور المستخدم تُرفع للـartifact فقط، ولا تدخل المستودع.
+- **نموذج بطاقة القائمة (2026-12-05):** اعتُمد النموذج A من مقارنة A/B في جولة cards-v2، ويُبنى عليه ضمن إصلاحات V4.
