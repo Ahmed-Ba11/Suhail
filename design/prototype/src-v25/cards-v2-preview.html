@@ -22,7 +22,7 @@
 @font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Thmanyah Serif Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E675E;--navy:#1D1F42;--line:rgba(31,29,26,.1);--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1);
-  --lg-fill:rgba(255,255,255,.92);--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
+  --lg-fill:#1D1F42;--lg-foreground:#1F1D1A;--lg-rim-shine:.9;--lg-glass-dispersion:.6}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{font-family:"Thmanyah Sans",system-ui,sans-serif;background:#E6E0D6;color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:clip}
@@ -180,9 +180,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 /* B · Immersive Glass: the photo carries the card; one local soft-focus veil under the text (no stacked blurs) */
 .lc.b{overflow:hidden;isolation:isolate;color:#fff;background:#2A241E;box-shadow:var(--lift)}
 .lc.b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.lc.b .veil{position:absolute;inset:auto 0 0;height:min(100%,var(--veil,196px));z-index:-2;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
-.lc.b .veil::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.6) 24%,rgba(20,15,10,.74))}
 .lc.b .bd{padding:132px 16px 14px;display:grid;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .lc.b.x{--veil:100%}
 .lc.b .sub{opacity:.9}
@@ -191,7 +189,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lc.b .tg{background:rgba(255,255,255,.16);color:#fff}
 .lc.b .its,.lc.b .its b{color:#fff}
 .lc.b .more>div{display:grid;gap:8px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lc.b .veil::after{background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.8) 50%)}}
 
 /* place page v2 (R07 order) */
 .place .gal{position:relative;height:286px;overflow:hidden;border-radius:0 0 30px 30px;background:#E9E2D6}
@@ -386,8 +383,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lc.b .info{padding:9px 12px;border-radius:calc(var(--r-card) - 10px);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.22)}
 .lc.b .bd{padding:132px 10px 10px}
 .lc.b .ttl,.lc.b .sub,.lc.b .more{padding-inline:6px}
-.segw{flex:none}.segw .lg-tab-bar-glass{--lg-glass:rgba(255,255,255,.8)}
-@media (prefers-reduced-transparency:reduce){.shell>.amb{display:none}.shell::before{background:#FBF8F2}.lc.b .veil{-webkit-backdrop-filter:none;backdrop-filter:none}.lc.b .veil::after{background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.85) 45%)}}
+@media (prefers-reduced-transparency:reduce){.shell>.amb{display:none}.shell::before{background:#FBF8F2}.x-unused{}.lc.b .veil::after{background:linear-gradient(180deg,rgba(20,15,10,0),rgba(20,15,10,.85) 45%)}}
 @media (prefers-contrast:more){.inner,.lc.b .info{box-shadow:inset 0 0 0 1px rgba(31,29,26,.5)}.info small{color:var(--ink)}}
 
 /* large text (Dynamic Type / browser zoom): wrap instead of truncating. Columns are em-based, so they drop to rows as text grows */
@@ -398,7 +394,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 
 /* light glass rule (user, 2026-12-05): glass is never dark. Over photos the controls use light FROSTED glass with dark glyphs:
    white glyphs on clear light glass measured 1.5–1.9:1 over bright photos (fails AA), frosted light glass reads over any photo. */
-@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.save,.go2,.lc .det{background:rgba(255,255,255,.94)!important}}
 
 /* ===== unified card v3 (user feedback 2026-12-05): ONE piece. The photo fills the card's top edge and its lower edge
    dissolves into the card's own light material (tinted by the same photo), no second panel, no seam. ===== */
@@ -515,9 +510,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .fsheet{padding:4px 20px 24px;display:grid;gap:18px}
 .fsheet h5{font-size:.8125rem;font-weight:700;color:var(--muted2);margin-bottom:8px}
 .fsheet .fo{display:flex;flex-wrap:wrap;gap:8px}
-.fsheet .fo button{height:40px;padding-inline:14px;border-radius:999px;border:0;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem;font-weight:500;color:var(--ink)}
-.fsheet .fo button[aria-pressed="true"]{background:#fff;color:var(--navy);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--navy)}
-.fsheet .fo button[aria-pressed="true"]::before{content:"✓ "}
 .fsheet .fgo{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .fsheet .fgo .show{flex:1;height:48px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--navy-top),var(--navy-bot));background-color:var(--navy);color:#fff;font-weight:700;font-size:.9375rem}
 .lempty{padding:40px 8px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--muted2)}
@@ -594,7 +586,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 /* ===== V4 notes (2026-12-05): clear Liquid Glass controls, maps icon, rating, rhythm ===== */
 /* one rule for every non-primary control: clear glass tinted by what is behind it, capsule/circle, ≥44px, bold high-contrast text.
    glisse "interactive" gives the light under the finger + elastic stretch; only the dock «دلّني» stays filled navy. */
-:is(.save,.gmapg,.go2,.det,.ftb,.lkg,.mini,.rate,.place .back .ib).lg-glass{--lg-rim-shine:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -10px rgba(14,12,10,.35)}
 .save>button,.gmapg>a{width:44px;height:44px}
 .gmapg{border-radius:50%;flex:none}
 .gmapg>a{display:grid;place-items:center;border-radius:50%;color:var(--ink)}
@@ -615,7 +606,6 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .place .psave{display:flex;gap:8px}
 /* place page rhythm: 32px between sections; the photo-identity group (name → facts) stays tight at 20 */
 .ptop+.facts{margin-top:-12px}
-@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.gmapg,.rate,.det,.ftb,.lkg,.mini{background:rgba(255,255,255,.94)!important}}
 /* V4 review fixes: wrap the filter row at 360px; category word capped in px so 200% text never clips it;
    card controls and facts reflow under large text */
 .tools{flex-wrap:wrap;row-gap:8px}
@@ -638,28 +628,51 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .fgrp{padding:14px 14px 16px;border-radius:22px;background:color-mix(in srgb,var(--surf) 62%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 4px 14px -12px rgba(31,29,26,.35)}
 .fgrp h5{font:700 .9375rem/1.5 "Thmanyah Sans",sans-serif;color:var(--ink);margin:0 2px 10px}
 .fsheet .fo{gap:8px}
-.fsheet .fo button{display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;font-weight:600;background:color-mix(in srgb,#fff 55%,transparent);transition:background-color .18s var(--out),box-shadow .18s var(--out),scale .12s var(--out)}
-.fsheet .fo button:active{scale:.97}
 .fsheet .fo button svg{width:0;height:16px;opacity:0;transition:width .2s var(--spring),opacity .15s}
-.fsheet .fo button[aria-pressed="true"]{background:color-mix(in srgb,#fff 85%,transparent)}
 .fsheet .fo button[aria-pressed="true"] svg{width:16px;opacity:1}
-.fsheet .fo button[aria-pressed="true"]::before{content:none}
 .fsheet .fgo{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;align-items:center;margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surf) 78%,transparent) 30%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.fsheet .fclr2{height:48px;padding-inline:20px;border:0;border-radius:999px;background:color-mix(in srgb,#fff 55%,transparent);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:700;font-size:.9375rem}
 .fsheet .fgo .show{height:48px}
 @media (prefers-reduced-motion:reduce){.fsheet .fo button,.fsheet .fo button svg{transition:none}}
 /* ADAPTIVE LIQUID GLASS over photos: material + glyph set per control by tone(); local blur, brighter rim and dispersion */
-:is(.media,.place) :is(.mtop,.back,.psave) .lg-glass[data-variant=clear],.hc .go2.lg-glass[data-variant=clear]{--lg-blur:10px;--lg-rim-shine:1;--lg-glass-dispersion:.9;transition:background-color .25s var(--out)}
-.lg-glass[data-glyph] :is(a,button,span){color:var(--glyph)!important}
-.lg-glass[data-glyph=light] :is(a,button,span){filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
-.lg-glass[data-glyph=light]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -10px rgba(0,0,0,.45)!important}
-.lg-glass[data-glyph=ink]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -10px rgba(14,12,10,.3)!important}
 /* glass over flat or scrolling content: frosted, tinted from the page surface (cream), never white */
-:is(.cacts .det,.ftb,.lk .lkg).lg-glass[data-variant=clear]{--lg-blur:10px;--lg-glass-clear:color-mix(in srgb,var(--surf) 55%,transparent)}
-.dock .mini.lg-glass[data-variant=clear]{--lg-blur:14px;--lg-glass-clear:color-mix(in srgb,var(--surf) 62%,transparent);--lg-rim-shine:1}
 /* the filter sheet sits over busy cards: a denser frosted cream so its own cards never stack on a see-through layer */
-.lg-sheet-panel.lg-glass:has(.fsheet){--lg-glass:color-mix(in srgb,var(--surf) 86%,transparent);--lg-blur:28px}
 .fsheet button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surf),0 0 0 4px var(--navy)!important}
+/* ===== AG tokens — the one adaptive Liquid Glass system (see AG() in the script). Nothing else styles a glass background. ===== */
+:root{--ag-blur:10px;--ag-surface:color-mix(in srgb,#FFFDF9 56%,transparent);--ag-sheet:color-mix(in srgb,#FFFDF9 94%,transparent);--ag-smoke:rgba(96,92,88,.42)}
+.lg-glass[data-ag]{--lg-blur:var(--ag-blur);--lg-rim-shine:1;--lg-glass-dispersion:.9}
+.lg-glass[data-ag=surface]{--lg-glass-clear:var(--ag-surface);--ag-g:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -12px rgba(14,12,10,.3)}
+.lg-glass[data-ag=photo]{--lg-glass-clear:var(--ag-tint,var(--ag-smoke));--ag-g:var(--ag-glyph,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px -10px rgba(0,0,0,.4)}
+.lg-glass[data-ag=photo][data-glyph=ink]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -10px rgba(14,12,10,.3)}
+/* primary = filled, like glisse's own filled Button: solid navy fill under the glass rim, refraction and press light */
+.lg-glass[data-ag=primary]{background-color:var(--navy)!important;background-image:linear-gradient(180deg,var(--navy-top),var(--navy-bot));--ag-g:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.12),0 12px 24px -12px rgba(23,25,58,.6)}
+.lg-glass[data-ag]>:is(a,button,span){color:var(--ag-g)!important}
+.lg-glass[data-ag=photo]:not([data-glyph=ink])>:is(a,button,span){filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+/* glisse components join the same system */
+.lg-sheet-panel.lg-glass{--lg-glass:var(--ag-sheet);--lg-blur:28px}
+.lg-segmented,.segw .lg-tab-bar-glass{--lg-glass:var(--ag-surface)}
+/* control anatomy inside AG (layout only, no backgrounds) */
+.loc>button{height:44px}
+.chipg,.fog,.fclrg,.fclr2g,.copyg{border-radius:999px;flex:none;display:inline-flex}
+.sendg{border-radius:50%;flex:none;display:inline-flex}.showg{border-radius:999px;flex:1;display:flex}
+.chip,.aq-chips .chip,.fup,.fsheet .fo button,.fclr,.fsheet .fclr2,.prac2 .copy2,.aq-in .send,.fsheet .fgo .show{background:none!important;border:0!important;box-shadow:none!important}
+.chip,.aq-chips .chip,.fup{height:44px;padding-inline:16px;font-weight:600;color:var(--ink)}
+.fsheet .fo button{display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;font-size:.875rem;font-weight:600;border-radius:999px}
+.fsheet .fo button svg{width:0;height:16px;opacity:0;transition:width .2s var(--spring),opacity .15s}
+/* selected token: same glass, navy-tinted fill + navy rim + navy glyph (not colour alone: ✓ and weight too) */
+.fsheet .lg-glass.fog[data-on]{--lg-glass-clear:color-mix(in srgb,var(--navy) 9%,#FFFDF9 80%);--ag-g:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy),0 1px 3px rgba(29,31,66,.12)}
+.fsheet .fog[data-on]>button{font-weight:800}
+.fsheet .fo button[aria-pressed="true"] svg{width:16px;opacity:1}
+.fsheet .fclr2{height:48px;padding-inline:20px;font-weight:700;font-size:.9375rem;border-radius:999px}
+.fsheet .fgo .show{flex:1;height:48px;border-radius:999px;font-weight:700;font-size:.9375rem}
+/* the sticky footer is a scroll-edge fade over the sheet's own glass, not a second glass layer (Apple: never stack light glass) */
+.fsheet .fgo{background:linear-gradient(180deg,transparent,var(--surf) 38%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.fclr{height:44px;padding-inline:14px;text-decoration:none;border-radius:999px}
+.prac2 .copy2{height:44px;margin-block:-6px;padding-inline:14px;border-radius:999px;font-weight:700}
+.aq-in .send{width:44px;height:44px;border-radius:50%;margin:0!important}
+.sendg{min-width:44px;min-height:44px}
+.dock .ctag{flex:1;display:flex;border-radius:999px}
+.dock .cta{background:none!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.fsheet .fo button svg{transition:none}}
 </style>
 </head>
 <body>
@@ -698,7 +711,15 @@ const Mark=({s,q})=>{const i=q?s.indexOf(q):-1;return i<0?s:h`${s.slice(0,i)}<sp
 /* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
 const keep=e=>e.preventDefault();
 const Opt=({onPick,children,label})=>h`<button type="button" class="it" role="option" aria-selected="false" aria-label=${label} onPointerDown=${keep} onMouseDown=${keep} onClick=${onPick}>${children}</button>`;
-const IconBtn=({label,onClick,glass,light})=>h`<${Glass} interactive className="ib" ...${glass}><button type="button" aria-label=${label} onClick=${onClick} style=${{color:light?"#fff":"var(--ink)"}}><${Back}/></button><//>`;
+/* ===== AG — the one adaptive Liquid Glass system (2026-12-05). Every glass element on every page goes through AG:
+   kind="photo"   over a photo: material, blur and glyph sampled from the pixels under it (sampleHost)
+   kind="surface" over the page or scrolling content: frosted cream from the page, never white
+   kind="primary" the one filled action per screen: navy-tinted glass, white text
+   Tokens live in CSS under "AG tokens"; glisse supplies refraction, rim light and the press (light + stretch). */
+const NAVY="#1D1F42";
+function AG({kind="surface",still,over,className="",children,...p}){
+  return h`<${Glass} interactive=${!still} className=${className} variant=${kind==="primary"?"regular":"clear"} data-ag=${kind} data-ag-over=${over} ...${kind==="primary"?{tint:NAVY}:{}} ...${p}>${children}<//>`;}
+const IconBtn=({label,onClick,kind="surface"})=>h`<${AG} kind=${kind} className="ib"><button type="button" aria-label=${label} onClick=${onClick}><${Back}/></button><//>`;
 const Skel=()=>h`<div class="skel" aria-hidden="true"><div class="ph"></div><i></i><i></i></div>`;
 
 /* ===== v2: cards, lists, place page ===== */
@@ -731,32 +752,35 @@ function material(avg,text){const need=text?5:3.6,light=CR(WHITE,avg)>CR(INK,avg
     /* over near-black photos the glass reads as smoked glass, never a heavy black button */
     for(let j=0;light&&L(tint)<.025&&j<12;j++)tint=tint.map(v=>v+(255-v)*.05);comp=avg.map((v,j)=>GA*tint[j]+(1-GA)*v);if(CR(g,comp)>=need)break;k=Math.min(light?.8:.62,k+.08);}
   return{tint:"rgba("+tint.map(Math.round).join(",")+","+GA+")",glyph:light?"#fff":"#1F1D1A",light};}
-const tone=e=>{const img=e.currentTarget,host=img.closest(".media")||img.closest(".place");if(!host||!img.naturalWidth)return;
+/* sample every AG photo glass over this photo: inside its host, or tagged data-ag-over=<host key> (the home ask bar over the hero) */
+function sampleHost(host,img){if(!host||!img||!img.naturalWidth)return;
   try{const ir=img.getBoundingClientRect();if(!ir.width)return;const c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});
     /* object-fit:cover, centred: map screen px → photo px */
     const k=Math.max(ir.width/img.naturalWidth,ir.height/img.naturalHeight),ox=(ir.width-img.naturalWidth*k)/2,oy=(ir.height-img.naturalHeight*k)/2;
     const avgAt=r=>{const pad=12,X=Math.max(0,(r.left-pad-ir.left-ox)/k),Y=Math.max(0,(r.top-pad-ir.top-oy)/k);x.clearRect(0,0,12,12);
       x.drawImage(img,X,Y,Math.min(img.naturalWidth-X,(r.width+pad*2)/k),Math.min(img.naturalHeight-Y,(r.height+pad*2)/k),0,0,12,12);
       const d=x.getImageData(0,0,12,12).data;let s=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];n++;}return s.map(v=>v/n);};
-    const band=(t)=>avgAt({left:ir.left,top:t?ir.top:ir.bottom-ir.height*.3,width:ir.width-16,height:ir.height*.3-16});
+    const band=t=>avgAt({left:ir.left,top:t?ir.top:ir.bottom-ir.height*.3,width:ir.width-24,height:ir.height*.3-24});
     host.dataset.top=L(band(true))<.2?"dark":"light";host.dataset.bot=L(band(false))<.2?"dark":"light";
-    const scope=host.classList.contains("place")?host.querySelectorAll(".back .lg-glass,.psave .lg-glass"):host.querySelectorAll(".mtop .lg-glass,.go2");
-    for(const g of scope){const r=g.getBoundingClientRect();if(!r.width)continue;const m=material(avgAt(r),!!g.querySelector("a,button,span")?.textContent.trim());
-      g.style.setProperty("--lg-glass-clear",m.tint);g.style.setProperty("--glyph",m.glyph);g.dataset.glyph=m.light?"light":"ink";}}catch{}};
+    const key=host.dataset.agHost,list=[...host.querySelectorAll("[data-ag=photo]"),...(key?document.querySelectorAll(`[data-ag-over="${key}"][data-ag=photo]`):[])];
+    for(const g of list){const r=g.getBoundingClientRect();if(!r.width)continue;const hit=r.bottom>ir.top&&r.top<ir.bottom;if(!hit)continue;
+      const m=material(avgAt(r),!!g.querySelector("a,button,span")?.textContent.trim());
+      g.style.setProperty("--ag-tint",m.tint);g.style.setProperty("--ag-glyph",m.glyph);g.dataset.glyph=m.light?"light":"ink";}}catch{}}
+const tone=e=>{const img=e.currentTarget;sampleHost(img.closest("[data-ag-host]")||img.closest(".place"),img);};
 const Tick=I(h`<path d="M5 12.5l4.2 4.2L19 7"/>`,2.4);
 const MapI=I(h`<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>`,1.8);
 /* V4 note 3: Google Maps from the stored place_id only (no Google details kept or shown here) */
-function GMap({d}){const u=mapsUrl(d);return u&&h`<${Glass} interactive className="gmapg" variant="clear"><a class="gmap" href=${u} target="_blank" rel="noopener" aria-label=${"افتح "+d.n+" في خرائط قوقل"} onClick=${e=>e.stopPropagation()}><${MapI}/></a><//>`;}
+function GMap({d}){const u=mapsUrl(d);return u&&h`<${AG} kind="photo" className="gmapg"><a class="gmap" href=${u} target="_blank" rel="noopener" aria-label=${"افتح "+d.n+" في خرائط قوقل"} onClick=${e=>e.stopPropagation()}><${MapI}/></a><//>`;}
 /* V4 note 6: rating capsule, same clear material, only when a real rating exists */
-function Rate({d}){const t=ratingLabel(d.rating);return t&&h`<${Glass} className="rate" variant="clear"><span aria-label=${"التقييم "+t+" من ٥"}><span aria-hidden="true">★ ${t}</span></span><//>`;}
+function Rate({d}){const t=ratingLabel(d.rating);return t&&h`<${AG} kind="photo" still className="rate"><span aria-label=${"التقييم "+t+" من ٥"}><span aria-hidden="true">★ ${t}</span></span><//>`;}
 function SaveBtn({id,saved,toggle,n}){const on=saved.has(id);
-  return h`<${Glass} interactive className="save" variant="clear"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
+  return h`<${AG} kind="photo" className="save"><button type="button" aria-pressed=${on} aria-label=${(on?"إلغاء حفظ ":"احفظ ")+n} onClick=${e=>{e.stopPropagation();toggle(id);}}><${Mark2}/></button><//>`;}
 /* home place card (R01). Body → details; «دلّني» → directions only (separate hit areas, no nesting) */
 function HomeCard({d,onOpen,why,bd=true}){
   return h`<article class="hc shell"><button type="button" class="hit" aria-label=${"تفاصيل "+d.n} onClick=${()=>onOpen(d.id)}></button>
-    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205" onLoad=${tone}/>
+    <div class="media" data-ag-host="hc"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" width="298" height="205" onLoad=${tone}/>
       <div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/></div></div>
-      ${d.nav&&h`<${Glass} interactive className="go2" variant="clear"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
+      ${d.nav&&h`<${AG} kind="photo" className="go2"><a href=${d.nav} target="_blank" rel="noopener" aria-label=${"دلّني على "+d.n}><${Nav}/>دلّني</a><//>`}</div>
     <div class="inner info-wrap"><div class="hd"><h3>${d.n}</h3><p>${CATS[d.cat].one} · ${hood(d)}</p></div><${Info} d=${d}/>${why&&h`<p class="why"><img src=${STAR} alt=""/>${why}</p>`}</div></article>`;}
 /* list card, model A (approved 2026-12-05). In-card controls come in two review variants (user, 2026-12-05):
    "btn" = «عرض المزيد ⌄» / «عرض أقل ⌃» button · "seg" = segmented «مختصر | موسّع». Both: «التفاصيل» left, density right, 40px. */
@@ -766,28 +790,28 @@ function ListCard({d,ctl,onOpen,saved,toggle,bd=true}){
       ${d.about&&h`<p class="ab2">${d.about}</p>`}
       ${d.items.length>0&&h`<p class="its"><b>${d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه"}:</b> ${d.items.join("، ")}</p>`}
       ${d.fit.length>1&&h`<p class="its"><b>يناسب:</b> ${d.fit.slice(1).join("، ")}</p>`}</div></div>`;
-  const det=h`<${Glass} interactive className="det pri" variant="clear"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>`;
+  const det=h`<${AG} className="det pri"><button type="button" onClick=${()=>onOpen(d.id)} aria-label=${"التفاصيل، "+d.n}>التفاصيل<${Back}/></button><//>`;
   const dens=ctl==="seg"
     ?h`<div class="kseg" dir="ltr" onClick=${e=>e.stopPropagation()}><${SegmentedControl} aria-label=${"كثافة "+d.n} size="lg" value=${x?"x":"c"} onValueChange=${v=>setX(v==="x")} items=${[{value:"x",label:"موسّع"},{value:"c",label:"مختصر"}]}/></div>`
-    :h`<${Glass} interactive className="det xw" variant="clear"><button type="button" class="xa" aria-expanded=${x} aria-controls=${"more-"+d.id} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"عرض أقل":"عرض المزيد"}<${Chev}/></button><//>`;
+    :h`<${AG} className="det xw"><button type="button" class="xa" aria-expanded=${x} aria-controls=${"more-"+d.id} onClick=${e=>{e.stopPropagation();setX(v=>!v);}}>${x?"عرض أقل":"عرض المزيد"}<${Chev}/></button><//>`;
   const hit=h`<button type="button" class="hit" tabindex="-1" aria-hidden="true" onClick=${()=>onOpen(d.id)}></button>`;
   return h`<article class=${"lc a shell"+(x?" x":"")} data-id=${d.id}>${hit}
-    <div class="media"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" onLoad=${tone}/><div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div></div></div>
+    <div class="media" data-ag-host="lc"><img data-glisse-backdrop=${bd?"":undefined} src=${cardD(d)} alt="" loading="lazy" decoding="async" onLoad=${tone}/><div class="mtop"><${Rate} d=${d}/><div class="mgrp"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div></div></div>
     <div class="bd inner"><div class="ttl"><h3>${d.n}</h3></div><p class="sub">${CATS[d.cat].one} · ${hood(d)}${d.fit[0]?" · يناسب "+d.fit[0]:""}</p>
       <${Info} d=${d}/>${extra}<div class=${"cacts"+(ctl==="seg"?" seg2":"")}>${dens}${det}</div></div></article>`;}
 const itemsLabel=d=>d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه";
 /* «اسألني عن المكان» — the approved v24 block, restored as it was; wired to the same Suhail ask flow */
 function AskPlace({d,ask}){const [v,setV]=useState("");
   return h`<section class="aq" aria-labelledby="aqT"><div class="aq-head"><span class="aq-orb"><img src=${STAR3D} alt=""/></span><div><h2 id="aqT">اسألني عن المكان</h2><p>أقرا المراجعات وأدوّر لك، وأقول لك مصدري.</p></div></div>
-    <div class="aq-chips">${ASK[d.cat].map(q=>h`<button type="button" class="chip" key=${q} onClick=${()=>ask(d,q)}>${q}</button>`)}</div>
+    <div class="aq-chips">${ASK[d.cat].map(q=>h`<${AG} className="chipg" key=${q}><button type="button" class="chip" onClick=${()=>ask(d,q)}>${q}</button><//>`)}</div>
     <form class="aq-in" onSubmit=${e=>{e.preventDefault();const t=v.trim();t?ask(d,t):ask(d);}}><input aria-label="سؤالك عن المكان" placeholder="اكتب سؤالك…" autocomplete="off" maxlength="160" enterkeyhint="send" value=${v} onInput=${e=>setV(e.target.value)}/>
-      <button class="send" aria-label="أرسل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form></section>`;}
+      <${AG} kind="primary" className="sendg"><button class="send" aria-label="أرسل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><//></form></section>`;}
 /* place page, V4 §7 (R01 order): photo → who/what → about → facts → fit → ask → visitors → practical → similar. Actions live in the dock. */
 function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,city}){
   const links=actions(d).filter(a=>a.k==="web"||a.k==="reserve");
   const [week,setWeek]=useState(false),hv=hoursView(d.hours,new Date()),lines=hv?hv.lines:[];
   const hoursKnown=lines.length>0;
-  return h`<div class="pedge" aria-hidden="true"></div><div class="back"><${IconBtn} label="رجوع" onClick=${onBack} glass=${{variant:"clear"}}/></div>
+  return h`<div class="pedge" aria-hidden="true"></div><div class="back"><${IconBtn} label="رجوع" onClick=${onBack} kind="photo"/></div>
     <div class="psave"><${GMap} d=${d}/><${SaveBtn} id=${d.id} n=${d.n} saved=${saved} toggle=${toggle}/></div>
     <div class="gal"><img data-glisse-backdrop="" src=${fullD(d)} alt=${"صورة "+d.n} decoding="async" onLoad=${tone}/></div>
     <div class="pb">
@@ -803,14 +827,14 @@ function PlacePage({d,similar,onBack,onOpen,saved,toggle,ask,city}){
       ${(hv||links.length>0)&&h`<section class="prac2"><h4>معلومات المكان</h4>
         ${hv&&h`<dl><div class="hrow"><dt>${hv.label}</dt><dd>${hv.value}
           ${hoursKnown&&h`<span id="wk" class="wk" hidden=${!week}>${lines.map(l=>h`<span key=${l}>${l}</span>`)}</span>`}</dd>
-          ${hoursKnown&&h`<button type="button" class="copy2" aria-expanded=${week} aria-controls="wk" onClick=${()=>setWeek(w=>!w)}>${week?"إخفاء":"الأسبوع"}</button>`}</div></dl>`}
-        ${links.length>0&&h`<div class="lk">${links.map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="lkg" key=${a.k} variant="clear"><a href=${a.href} target="_blank" rel="noopener"><${Ic}/>${a.k==="web"?"الموقع الرسمي":a.label}</a><//>`;})}</div>`}</section>`}
+          ${hoursKnown&&h`<${AG} className="copyg"><button type="button" class="copy2" aria-expanded=${week} aria-controls="wk" onClick=${()=>setWeek(w=>!w)}>${week?"إخفاء":"الأسبوع"}</button><//>`}</div></dl>`}
+        ${links.length>0&&h`<div class="lk">${links.map(a=>{const Ic=ICON[a.k];return h`<${AG} className="lkg" key=${a.k}><a href=${a.href} target="_blank" rel="noopener"><${Ic}/>${a.k==="web"?"الموقع الرسمي":a.label}</a><//>`;})}</div>`}</section>`}
       ${similar.length>0&&h`<section class="sim"><h4>أماكن تشبهه<small style=${{display:"block",font:"400 .8125rem/1.5 'Thmanyah Sans'",color:"var(--muted)"}}>${CATS[d.cat].t} في ${city}، الأقرب أولًا</small></h4>
         <div class="hrail">${similar.map(s=>h`<${HomeCard} key=${s.id} d=${s} onOpen=${onOpen} why=${simReason(d,s)}/>`)}</div></section>`}
     </div>`;}
 function Card({r,onOpen}){const p=r.p,s=spend(p);
   return h`<button type="button" class="card" onClick=${()=>onOpen(p.id)} aria-label=${(r.lab?r.lab+": ":"")+p.n}>
-    <div class="ph"><img src=${card(p)} alt="" loading="lazy"/>${r.lab&&h`<${Glass} className="lab" variant="regular" tint="rgba(255,255,255,.82)">${r.lab}<//>`}</div>
+    <div class="ph" data-ag-host="ph"><img src=${card(p)} alt="" loading="lazy" onLoad=${tone}/>${r.lab&&h`<${AG} kind="photo" still className="lab"><span>${r.lab}</span><//>`}</div>
     <div class="cb"><h3>${p.n}</h3><p class="why">${why(p,r.lab)}</p>
       <div class="meta"><span><${Car}/>${AR(mins(p))} د <span class="est">تقديري</span></span>
         ${s&&h`<span><${Wallet}/>${s} ر.س للشخص <span class="est">تقديري</span></span>`}
@@ -938,7 +962,6 @@ function App({full,touch}){
     if(cat&&!prevCat.current)requestAnimationFrame(()=>listRef.current?.querySelector(".lhead button")?.focus({preventScroll:true}));
     if(!cat&&prevCat.current&&!o.skip)o.cat?.focus?.({preventScroll:true});
     if(!place&&!cat)o.skip=false;prevPlace.current=place;prevCat.current=cat;},[place,cat]);
-  const lightGlass={variant:"regular",tint:"rgba(255,255,255,.62)"},photoGlass={variant:"clear",tint:"rgba(255,255,255,.2)"};
   const placeholder=view==="results"&&!res?.editing?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
   const tall=q.length>28||q.includes("\n");
 
@@ -947,8 +970,8 @@ function App({full,touch}){
   const homeOn=homeView&&!cat&&!placeObj;
   return h`<div class=${["phone",view,full?"full":"",cat&&!place?"inlist":""].join(" ")} ref=${ph}><div class="island"></div><${Status}/><span class="sab" ref=${sab}></span>
     <div class="screen" ref=${scr} onScroll=${()=>{if(st.current.view==="home")place_("none");}} aria-hidden=${!homeView||!!(cat||placeObj)} inert=${homeView&&!cat&&!placeObj?undefined:""}>
-      <header class="hero"><img data-glisse-backdrop=${homeOn?"":undefined} src=${A+"hero-"+city+".jpg"} key=${city} alt="" style=${{objectPosition:c.pos}}/>
-        <div class="hin"><${Glass} interactive className="loc" ...${photoGlass}><button type="button" onClick=${()=>setSheet(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
+      <header class="hero" data-ag-host="hero"><img data-glisse-backdrop=${homeOn?"":undefined} src=${A+"hero-"+city+".jpg"} key=${city} alt="" style=${{objectPosition:c.pos}} onLoad=${tone}/>
+        <div class="hin"><${AG} kind="photo" className="loc"><button type="button" onClick=${()=>setSheet(true)} aria-label=${"الموقع: "+c.hood+"، "+c.name+". غيّر المدينة"}><${Pin}/>${c.hood}، ${c.name}<${Chev}/></button><//>
           <div class="copy"><span class="hi">أهلًا،</span><${Fit} text=${c.g2}/><p class="tag">وين ما تبي تروح، سهيل يدلّك.</p></div></div></header>
       <div class="sh"><h2 class="h4" style=${{font:"700 1.25rem/1.5 'Thmanyah Serif Display',serif"}}>على ويـن اليوم؟</h2></div>
       <div class="rail">${[["قهـوة وحلا","ratio-latte.jpg","cafe"],["مطاعـم","christo-corner.jpg","restaurant"],["فعاليـات","revelation-exhibition.jpg","event"],["تجـارب","ain-zubaida.jpg","tourism"]].map(([w,i,k])=>h`<button type="button" class="wc" key=${w} onClick=${()=>openCat(k)} aria-label=${CATS[k].t}><img src=${A+"img/"+i} alt=""/><span class="w">${w}</span></button>`)}</div>
@@ -958,7 +981,7 @@ function App({full,touch}){
     <div class="calm" onPointerDown=${()=>{if(view==="search")dismissKb();}}></div>
 
     <section class="res" aria-hidden=${view!=="results"||!!placeObj} inert=${view==="results"&&!placeObj?undefined:""} aria-label="نتائج سهيل">${res&&h`
-      <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel} glass=${lightGlass}/>
+      <div class="rhead"><${IconBtn} label="رجوع للرئيسية" onClick=${cancel}/>
         <div class="rq"><small>طلبك</small><b>${res.query}</b></div><button type="button" class="edit" onClick=${editQuery}>تعديل</button></div>
       <div class="rbody" aria-live="polite">
         ${res.status==="loading"&&h`<p class="say wait" role="status"><img src=${STAR} alt=""/>${res.follow?`أطبّق «${res.follow}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="cards"><${Skel}/><${Skel}/></div>`}
@@ -966,9 +989,9 @@ function App({full,touch}){
           <div class="cards">${res.items.slice(0,res.shown).map(r=>h`<${Card} key=${r.p.id} r=${r} onOpen=${openPlace}/>`)}${res.shown<res.items.length&&h`<${Skel}/>`}</div>
           ${res.shown>=res.items.length&&res.it.kind!=="name"&&h`<div class="fups">${["أبغى أقرب","شي أرخص"].map(s=>h`<button type="button" class="fup" key=${s} onPointerDown=${keep} onClick=${()=>run(s,s.includes("أقرب")?"near":"cheap",res)}>${s}</button>`)}</div>`}`}
         ${res.status==="empty"&&h`<div class="state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع.</p>
-          <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<button type="button" class="fup" key=${s} onClick=${()=>pickIdea(s)}>${s}</button>`)}</div></div>`}
+          <div class="fups">${IDEAS[city].slice(0,2).map(s=>h`<${AG} className="chipg" key=${s}><button type="button" class="fup" onClick=${()=>pickIdea(s)}>${s}</button><//>`)}</div></div>`}
         ${res.status==="error"&&h`<div class="state" role="alert"><h3>انقطع الاتصال</h3><p>طلبك محفوظ، وتقدر تعيد المحاولة.</p>
-          <div class="retry"><${Button} variant="filled" size="lg" tint="rgba(255,255,255,.92)" style=${{color:"#1D1F42"}} onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
+          <div class="retry"><${Button} variant="filled" size="lg" onClick=${()=>run(res.query)}>حاول مرة ثانية<//></div></div>`}
       </div>`}</section>
 
     <section class="sugg" ref=${sugg} aria-hidden=${view!=="search"} onClick=${e=>{if(e.target===e.currentTarget||e.target.classList.contains("sheet"))dismissKb();}}>
@@ -982,44 +1005,44 @@ function App({full,touch}){
       </div></section>
 
     <div class="controls" ref=${bar} inert=${cat||placeObj?"":undefined}>
-      <${Glass} interactive className="ask" ...${homeView?photoGlass:lightGlass} style=${{borderRadius:tall?26:999}} onClick=${focusBar}>
+      <${AG} kind=${homeView?"photo":"surface"} over="hero" className="ask" style=${{borderRadius:tall?26:999}} onClick=${focusBar}>
         <textarea ref=${ta} rows="1" value=${q} dir="auto" enterkeyhint="send" autocomplete="off" aria-label="اوصف لي طلعتك، وأنا أدلّك" placeholder=${placeholder}
           onFocus=${onFocus} onBlur=${onBlur} onInput=${e=>setQ(e.target.value)}
           onKeyDown=${e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();}}></textarea>
         <span class=${"send"+(!homeView&&!typed?" off":"")}><${Button} variant="filled" size="lg" icon=${h`<${Arrow}/>`} aria-label="أرسل لسهيل" onPointerDown=${homeView?undefined:keep}
-          ...${homeView?{tint:"#FFFFFF",style:{color:"#1D1F42"}}:{tint:"rgba(255,255,255,.92)",style:{color:"#1D1F42"}}} onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
-      <${Glass} interactive className="flt" ...${photoGlass}><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
+           onClick=${e=>{e.stopPropagation();homeView?focusBar():submit();}}/></span><//>
+      <${AG} kind="photo" over="hero" className="flt"><button type="button" aria-label="التصفية" tabindex=${homeView?0:-1}><${Sliders}/></button><//>
       ${!homeView&&h`<button type="button" class="cancel" onPointerDown=${keep} onClick=${cancel}>${view==="results"&&!res?.editing?"إغلاق":"إلغاء"}</button>`}
     </div>
 
     <section class=${"list"+(cat?" on":"")} ref=${listRef} aria-hidden=${!cat} inert=${cat&&!placeObj?undefined:""} aria-label=${cat?CATS[cat].t:""}>${cat&&h`
-      <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)} glass=${lightGlass}/>
+      <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)}/>
         <h2>${CATS[cat].t}<small>${AR(listItems.length)} أماكن في ${c.name}</small></h2></div>
         <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${[{value:"cheap",label:"الأوفر"},{value:"near",label:"الأقرب"}]}/></div>
-          <${Glass} interactive className="ftb" variant="clear"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
-          ${nAct>0&&h`<button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button>`}</div></div>
+          <${AG} className="ftb"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
+          ${nAct>0&&h`<${AG} className="fclrg"><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button><//>`}</div></div>
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} ctl=${ctl} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} bd=${!placeObj}/>`)}
-        ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button></div>`}</div>
+        ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><${AG} className="fclrg"><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button><//></div>`}</div>
       <div class="ab" role="group" aria-label="للمراجعة فقط"><span>للمراجعة</span>
         <span class="vsw" role="radiogroup" aria-label="شكل أزرار البطاقة (للمراجعة)">${[["btn","زر"],["seg","مقسّم"]].map(([k,t])=>h`<button type="button" role="radio" key=${k} aria-checked=${ctl===k} aria-pressed=${ctl===k} onClick=${()=>setCtl(k)}>${t}</button>`)}</span><i></i>
         <span>الخلفية</span>${[["now","الحالية"],["v2","المقترحة"]].map(([k,t])=>h`<button type="button" key=${k} aria-pressed=${(k==="v2")===ivory} onClick=${()=>setIvory(k==="v2")}>${t}</button>`)}</div>`}</section>
 
     <article class=${"place"+(placeObj?" on":"")} ref=${placeRef} aria-hidden=${!placeObj} inert=${placeObj?undefined:""}>${placeObj&&h`<${PlacePage} key=${placeObj.id} d=${placeObj} similar=${similar} onBack=${()=>setPlace(null)} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} ask=${askAbout} city=${c.name}/>`}</article>
     <div class=${"dock"+(placeObj?" on":"")} aria-hidden=${!placeObj}>${placeObj&&h`
-      ${placeObj.nav&&h`<div class="ctag"><a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a></div>`}
-      ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${Glass} interactive className="mini" key=${a.k} variant="clear"><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
+      ${placeObj.nav&&h`<${AG} kind="primary" className="ctag"><a class="cta" href=${placeObj.nav} target="_blank" rel="noopener"><${Nav}/>دلّني</a><//>`}
+      ${actions(placeObj).filter(a=>a.k==="call"||a.k==="menu").map(a=>{const Ic=ICON[a.k];return h`<${AG} className="mini" key=${a.k}><a href=${a.href} target=${a.k==="call"?undefined:"_blank"} rel="noopener" aria-label=${a.label}><${Ic}/></a><//>`;})}`}</div>
 
     ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
     <div class="homebar"></div>
     <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${draft&&h`<div class="fsheet"><div class="fgrps">
-      ${fitOpts.length>0&&h`<section class="fgrp"><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<button type="button" data-fopt key=${t} aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}><${Tick}/>${t}</button>`)}</div></section>`}
-      ${hasBudget&&h`<section class="fgrp"><h5>الميزانية</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button></div></section>`}
-      ${hasOpen&&h`<section class="fgrp"><h5>الوقت</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button></div></section>`}</div>
-      <div class="fgo"><button type="button" class="fclr2" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button>
-        <button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>عرض النتائج (${AR(catItems.filter(d=>passes(d,draft)).length)})</button></div></div>`}<//>
+      ${fitOpts.length>0&&h`<section class="fgrp"><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<${AG} className="fog" key=${t} data-on=${draft.fit.includes(t)||undefined}><button type="button" data-fopt aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}><${Tick}/>${t}</button><//>`)}</div></section>`}
+      ${hasBudget&&h`<section class="fgrp"><h5>الميزانية</h5><div class="fo"><${AG} className="fog" data-on=${draft.budget||undefined}><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button><//></div></section>`}
+      ${hasOpen&&h`<section class="fgrp"><h5>الوقت</h5><div class="fo"><${AG} className="fog" data-on=${draft.open||undefined}><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button><//></div></section>`}</div>
+      <div class="fgo"><${AG} className="fclr2g"><button type="button" class="fclr2" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button><//>
+        <${AG} kind="primary" className="showg"><button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>عرض النتائج (${AR(catItems.filter(d=>passes(d,draft)).length)})</button><//></div></div>`}<//>
     <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
       <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
-        ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" aria-current=${k===city?"true":undefined} tint=${k===city?"rgba(255,255,255,.95)":undefined} style=${k===city?{color:"#1D1F42",fontWeight:700}:undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city?"✓ ":""}${v.name}<//>`)}</div><//>
+        ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" aria-current=${k===city?"true":undefined} style=${k===city?{color:NAVY,fontWeight:700}:undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city?"✓ ":""}${v.name}<//>`)}</div><//>
   </div>`;}
 
 document.documentElement.dataset.theme="light"; /* glisse follows the system dark mode otherwise (V4 §6.1 bug) */

@@ -13,7 +13,10 @@ const ok=(v,m)=>{if(!v)throw new Error(m);};
 const openList=async(p,i=0)=>{await p.locator(".wc").nth(i).click();await p.waitForSelector(".lc");await p.waitForTimeout(300);};
 async function openPlace(p,name){for(let i=0;i<4;i++){await p.goto(BASE);await p.waitForSelector(".wc");await openList(p,i);
   const btn=p.getByRole("button",{name:"التفاصيل، "+name});if(await btn.count()){await btn.first().click();await p.waitForTimeout(500);return;}}throw new Error("no "+name);}
-const lum=c=>{const [r,g,bb]=c.match(/[\d.]+/g).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*bb;};
+/* parse rgb()/rgba() and color(srgb r g b / a) (what color-mix() computes to) into 0–255 channels */
+const rgbOf=c=>{const n=c.match(/[\d.]+/g).map(Number);return /^color\(/.test(c)?[n[0]*255,n[1]*255,n[2]*255,n[3]??1]:[n[0],n[1],n[2],n[3]??1];};
+const navyGlass=c=>{const [r,g,b,a]=rgbOf(c);return Math.abs(r-29)<2&&Math.abs(g-31)<2&&Math.abs(b-66)<2&&a>.95;};
+const lum=c=>{const [r,g,bb]=rgbOf(c).slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*bb;};
 const BANNED=["غير مؤكد","غير متوفر","آخر تحقق","بيانات اختبار","نسخ","العنوان","لا تقييم من سهيل","tripadvisor"];
 
 await T("1 dark mode: glisse stays light, sort text readable",async()=>{const p=await page({colorScheme:"dark"});await openList(p);
@@ -30,11 +33,11 @@ for(const name of ["روكا","كافيه بتيل","خطوة جمل"]){
 await T("6 ask block restored: kashida title, star, line, chips above field, navy send",async()=>{const p=await page();await openPlace(p,"روكا");
   const r=await p.evaluate(()=>{const s=document.querySelector(".place .aq");if(!s)return null;const ch=s.querySelector(".aq-chips"),f=s.querySelector(".aq-in");
     return{t:s.querySelector("h2")?.textContent,line:s.querySelector(".aq-head p")?.textContent,star:!!s.querySelector(".aq-orb img"),order:!!(ch&&f&&(ch.compareDocumentPosition(f)&4)),
-      send:getComputedStyle(s.querySelector(".aq-in .send")).backgroundColor,fs:getComputedStyle(s.querySelector(".aq-in input")).fontSize};});
-  ok(r,"no .aq");eq([r.t,r.line,r.star,r.order,r.send,r.fs],["اسألني عن المكان","أقرا المراجعات وأدوّر لك، وأقول لك مصدري.",true,true,"rgb(29, 31, 66)","16px"]);await p.context().close();});
+      send:getComputedStyle(s.querySelector(".aq-in .send").closest("[data-ag=primary]")).backgroundColor,fs:getComputedStyle(s.querySelector(".aq-in input")).fontSize};});
+  ok(r,"no .aq");r.send=navyGlass(r.send);eq([r.t,r.line,r.star,r.order,r.send,r.fs],["اسألني عن المكان","أقرا المراجعات وأدوّر لك، وأقول لك مصدري.",true,true,true,"16px"]);await p.context().close();});
 await T("7 dock: navy «دلّني», no «اسألني», light glass call/menu",async()=>{const p=await page();await openPlace(p,"روكا");
-  const r=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector(".dock .cta")).backgroundColor,txt:document.querySelector(".dock").innerText,minis:document.querySelectorAll(".dock .mini").length}));
-  eq(r.bg,"rgb(29, 31, 66)","cta bg");ok(!r.txt.includes("اسألني"),"ask in dock");eq(r.minis,2,"call+menu");await p.context().close();});
+  const r=await p.evaluate(()=>({bg:getComputedStyle(document.querySelector(".dock .cta").closest("[data-ag=primary]")).backgroundColor,txt:document.querySelector(".dock").innerText,minis:document.querySelectorAll(".dock .mini").length}));
+  ok(navyGlass(r.bg),"cta bg (AG primary: navy glass) "+r.bg);ok(!r.txt.includes("اسألني"),"ask in dock");eq(r.minis,2,"call+menu");await p.context().close();});
 await T("8 dock never covers content at the bottom",async()=>{const p=await page();await openPlace(p,"روكا");
   const r=await p.evaluate(async()=>{const pl=document.querySelector(".place");pl.scrollTop=1e6;await new Promise(r=>setTimeout(r,300));
     const dock=document.querySelector(".dock .cta").getBoundingClientRect().top;const last=[...pl.querySelectorAll(".pb>section")].pop().getBoundingClientRect().bottom;return{dock,last};});
@@ -87,7 +90,7 @@ await T("20 buttons: clear glass, capsule/circle, ≥44px, heavier text; dock د
   for(const x of r){eq(x.v,"clear",x.c+" variant");ok(!x.tint,x.c+" no white tint");ok(x.h>=44&&x.w>=44,x.c+" size "+x.w+"x"+x.h);if(x.txt)ok(x.fw>=600,x.c+" weight "+x.fw);}
   await openPlace(p,"روكا");const q=await p.evaluate(()=>[...document.querySelectorAll(".place .lkg,.place .psave .save,.place .back .lg-glass,.place .gmapg,.dock .mini")].map(e=>({c:e.className,v:e.dataset.variant,h:Math.round(e.getBoundingClientRect().height)})));
   ok(q.length>=4,"place controls "+q.length);for(const x of q){eq(x.v,"clear",x.c+" variant");ok(x.h>=44,x.c+" h "+x.h);}
-  const cta=await p.evaluate(()=>getComputedStyle(document.querySelector(".dock .cta")).backgroundImage);ok(/gradient/.test(cta),"navy cta");await p.context().close();});
+  const cta=await p.evaluate(()=>getComputedStyle(document.querySelector(".dock .cta").closest("[data-ag=primary]")).backgroundColor);ok(navyGlass(cta),"navy cta "+cta);await p.context().close();});
 await T("21 home card دلّني is clear glass, not white",async()=>{const p=await page();await p.evaluate(()=>document.querySelector(".hrail").scrollIntoView({block:"center"}));
   const r=await p.evaluate(()=>{const e=document.querySelector(".hc .go2");return{v:e.dataset.variant,t:e.hasAttribute("data-tint"),h:e.getBoundingClientRect().height};});eq([r.v,r.t],["clear",false]);ok(r.h>=44,"h "+r.h);await p.context().close();});
 await T("22 save is a rimmed clear circle; no rating capsule without data",async()=>{const p=await page();await openList(p);
@@ -156,4 +159,30 @@ await T("34 adaptive glass over light and varied card photos",async()=>{const p=
   checkGlass(await glassOverPhoto(p,".lc .mtop .lg-glass"),"list");
   await p.goto(BASE);await p.waitForSelector(".wc");await p.evaluate(()=>document.querySelector(".hrail").scrollIntoView({block:"center"}));await p.waitForTimeout(900);
   checkGlass(await glassOverPhoto(p,".hrail .hc .mtop .lg-glass,.hrail .hc .go2"),"home");await p.context().close();});
+/* one adaptive glass system everywhere: every glass is AG-tagged or a glisse component; no hand-rolled blur; no solid white controls */
+const agAudit=p=>p.evaluate(()=>{const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden";};const bad=[];
+  for(const g of document.querySelectorAll(".lg-glass")){if(!vis(g)||g.closest(".ab"))continue;if(g.dataset.ag)continue;
+    if(g.matches(".lg-sheet-panel,.lg-segmented,.lg-button")||g.closest(".lg-segmented,.lg-button,.lg-sheet-panel>*:not(.lg-sheet-body)"))continue;bad.push("untagged "+g.className);}
+  for(const e of document.querySelectorAll("body *")){if(!vis(e)||e.closest(".ab,.lg-glass,.lg-button,.lg-segmented,.lg-sheet-panel,.kb"))continue;const s=getComputedStyle(e);const bf=s.backdropFilter||s.webkitBackdropFilter;
+    if(bf&&bf!=="none")bad.push("hand-rolled blur "+e.tagName+"."+e.className);}
+  for(const e of document.querySelectorAll("button,a")){if(!vis(e)||e.closest(".ab,.kb")||e.matches(".hit,.it"))continue;/* card-wide tap targets and listbox rows sit on content surfaces, they are not controls */let n=e,bg=null;for(let i=0;i<3&&n;i++,n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c&&c!=="rgba(0, 0, 0, 0)"){bg=c;break;}}
+    if(!bg)continue;const m=bg.match(/[\d.]+/g).map(Number),a=m.length>3?m[3]:1;if(m[0]>235&&m[1]>235&&m[2]>235&&a>.85)bad.push("solid white "+e.tagName+"."+e.className+" "+(e.getAttribute("aria-label")||e.textContent.trim()).slice(0,20));}
+  for(const g of document.querySelectorAll("[data-ag=photo]"))if(vis(g)&&!g.dataset.glyph)bad.push("photo glass not sampled "+g.className);
+  for(const g of document.querySelectorAll("[data-ag]:is([data-interactive],[data-ag=primary])")){if(!vis(g))continue;const r=g.getBoundingClientRect();if(r.height<43.5||r.width<43.5)bad.push("small "+g.className+" "+Math.round(r.width)+"x"+Math.round(r.height));}
+  return bad;});
+await T("35 unified adaptive glass: home, list, place, filter sheet, city sheet",async()=>{const p=await page();await p.waitForTimeout(800);let bad=await agAudit(p);
+  await p.evaluate(()=>document.querySelector(".hrail").scrollIntoView({block:"center"}));await p.waitForTimeout(700);bad=bad.concat(await agAudit(p));
+  await openList(p,1);await p.waitForTimeout(700);bad=bad.concat(await agAudit(p));
+  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(1200);bad=bad.concat(await agAudit(p));await p.keyboard.press("Escape");await p.waitForTimeout(900);
+  await openPlace(p,"روكا");await p.waitForTimeout(800);bad=bad.concat(await agAudit(p));
+  for(const y of [700,1400,2100]){await p.evaluate(y=>{const pl=document.querySelector(".place");const sc=[pl,...pl.querySelectorAll("*")].find(x=>x.scrollHeight>x.clientHeight+50&&/(auto|scroll)/.test(getComputedStyle(x).overflowY))||pl;sc.scrollTop=y;},y);await p.waitForTimeout(400);bad=bad.concat(await agAudit(p));}
+  await p.goto(BASE);await p.waitForSelector(".wc");await p.waitForTimeout(500);const loc=p.locator(".loc button,.loc a").first();if(await loc.count()){await loc.click();await p.waitForTimeout(1200);bad=bad.concat(await agAudit(p));}
+  eq([...new Set(bad)],[],"glass audit");await p.context().close();});
+await T("36 sheets are a thick material: panel ≥ 92% opaque, never solid white",async()=>{const p=await page();await p.waitForTimeout(600);
+  const panel=async()=>p.evaluate(()=>getComputedStyle(document.querySelector("dialog[open] .lg-sheet-panel")).backgroundColor);
+  await p.locator(".loc button").first().click();await p.waitForTimeout(1200);const c1=rgbOf(await panel());await p.keyboard.press("Escape");await p.waitForTimeout(900);
+  await openList(p,1);await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(1200);const c2=rgbOf(await panel());
+  await p.locator("[data-fopt]").first().click();await p.waitForTimeout(300);const sel=await p.evaluate(()=>{const g=document.querySelector(".fog[data-on]");const b=g.querySelector("button");return {c:getComputedStyle(b).color,sh:getComputedStyle(g).boxShadow};});
+  ok(/29, 31, 66|0\.11\d* 0\.12\d* 0\.25/.test(sel.c),"selected chip glyph navy "+sel.c);ok(/inset/.test(sel.sh)&&/29, 31, 66/.test(sel.sh),"selected chip navy rim "+sel.sh);
+  for(const c of [c1,c2]){ok(c[3]>=.92,"sheet alpha "+c[3]);ok(!(c[0]>=254&&c[1]>=254&&c[2]>=254&&c[3]>=.99),"solid white "+c);}await p.context().close();});
 await b.close();console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);
