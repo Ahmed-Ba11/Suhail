@@ -53,3 +53,6 @@ docs/briefs/cards-v2-shots/
 
 # hero photos: approved 2026-12-05; only the compressed avif/webp ship, the source jpgs stay local
 public/hero/*.jpg
+
+# Vercel project link (ids stay local)
+.vercel

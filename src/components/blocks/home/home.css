@@ -89,10 +89,10 @@
   .hero > picture > img { animation: dev .6s var(--out); }
   .cancel { animation: fin var(--dur-base) var(--out) both; }
   .say.wait img { animation: breathe 1.6s ease-in-out infinite; }
-  .cards > * { animation: rise .35s var(--out) both; animation-delay: calc(var(--i) * 120ms); }
+  .cards > * { animation: rise .35s var(--out) both; animation-delay: calc(min(var(--i), 3) * 60ms); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .controls, .home .screen, .calm, .res, .sugg { transition-duration: .01s !important; }
+  .controls, .home .screen, .calm, .res, .sugg, .flt { transition-duration: .01s !important; }
 }
 @keyframes dev { from { opacity: 0; scale: 1.04; } }
 @keyframes fin { from { opacity: 0; translate: -8px 0; } }
