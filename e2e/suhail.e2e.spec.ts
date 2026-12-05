@@ -55,6 +55,28 @@ test.describe("suhail", () => {
     await expect(page).toHaveURL(new RegExp("/place/" + ids[0]));
   });
 
+  test("one question at a time: a quick second send never erases the first, and the talk is not stored", async ({ page }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((ok) => { release = ok; });
+    await page.route("**/api/suhail", async (r) => { await gate; await r.fulfill({ json: { text_ar: "تمام.", place_ids: [] } }); });
+    await seed(page);
+    await page.goto("/suhail");
+    await ready(page);
+    const box = page.getByRole("textbox", { name: "اكتب طلبك" });
+    await box.fill("السؤال الأول");
+    await box.press("Enter");
+    await expect(box).toBeFocused();
+    await box.fill("السؤال الثاني");
+    await box.press("Enter");
+    release();
+    const turns = page.locator(".sh-log > li");
+    await expect(turns).toHaveCount(1);
+    await expect(turns.first().locator(".me")).toHaveText("السؤال الأول");
+    await expect(turns.first().getByText("تمام.")).toBeVisible();
+    await expect(box).toHaveValue("السؤال الثاني"); // still there to send next
+    expect(await page.evaluate(() => localStorage.getItem("suhail:v1") ?? "")).not.toContain("السؤال");
+  });
+
   test("opened directly, «رجوع» goes home", async ({ page }) => {
     await seed(page);
     await page.goto("/suhail");

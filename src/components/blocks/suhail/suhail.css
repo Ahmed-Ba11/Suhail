@@ -8,7 +8,7 @@
 .sh-id b { font-size: var(--fs-body); }
 .sh-id span { font-size: var(--fs-xs); color: var(--muted); }
 
-.sh-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 92px) var(--s4) calc(env(safe-area-inset-bottom, 0px) + 112px); scrollbar-width: none; }
+.sh-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 92px) var(--s4) calc(env(safe-area-inset-bottom, 0px) + 112px + var(--kb, 0px)); scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px + var(--kb, 0px)); scrollbar-width: none; }
 .sh-scroll::-webkit-scrollbar { display: none; }
 
 .sh-intro { display: grid; justify-items: center; text-align: center; gap: var(--s2); padding-top: var(--s4); }
@@ -23,7 +23,7 @@
 .sh-log { display: grid; gap: var(--s4); margin-top: var(--s5, 24px); list-style: none; padding: 0; }
 .sh-log > li { display: grid; gap: var(--s3); }
 .sh-log .me { justify-self: end; max-width: 86%; padding: 10px 14px; border-radius: 20px; border-end-end-radius: 6px; background: var(--navy); color: var(--white); font-size: var(--fs-base); line-height: 1.6; overflow-wrap: anywhere; }
-.sh-log .su { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-base); line-height: 1.75; }
+.sh-log .su { overflow-wrap: anywhere; display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-base); line-height: 1.75; }
 .sh-log .su img { flex: none; margin-top: 3px; }
 .sh-log .su .note { font-size: var(--fs-sm); color: var(--muted); }
 .sh-log .su.wait { color: var(--muted); }
@@ -31,7 +31,7 @@
 .sh-cards .hc .media { aspect-ratio: 16 / 8; }
 .sh-end { height: 1px; }
 
-.sh-in { position: absolute; z-index: 5; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); border-radius: var(--r-pill); color: var(--ink); }
+.sh-in { position: absolute; z-index: 5; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px + var(--kb, 0px)); border-radius: var(--r-pill); color: var(--ink); }
 .sh-in form { display: flex; align-items: center; gap: var(--s2); min-height: var(--hit-lg); padding: 6px; padding-inline-start: 18px; }
 .sh-in input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; font-weight: 500; color: inherit; -webkit-appearance: none; appearance: none; }
 .sh-in input::placeholder { color: currentColor; opacity: .7; }

@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AG, Chip, Icon, IconButton, PlaceCard } from "@/components/ui";
 import { useLive } from "@/lib/client/live";
 import { goBack, pushInApp } from "@/lib/client/nav";
-import { update, useHydrated, useStore } from "@/lib/client/store";
+import { useHydrated, useStore } from "@/lib/client/store";
 import { askSuhail } from "@/lib/client/suhail-client";
 import { cityMeta } from "@/lib/view/cities";
 import { norm } from "@/lib/view/format";
@@ -35,23 +35,46 @@ export function SuhailScreen({ places }: { places: PlaceVM[] }) {
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const busy = log.some((m) => !m.a);
+  const scroller = useRef<HTMLDivElement>(null);
+  // the answer is built from what is current when it arrives (live data may land during the wait)
+  const latest = useRef({ pool, live, city: c.name });
+  latest.current = { pool, live, city: c.name };
 
   useEffect(() => { if (ready && !s.city) router.replace("/"); }, [ready, s.city]); // eslint-disable-line react-hooks/exhaustive-deps
+  // follow the talk only when the reader is already at its end (never yank someone reading an earlier answer)
+  const atEnd = useRef(true);
   useEffect(() => {
+    if (!atEnd.current) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     end.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" });
   }, [log]);
+  const onScroll = () => { const el = scroller.current; if (el) atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; };
+
+  // iOS keeps 100dvh under the keyboard: lift the input by what the visual viewport loses
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const set = () => document.documentElement.style.setProperty("--kb", Math.max(0, innerHeight - vv.height - vv.offsetTop) + "px");
+    set();
+    vv.addEventListener("resize", set);
+    vv.addEventListener("scroll", set);
+    return () => { vv.removeEventListener("resize", set); vv.removeEventListener("scroll", set); document.documentElement.style.removeProperty("--kb"); };
+  }, []);
 
   async function send(raw: string) {
     const t = norm(raw).slice(0, MAX_Q);
-    if (!t) { input.current?.focus(); return; }
+    // focus stays in the input (a tapped starter disappears with the intro)
+    input.current?.focus({ preventScroll: true });
+    if (!t || busy) return; // one question at a time: a second one waits, it never erases the first
     setQ("");
+    atEnd.current = true;
     const id = ++seq.current;
     setLog((l) => [...l, { id, q: t, a: null }]);
-    update((x) => ({ ...x, recent: [...x.recent.filter((r) => r !== t), t] }));
+    // the talk is not written anywhere: memory only (privacy promise)
     const a = await askSuhail(t, { city: cityId, visitor: s.who ? s.who === "visitor" : null });
-    if (a.kind === "stale") { setLog((l) => l.filter((m) => m.id !== id)); return; }
-    const turn = turnFrom(a, t, pool, live, c.name);
+    const turn: Turn = a.kind === "stale"
+      ? { text: "", items: [], note: "تركت هذا وجاوبتك على الأحدث." }
+      : turnFrom(a, t, latest.current.pool, latest.current.live, latest.current.city);
     setLog((l) => l.map((m) => (m.id === id ? { ...m, a: turn } : m)));
   }
 
@@ -67,7 +90,7 @@ export function SuhailScreen({ places }: { places: PlaceVM[] }) {
         </div>
       </AG>
 
-      <div className="sh-scroll">
+      <div className="sh-scroll" ref={scroller} onScroll={onScroll}>
         <div className={"sh-intro" + (log.length ? " talk" : "")}>
           <span className="sh-star" aria-hidden="true"><img src="/img/suhail-star.png" alt="" width={76} height={76} /></span>
           {/* the hour is the phone's: greeting and starters only once on the client (the server clock is UTC) */}
@@ -80,7 +103,7 @@ export function SuhailScreen({ places }: { places: PlaceVM[] }) {
           )}
         </div>
 
-        <ol className="sh-log" aria-label="المحادثة">
+        <ol className="sh-log" aria-label="المحادثة" aria-live="polite" aria-relevant="additions text">
           {log.map((m) => (
             <li key={m.id}>
               <p className="me">{m.q}</p>
@@ -112,7 +135,7 @@ export function SuhailScreen({ places }: { places: PlaceVM[] }) {
         <form onSubmit={(e) => { e.preventDefault(); void send(q); }}>
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} maxLength={MAX_Q} enterKeyHint="send" autoComplete="off"
             aria-label="اكتب طلبك" placeholder="اسأل سهيل عن أي مكان…" />
-          <button className="sbtn" aria-label="أرسل" data-off={q.trim() ? undefined : ""}><Icon name="arrow" /></button>
+          <button className="sbtn" aria-label="أرسل" aria-disabled={busy || undefined} data-off={q.trim() && !busy ? undefined : ""}><Icon name="arrow" /></button>
         </form>
       </AG>
     </section>
