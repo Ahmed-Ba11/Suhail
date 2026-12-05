@@ -116,3 +116,14 @@ export function simReason(base,s){
   const known=x=>x.low!=null&&x.spendStatus!=="unknown";
   if(known(s)&&known(base)&&s.low<base.low)return"صرفه أقل";
   return"من نفس النوع";}
+/* V4 §9: the decision facts (arrival · spend · hours), only what we can back.
+   Missing or unsupported → no cell (the strip reflows); estimated → «≈»; unknown hours → no cell. */
+const HIDE_SPEND=new Set(["unknown","archived_check_before_display"]);
+export function factCells(d,now){
+  const out=[{key:"eta",value:"≈ "+AR(mins(d))+" د",label:"بالسيارة",approx:true}];
+  if(d.low!=null&&!HIDE_SPEND.has(d.spendStatus)){
+    const lo=Math.round(d.low),hi=d.high!=null?Math.round(d.high):lo,approx=d.spendStatus!=="published_ticket";
+    out.push({key:"spend",value:(approx?"≈ ":"")+(hi>lo?AR(lo)+"–"+AR(hi):AR(lo)),label:"للشخص",approx});}
+  const o=openState(d.hours,now);
+  if(o.state!=="unknown"){const [v,l=""]=o.label.split(" · ");out.push({key:"hours",value:v,label:l,state:o.state,approx:false});}
+  return out;}

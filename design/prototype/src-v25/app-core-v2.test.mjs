@@ -84,3 +84,30 @@ test("simReason prefers a shared fit tag, then lower spend, then same kind",()=>
 test("simReason never claims lower spend when spend is marked unknown",()=>{
   assert.equal(simReason({id:"a",fit:[],low:80},{id:"b",fit:[],low:30,spendStatus:"unknown"}),"من نفس النوع");
 });
+
+/* V4 §9: decision facts are only what we can back. Missing → no cell; estimated → «≈»; unknown hours → no cell */
+import {factCells} from "./app-core-v2.js";
+const THU10=new Date(2026,11,3,10);
+test("factCells drops spend and hours when unknown (Camel Step: arrival only)",()=>{
+  const c=factCells({id:"x",low:null,high:null,spendStatus:"unknown",hours:null},THU10);
+  assert.deepEqual(c.map(x=>x.key),["eta"]);
+  assert.equal(c[0].label,"بالسيارة");assert.equal(c[0].approx,true);assert.match(c[0].value,/^≈ /);
+});
+test("factCells marks estimated spend with ≈ and a range low→high",()=>{
+  const s=factCells({id:"x",low:100,high:140,spendStatus:"estimated",hours:null},THU10).find(x=>x.key==="spend");
+  assert.equal(s.value,"≈ ١٠٠–١٤٠");assert.equal(s.label,"للشخص");assert.equal(s.approx,true);
+});
+test("factCells shows a published price as exact",()=>{
+  const s=factCells({id:"x",low:50,high:50,spendStatus:"published_ticket",hours:null},THU10).find(x=>x.key==="spend");
+  assert.equal(s.value,"٥٠");assert.equal(s.approx,false);
+});
+test("factCells hides archived spend that must be checked before display",()=>{
+  assert.equal(factCells({id:"x",low:80,high:120,spendStatus:"archived_check_before_display",hours:null},THU10).some(x=>x.key==="spend"),false);
+});
+test("factCells hours: open → state + closing time; vague text → no cell, never «غير مؤكد»",()=>{
+  const h=factCells({id:"x",low:null,spendStatus:"unknown",hours:"09:00–23:00"},THU10).find(x=>x.key==="hours");
+  assert.deepEqual([h.value,h.label,h.state],["مفتوح","يقفل ١١:٠٠ م","open"]);
+  const v=factCells({id:"x",low:null,spendStatus:"unknown",hours:"الغداء والعشاء حسب اليوم"},THU10);
+  assert.equal(v.some(x=>x.key==="hours"),false);
+  assert.equal(JSON.stringify(v).includes("غير مؤكد"),false);
+});

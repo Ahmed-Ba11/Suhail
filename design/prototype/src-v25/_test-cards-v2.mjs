@@ -16,29 +16,25 @@ const wk=await webkit.launch();
     animationTimeline:await p.evaluate(()=>CSS.supports("animation-timeline","view()")),gridRowsAnim:await p.evaluate(()=>CSS.supports("grid-template-rows","0fr")),
     reducedTransparencyQuery:await p.evaluate(()=>matchMedia("(prefers-reduced-transparency:reduce)").media!=="not all")};
   await p.screenshot({path:join(shots,"A-compact.png")});
-  /* expand/collapse is per card now (toggle inside each card) */
-  const setAll=v=>p.evaluate(v=>document.querySelectorAll(".lc .xt button").forEach(b=>{if((b.getAttribute("aria-expanded")==="true")!==v)b.click();}),v);
+  /* expand/collapse is per card (variant "btn": «عرض المزيد» button inside each card); model B was dropped (user, 2026-12-05) */
+  const setAll=v=>p.evaluate(v=>document.querySelectorAll(".lc button.xa").forEach(b=>{if((b.getAttribute("aria-expanded")==="true")!==v)b.click();}),v);
   await setAll(true);await p.waitForTimeout(300);await p.screenshot({path:join(shots,"A-expanded.png")});
-  await setAll(false);await p.getByRole("button",{name:"B"}).click();await p.waitForTimeout(500);
-  R.webkit.veilFilter=await p.evaluate(()=>{const v=document.querySelector(".lc.b .veil"),cs=getComputedStyle(v);return cs.backdropFilter||cs.webkitBackdropFilter;});
-  await p.screenshot({path:join(shots,"B-compact.png")});
-  await setAll(true);await p.waitForTimeout(300);await p.screenshot({path:join(shots,"B-expanded.png")});
   /* heights */
-  const hs={};for(const m of ["A","B"])for(const x of [false,true]){await p.getByRole("button",{name:m}).click();await setAll(x);await p.waitForTimeout(400);
-    hs[m+(x?" موسّع":" مختصر")]=await p.evaluate(()=>[...document.querySelectorAll(".lc")].map(e=>Math.round(e.getBoundingClientRect().height)));}
+  const hs={};for(const x of [false,true]){await setAll(x);await p.waitForTimeout(400);
+    hs["A"+(x?" موسّع":" مختصر")]=await p.evaluate(()=>[...document.querySelectorAll(".lc")].map(e=>Math.round(e.getBoundingClientRect().height)));}
   await setAll(false);await p.waitForTimeout(300);
   R.heights=hs;
   /* 2. details + dock + bottom spacing */
-  await p.getByRole("button",{name:"A"}).click();await p.getByRole("button",{name:"التفاصيل، برو 92"}).click();await p.waitForTimeout(700);await eager(p);await p.waitForTimeout(600);
+  await p.getByRole("button",{name:"التفاصيل، برو 92"}).click();await p.waitForTimeout(700);await eager(p);await p.waitForTimeout(600);
   await p.screenshot({path:join(shots,"details-top.png")});
   R.dock=await p.evaluate(async()=>{const pl=document.querySelector(".place");pl.scrollTop=1e6;await new Promise(r=>setTimeout(r,200));
-    const dock=document.querySelector(".dock").getBoundingClientRect(),last=[...pl.querySelectorAll(".pb>section")].pop().getBoundingClientRect(),meta=pl.querySelector(".meta2").getBoundingClientRect();
+    const dock=document.querySelector(".dock").getBoundingClientRect(),last=[...pl.querySelectorAll(".pb>section")].pop().getBoundingClientRect();
     const cta=document.querySelector(".dock .cta").getBoundingClientRect();
-    return{dockTop:Math.round(dock.top),ctaH:Math.round(cta.height),lastSectionBottom:Math.round(last.bottom),metaBottom:Math.round(meta.bottom),clear:last.bottom<=cta.top,viewport:innerHeight};});
+    return{dockTop:Math.round(dock.top),ctaH:Math.round(cta.height),lastSectionBottom:Math.round(last.bottom),clear:last.bottom<=cta.top,viewport:innerHeight};});
   await p.screenshot({path:join(shots,"details-bottom.png")});
   /* 3. keyboard flow from «اكتب سؤالك…» */
-  await p.evaluate(()=>{document.querySelector(".place").scrollTop=0;});await p.locator(".askf").click();await p.waitForTimeout(500);
-  R.ask=await p.evaluate(()=>({focused:document.activeElement?.tagName,value:document.querySelector("textarea").value,phone:document.querySelector(".phone").className,placeOpen:document.querySelector(".place").classList.contains("on")}));
+  await p.evaluate(()=>{document.querySelector(".place").scrollTop=0;});await p.locator(".aq input").click();await p.waitForTimeout(500);
+  R.ask=await p.evaluate(()=>({focused:document.activeElement?.tagName,tag:document.activeElement?.getAttribute("aria-label"),phone:document.querySelector(".phone").className,placeOpen:document.querySelector(".place").classList.contains("on")}));
   await p.screenshot({path:join(shots,"ask-keyboard.png")});
   /* 4. a11y tree of a list card and the place page */
   await p.goto(BASE+"#jeddah");await p.waitForSelector(".wc");await p.locator(".wc").first().click();await p.waitForSelector(".lc");
@@ -55,7 +51,7 @@ const wk=await webkit.launch();
       total:document.querySelectorAll(".list h2,.list h3,.list .info b,.list .info small,.list .sub").length}));
     await p.screenshot({path:join(shots,`zoom200-${w}.png`)});await p.context().close();}}
 { /* 6. fast scroll frame timing (WebKit) */
-  const p=await ctx(wk);await openList(p);await p.getByRole("button",{name:"B"}).click();await p.waitForTimeout(300);
+  const p=await ctx(wk);await openList(p);await p.waitForTimeout(300);
   R.scrollWebkit=await p.evaluate(async()=>{const L=document.querySelector(".list"),ts=[];let t0=performance.now();
     await new Promise(res=>{const step=t=>{ts.push(t);const k=(t-t0)/1500;L.scrollTop=(Math.sin(k*Math.PI*4)*.5+.5)*(L.scrollHeight-L.clientHeight);if(t-t0<1500)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
     const d=ts.slice(1).map((t,i)=>t-ts[i]).sort((a,b)=>a-b);return{frames:d.length,p50:+d[d.length>>1].toFixed(1),p95:+d[Math.floor(d.length*.95)].toFixed(1),over20ms:d.filter(x=>x>20).length};});
@@ -63,9 +59,9 @@ const wk=await webkit.launch();
 await wk.close();
 { /* 7. fast scroll A vs B in Chromium (WebKit headless on Windows throttles rAF, so frame timing there is not meaningful) */
   const cr=await chromium.launch();R.scrollChromium={};
-  for(const m of ["A","B"]){const p=await ctx(cr);
+  for(const m of ["A"]){const p=await ctx(cr);
     await p.addInitScript(()=>{window.__lt=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push(Math.round(e.duration)))).observe({type:"longtask",buffered:true});});
-    await openList(p);await p.getByRole("button",{name:m}).click();await p.waitForTimeout(400);
+    await openList(p);await p.waitForTimeout(400);
     R.scrollChromium[m]=await p.evaluate(async()=>{const L=document.querySelector(".list");window.__lt=[];const ts=[];let t0=performance.now();
       await new Promise(res=>{const step=t=>{ts.push(t);const k=(t-t0)/1500;L.scrollTop=(Math.sin(k*Math.PI*4)*.5+.5)*(L.scrollHeight-L.clientHeight);if(t-t0<1500)requestAnimationFrame(step);else res();};requestAnimationFrame(step);});
       const d=ts.slice(1).map((t,i)=>t-ts[i]).sort((a,b)=>a-b);return{frames:d.length,p50:+d[d.length>>1].toFixed(1),p95:+d[Math.floor(d.length*.95)].toFixed(1),over20ms:d.filter(x=>x>20).length,longTasks:window.__lt};});
@@ -81,6 +77,6 @@ await wk.close();
   if(await wk.count()){await wk.click();R.week.after=await p.getByRole("button",{name:"إخفاء"}).getAttribute("aria-expanded");R.week.lines=await p.locator("#wk>span").count();R.week.visible=await p.locator("#wk").isVisible();}
   R.similarReasons=await p.locator(".sim .why").allTextContents();
   await p.evaluate(()=>{const pl=document.querySelector(".place");pl.scrollTop=pl.scrollHeight;});await p.waitForTimeout(300);await p.screenshot({path:join(shots,"details-bottom-v3.png")});
-  await p.evaluate(()=>{const pl=document.querySelector(".place");pl.scrollTop=document.querySelector(".prac").offsetTop-120;});await p.waitForTimeout(300);await p.screenshot({path:join(shots,"details-practical-v3.png")});
+  await p.evaluate(()=>{const pl=document.querySelector(".place");pl.scrollTop=(document.querySelector(".prac2")||document.querySelector(".sim")).offsetTop-120;});await p.waitForTimeout(300);await p.screenshot({path:join(shots,"details-practical-v3.png")});
   await w2.close();}
 writeFileSync(join(shots,"results.json"),JSON.stringify(R,null,1));console.log(JSON.stringify(R,null,1));
