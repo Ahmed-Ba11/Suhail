@@ -67,7 +67,7 @@ await T("14 variant B: segmented مختصر|موسّع per card, details on the 
   eq([r.x0,r.x1,r.left],[true,false,true]);await p.context().close();});
 await T("15 filter: opens, narrows, shows active count, clears",async()=>{const p=await page();await openList(p,1);
   const n0=await p.locator(".lc").count();await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);
-  const opt=p.locator("[data-fopt]").first();await opt.click();await p.getByRole("button",{name:/^اعرض/}).click();await p.waitForTimeout(400);
+  const opt=p.locator("[data-fopt]").first();await opt.click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForTimeout(400);
   const n1=await p.locator(".lc").count();const lab=await p.getByRole("button",{name:/^تصفية/}).getAttribute("aria-label");ok(n1<n0&&n1>0,`count ${n0}→${n1}`);ok(/١/.test(lab),"active count "+lab);
   await p.getByRole("button",{name:"امسح التصفية"}).click();await p.waitForTimeout(300);eq(await p.locator(".lc").count(),n0,"cleared");await p.context().close();});
 await T("16 no sources line on the place page; full sources page still works",async()=>{const p=await page();await openPlace(p,"روكا");
@@ -101,7 +101,7 @@ await T("23 place page rhythm: no section gap implies missing content",async()=>
 await T("17 no page errors on home → list → place",async()=>{const p=await page();await openPlace(p,"روكا");eq(p.errs,[],"errors");await p.context().close();});
 const big=async p=>{await p.addStyleTag({content:"html{font-size:200%!important}"});await p.waitForTimeout(300);};
 await T("24 360px with an active filter: no sideways scroll, clear button whole",async()=>{const p=await page({viewport:{width:360,height:780}});await openList(p,1);
-  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^اعرض/}).click();await p.waitForTimeout(400);
+  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForTimeout(400);
   const r=await p.evaluate(()=>{const l=document.querySelector(".list"),c=document.querySelector(".tools .fclr").getBoundingClientRect();return{o:l.scrollWidth-l.clientWidth,w:Math.round(c.width),left:Math.round(c.left)};});
   ok(r.o<=0,"overflow "+r.o);ok(r.w>=80&&r.left>=0,"clear button "+JSON.stringify(r));await p.context().close();});
 await T("25 200% text: category words not clipped; card controls hold their text",async()=>{const p=await page({viewport:{width:360,height:780}});await big(p);
@@ -112,7 +112,7 @@ await T("26 hours: same-every-day 12h hours show today's time, never «يختل�
   for(let i=0;i<4;i++){await p.goto("http://127.0.0.1:8791/preview.html?full#makkah");await p.waitForSelector(".wc");await openList(p,i);const btn=p.getByRole("button",{name:"التفاصيل، متحف برج الساعة"});if(await btn.count()){await btn.first().click();await p.waitForTimeout(500);break;}}
   const t=await p.locator(".place .hrow").innerText();ok(!t.includes("يختلف")&&/٩:٠٠ ص/.test(t),t);await p.context().close();});
 await T("27 focus returns to «تصفية» after apply and after clear",async()=>{const p=await page();await openList(p,1);
-  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^اعرض/}).click();await p.waitForFunction(()=>/^تصفية/.test(document.activeElement?.getAttribute("aria-label")||""),null,{timeout:2500}).catch(()=>{});
+  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForFunction(()=>/^تصفية/.test(document.activeElement?.getAttribute("aria-label")||""),null,{timeout:2500}).catch(()=>{});
   const a=await p.evaluate(()=>document.activeElement?.getAttribute("aria-label")||document.activeElement?.tagName);ok(/^تصفية/.test(a),"after apply "+a);
   await p.getByRole("button",{name:"امسح التصفية"}).click();await p.waitForTimeout(300);const c=await p.evaluate(()=>document.activeElement?.getAttribute("aria-label")||document.activeElement?.tagName);ok(/^تصفية/.test(c),"after clear "+c);await p.context().close();});
 await T("28 sources page: hedged hours not labelled as published; no dash filler",async()=>{const p=await page();await p.goto("http://127.0.0.1:8791/sources.html");await p.waitForSelector("article");
@@ -125,6 +125,35 @@ await T("30 glyphs on clear glass follow the photo: white over dark, ink over li
   const c=await p.evaluate(()=>[".place .back button",".place .psave .save button",".place .psave .gmap"].map(s=>getComputedStyle(document.querySelector(s)).color));
   for(const x of c)ok(lum(x)>.8,"dark photo glyph "+x);
   await p.goto(BASE);await p.waitForSelector(".wc");await openList(p);await p.waitForTimeout(600);
-  const r=await p.evaluate(()=>{const k=[...document.querySelectorAll(".lc")].find(e=>e.querySelector(".media").dataset.top==="light");return k?getComputedStyle(k.querySelector(".save button")).color:null;});
+  const r=await p.evaluate(()=>{const g=document.querySelector(".lc .save[data-glyph=ink]");return g?getComputedStyle(g.querySelector("button")).color:null;});
   ok(r&&lum(r)<.2,"light photo glyph "+r);await p.context().close();});
+const contrast=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05);};
+/* material + legibility of every glass control over a photo, measured against the real pixels under it */
+const glassOverPhoto=(p,sel)=>p.evaluate(sel=>[...document.querySelectorAll(sel)].filter(g=>g.getBoundingClientRect().width>0).map(g=>{
+  const host=g.closest(".media")||g.closest(".place"),img=host.querySelector(".media>img,.gal>img");const ir=img.getBoundingClientRect(),gr=g.getBoundingClientRect();
+  const c=document.createElement("canvas");c.width=24;c.height=24;const x=c.getContext("2d");const k=Math.max(ir.width/img.naturalWidth,ir.height/img.naturalHeight),ox=(ir.width-img.naturalWidth*k)/2,oy=(ir.height-img.naturalHeight*k)/2;
+  x.drawImage(img,Math.max(0,(gr.left-ir.left-ox)/k),Math.max(0,(gr.top-ir.top-oy)/k),gr.width/k,gr.height/k,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,gg=0,bb=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];bb+=d[i+2];n++;}
+  const s=getComputedStyle(g),m=s.backgroundColor.match(/[\d.]+/g).map(Number),a=m.length>3?m[3]:1;const avg=[r/n,gg/n,bb/n];const comp=avg.map((v,i)=>a*m[i]+(1-a)*v);
+  const t=g.querySelector("a,button,span");const blur=parseFloat(s.getPropertyValue("--lg-blur"))||0;
+  return{c:g.className,bg:`rgb(${m[0]},${m[1]},${m[2]})`,a,comp:`rgb(${comp.map(Math.round)})`,glyph:getComputedStyle(t).color,txt:t.textContent.trim().length>0,blur};}),sel);
+const checkGlass=(list,tag)=>{ok(list.length>0,tag+" none");for(const g of list){
+  ok(g.blur>=6,`${tag} ${g.c} local blur ${g.blur}`);ok(g.a<=.75,`${tag} ${g.c} not solid a=${g.a}`);
+  ok(!(lum(g.bg)>.85&&g.a>.5),`${tag} ${g.c} white ${g.bg} a=${g.a}`);ok(!(lum(g.bg)<.02&&g.a>=.4),`${tag} ${g.c} heavy dark ${g.bg}`);
+  const k=contrast(g.glyph,g.comp);ok(k>=(g.txt?4.5:3),`${tag} ${g.c} contrast ${k.toFixed(2)} ${g.glyph} on ${g.comp}`);}};
+await T("31 filter button: icon-only glass circle ≥44, labelled, badge when active",async()=>{const p=await page();await openList(p,1);
+  const r=()=>p.evaluate(()=>{const g=document.querySelector(".ftb"),b=g.querySelector("button"),q=b.getBoundingClientRect();return{t:[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(""),w:Math.round(q.width),h:Math.round(q.height),rad:getComputedStyle(g).borderRadius,lab:b.getAttribute("aria-label"),badge:b.querySelector("b")?.textContent||null};});
+  let x=await r();eq([x.t,x.lab,x.badge],["","تصفية",null]);ok(x.w===x.h&&x.w>=44,"circle "+x.w+"x"+x.h);
+  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForTimeout(600);
+  x=await r();ok(/^تصفية، /.test(x.lab)&&x.badge==="١","active "+JSON.stringify(x));await p.context().close();});
+await T("32 filter sheet: grouped, data-backed, sticky مسح + عرض النتائج",async()=>{const p=await page();await openList(p,1);
+  await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(500);
+  const r=await p.evaluate(()=>{const s=document.querySelector(".fsheet");return{g:[...s.querySelectorAll(".fgrp h5")].map(h=>h.textContent),pos:getComputedStyle(s.querySelector(".fgo")).position,btn:[...s.querySelectorAll(".fgo button")].map(b=>b.textContent.trim())};});
+  ok(r.g.length>=2&&r.g.every(t=>["يناسب مين","الميزانية","الوقت"].includes(t)),"groups "+r.g);eq(r.pos,"sticky","footer");ok(r.btn[0]==="مسح"&&/^عرض النتائج/.test(r.btn[1]),"buttons "+r.btn);
+  await p.keyboard.press("Escape");await p.waitForTimeout(80);ok(await p.locator(".fsheet").count()===1,"content stays while the sheet animates out");await p.context().close();});
+await T("33 adaptive glass over a dark photo (Roka): frosted, not white/solid/black, legible",async()=>{const p=await page();await openPlace(p,"روكا");await p.waitForTimeout(700);
+  checkGlass(await glassOverPhoto(p,".place .back .lg-glass,.place .psave .lg-glass"),"roka");await p.context().close();});
+await T("34 adaptive glass over light and varied card photos",async()=>{const p=await page();await openList(p);await p.waitForTimeout(800);
+  checkGlass(await glassOverPhoto(p,".lc .mtop .lg-glass"),"list");
+  await p.goto(BASE);await p.waitForSelector(".wc");await p.evaluate(()=>document.querySelector(".hrail").scrollIntoView({block:"center"}));await p.waitForTimeout(900);
+  checkGlass(await glassOverPhoto(p,".hrail .hc .mtop .lg-glass,.hrail .hc .go2"),"home");await p.context().close();});
 await b.close();console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);

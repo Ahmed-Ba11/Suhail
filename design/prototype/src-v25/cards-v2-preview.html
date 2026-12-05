@@ -626,8 +626,40 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none;curso
 .lc.a .bd{container-type:inline-size}
 @container (max-width:16em){.cacts,.cacts.seg2{grid-template-columns:minmax(0,1fr)}.kseg{justify-self:stretch}.kseg .lg-segmented{min-width:0}}
 /* glyphs on clear glass follow the photo behind them (set by tone()) */
-[data-top=dark] :is(.mtop .save>button,.mtop .gmap,.rate>span,.back .ib>button,.psave .save>button,.psave .gmap){color:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-[data-bot=dark] .go2>a{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+/* ===== notes batch 2 (2026-12-05) ===== */
+/* filter: icon-only glass circle, count badge on its rim */
+.ftb{border-radius:50%}
+.ftb>button{width:44px;height:44px;padding:0;justify-content:center;position:relative;gap:0}
+.ftb svg{width:20px;height:20px}
+.ftb b{position:absolute;top:1px;inset-inline-end:1px;min-width:18px;height:18px;padding-inline:4px;font-size:.6875rem;line-height:1;box-shadow:0 0 0 2px var(--surf)}
+/* filter sheet: grouped cards, chips ≥44, sticky actions */
+.fsheet{padding:0 16px;gap:0}
+.fgrps{display:grid;gap:12px;padding-bottom:12px}
+.fgrp{padding:14px 14px 16px;border-radius:22px;background:color-mix(in srgb,var(--surf) 62%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 4px 14px -12px rgba(31,29,26,.35)}
+.fgrp h5{font:700 .9375rem/1.5 "Thmanyah Sans",sans-serif;color:var(--ink);margin:0 2px 10px}
+.fsheet .fo{gap:8px}
+.fsheet .fo button{display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;font-weight:600;background:color-mix(in srgb,#fff 55%,transparent);transition:background-color .18s var(--out),box-shadow .18s var(--out),scale .12s var(--out)}
+.fsheet .fo button:active{scale:.97}
+.fsheet .fo button svg{width:0;height:16px;opacity:0;transition:width .2s var(--spring),opacity .15s}
+.fsheet .fo button[aria-pressed="true"]{background:color-mix(in srgb,#fff 85%,transparent)}
+.fsheet .fo button[aria-pressed="true"] svg{width:16px;opacity:1}
+.fsheet .fo button[aria-pressed="true"]::before{content:none}
+.fsheet .fgo{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;align-items:center;margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surf) 78%,transparent) 30%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.fsheet .fclr2{height:48px;padding-inline:20px;border:0;border-radius:999px;background:color-mix(in srgb,#fff 55%,transparent);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:700;font-size:.9375rem}
+.fsheet .fgo .show{height:48px}
+@media (prefers-reduced-motion:reduce){.fsheet .fo button,.fsheet .fo button svg{transition:none}}
+/* ADAPTIVE LIQUID GLASS over photos: material + glyph set per control by tone(); local blur, brighter rim and dispersion */
+:is(.media,.place) :is(.mtop,.back,.psave) .lg-glass[data-variant=clear],.hc .go2.lg-glass[data-variant=clear]{--lg-blur:10px;--lg-rim-shine:1;--lg-glass-dispersion:.9;transition:background-color .25s var(--out)}
+.lg-glass[data-glyph] :is(a,button,span){color:var(--glyph)!important}
+.lg-glass[data-glyph=light] :is(a,button,span){filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.lg-glass[data-glyph=light]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -10px rgba(0,0,0,.45)!important}
+.lg-glass[data-glyph=ink]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff,0 6px 16px -10px rgba(14,12,10,.3)!important}
+/* glass over flat or scrolling content: frosted, tinted from the page surface (cream), never white */
+:is(.cacts .det,.ftb,.lk .lkg).lg-glass[data-variant=clear]{--lg-blur:10px;--lg-glass-clear:color-mix(in srgb,var(--surf) 55%,transparent)}
+.dock .mini.lg-glass[data-variant=clear]{--lg-blur:14px;--lg-glass-clear:color-mix(in srgb,var(--surf) 62%,transparent);--lg-rim-shine:1}
+/* the filter sheet sits over busy cards: a denser frosted cream so its own cards never stack on a see-through layer */
+.lg-sheet-panel.lg-glass:has(.fsheet){--lg-glass:color-mix(in srgb,var(--surf) 86%,transparent);--lg-blur:28px}
+.fsheet button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surf),0 0 0 4px var(--navy)!important}
 </style>
 </head>
 <body>
@@ -637,7 +669,7 @@ import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "react
 import {createRoot} from "./vendor/react-dom-client-shim.js";
 import htm from "htm";
 import {Glass,Button,Sheet,SegmentedControl} from "glisse";
-import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel,isDarkArea} from "./app-core-v2.js";
+import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel} from "./app-core-v2.js";
 import {DETAILS} from "./place-data.js";
 const h=htm.bind(React.createElement);
 const A="assets/",STAR=A+"img/suhail-star-clean.webp",STAR3D=A+"img/suhail-star.png";
@@ -686,10 +718,32 @@ function Info({d}){const c=factCells(d,new Date());
   return h`<div class="info" style=${{"--n":c.length}}>${c.map(f=>h`<span key=${f.key}><b class=${f.key==="hours"?"st "+f.state:undefined}>${f.value}${f.key==="spend"?h` <span class="cur">ر.س</span>`:""}</b>${f.label&&h`<small>${f.label}</small>`}</span>`)}</div>`;}
 /* clear glass lets the photo through, so the glyphs on it follow the photo (Apple: content-aware glyphs). Sample the top and
    bottom bands of the decoded photo once and mark its host; CSS turns glyphs white over dark areas. Same-origin images only. */
+/* ADAPTIVE LIQUID GLASS (design-system rule, 2026-12-05): every glass control over a photo samples the pixels under its own rect,
+   then gets a material tinted from them (darkened for light glyphs, lifted for ink glyphs — never white, never solid), a local blur
+   that hides detail but keeps colour and light, and the glyph colour with the higher contrast. Contrast is raised until it passes
+   (4.5:1 text, 3:1 icons). Same-origin photos only; runs once per decoded photo. */
+const L=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+const CR=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const INK=[31,29,26],WHITE=[255,255,255],GA=.5;
+function material(avg,text){const need=text?5:3.6,light=CR(WHITE,avg)>CR(INK,avg),g=light?WHITE:INK;
+  let k=light?.3:.32,tint,comp;
+  for(let i=0;i<8;i++){tint=light?avg.map(v=>v*(1-k)):avg.map(v=>v+(255-v)*k);
+    /* over near-black photos the glass reads as smoked glass, never a heavy black button */
+    for(let j=0;light&&L(tint)<.025&&j<12;j++)tint=tint.map(v=>v+(255-v)*.05);comp=avg.map((v,j)=>GA*tint[j]+(1-GA)*v);if(CR(g,comp)>=need)break;k=Math.min(light?.8:.62,k+.08);}
+  return{tint:"rgba("+tint.map(Math.round).join(",")+","+GA+")",glyph:light?"#fff":"#1F1D1A",light};}
 const tone=e=>{const img=e.currentTarget,host=img.closest(".media")||img.closest(".place");if(!host||!img.naturalWidth)return;
-  try{const w=48,hh=Math.max(4,Math.round(w*img.naturalHeight/img.naturalWidth)),c=document.createElement("canvas");c.width=w;c.height=hh;
-    const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,hh);const band=Math.max(1,Math.round(hh*.3));
-    host.dataset.top=isDarkArea(x.getImageData(0,0,w,band).data)?"dark":"light";host.dataset.bot=isDarkArea(x.getImageData(0,hh-band,w,band).data)?"dark":"light";}catch{}};
+  try{const ir=img.getBoundingClientRect();if(!ir.width)return;const c=document.createElement("canvas");c.width=c.height=12;const x=c.getContext("2d",{willReadFrequently:true});
+    /* object-fit:cover, centred: map screen px → photo px */
+    const k=Math.max(ir.width/img.naturalWidth,ir.height/img.naturalHeight),ox=(ir.width-img.naturalWidth*k)/2,oy=(ir.height-img.naturalHeight*k)/2;
+    const avgAt=r=>{const pad=12,X=Math.max(0,(r.left-pad-ir.left-ox)/k),Y=Math.max(0,(r.top-pad-ir.top-oy)/k);x.clearRect(0,0,12,12);
+      x.drawImage(img,X,Y,Math.min(img.naturalWidth-X,(r.width+pad*2)/k),Math.min(img.naturalHeight-Y,(r.height+pad*2)/k),0,0,12,12);
+      const d=x.getImageData(0,0,12,12).data;let s=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];n++;}return s.map(v=>v/n);};
+    const band=(t)=>avgAt({left:ir.left,top:t?ir.top:ir.bottom-ir.height*.3,width:ir.width-16,height:ir.height*.3-16});
+    host.dataset.top=L(band(true))<.2?"dark":"light";host.dataset.bot=L(band(false))<.2?"dark":"light";
+    const scope=host.classList.contains("place")?host.querySelectorAll(".back .lg-glass,.psave .lg-glass"):host.querySelectorAll(".mtop .lg-glass,.go2");
+    for(const g of scope){const r=g.getBoundingClientRect();if(!r.width)continue;const m=material(avgAt(r),!!g.querySelector("a,button,span")?.textContent.trim());
+      g.style.setProperty("--lg-glass-clear",m.tint);g.style.setProperty("--glyph",m.glyph);g.dataset.glyph=m.light?"light":"ink";}}catch{}};
+const Tick=I(h`<path d="M5 12.5l4.2 4.2L19 7"/>`,2.4);
 const MapI=I(h`<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>`,1.8);
 /* V4 note 3: Google Maps from the stored place_id only (no Google details kept or shown here) */
 function GMap({d}){const u=mapsUrl(d);return u&&h`<${Glass} interactive className="gmapg" variant="clear"><a class="gmap" href=${u} target="_blank" rel="noopener" aria-label=${"افتح "+d.n+" في خرائط قوقل"} onClick=${e=>e.stopPropagation()}><${MapI}/></a><//>`;}
@@ -942,7 +996,7 @@ function App({full,touch}){
       <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)} glass=${lightGlass}/>
         <h2>${CATS[cat].t}<small>${AR(listItems.length)} أماكن في ${c.name}</small></h2></div>
         <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${[{value:"cheap",label:"الأوفر"},{value:"near",label:"الأقرب"}]}/></div>
-          <${Glass} interactive className="ftb" variant="clear"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>تصفية${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
+          <${Glass} interactive className="ftb" variant="clear"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
           ${nAct>0&&h`<button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button>`}</div></div>
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} ctl=${ctl} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} bd=${!placeObj}/>`)}
         ${listItems.length===0&&h`<div class="lempty" role="status"><h3>ما فيه أماكن بهالتصفية</h3><p>خفّف الاختيارات وتطلع لك أماكن أكثر.</p><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button></div>`}</div>
@@ -957,12 +1011,12 @@ function App({full,touch}){
 
     ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
     <div class="homebar"></div>
-    <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${fOpen&&draft&&h`<div class="fsheet">
-      ${fitOpts.length>0&&h`<div><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<button type="button" data-fopt key=${t} aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}>${t}</button>`)}</div></div>`}
-      ${hasBudget&&h`<div><h5>الميزانية</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}>أقل من ${AR(budgetCap)} ر.س للشخص</button></div></div>`}
-      ${hasOpen&&h`<div><h5>الوقت</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}>مفتوح الحين</button></div></div>`}
-      <div class="fgo"><button type="button" class="fclr" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button>
-        <button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>اعرض ${AR(catItems.filter(d=>passes(d,draft)).length)} أماكن</button></div></div>`}<//>
+    <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${draft&&h`<div class="fsheet"><div class="fgrps">
+      ${fitOpts.length>0&&h`<section class="fgrp"><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<button type="button" data-fopt key=${t} aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}><${Tick}/>${t}</button>`)}</div></section>`}
+      ${hasBudget&&h`<section class="fgrp"><h5>الميزانية</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button></div></section>`}
+      ${hasOpen&&h`<section class="fgrp"><h5>الوقت</h5><div class="fo"><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button></div></section>`}</div>
+      <div class="fgo"><button type="button" class="fclr2" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button>
+        <button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>عرض النتائج (${AR(catItems.filter(d=>passes(d,draft)).length)})</button></div></div>`}<//>
     <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
       <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>
         ${Object.entries(CITIES).map(([k,v])=>h`<${Button} key=${k} size="lg" aria-current=${k===city?"true":undefined} tint=${k===city?"rgba(255,255,255,.95)":undefined} style=${k===city?{color:"#1D1F42",fontWeight:700}:undefined} onClick=${()=>{setCity(k);setSheet(false);}}>${k===city?"✓ ":""}${v.name}<//>`)}</div><//>
