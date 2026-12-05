@@ -53,21 +53,17 @@ await T("11 spacing: heading→content tighter than section→section",async()=>
   const r=await p.evaluate(()=>{const s=[...document.querySelectorAll(".pb>section")];const gaps=[];for(let i=1;i<s.length;i++)gaps.push(s[i].getBoundingClientRect().top-s[i-1].getBoundingClientRect().bottom);
     const hc=[...document.querySelectorAll(".pb section>h4")].map(h=>h.nextElementSibling?h.nextElementSibling.getBoundingClientRect().top-h.getBoundingClientRect().bottom:0);return{sec:Math.min(...gaps),head:Math.max(...hc)};});
   ok(r.head<r.sec,"head "+r.head+" sec "+r.sec);await p.context().close();});
-await T("12 list: no A/B card switch; control-variant switch present",async()=>{const p=await page();await openList(p);
-  eq(await p.getByRole("button",{name:"B",exact:true}).count(),0,"B card button");ok(await p.getByRole("radiogroup",{name:"شكل أزرار البطاقة (للمراجعة)"}).count()===1,"variant switch");await p.context().close();});
+await T("12 list: no A/B card switch, no control-variant switch (variant A approved)",async()=>{const p=await page();await openList(p);
+  eq(await p.getByRole("button",{name:"B",exact:true}).count(),0,"B card button");eq(await p.getByRole("radiogroup",{name:"شكل أزرار البطاقة (للمراجعة)"}).count(),0,"variant switch");await p.context().close();});
 await T("13 variant A: «عرض المزيد»⇄«عرض أقل», independent, no navigation, scroll kept",async()=>{const p=await page();await openList(p);
   const r=await p.evaluate(async()=>{const L=document.querySelector(".list");L.scrollTop=200;await new Promise(r=>setTimeout(r,150));const cards=[...document.querySelectorAll(".lc")];
     const btn=cards[1].querySelector(".xa");const t0=btn.textContent.trim(),s0=L.scrollTop;btn.click();await new Promise(r=>setTimeout(r,500));
     return{t0,t1:btn.textContent.trim(),exp:btn.getAttribute("aria-expanded"),others:cards.filter((c,i)=>i!==1&&c.classList.contains("x")).length,place:document.querySelector(".place").classList.contains("on"),dS:L.scrollTop-s0,
       order:(()=>{const d=cards[1].querySelector(".det.pri").getBoundingClientRect(),x=btn.getBoundingClientRect();return d.left<x.left&&Math.abs(d.height-x.height)<1&&d.width>x.width;})()};});
   eq([r.t0,r.t1,r.exp,r.others,r.place,r.dS,r.order],["عرض المزيد","عرض أقل","true",0,false,0,true]);await p.context().close();});
-await T("14 variant B: segmented مختصر|موسّع per card, details on the left",async()=>{const p=await page();await openList(p);
-  await p.getByRole("radio",{name:"مقسّم"}).click();await p.waitForTimeout(200);
-  const g=p.getByRole("radiogroup",{name:/^كثافة /});ok(await g.count()>=3,"per-card groups "+await g.count());
-  await g.nth(0).getByRole("radio",{name:"موسّع"}).click();await p.waitForTimeout(400);
-  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll(".lc")];const d=c[0].querySelector(".det.pri").getBoundingClientRect(),s=c[0].querySelector(".kseg").getBoundingClientRect();
-    return{x0:c[0].classList.contains("x"),x1:c[1].classList.contains("x"),left:d.left<s.left};});
-  eq([r.x0,r.x1,r.left],[true,false,true]);await p.context().close();});
+await T("14 variant B removed: every card has the expandable button, no per-card segmented control, even with ?ctl=seg",async()=>{const p=await page();await p.goto(BASE.replace("?full","?full&ctl=seg"));await p.waitForSelector(".wc");await openList(p);
+  const r=await p.evaluate(()=>{const c=[...document.querySelectorAll(".lc")];return{n:c.length,xa:c.filter(e=>e.querySelector(".xa")).length,seg:document.querySelectorAll(".lc .lg-segmented,.kseg").length};});
+  ok(r.n>=3&&r.xa===r.n,"expand buttons "+JSON.stringify(r));eq(r.seg,0,"segmented in cards");await p.context().close();});
 await T("15 filter: opens, narrows, shows active count, clears",async()=>{const p=await page();await openList(p,1);
   const n0=await p.locator(".lc").count();await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);
   const opt=p.locator("[data-fopt]").first();await opt.click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForTimeout(400);
