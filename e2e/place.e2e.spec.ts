@@ -13,6 +13,18 @@ async function firstPlace(page: Page): Promise<{ id: string; nameAr: string }> {
 }
 
 test.describe("place page", () => {
+  test("«دلّني» opens Google Maps directions to this place (dock and card)", async ({ page }) => {
+    const feed = await (await page.request.post("/api/places/feed", { data: { city: "riyadh", sort: "best", limit: 10 } })).json();
+    const p = feed.items.map((i: { place: { id: string; nameAr: string; googlePlaceId: string | null } }) => i.place).find((x: { googlePlaceId: string | null }) => x.googlePlaceId);
+    const want = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.nameAr) + "&destination_place_id=" + encodeURIComponent(p.googlePlaceId) + "&travelmode=driving";
+    await seed(page);
+    await page.goto("/place/" + p.id);
+    await expect(page.locator(".dock .cta")).toHaveAttribute("href", want);
+    // a rail card (similar places) uses the same directions link
+    const card = page.locator(".sim .hc a[aria-label^='دلّني على']").first();
+    if (await card.count()) await expect(card).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=[^&]+&destination_place_id=[^&]+&travelmode=driving$/);
+  });
+
   test("an unknown place is a 404", async ({ page }) => {
     const r = await page.goto("/place/not-a-place");
     expect(r?.status()).toBe(404);

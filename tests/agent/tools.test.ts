@@ -4,6 +4,7 @@ import { runTool } from "@/lib/agent/tools";
 import { dataset } from "@/lib/data/places";
 import { eventStatus } from "@/lib/data/transform";
 import { fakeDeps } from "./fake-deps";
+import { directionsUrl } from "@/lib/view/facts";
 
 describe("agent tools (read-only, deterministic)", () => {
   it("get_events never returns ended events", async () => {
@@ -24,6 +25,15 @@ describe("agent tools (read-only, deterministic)", () => {
     expect(links.booking).toMatch(/^https:/);
     expect(links.call).toBe("tel:0120000000");
     expect(ledger.urls.has(links.booking!)).toBe(true);
+  });
+
+  it("get_place_links directions is the same Google directions link as «دلّني» in the app", async () => {
+    const ledger = new ToolLedger();
+    const p = dataset().places.find((x) => x.googlePlaceId)!;
+    const links = (await runTool("get_place_links", { id: p.id }, ledger, fakeDeps())) as Record<string, string | null>;
+    expect(links.directions).toBe(directionsUrl({ name: p.nameAr, gpid: p.googlePlaceId, fallback: p.navigationUrl }));
+    expect(links.directions).toMatch(/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&.*destination_place_id=/);
+    expect(ledger.urls.has(links.directions!)).toBe(true);
   });
 
   it("uncertain cost is reported as text, never a number", async () => {

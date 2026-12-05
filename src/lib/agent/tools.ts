@@ -8,6 +8,7 @@ import { getPlace, placesInCity, dataset } from "../data/places";
 import { eventStatus } from "../data/transform";
 import type { Place } from "../data/types";
 import { similarTo } from "../reco/rank";
+import { directionsUrl } from "../view/facts";
 import { NO_INFO_AR } from "./output";
 import type { ToolLedger } from "./ledger";
 import type { LivePlace } from "../google/places";
@@ -95,7 +96,8 @@ export async function runTool(name: string, rawArgs: unknown, ledger: ToolLedger
         website: live?.websiteUri ?? p.officialWebsite,
         call: live?.phone ? `tel:${live.phone.replace(/[^0-9+]/g, "")}` : null,
         tickets: p.event?.ticketUrl ?? null,
-        directions: live?.googleMapsUri ?? null,
+        // one source with «دلّني» in the app: Google directions from the stored place_id
+        directions: directionsUrl({ name: p.nameAr, gpid: p.googlePlaceId, fallback: p.navigationUrl }),
       };
       Object.values(links).forEach((u) => ledger.addUrl(u));
       return Object.fromEntries(Object.entries(links).map(([k, v]) => [k, v && ledger.urls.has(v) ? v : null]));

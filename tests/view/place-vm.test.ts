@@ -36,10 +36,11 @@ describe("toPlaceVM over the real dataset", () => {
       if (p.img?.creditUrl) expect(p.img.creditUrl).toMatch(/^https?:\/\//);
     }
   });
-  it("«دلّني» is a real http(s) link or nothing", () => {
+  it("«دلّني» opens Google directions from the place_id, else our own real link, else nothing", () => {
     const raw = dataset().places[0]!;
-    expect(toPlaceVM({ ...raw, navigationUrl: "javascript:alert(1)" }).nav).toBeNull();
-    expect(toPlaceVM({ ...raw, navigationUrl: "https://maps.example.com/x" }).nav).toBeNull();
+    expect(toPlaceVM({ ...raw, googlePlaceId: "ChIJ1" }).nav).toMatch(/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=.+&destination_place_id=ChIJ1&travelmode=driving$/);
+    expect(toPlaceVM({ ...raw, googlePlaceId: null, navigationUrl: "javascript:alert(1)" }).nav).toBeNull();
+    expect(toPlaceVM({ ...raw, googlePlaceId: null, navigationUrl: "https://maps.example.com/x" }).nav).toBeNull();
     for (const p of all) if (p.nav) expect(p.nav).toMatch(/^https:\/\//);
   });
   it("carries no Google details (only place_id)", () => {

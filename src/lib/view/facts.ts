@@ -42,6 +42,15 @@ export function mapsUrl(d: { name: string; gpid: string | null }): string | null
   return d.gpid ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d.name) + "&query_place_id=" + encodeURIComponent(d.gpid) : null;
 }
 
+/**
+ * «دلّني»: Google Maps directions to the place. On iPhone this universal link opens the Google Maps app when it is
+ * installed, the web otherwise. The stored place_id comes first; without one, our own navigation link if it is real.
+ */
+export function directionsUrl(d: { name: string; gpid: string | null; fallback: string | null }): string | null {
+  if (d.gpid) return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(d.name) + "&destination_place_id=" + encodeURIComponent(d.gpid) + "&travelmode=driving";
+  return real(d.fallback) ? d.fallback : null;
+}
+
 export function ratingLabel(r: number | null | undefined): string | null {
   return typeof r === "number" && r >= 1 && r <= 5 ? AR(r.toFixed(1)).replace(".", "٫") : null;
 }

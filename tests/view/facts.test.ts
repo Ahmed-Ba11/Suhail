@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actions, factCells, mapsUrl, ratingLabel, simReason, sortItems, sortOpts, typeOf, typeOpts } from "@/lib/view/facts";
+import { actions, directionsUrl, factCells, mapsUrl, ratingLabel, simReason, sortItems, sortOpts, typeOf, typeOpts } from "@/lib/view/facts";
 import type { PlaceVM } from "@/lib/view/types";
 
 const THU10 = new Date(2026, 11, 3, 10);
@@ -82,4 +82,16 @@ describe("types and sorting", () => {
     const a = vm({ id: "a", spend: { low: 80, high: null, exact: false } }), b = vm({ id: "b" }), c = vm({ id: "c", spend: { low: 20, high: 40, exact: false } });
     expect(sortItems([a, b, c], {}, "cheap").map((x) => x.id)).toEqual(["c", "a", "b"]);
   });
+});
+
+describe("directionsUrl: «دلّني» opens Google Maps directions (the app on iPhone when installed)", () => {
+  it("builds directions from the stored place_id first", () => {
+    expect(directionsUrl({ name: "روكا ميدتاون", gpid: "ChIJ12", fallback: "https://maps.app.goo.gl/x" })).toBe(
+      "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent("روكا ميدتاون") + "&destination_place_id=ChIJ12&travelmode=driving");
+  });
+  it("without a place_id, uses our own navigation link when it is a real web link", () => {
+    expect(directionsUrl({ name: "x", gpid: null, fallback: "https://maps.app.goo.gl/x" })).toBe("https://maps.app.goo.gl/x");
+    expect(directionsUrl({ name: "x", gpid: null, fallback: "javascript:alert(1)" })).toBeNull();
+  });
+  it("with neither, nothing (the button hides)", () => expect(directionsUrl({ name: "x", gpid: null, fallback: null })).toBeNull());
 });
