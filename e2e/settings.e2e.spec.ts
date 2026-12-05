@@ -99,6 +99,28 @@ test.describe("settings", () => {
     await expect(page.locator("article#" + CSS_ID(a!.id))).toContainText(a!.name);
   });
 
+  test("privacy: every question section is named by its own heading (unique ids)", async ({ page }) => {
+    await seed(page);
+    await page.goto("/privacy");
+    const ids = await page.locator("main.doc h2").evaluateAll((hs) => hs.map((h) => h.id));
+    expect(ids.length).toBeGreaterThan(1);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test("ملفي → خصوصيتك → «رجوع» goes back to ملفي in history (not a new entry)", async ({ page }) => {
+    await seed(page);
+    await page.goto("/settings");
+    await ready(page);
+    const len = await page.evaluate(() => history.length);
+    await page.getByRole("link", { name: "خصوصيتك" }).click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await page.getByRole("button", { name: "رجوع" }).click();
+    await expect(page).toHaveURL(/\/settings$/);
+    await page.goForward();
+    await expect(page).toHaveURL(/\/privacy$/); // we went back, so forward returns to the page we left
+    expect(await page.evaluate(() => history.length)).toBe(len + 1);
+  });
+
   test("360px: no horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await seed(page);

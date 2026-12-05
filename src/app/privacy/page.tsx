@@ -19,9 +19,9 @@ export default function Page() {
       <ul className="doc-three" aria-label="خصوصيتك في ٣ أسطر">
         {p.three.map((r, i) => <li key={i}><Runs r={r} /></li>)}
       </ul>
-      {p.qa.map((x) => (
-        <section key={x.q} aria-labelledby={"q" + x.q.length + x.q.charCodeAt(0)}>
-          <h2 id={"q" + x.q.length + x.q.charCodeAt(0)}>{x.q}</h2>
+      {p.qa.map((x, i) => (
+        <section key={i} aria-labelledby={"q" + i}>
+          <h2 id={"q" + i}>{x.q}</h2>
           {x.a.map((r, i) => <p key={i}><Runs r={r} /></p>)}
         </section>
       ))}

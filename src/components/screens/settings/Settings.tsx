@@ -120,8 +120,8 @@ export function Settings({ places }: { places: PlaceVM[] }) {
               <input ref={file} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void restore(e.target.files?.[0])} />
             </label>
           </li>
-          <li><Link className="st-row" href="/privacy"><Icon name="globe" /><span className="grow">خصوصيتك</span><Icon name="back" /></Link></li>
-          <li><Link className="st-row" href="/sources"><Icon name="ticket" /><span className="grow">من وين نجيب المعلومات؟</span><Icon name="back" /></Link></li>
+          <li><Link className="st-row" href="/privacy" onClick={(e) => { e.preventDefault(); pushInApp(router, "/privacy"); }}><Icon name="globe" /><span className="grow">خصوصيتك</span><Icon name="back" /></Link></li>
+          <li><Link className="st-row" href="/sources" onClick={(e) => { e.preventDefault(); pushInApp(router, "/sources"); }}><Icon name="ticket" /><span className="grow">من وين نجيب المعلومات؟</span><Icon name="back" /></Link></li>
           <li><button type="button" className="st-row st-danger" onClick={() => setWipe(true)}><Icon name="trash" /><span className="grow">امسح كل بياناتي</span></button></li>
         </ul>
       </section>

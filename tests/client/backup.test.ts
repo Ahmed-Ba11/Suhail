@@ -34,4 +34,17 @@ describe("restoreBackup: checked before anything is kept", () => {
     expect(getState().saved).toEqual(["ok"]);
     expect(localStorage.getItem("suhail:v1")).not.toMatch(/lat|lng/);
   });
+  it("drops visits from the future, fractional times and over-long ids", () => {
+    const r = restoreBackup(JSON.stringify({ app: "suhail", khutak: [{ id: "a", at: Date.now() + 3 * 86_400_000 }, { id: "b", at: 1.5 }, { id: "x".repeat(201), at: 2 }, { id: "ok", at: 3 }] }));
+    expect(r).toEqual({ ok: true, added: 1 });
+    expect(getState().khutak).toEqual([{ id: "ok", at: 3 }]);
+  });
+  it("«added» counts only what is kept after the 500 cap; saved places are capped too", () => {
+    update((s) => ({ ...s, khutak: Array.from({ length: 500 }, (_, i) => ({ id: "n" + i, at: 1000 + i })) }));
+    const old = Array.from({ length: 10 }, (_, i) => ({ id: "o" + i, at: 1 + i })); // older than everything here: cut by the cap
+    const r = restoreBackup(JSON.stringify({ app: "suhail", khutak: old, saved: Array.from({ length: 900 }, (_, i) => "p" + i) }));
+    expect(r).toEqual({ ok: true, added: 0 });
+    expect(getState().khutak).toHaveLength(500);
+    expect(getState().saved.length).toBeLessThanOrEqual(500);
+  });
 });
