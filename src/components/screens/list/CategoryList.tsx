@@ -7,7 +7,7 @@
 import { SegmentedControl } from "glisse";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AG, Chip, IconButton, Icon, PlaceCard, Sheet } from "@/components/ui";
+import { AG, Chip, IconButton, Icon, PlaceCard, Sheet, Skeleton } from "@/components/ui";
 import { useLive } from "@/lib/client/live";
 import { update, useHydrated, useStore } from "@/lib/client/store";
 import type { Category } from "@/lib/data/types";
@@ -15,7 +15,7 @@ import { CATS } from "@/lib/view/cats";
 import { cityMeta } from "@/lib/view/cities";
 import { sortItems, sortOpts } from "@/lib/view/facts";
 import { AR, placesCount } from "@/lib/view/format";
-import { activeCount, BUDGET_CAP, filterAvail, NO_FILTER, passes, type Filter } from "@/lib/view/list-filter";
+import { activeCount, BUDGET_CAP, effective, filterAvail, filterLabel, NO_FILTER, passes, type Filter } from "@/lib/view/list-filter";
 import type { PlaceVM, SortMode } from "@/lib/view/types";
 import "@/components/blocks/list/list.css";
 
@@ -44,8 +44,11 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
   const ftb = useRef<HTMLButtonElement>(null);
   const avail = useMemo(() => filterAvail(catItems, live, now), [catItems, live, now]);
   const sorted = useMemo(() => sortItems(catItems, live, sort), [catItems, live, sort]);
-  const items = sorted.filter((d) => passes(d, live[d.id], now, flt));
-  const nAct = activeCount(flt);
+  const on = effective(flt, avail);
+  const items = sorted.filter((d) => passes(d, live[d.id], now, on));
+  const nAct = activeCount(on);
+  // a deep link before any city was chosen: the first run picks one (never a silent «الرياض»)
+  useEffect(() => { if (ready && !s.city) router.replace("/"); }, [ready, s.city]); // eslint-disable-line react-hooks/exhaustive-deps
   const draftCount = catItems.filter((d) => passes(d, live[d.id], now, draft)).length;
 
   const openFilter = () => { setDraft(flt); setOpen(true); };
@@ -67,7 +70,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
       <header className="lhead">
         <div className="lrow">
           <IconButton label="رجوع للرئيسية" icon="back" onClick={() => router.push("/")} />
-          <h1 tabIndex={-1}>{CATS[cat].t}<small>{placesCount(catItems.length)} في {c.name}</small></h1>
+          <h1 tabIndex={-1}>{CATS[cat].t}{ready && s.city && <small>{placesCount(items.length)} في {c.name}</small>}</h1>
         </div>
         <div className="tools">
           {opts.length > 1 && (
@@ -76,7 +79,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
             </div>
           )}
           <AG className="ftb">
-            <button type="button" ref={ftb} aria-label={nAct ? "تصفية، " + AR(nAct) + " نشطة" : "تصفية"} onClick={openFilter}>
+            <button type="button" ref={ftb} aria-label={filterLabel(nAct)} onClick={openFilter}>
               <Icon name="sliders" />{nAct > 0 && <b aria-hidden="true">{AR(nAct)}</b>}
             </button>
           </AG>
@@ -84,7 +87,7 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
         </div>
       </header>
 
-      <div className="lbody">
+      {ready && s.city ? <div className="lbody">
         {items.map((d, i) => (
           <PlaceCard key={d.id} size="list" d={d} live={live[d.id]} now={now} onOpen={openPlace}
             saved={s.saved.includes(d.id)} onToggleSave={toggleSave} priority={i === 0} />
@@ -92,11 +95,12 @@ export function CategoryList({ cat, places }: { cat: Category; places: PlaceVM[]
         {items.length === 0 && (
           <div className="lempty" role="status">
             <h2>{catItems.length ? "ما فيه أماكن بهالتصفية" : "ما عندنا أماكن هنا بعد"}</h2>
-            <p>{catItems.length ? "خفّف الاختيارات وتطلع لك أماكن أكثر." : "نضيف أماكن جديدة باستمرار، وتقدر تسأل سهيل عن طلعتك."}</p>
+            <p>{catItems.length ? "خفّف الاختيارات وتطلع لك أماكن أكثر." : "نضيف أماكن جديدة باستمرار، وسهيل يدلّك على طلعتك."}</p>
             {nAct > 0 && <AG className="fclrg"><button type="button" className="fclr" onClick={clear}>امسح التصفية</button></AG>}
+            {!catItems.length && <AG className="fclrg"><button type="button" className="fclr" onClick={() => router.push("/suhail")}>اسأل سهيل</button></AG>}
           </div>
         )}
-      </div>
+      </div> : <div className="lbody" aria-busy="true"><Skeleton /><Skeleton /></div>}
 
       <Sheet open={open} onOpenChange={(o) => { setOpen(o); if (!o) backToFilter(); }} title="تصفية">
         <div className="fsheet">

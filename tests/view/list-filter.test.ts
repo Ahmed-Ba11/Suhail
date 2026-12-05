@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeCount, BUDGET_CAP, filterAvail, NO_FILTER, passes } from "@/lib/view/list-filter";
+import { activeCount, BUDGET_CAP, effective, filterAvail, filterLabel, NO_FILTER, passes } from "@/lib/view/list-filter";
 import type { PlaceVM } from "@/lib/view/types";
 
 const base: PlaceVM = {
@@ -31,12 +31,11 @@ describe("list filter", () => {
 
   it("type matches any chosen type", () => {
     const f = { ...NO_FILTER, type: ["مختصة"] };
-    const types = filterAvail([p({ sub: ["مقهى مختص"] }), p({ id: "b", sub: [] })], {}, now).types;
-    if (types.length) {
-      const g = { ...NO_FILTER, type: [types[0]!] };
-      expect(passes(p({ sub: ["مقهى مختص"] }), undefined, now, g)).toBe(true);
-      expect(passes(p({ id: "b", sub: [] }), undefined, now, g)).toBe(false);
-    }
+    const types = filterAvail([p({ sub: ["قهوة مختصة"] }), p({ id: "b", sub: [] })], {}, now).types;
+    expect(types.length).toBe(1);
+    const g = { ...NO_FILTER, type: [types[0]!] };
+    expect(passes(p({ sub: ["قهوة مختصة"] }), undefined, now, g)).toBe(true);
+    expect(passes(p({ id: "b", sub: [] }), undefined, now, g)).toBe(false);
     expect(passes(p({ sub: [] }), undefined, now, f)).toBe(false);
   });
 
@@ -45,6 +44,18 @@ describe("list filter", () => {
     expect(none).toMatchObject({ hasOpen: false, hasBudget: false });
     const some = filterAvail([p({ spend: { low: 40, high: 60, exact: false } }), p({ id: "b" })], { b: { etaMin: null, rating: null, openNow: true } }, now);
     expect(some).toMatchObject({ hasOpen: true, hasBudget: true });
+  });
+
+  it("a choice the list can no longer answer is dropped (city or live data changed)", () => {
+    const f = { type: ["قهوة مختصة", "غير موجود"], budget: true, open: true };
+    expect(effective(f, { types: ["قهوة مختصة"], hasOpen: false, hasBudget: true })).toEqual({ type: ["قهوة مختصة"], budget: true, open: false });
+  });
+
+  it("names the active count in Arabic", () => {
+    expect(filterLabel(0)).toBe("تصفية");
+    expect(filterLabel(1)).toBe("تصفية، خيار واحد مفعّل");
+    expect(filterLabel(2)).toBe("تصفية، خياران مفعّلان");
+    expect(filterLabel(3)).toBe("تصفية، ٣ خيارات مفعّلة");
   });
 
   it("counts active choices", () => {

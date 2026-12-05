@@ -1,5 +1,6 @@
 /** E2E (WebKit iPhone): category list — city places, sort, filter sheet, save, empty state, back. */
 import { expect, test, type Page } from "@playwright/test";
+import { placesCount } from "../src/lib/view/format";
 
 test.use({ serviceWorkers: "block" });
 const AR = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]!);
@@ -9,6 +10,7 @@ async function list(page: Page, cat = "restaurant", query = "") {
   await page.evaluate(() => localStorage.setItem("suhail:v1", JSON.stringify({ city: "riyadh", seen: { welcome: true, locNotice: true, who: true } })));
   await page.goto("/list/" + cat + query);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator(".lbody article").first()).toBeVisible(); // past the loading skeleton
 }
 const cards = (page: Page) => page.locator(".lbody article");
 
@@ -19,7 +21,14 @@ test.describe("category list", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("في الرياض");
     const n = await cards(page).count();
     expect(n).toBeGreaterThan(0);
-    await expect(page.getByRole("heading", { level: 1 }).locator("small")).toContainText(n > 10 ? AR(n) : n > 2 ? AR(n) : "");
+    await expect(page.getByRole("heading", { level: 1 }).locator("small")).toHaveText(placesCount(n) + " في الرياض");
+  });
+
+  test("a deep link before any city was chosen goes to the first run, never a silent «الرياض»", async ({ page }) => {
+    await page.goto("/~offline");
+    await page.evaluate(() => localStorage.removeItem("suhail:v1"));
+    await page.goto("/list/cafe");
+    await expect(page).toHaveURL(/localhost:\d+\/(welcome)?$/);
   });
 
   test("without location there is no «الأقرب» sort", async ({ page }) => {
@@ -74,8 +83,9 @@ test.describe("category list", () => {
     await expect(dialog).toBeHidden();
     const n = await cards(page).count();
     expect(n).toBeLessThanOrEqual(all);
-    expect(label).toContain(AR(n));
-    await expect(page.getByRole("button", { name: "تصفية، ١ نشطة" })).toBeVisible();
+    expect(label).toContain("(" + AR(n) + ")");
+    await expect(page.getByRole("heading", { level: 1 }).locator("small")).toHaveText(placesCount(n) + " في الرياض");
+    await expect(page.getByRole("button", { name: "تصفية، خيار واحد مفعّل" })).toBeVisible();
     await page.getByRole("button", { name: "امسح التصفية" }).first().click();
     await expect(cards(page)).toHaveCount(all);
   });
