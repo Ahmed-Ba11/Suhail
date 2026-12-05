@@ -185,4 +185,14 @@ await T("36 sheets are a thick material: panel ≥ 92% opaque, never solid white
   await p.locator("[data-fopt]").first().click();await p.waitForTimeout(300);const sel=await p.evaluate(()=>{const g=document.querySelector(".fog[data-on]");const b=g.querySelector("button");return {c:getComputedStyle(b).color,sh:getComputedStyle(g).boxShadow};});
   ok(/29, 31, 66|0\.11\d* 0\.12\d* 0\.25/.test(sel.c),"selected chip glyph navy "+sel.c);ok(/inset/.test(sel.sh)&&/29, 31, 66/.test(sel.sh),"selected chip navy rim "+sel.sh);
   for(const c of [c1,c2]){ok(c[3]>=.92,"sheet alpha "+c[3]);ok(!(c[0]>=254&&c[1]>=254&&c[2]>=254&&c[3]>=.99),"solid white "+c);}await p.context().close();});
+await T("37 filter sheet is one glass piece; city sheet has no visible title but keeps an accessible name",async()=>{const p=await page();await p.waitForTimeout(500);
+  await p.locator(".loc button").first().click();await p.waitForTimeout(1200);
+  const c=await p.evaluate(()=>{const d=document.querySelector("dialog[open]");return{txt:[...d.querySelectorAll("h1,h2,h3,.lg-sheet-title")].map(x=>x.textContent.trim()).filter(Boolean),vis:d.innerText.includes("وين أنت اليوم"),name:d.getAttribute("aria-label")||d.querySelector("[aria-label]")?.getAttribute("aria-label")};});
+  eq([c.txt,c.vis],[[],false],"city sheet title");eq(c.name,"اختيار المدينة","city sheet name");
+  const cs=await p.evaluate(()=>[...document.querySelectorAll("dialog[open] .cityg")].map(g=>({ag:g.dataset.ag,on:g.hasAttribute("data-on"),sh:getComputedStyle(g).boxShadow,h:g.getBoundingClientRect().height})));
+  eq(cs.map(x=>[x.ag,x.on]),[["surface",true],["surface",false],["surface",false]],"city options share the AG surface + one selected");ok(/inset/.test(cs[0].sh)&&cs.every(x=>x.h>=44),"selected rim, ≥44 "+JSON.stringify(cs));await p.keyboard.press("Escape");await p.waitForTimeout(900);
+  await openList(p,1);await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(1200);
+  const g=await p.evaluate(()=>[...document.querySelectorAll(".fsheet .fgrp")].map((x,i)=>{const cs=getComputedStyle(x);return{bg:cs.backgroundColor,sh:cs.boxShadow,line:i?cs.borderTopWidth:"-"};}));
+  ok(g.length>=2,"groups");for(const x of g){ok(/rgba\(0, 0, 0, 0\)|transparent/.test(x.bg),"inner card bg "+x.bg);eq(x.sh,"none","inner card shadow");}
+  ok(g.slice(1).every(x=>parseFloat(x.line)>0&&parseFloat(x.line)<=1),"hairline between groups "+g.map(x=>x.line));await p.context().close();});
 await b.close();console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);
