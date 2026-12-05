@@ -152,3 +152,19 @@ export function hoursView(raw,date){
 export function isDarkArea(rgba){if(!rgba||rgba.length<4)return false;let s=0,n=0;
   const lin=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;};
   for(let i=0;i+3<rgba.length;i+=16){s+=.2126*lin(rgba[i])+.7152*lin(rgba[i+1])+.0722*lin(rgba[i+2]);n++;}return n>0&&s/n<.2;}
+/* Filter by type (2026-12-05): the stored subcategories fold into a few main types per category.
+   Tags about ambience or use (e.g. «عمل ومذاكرة», «وجهة مفتوحة») are not types: that is for the place page or asking Suhail. */
+const TYPES={
+  restaurant:[["سعودي",["سعودي","نجدي","حجازي"]],["شرقي ومشاوي",["لبناني","شرق أوسطي","مصري","تركي","مشاوي","كباب"]],["برجر",["برجر","أمريكي"]],
+    ["إيطالي",["إيطالي","بيتزا","باستا"]],["آسيوي",["ياباني","روباتا","بيروفي","نيكّي"]],["بحري",["بحري"]],["ستيك",["ستيك"]],["فرنسي ومتوسطي",["فرنسي","متوسطي"]]],
+  cafe:[["قهوة مختصة",["قهوة مختصة","محمصة","قهوة"]],["حلويات",["حلويات"]],["مخابز",["مخبز","مخابز"]]],
+  shopping:[["مولات",["مول"]],["أسواق",["سوق","سوق شعبي"]],["متاجر",["متجر","متاجر"]]],
+  event:[["رياضة",["كرة القدم","رياضة","جري"]],["ثقافة وفنون",["ثقافة","تجربة ثقافية دائمة","معرض","متحف"]],["أسواق موسمية",["سوق موسمي"]],["طبيعة",["الحياة البرية"]]],
+  tourism:[["تاريخ وتراث",["تاريخي","معلم تاريخي","ثقافي"]],["متاحف",["متحف"]],["طبيعة",["طبيعة"]]]};
+export function typeOf(d){const sub=d.sub||[];return (TYPES[d.cat]||[]).filter(([,raw])=>raw.some(r=>sub.includes(r))).map(([t])=>t);}
+/* only types that actually narrow the list (some places, not all), most common first */
+export function typeOpts(items){const n={};items.forEach(d=>typeOf(d).forEach(t=>n[t]=(n[t]||0)+1));
+  return Object.entries(n).filter(([,k])=>k<items.length).sort((a,b)=>b[1]-a[1]).map(([t])=>t);}
+/* sort, not filter: «الأعلى تقييمًا» joins only when at least two places carry a rating. LTR order for the RTL segmented control. */
+export function sortOpts(items){const o=[{value:"cheap",label:"الأوفر"},{value:"near",label:"الأقرب"}];
+  return items.filter(d=>typeof d.rating==="number").length>=2?[{value:"rated",label:"الأعلى تقييمًا"},...o]:o;}

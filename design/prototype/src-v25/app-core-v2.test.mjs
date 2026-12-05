@@ -142,3 +142,23 @@ test("isDarkArea: glyphs go white only over a dark photo area",()=>{
   const px=(r,g,b,n=16)=>Uint8ClampedArray.from({length:n*4},(_,i)=>[r,g,b,255][i%4]);
   assert.equal(isDarkArea(px(10,10,12)),true);assert.equal(isDarkArea(px(240,235,225)),false);assert.equal(isDarkArea(px(128,128,128)),false);
   assert.equal(isDarkArea(px(70,60,55)),true);assert.equal(isDarkArea(new Uint8ClampedArray(0)),false);});
+
+import {typeOf,typeOpts,sortOpts} from "./app-core-v2.js";
+test("typeOf: raw subcategories fold into a few main types per category; ambience tags never become types",()=>{
+  assert.deepEqual(typeOf({cat:"restaurant",sub:["ياباني","روباتا"]}),["آسيوي"]);
+  assert.deepEqual(typeOf({cat:"restaurant",sub:["ستيك","تركي"]}),["شرقي ومشاوي","ستيك"]);
+  assert.deepEqual(typeOf({cat:"restaurant",sub:["سعودي","نجدي"]}),["سعودي"]);
+  assert.deepEqual(typeOf({cat:"cafe",sub:["قهوة مختصة","عمل ومذاكرة"]}),["قهوة مختصة"]);
+  assert.deepEqual(typeOf({cat:"cafe",sub:["قهوة","حلويات"]}),["قهوة مختصة","حلويات"]);
+  assert.deepEqual(typeOf({cat:"event",sub:["كرة القدم"]}),["رياضة"]);
+  assert.deepEqual(typeOf({cat:"tourism",sub:["متحف","فلك"]}),["متاحف"]);
+  assert.deepEqual(typeOf({cat:"cafe",sub:[]}),[]);assert.deepEqual(typeOf({cat:"cafe"}),[]);});
+test("typeOpts: only types that split the list, most common first; none when the data can't split it",()=>{
+  const L=[{cat:"restaurant",sub:["برجر"]},{cat:"restaurant",sub:["برجر","أمريكي"]},{cat:"restaurant",sub:["لبناني"]},{cat:"restaurant",sub:[]}];
+  assert.deepEqual(typeOpts(L),["برجر","شرقي ومشاوي"]);
+  assert.deepEqual(typeOpts([{cat:"cafe",sub:["قهوة مختصة"]},{cat:"cafe",sub:["محمصة"]}]),[]);
+  assert.deepEqual(typeOpts([{cat:"cafe",sub:[]},{cat:"cafe",sub:[]}]),[]);});
+test("sortOpts: nearest and best value always; top rated only when at least two places have a rating",()=>{
+  assert.deepEqual(sortOpts([{rating:null},{rating:null}]).map(o=>o.value),["cheap","near"]);
+  assert.deepEqual(sortOpts([{rating:4.5},{rating:null}]).map(o=>o.value),["cheap","near"]);
+  assert.deepEqual(sortOpts([{rating:4.5},{rating:4.1}]).map(o=>o.value),["rated","cheap","near"]);});

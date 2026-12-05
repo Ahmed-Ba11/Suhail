@@ -682,7 +682,7 @@ import React,{useState,useRef,useLayoutEffect,useEffect,useCallback} from "react
 import {createRoot} from "./vendor/react-dom-client-shim.js";
 import htm from "htm";
 import {Glass,Button,Sheet,SegmentedControl} from "glisse";
-import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel} from "./app-core-v2.js";
+import {PLACES,CITIES,IDEAS,AR,norm,kbHeight,barY,intent,results,why,reply,spend,mins,suggest,openState,actions,hoursView,simReason,factCells,mapsUrl,ratingLabel,typeOf,typeOpts,sortOpts} from "./app-core-v2.js";
 import {DETAILS} from "./place-data.js";
 const h=htm.bind(React.createElement);
 const A="assets/",STAR=A+"img/suhail-star-clean.webp",STAR3D=A+"img/suhail-star.png";
@@ -853,7 +853,7 @@ function App({full,touch}){
   const [q,setQ]=useState("");const [kbOn,setKbOn]=useState(false); /* kbOn: drawn keyboard (desktop) */
   const [res,setRes]=useState(null);const [place,setPlace]=useState(null);const [sheet,setSheet]=useState(false);
   const [cat,setCat]=useState(null);const [ctl,setCtl]=useState(()=>new URLSearchParams(location.search).get("ctl")==="seg"?"seg":"btn");
-  const [flt,setFlt]=useState({fit:[],budget:false,open:false});const [fOpen,setFOpen]=useState(false);const [draft,setDraft]=useState(null);const [ivory,setIvory]=useState(()=>new URLSearchParams(location.search).get("ivory")==="2");
+  const [flt,setFlt]=useState({type:[],budget:false,open:false});const [fOpen,setFOpen]=useState(false);const [draft,setDraft]=useState(null);const [ivory,setIvory]=useState(()=>new URLSearchParams(location.search).get("ivory")==="2");
   useEffect(()=>{document.documentElement.classList.toggle("iv2",ivory);},[ivory]);const [sort,setSort]=useState("near");
   const [saved,setSaved]=useState(()=>new Set());const listRef=useRef(),placeRef=useRef();
   const toggleSave=id=>setSaved(s=>{const n=new Set(s);n.has(id)?n.delete(id):n.add(id);return n;});
@@ -936,17 +936,18 @@ function App({full,touch}){
   const placeObj=place&&DETAILS[place];
   const all=Object.values(DETAILS).filter(d=>d.city===city);
   const nearby=all.filter(d=>d.cat==="cafe"||d.cat==="restaurant").sort((a,b)=>mins(a)-mins(b)).slice(0,5);
-  const catItems=cat?all.filter(d=>d.cat===cat).sort(sort==="near"?(a,b)=>mins(a)-mins(b):(a,b)=>(a.low??1e9)-(b.low??1e9)):[];
-  /* filter options come from the data only (V4 §6.1): fit tags that split the list, a budget line when spend is known, «مفتوح الحين» when hours are */
-  const fitOpts=(()=>{const n={};catItems.forEach(d=>d.fit.forEach(t=>n[t]=(n[t]||0)+1));return Object.entries(n).filter(([,k])=>k<catItems.length).sort((a,b)=>b[1]-a[1]).map(([t])=>t).slice(0,8);})();
+  const catItems=cat?all.filter(d=>d.cat===cat).sort(sort==="near"?(a,b)=>mins(a)-mins(b):sort==="rated"?(a,b)=>(b.rating??-1)-(a.rating??-1):(a,b)=>(a.low??1e9)-(b.low??1e9)):[];
+  /* filter = narrow the chosen category (2026-12-05): its main types, «مفتوح الحين» and a budget line, each only when the data can split the list.
+     Sort stays outside (الأقرب/الأوفر). Ambience, seating and «يناسب مين» are for the place page and asking Suhail, not the filter. */
+  const tOpts=typeOpts(catItems);
   const known=d=>factCells(d,new Date());
   const budgetCap=100,hasBudget=catItems.some(d=>known(d).some(f=>f.key==="spend")),hasOpen=catItems.some(d=>known(d).some(f=>f.key==="hours"));
-  const passes=(d,f)=>(!f.fit.length||f.fit.every(t=>d.fit.includes(t)))&&(!f.budget||(d.low!=null&&d.low<budgetCap&&known(d).some(x=>x.key==="spend")))&&(!f.open||known(d).some(x=>x.key==="hours"&&x.state==="open"));
+  const passes=(d,f)=>(!f.type.length||typeOf(d).some(t=>f.type.includes(t)))&&(!f.budget||(d.low!=null&&d.low<budgetCap&&known(d).some(x=>x.key==="spend")))&&(!f.open||known(d).some(x=>x.key==="hours"&&x.state==="open"));
   const listItems=catItems.filter(d=>passes(d,flt));
-  const nAct=flt.fit.length+(flt.budget?1:0)+(flt.open?1:0);
+  const nAct=flt.type.length+(flt.budget?1:0)+(flt.open?1:0);
   const ftbRef=useRef(null);/* the sheet is a modal <dialog> that animates out; focus can only land once it has closed */
   const backToFilter=()=>{let n=0;const go=()=>{if(document.querySelector("dialog[open]")&&n++<90){requestAnimationFrame(go);return;}ftbRef.current?.focus({preventScroll:true});};requestAnimationFrame(go);};
-  const clearF=()=>setFlt({fit:[],budget:false,open:false});const clearFocus=()=>{clearF();backToFilter();};
+  const clearF=()=>setFlt({type:[],budget:false,open:false});const clearFocus=()=>{clearF();backToFilter();};
   const similar=placeObj?all.filter(d=>d.cat===placeObj.cat&&d.id!==placeObj.id).sort((a,b)=>mins(a)-mins(b)).slice(0,4):[];
   const openCat=k=>{opener.current.cat=document.activeElement;setCat(k);clearF();if(listRef.current)listRef.current.scrollTop=0;};
   /* Ask Suhail from a place: the same approved bar + keyboard, with the place as context */
@@ -1018,7 +1019,7 @@ function App({full,touch}){
     <section class=${"list"+(cat?" on":"")} ref=${listRef} aria-hidden=${!cat} inert=${cat&&!placeObj?undefined:""} aria-label=${cat?CATS[cat].t:""}>${cat&&h`
       <div class="lhead"><div class="lrow"><${IconBtn} label="رجوع للرئيسية" onClick=${()=>setCat(null)}/>
         <h2>${CATS[cat].t}<small>${AR(listItems.length)} أماكن في ${c.name}</small></h2></div>
-        <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${[{value:"cheap",label:"الأوفر"},{value:"near",label:"الأقرب"}]}/></div>
+        <div class="tools"><div class="segw" dir="ltr"><${SegmentedControl} aria-label="الترتيب" size="lg" value=${sort} onValueChange=${setSort} items=${sortOpts(catItems)}/></div>
           <${AG} className="ftb"><button type="button" ref=${ftbRef} aria-label=${nAct?"تصفية، "+AR(nAct)+" نشطة":"تصفية"} onClick=${()=>{setDraft(flt);setFOpen(true);}}><${Sliders}/>${nAct>0&&h`<b aria-hidden="true">${AR(nAct)}</b>`}</button><//>
           ${nAct>0&&h`<${AG} className="fclrg"><button type="button" class="fclr" onClick=${clearFocus}>امسح التصفية</button><//>`}</div></div>
       <div class="lbody">${listItems.map(d=>h`<${ListCard} key=${d.id} d=${d} ctl=${ctl} onOpen=${openPlace} saved=${saved} toggle=${toggleSave} bd=${!placeObj}/>`)}
@@ -1035,10 +1036,11 @@ function App({full,touch}){
     ${!touch&&h`<${Keyboard} on=${kbOn&&!place} type=${s=>setQ(p=>p+s)} back=${()=>setQ(p=>p.slice(0,-1))} submit=${submit} done=${dismissKb}/>`}
     <div class="homebar"></div>
     <${Sheet} open=${fOpen} onOpenChange=${o=>{setFOpen(o);if(!o)backToFilter();}} title="تصفية">${draft&&h`<div class="fsheet"><div class="fgrps">
-      ${fitOpts.length>0&&h`<section class="fgrp"><h5>يناسب مين</h5><div class="fo">${fitOpts.map(t=>h`<${AG} className="fog" key=${t} data-on=${draft.fit.includes(t)||undefined}><button type="button" data-fopt aria-pressed=${draft.fit.includes(t)} onClick=${()=>setDraft(f=>({...f,fit:f.fit.includes(t)?f.fit.filter(x=>x!==t):[...f.fit,t]}))}><${Tick}/>${t}</button><//>`)}</div></section>`}
-      ${hasBudget&&h`<section class="fgrp"><h5>الميزانية</h5><div class="fo"><${AG} className="fog" data-on=${draft.budget||undefined}><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button><//></div></section>`}
-      ${hasOpen&&h`<section class="fgrp"><h5>الوقت</h5><div class="fo"><${AG} className="fog" data-on=${draft.open||undefined}><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button><//></div></section>`}</div>
-      <div class="fgo"><${AG} className="fclr2g"><button type="button" class="fclr2" onClick=${()=>setDraft({fit:[],budget:false,open:false})}>مسح</button><//>
+      ${tOpts.length>0&&h`<section class="fgrp"><h5>النوع</h5><div class="fo">${tOpts.map(t=>h`<${AG} className="fog" key=${t} data-on=${draft.type.includes(t)||undefined}><button type="button" data-fopt aria-pressed=${draft.type.includes(t)} onClick=${()=>setDraft(f=>({...f,type:f.type.includes(t)?f.type.filter(x=>x!==t):[...f.type,t]}))}><${Tick}/>${t}</button><//>`)}</div></section>`}
+      ${(hasOpen||hasBudget)&&h`<section class="fgrp"><h5>${hasOpen&&hasBudget?"الوقت والميزانية":hasOpen?"الوقت":"الميزانية"}</h5><div class="fo">
+        ${hasOpen&&h`<${AG} className="fog" data-on=${draft.open||undefined}><button type="button" data-fopt aria-pressed=${draft.open} onClick=${()=>setDraft(f=>({...f,open:!f.open}))}><${Tick}/>مفتوح الحين</button><//>`}
+        ${hasBudget&&h`<${AG} className="fog" data-on=${draft.budget||undefined}><button type="button" data-fopt aria-pressed=${draft.budget} onClick=${()=>setDraft(f=>({...f,budget:!f.budget}))}><${Tick}/>أقل من ${AR(budgetCap)} ر.س للشخص</button><//>`}</div></section>`}</div>
+      <div class="fgo"><${AG} className="fclr2g"><button type="button" class="fclr2" onClick=${()=>setDraft({type:[],budget:false,open:false})}>مسح</button><//>
         <${AG} kind="primary" className="showg"><button type="button" class="show" onClick=${()=>{setFlt(draft);setFOpen(false);backToFilter();}}>عرض النتائج (${AR(catItems.filter(d=>passes(d,draft)).length)})</button><//></div></div>`}<//>
     <${Sheet} open=${sheet} onOpenChange=${setSheet} title="وين أنت اليوم؟">
       <div style=${{padding:"4px 20px 28px",display:"grid",gap:10}}>

@@ -148,10 +148,10 @@ await T("31 filter button: icon-only glass circle ≥44, labelled, badge when ac
   let x=await r();eq([x.t,x.lab,x.badge],["","تصفية",null]);ok(x.w===x.h&&x.w>=44,"circle "+x.w+"x"+x.h);
   await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(400);await p.locator("[data-fopt]").first().click();await p.getByRole("button",{name:/^عرض النتائج/}).click();await p.waitForTimeout(600);
   x=await r();ok(/^تصفية، /.test(x.lab)&&x.badge==="١","active "+JSON.stringify(x));await p.context().close();});
-await T("32 filter sheet: grouped, data-backed, sticky مسح + عرض النتائج",async()=>{const p=await page();await openList(p,1);
+await T("32 filter sheet: simple — type + open/budget only, no sort or preferences; sticky مسح + عرض النتائج",async()=>{const p=await page();await openList(p,1);
   await p.getByRole("button",{name:/^تصفية/}).click();await p.waitForTimeout(500);
-  const r=await p.evaluate(()=>{const s=document.querySelector(".fsheet");return{g:[...s.querySelectorAll(".fgrp h5")].map(h=>h.textContent),pos:getComputedStyle(s.querySelector(".fgo")).position,btn:[...s.querySelectorAll(".fgo button")].map(b=>b.textContent.trim())};});
-  ok(r.g.length>=2&&r.g.every(t=>["يناسب مين","الميزانية","الوقت"].includes(t)),"groups "+r.g);eq(r.pos,"sticky","footer");ok(r.btn[0]==="مسح"&&/^عرض النتائج/.test(r.btn[1]),"buttons "+r.btn);
+  const r=await p.evaluate(()=>{const s=document.querySelector(".fsheet");return{g:[...s.querySelectorAll(".fgrp h5")].map(h=>h.textContent),pos:getComputedStyle(s.querySelector(".fgo")).position,btn:[...s.querySelectorAll(".fgo button")].map(b=>b.textContent.trim()),opts:[...s.querySelectorAll("[data-fopt]")].map(b=>b.textContent.trim())};});
+  eq(r.g,["النوع","الوقت والميزانية"],"groups");ok(r.opts.length<=8&&!r.opts.some(o=>/الأقرب|الأوفر|يناسب|راق|محبو|العائلات|الأصدقاء/.test(o)),"simple options, no sort, no preferences "+r.opts);eq(r.pos,"sticky","footer");ok(r.btn[0]==="مسح"&&/^عرض النتائج/.test(r.btn[1]),"buttons "+r.btn);
   await p.keyboard.press("Escape");await p.waitForTimeout(80);ok(await p.locator(".fsheet").count()===1,"content stays while the sheet animates out");await p.context().close();});
 await T("33 adaptive glass over a dark photo (Roka): frosted, not white/solid/black, legible",async()=>{const p=await page();await openPlace(p,"روكا");await p.waitForTimeout(700);
   checkGlass(await glassOverPhoto(p,".place .back .lg-glass,.place .psave .lg-glass"),"roka");await p.context().close();});
