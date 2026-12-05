@@ -1,0 +1,52 @@
+/* Suhail (prototype v24 agent): glass head, intro with starters, conversation, glass input above the safe area. */
+.suh { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+
+.sh-head { position: absolute; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 8px); inset-inline: var(--s4); border-radius: var(--r-pill); }
+.sh-head > div { display: flex; align-items: center; gap: var(--s2); padding: 4px; padding-inline-end: var(--s4); }
+.sh-orb { position: relative; display: grid; place-items: center; width: 40px; height: 40px; flex: none; }
+.sh-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.sh-id b { font-size: var(--fs-body); }
+.sh-id span { font-size: var(--fs-xs); color: var(--muted); }
+
+.sh-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 92px) var(--s4) calc(env(safe-area-inset-bottom, 0px) + 112px); scrollbar-width: none; }
+.sh-scroll::-webkit-scrollbar { display: none; }
+
+.sh-intro { display: grid; justify-items: center; text-align: center; gap: var(--s2); padding-top: var(--s4); }
+.sh-star { position: relative; display: grid; place-items: center; width: 104px; height: 104px; }
+.sh-star::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(242,181,68,.25), rgba(242,181,68,0) 68%); }
+.sh-intro h1 { font: 700 var(--fs-xl, 1.625rem)/1.4 var(--font-serif); text-wrap: balance; }
+.sh-intro > p { font-size: var(--fs-base); line-height: 1.7; color: var(--muted); max-width: 32ch; }
+.sh-intro.talk .sh-star, .sh-intro.talk > p { display: none; }
+.sh-intro.talk { padding-top: 0; }
+.sh-ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s3); }
+
+.sh-log { display: grid; gap: var(--s4); margin-top: var(--s5, 24px); list-style: none; padding: 0; }
+.sh-log > li { display: grid; gap: var(--s3); }
+.sh-log .me { justify-self: end; max-width: 86%; padding: 10px 14px; border-radius: 20px; border-end-end-radius: 6px; background: var(--navy); color: var(--white); font-size: var(--fs-base); line-height: 1.6; overflow-wrap: anywhere; }
+.sh-log .su { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-base); line-height: 1.75; }
+.sh-log .su img { flex: none; margin-top: 3px; }
+.sh-log .su .note { font-size: var(--fs-sm); color: var(--muted); }
+.sh-log .su.wait { color: var(--muted); }
+.sh-cards { margin-inline: calc(var(--s4) * -1); }
+.sh-cards .hc .media { aspect-ratio: 16 / 8; }
+.sh-end { height: 1px; }
+
+.sh-in { position: absolute; z-index: 5; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); border-radius: var(--r-pill); color: var(--ink); }
+.sh-in form { display: flex; align-items: center; gap: var(--s2); min-height: var(--hit-lg); padding: 6px; padding-inline-start: 18px; }
+.sh-in input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; font-weight: 500; color: inherit; -webkit-appearance: none; appearance: none; }
+.sh-in input::placeholder { color: currentColor; opacity: .7; }
+.sh-in:focus-within { box-shadow: 0 0 0 2px rgba(29,31,66,.22); }
+.sbtn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: var(--navy); color: var(--white); transition: opacity var(--dur-fast), scale var(--dur-press) var(--out); }
+.sbtn svg { width: 20px; height: 20px; }
+.sbtn:active { scale: var(--press-btn); }
+.sbtn[data-off] { opacity: .4; }
+.sbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sh-star::before { animation: shBreathe 5s ease-in-out infinite; }
+  .sh-orb.think img { animation: shThink 1.6s ease-in-out infinite; }
+  .sh-log > li { animation: shRise .35s var(--out) both; }
+}
+@keyframes shBreathe { 50% { scale: 1.12; opacity: .7; } }
+@keyframes shThink { 50% { scale: 1.12; rotate: 18deg; } }
+@keyframes shRise { from { opacity: 0; translate: 0 8px; } }
