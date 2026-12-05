@@ -10,7 +10,7 @@ import { CITY_IDS } from "@/lib/data/raw-schema";
 
 export const KEY = "suhail:v1";
 
-const Visit = z.object({ id: z.string(), at: z.number() });
+const Visit = z.object({ id: z.string(), at: z.number(), paid: z.number().int().min(0).max(100000).optional().catch(undefined) });
 const Schema = z.object({
   city: z.enum(CITY_IDS).nullable().catch(null),
   /** visitor or resident; null = not asked yet */
