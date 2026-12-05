@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULTS, KEY, clearAll, getState, subscribe, update } from "@/lib/client/store";
 
-beforeEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
+beforeEach(async () => { vi.restoreAllMocks(); await clearAll(); localStorage.clear(); });
 
 describe("on-device store (one key, schema-validated)", () => {
   it("uses the single key suhail:v1", () => {
@@ -11,6 +11,18 @@ describe("on-device store (one key, schema-validated)", () => {
   it("starts from defaults when nothing is stored", () => {
     expect(getState()).toEqual(DEFAULTS);
     expect(getState().city).toBeNull();
+  });
+  it("storage full (setItem throws, getItem works) → the update still holds in memory", () => {
+    localStorage.setItem(KEY, JSON.stringify({ city: "riyadh" }));
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("full", "QuotaExceededError"); });
+    update((s) => ({ ...s, city: "makkah" }));
+    expect(getState().city).toBe("makkah");
+  });
+  it("recent keeps the last 20, never wipes the history", () => {
+    localStorage.setItem(KEY, JSON.stringify({ recent: Array.from({ length: 21 }, (_, i) => "q" + i) }));
+    const r = getState().recent;
+    expect(r).toHaveLength(20);
+    expect(r[19]).toBe("q20");
   });
   it("bad JSON → defaults, never a crash", () => {
     localStorage.setItem(KEY, "{not json");

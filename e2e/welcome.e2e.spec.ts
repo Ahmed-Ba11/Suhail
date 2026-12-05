@@ -33,19 +33,28 @@ test.describe("first run", () => {
     await expect(notice.getByRole("link", { name: "كيف نحمي خصوصيتك" })).toHaveAttribute("href", "/privacy");
     await notice.getByRole("button", { name: "مو الحين" }).click();
     await expect(notice).toBeHidden();
-    await expect(page.getByRole("status")).toContainText("بلا أوقات وصول");
+    await expect(page.getByRole("status")).toContainText("أوقات الوصول تظهر لما تسمح بالموقع");
     await page.reload();
     await page.waitForTimeout(800);
     await expect(page.getByRole("dialog", { name: "إذن الموقع" })).toBeHidden();
     expect((await stored(page)).city).toBe("riyadh");
   });
 
-  test("«تمام» with the location allowed asks visitor or resident once, and nothing location-like is stored", async ({ page, context }) => {
+  test("«تمام» but the system prompt is refused → the city keeps working, no visitor question", async ({ page }) => {
+    await throughWelcome(page);
+    await page.getByRole("dialog", { name: "إذن الموقع" }).getByRole("button", { name: "تمام" }).click();
+    await expect(page.getByRole("status")).toContainText("أوقات الوصول تظهر لما تسمح بالموقع");
+    await page.waitForTimeout(600);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect((await stored(page)).seen.locNotice).toBe(true);
+  });
+
+  test("location already allowed: no notice; the visitor question once, and nothing location-like is stored", async ({ page, context }) => {
     await context.grantPermissions(["geolocation"]);
     await context.setGeolocation({ latitude: 24.71, longitude: 46.67 });
     await throughWelcome(page);
-    await page.getByRole("dialog", { name: "إذن الموقع" }).getByRole("button", { name: "تمام" }).click();
     const who = page.getByRole("dialog", { name: "نوّرت الرياض" });
+    await expect(page.getByRole("dialog", { name: "إذن الموقع" })).toHaveCount(0);
     await expect(who).toBeVisible();
     await who.getByRole("button", { name: "زائر" }).click();
     await expect(who).toBeHidden();
@@ -62,6 +71,45 @@ test.describe("first run", () => {
     await expect(page).toHaveURL(/\/$/);
     await page.waitForTimeout(800);
     await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("city sheet by keyboard: arrows browse (sheet stays), Enter picks and closes", async ({ page }) => {
+    await page.goto("/welcome");
+    await page.keyboard.press("Enter"); // skips the splash
+    await page.getByRole("button", { name: "يلا نبدأ" }).click();
+    await page.getByRole("button", { name: /^المدينة: / }).click();
+    const sheet = page.getByRole("dialog", { name: "وين مشوارك؟" });
+    await expect(page.getByRole("radio", { name: "الرياض" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("radio", { name: "جدة" })).toBeFocused();
+    await expect(sheet).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(sheet).toBeHidden();
+    await expect(page.getByRole("button", { name: "استكشف جدة" })).toBeVisible();
+  });
+
+  test("focus follows the stages (never left on a hidden view)", async ({ page }) => {
+    await page.goto("/welcome");
+    await page.getByRole("region", { name: "سهيل" }).click();
+    await expect(page.getByRole("heading", { name: "أهلاً، أنا سهيل" })).toBeFocused();
+    await page.getByRole("button", { name: "يلا نبدأ" }).click();
+    await expect(page.getByRole("heading", { name: /سهيل يدلّك على/ })).toBeFocused();
+  });
+
+  test("a short screen (landscape / 200% zoom) scrolls instead of clipping", async ({ page }) => {
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.goto("/welcome");
+    await page.getByRole("region", { name: "سهيل" }).click();
+    const go = page.getByRole("button", { name: "يلا نبدأ" });
+    const head = page.getByRole("heading", { name: "أهلاً، أنا سهيل" });
+    await go.scrollIntoViewIfNeeded();
+    await expect(go).toBeInViewport();
+    const [h, g] = [await head.boundingBox(), await go.boundingBox()];
+    expect(g!.y).toBeGreaterThan(h!.y + h!.height); // the button never sits on the text
+    await go.click();
+    const cta = page.getByRole("button", { name: /^استكشف / });
+    await cta.scrollIntoViewIfNeeded();
+    await expect(cta).toBeInViewport();
   });
 
   test("welcome fits 360px without horizontal overflow", async ({ page }) => {

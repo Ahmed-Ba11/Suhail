@@ -44,6 +44,8 @@
 @keyframes fade-in { to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 8px; } }
 .hl-fly { position: fixed; z-index: 30; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+/* headings take focus on a stage change for screen readers; they are not controls, so no ring */
+.wl-view :is(h1, h2)[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- hello ---------- */
 .hl-body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4); padding: 62px 32px 160px; text-align: center; }
@@ -128,3 +130,17 @@ button.w2-cta { flex: 1 1 0; min-width: 0; padding: 0 18px; background: rgba(245
 @keyframes w2up { from { opacity: 0; translate: 0 14px; } }
 @keyframes w2draw { to { stroke-dashoffset: 0; } }
 @keyframes w2float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -3px; rotate: -4deg; } }
+
+/* ---------- short screens (landscape, 200% zoom): nothing clips, every view scrolls (WCAG 1.4.4 / 1.4.10) ---------- */
+@media (max-height: 600px) {
+  .wl-view { overflow-y: auto; overscroll-behavior: contain; }
+  .sp-body { padding: 24px 32px; }
+  .wl-hello { display: flex; flex-direction: column; }
+  .hl-body { position: relative; inset: auto; flex: 1 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 20px) 32px var(--s4); gap: var(--s3); }
+  .hl-foot { position: relative; inset: auto; padding: 0 var(--gut) calc(env(safe-area-inset-bottom, 0px) + 20px); }
+  .form { width: 120px; height: 120px; }
+  .f-star { width: 90px; height: 90px; }
+  .w2 { position: relative; min-height: 100%; display: flex; flex-direction: column; }
+  .w2-top { position: relative; top: auto; inset-inline-start: auto; padding: calc(env(safe-area-inset-top, 0px) + 20px) 26px 0; }
+  .w2-bottom { position: relative; bottom: auto; inset-inline: auto; margin-top: auto; padding: var(--s5) 26px calc(env(safe-area-inset-bottom, 0px) + 20px); }
+}

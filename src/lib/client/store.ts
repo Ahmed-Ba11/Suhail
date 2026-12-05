@@ -17,7 +17,7 @@ const Schema = z.object({
   who: z.enum(["visitor", "local"]).nullable().catch(null),
   saved: z.array(z.string()).catch([]),
   khutak: z.array(Visit).catch([]),
-  recent: z.array(z.string().max(300)).max(20).catch([]),
+  recent: z.array(z.string().max(300)).transform((a) => a.slice(-20)).catch([]),
   /** one-time screens already shown */
   seen: z.object({
     welcome: z.boolean().catch(false),
@@ -31,6 +31,8 @@ export const DEFAULTS: SuhailState = Object.freeze(Schema.parse({ seen: {} })) a
 
 let raw: string | null | undefined; // undefined = not read yet
 let state: SuhailState = DEFAULTS;
+/** a write failed (private mode, storage full): memory is the truth from here on */
+let memoryOnly = false;
 const subs = new Set<() => void>();
 
 function parse(text: string | null): SuhailState {
@@ -39,6 +41,7 @@ function parse(text: string | null): SuhailState {
 }
 
 function read(): string | null {
+  if (memoryOnly) return raw ?? null;
   try { return localStorage.getItem(KEY); } catch { return raw ?? null; }
 }
 
@@ -62,12 +65,14 @@ export function update(fn: (s: SuhailState) => SuhailState): void {
   const text = JSON.stringify(next);
   state = next;
   raw = text;
-  try { localStorage.setItem(KEY, text); } catch { /* private mode: memory only */ }
+  try { localStorage.setItem(KEY, text); memoryOnly = false; } catch { memoryOnly = true; /* private mode or full: memory only */ }
   subs.forEach((s) => s());
 }
 
 /** «امسح كل بياناتي»: our key and the app's caches. */
 export async function clearAll(): Promise<void> {
+  memoryOnly = false;
+  raw = undefined;
   try { localStorage.removeItem(KEY); } catch { /* blocked */ }
   try { if (typeof caches !== "undefined") await Promise.all((await caches.keys()).map((k) => caches.delete(k))); } catch { /* no Cache API */ }
   raw = null;

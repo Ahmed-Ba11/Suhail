@@ -27,11 +27,18 @@ describe("OptionList", () => {
     fireEvent.keyDown(screen.getByRole("radio", { name: "الرياض" }), { key: "ArrowUp" });
     expect(onChange).toHaveBeenLastCalledWith("makkah");
   });
-  it("click chooses", () => {
-    const onChange = vi.fn();
-    render(<OptionList label="المدن" options={opts} value="jeddah" onChange={onChange} />);
+  it("click (and Enter/Space, which click a button) chooses and commits", () => {
+    const onChange = vi.fn(), onCommit = vi.fn();
+    render(<OptionList label="المدن" options={opts} value="jeddah" onChange={onChange} onCommit={onCommit} />);
     fireEvent.click(screen.getByRole("radio", { name: "الرياض" }));
     expect(onChange).toHaveBeenCalledWith("riyadh");
+    expect(onCommit).toHaveBeenCalledWith("riyadh");
+  });
+  it("arrows browse without committing (a sheet stays open while you look)", () => {
+    const onCommit = vi.fn();
+    render(<OptionList label="المدن" options={opts} value="jeddah" onChange={() => {}} onCommit={onCommit} />);
+    fireEvent.keyDown(screen.getByRole("radio", { name: "جدة" }), { key: "ArrowDown" });
+    expect(onCommit).not.toHaveBeenCalled();
   });
 });
 
@@ -43,7 +50,9 @@ describe("Toast", () => {
     expect(region.textContent).toBe("");
     act(() => toast("صار مشوارك في جدة"));
     expect(region.textContent).toBe("صار مشوارك في جدة");
-    act(() => { vi.advanceTimersByTime(4000); });
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(region.textContent).toBe("صار مشوارك في جدة"); // long enough to read (≥4s)
+    act(() => { vi.advanceTimersByTime(1500); });
     expect(region.textContent).toBe("");
   });
 });

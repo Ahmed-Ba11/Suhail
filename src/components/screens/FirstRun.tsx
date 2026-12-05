@@ -25,18 +25,26 @@ export function FirstRun() {
     if (!ready) return;
     if (!s.city) { router.replace("/welcome"); return; }
     if (s.seen.locNotice) return;
+    let off = false;
     // after the home has landed, never on top of the welcome's hand-off
-    const t = window.setTimeout(() => setNotice(true), prefersReducedMotion() ? 0 : motion.dur.panel);
-    return () => window.clearTimeout(t);
-  }, [ready, s.city, s.seen.locNotice, router]);
+    const t = window.setTimeout(async () => {
+      // already allowed (an earlier visit, a browser setting): no need to ask, go straight to the visitor question
+      const granted = await navigator.permissions?.query({ name: "geolocation" }).then((p) => p.state === "granted", () => false);
+      if (off) return;
+      if (granted) done(true);
+      else setNotice(true);
+    }, prefersReducedMotion() ? 0 : motion.dur.panel);
+    return () => { off = true; window.clearTimeout(t); };
+  }, [ready, s.city, s.seen.locNotice, router]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const later = "تمام، أدلّك في " + city + ". أوقات الوصول تظهر لما تسمح بالموقع";
   const done = (allowed: boolean) => {
     if (getState().seen.locNotice) return; // one answer only (a programmatic close must not count as «مو الحين»)
     setNotice(false);
     update((x) => ({ ...x, seen: { ...x.seen, locNotice: true } }));
-    if (!allowed) { toast("تكمل على " + city + " بلا أوقات وصول"); return; }
+    if (!allowed) { toast(later); return; }
     void requestLocation().then((l) => {
-      if (l.status !== "granted") { toast("تكمل على " + city + " بلا أوقات وصول"); return; }
+      if (l.status !== "granted") { toast(later); return; }
       const now = getState();
       if (!now.who && !now.seen.who) setWho(true);
     });

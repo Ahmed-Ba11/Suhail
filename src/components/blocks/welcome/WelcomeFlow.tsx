@@ -25,8 +25,23 @@ export function WelcomeFlow({ city, onOpenCity, onExplore }: {
   const helloStar = useRef<HTMLImageElement>(null);
   const [helloStarHidden, setHelloStarHidden] = useState(false);
 
-  // preload the three photos while the splash plays, so the welcome and every city swap paint at once
-  useEffect(() => { CITIES.forEach((c) => { const i = new Image(); i.decoding = "async"; i.src = c.img; }); }, []);
+  const helloHead = useRef<HTMLHeadingElement>(null);
+  const welcomeHead = useRef<HTMLHeadingElement>(null);
+
+  // the chosen city's photo loads during the splash; the other two wait until the welcome shows (less data on the way in)
+  useEffect(() => { const i = new Image(); i.decoding = "async"; i.src = cityMeta(city).img; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (stage !== "welcome") return;
+    const t = window.setTimeout(() => CITIES.forEach((c) => { const i = new Image(); i.decoding = "async"; i.src = c.img; }), 1200);
+    return () => window.clearTimeout(t);
+  }, [stage]);
+
+  // the old view goes inert, so focus moves to the new view's heading (never left on <body> or a hidden button)
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    (stage === "hello" ? helloHead : stage === "welcome" ? welcomeHead : null)?.current?.focus({ preventScroll: true });
+  }, [stage]);
 
   /** Cross-fade with no dip: the next view is already opaque underneath; the current one fades out on top. */
   const go = useCallback((from: Stage, to: Stage) => {
@@ -62,7 +77,9 @@ export function WelcomeFlow({ city, onOpenCity, onExplore }: {
   useEffect(() => {
     if (stage !== "splash") return;
     const t = window.setTimeout(leaveSplash, prefersReducedMotion() ? 1600 : 3000);
-    return () => window.clearTimeout(t);
+    const key = (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); leaveSplash(); } };
+    window.addEventListener("keydown", key);
+    return () => { window.clearTimeout(t); window.removeEventListener("keydown", key); };
   }, [stage, leaveSplash]);
 
   const view = (s: Stage) => ({
@@ -75,7 +92,7 @@ export function WelcomeFlow({ city, onOpenCity, onExplore }: {
   return (
     <div className="wl-root">
       <section className="wl-view wl-welcome" aria-label="الترحيب" {...view("welcome")} data-play={stage === "welcome" ? "" : undefined}>
-        <WelcomeScene city={city} playing={stage === "welcome"} onOpenCity={onOpenCity} onExplore={onExplore} />
+        <WelcomeScene city={city} headRef={welcomeHead} playing={stage === "welcome"} onOpenCity={onOpenCity} onExplore={onExplore} />
       </section>
 
       <section className="wl-view wl-hello" aria-label="أهلاً، أنا سهيل" {...view("hello")} data-enter={stage === "hello" ? "" : undefined}>
@@ -85,7 +102,7 @@ export function WelcomeFlow({ city, onOpenCity, onExplore }: {
             <img ref={helloStar} src="/img/suhail-star.png" alt="نجمة سهيل" className="f-star" width={132} height={132}
               style={helloStarHidden ? { visibility: "hidden" } : undefined} />
           </div>
-          <h1 className="hl-t">أهلاً، أنا سهيل</h1>
+          <h1 className="hl-t" ref={helloHead} tabIndex={-1}>أهلاً، أنا سهيل</h1>
           <p className="hl-s"><b>رفيق مشوارك في مدينتك</b>، أدلّك على أحلى أماكنها وأرتّب معك مشوارك من أوله لآخره.</p>
         </div>
         <div className="hl-foot">
@@ -109,25 +126,34 @@ export function WelcomeFlow({ city, onOpenCity, onExplore }: {
 }
 
 /** The photo welcome: city photo toned from itself, logo lockup, «سهيل يدلّك على» + rotating word, city switcher, explore. */
-function WelcomeScene({ city, playing, onOpenCity, onExplore }: { city: CityId; playing: boolean; onOpenCity: () => void; onExplore: () => void }) {
+function WelcomeScene({ city, headRef, playing, onOpenCity, onExplore }: {
+  city: CityId; headRef: React.Ref<HTMLHeadingElement>; playing: boolean; onOpenCity: () => void; onExplore: () => void;
+}) {
   const c = cityMeta(city);
   const [layers, setLayers] = useState<{ id: CityId; cur: boolean }[]>([{ id: city, cur: true }]);
   const [word, setWord] = useState(-1);
+  const shown = useRef<CityId>(city);
+  const seq = useRef(0);
 
-  // city swap: decode first (never a blank flash), then cross-fade photo + tone together
+  // city swap (prototype): decode first (never a blank flash), mount the new layer transparent, then mark it current
+  // two frames later so its opacity transition runs; the old layers leave once the fade is over
   useEffect(() => {
-    if (layers.some((l) => l.cur && l.id === city)) return;
-    let alive = true;
+    if (shown.current === city) return;
+    shown.current = city;
+    const n = ++seq.current;
     const img = new Image();
     img.src = cityMeta(city).img;
     const show = () => {
-      if (!alive) return;
-      setLayers((ls) => [...ls.filter((l) => l.id !== city).map((l) => ({ ...l, cur: false })), { id: city, cur: true }]);
-      window.setTimeout(() => alive && setLayers((ls) => ls.filter((l) => l.cur)), prefersReducedMotion() ? 0 : 560);
+      if (n !== seq.current) return;
+      setLayers((ls) => [...ls.filter((l) => l.id !== city), { id: city, cur: false }]);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (n !== seq.current) return;
+        setLayers((ls) => ls.map((l) => ({ ...l, cur: l.id === city })));
+        window.setTimeout(() => { if (n === seq.current) setLayers((ls) => ls.filter((l) => l.cur)); }, prefersReducedMotion() ? 0 : 600);
+      }));
     };
     img.decode().then(show, () => { /* failed image: keep the current photo */ });
-    return () => { alive = false; };
-  }, [city, layers]);
+  }, [city]);
 
   // «الأقرب → الأوفر → الأنسب», once, then it rests on «الأنسب»
   useEffect(() => {
@@ -145,7 +171,7 @@ function WelcomeScene({ city, playing, onOpenCity, onExplore }: { city: CityId; 
           return (
             <div key={l.id} className="w2-ph" data-cur={l.cur ? "" : undefined}
               style={{ "--t": m.tone, ...(m.sky != null ? { "--skyA": m.sky } : {}), ...(m.skyEnd ? { "--skyEnd": m.skyEnd } : {}) } as React.CSSProperties}>
-              <img src={m.img} alt="" style={{ objectPosition: m.pos }} fetchPriority="high" decoding="async" data-glisse-backdrop="" onLoad={l.cur ? tone : undefined} />
+              <img src={m.img} alt="" style={{ objectPosition: m.pos }} fetchPriority={l.cur ? "high" : "auto"} decoding="async" data-glisse-backdrop="" onLoad={l.cur ? tone : undefined} />
             </div>
           );
         })}
@@ -172,7 +198,7 @@ function WelcomeScene({ city, playing, onOpenCity, onExplore }: { city: CityId; 
         </span>
       </div>
       <div className="w2-bottom">
-        <h1 className="sr-only">سهيل يدلّك على الأقرب والأوفر والأنسب</h1>
+        <h1 className="sr-only" ref={headRef} tabIndex={-1}>سهيل يدلّك على الأقرب والأوفر والأنسب</h1>
         <div className="w2-head" aria-hidden="true">
           <span className="w2-light">سهيل يدلّك على</span>
           <span className="w2-slot">

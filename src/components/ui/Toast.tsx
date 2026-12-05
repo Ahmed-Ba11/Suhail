@@ -15,7 +15,7 @@ export function Toaster() {
   useEffect(() => {
     if (!id) return;
     setText(msg);
-    const t = setTimeout(() => setText(""), 2600);
+    const t = setTimeout(() => setText(""), 4200);
     return () => clearTimeout(t);
   }, [id]);
   return (
