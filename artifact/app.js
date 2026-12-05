@@ -86,7 +86,7 @@ function render(keep,dir){
   view.replaceChildren(el);
   if(dir==="b"||keep)el.scrollTop=scrolls[el.dataset.k]||0;
   (AFTER[r.s]||(()=>{}))(el,r);
-  tabs();
+  tabs();brain();
   const h=el.querySelector("h1");if(dir&&h){h.tabIndex=-1;h.focus({preventScroll:true});}
 }
 function tabs(){
