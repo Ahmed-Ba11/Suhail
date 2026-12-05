@@ -4,8 +4,28 @@
     {
       "name": "design-preview",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--protocol", "HTTP/1.1", "--bind", "127.0.0.1", "--directory", "design"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--protocol",
+        "HTTP/1.1",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design"
+      ],
       "port": 8765
+    },
+    {
+      "name": "v25-showcase",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "design/prototype/src-v25/_serve.mjs",
+        ".",
+        "8770"
+      ],
+      "port": 8770
     }
   ]
 }
