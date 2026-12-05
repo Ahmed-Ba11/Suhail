@@ -101,6 +101,7 @@ export const RawPlace = z
       .optional(),
     event_details: z.record(z.string(), z.unknown()).nullable().optional(),
     subcategories: z.array(str).default([]),
+    menu_items: z.array(z.object({ name: str }).passthrough()).nullable().optional(),
     google_place_id: nstr,
     google_business_status: nstr,
     photos_selected: z.array(RawPhoto),

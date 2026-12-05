@@ -36,7 +36,7 @@ export function toSpendView(s: RawSpend): SpendView {
   if (TICKET_KINDS.has(s.kind)) {
     const fromSar = s.low_sar ?? s.representative_sar ?? null;
     if (fromSar === null) return { mode: "uncertain", textAr: "التكلفة غير مؤكدة", sourceIds };
-    return { mode: "ticket", fromSar, qualifierAr: QUALIFIER_AR[s.kind] ?? "سعر تذكرة", archived, sourceIds };
+    return { mode: "ticket", fromSar, qualifierAr: QUALIFIER_AR[s.kind] ?? "سعر تذكرة", archived, sourceIds, kind: s.kind };
   }
   if (s.low_sar === null || s.low_sar === undefined) {
     return { mode: "uncertain", textAr: "التكلفة غير مؤكدة", sourceIds };
@@ -128,6 +128,7 @@ export function toPlace(r: RawPlace): Place {
     actualCityAr: r.actual_city,
     category: r.category,
     subcategories: r.subcategories,
+    menuItems: (r.menu_items ?? []).map((m) => m.name).filter(Boolean),
     nameAr: r.name_ar,
     nameEn: r.name_en ?? null,
     branchAddressAr: r.branch_address ?? null,
