@@ -1,0 +1,166 @@
+/* Suhail UI library styles — ported from design/prototype/src-v25/cards-v2-preview.html (final V4 cascade, collapsed).
+   Values come from tokens (src/app/tokens.css :root). Component-internal geometry that appears once stays here. */
+
+/* ===== AG: the one adaptive Liquid Glass system ===== */
+.lg-glass[data-ag] { --lg-blur: var(--ag-blur); --lg-rim-shine: 1; --lg-glass-dispersion: .9; }
+.lg-glass[data-ag=surface] { --lg-glass-clear: var(--ag-surface); --ag-g: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 1px 0 #fff, 0 6px 16px -12px rgba(14,12,10,.3); }
+.lg-glass[data-ag=photo] { --lg-glass-clear: var(--ag-tint, var(--ag-smoke)); --ag-g: var(--ag-glyph, #fff); box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -10px rgba(0,0,0,.4); }
+.lg-glass[data-ag=photo][data-glyph=ink] { box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 1px 0 #fff, 0 6px 16px -10px rgba(14,12,10,.3); }
+.lg-glass[data-ag=primary] { background-color: var(--navy) !important; background-image: linear-gradient(180deg, var(--navy-2), var(--navy-deep)); --ag-g: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.12), 0 12px 24px -12px rgba(23,25,58,.6); }
+.lg-glass[data-ag] > :is(a, button, span) { color: var(--ag-g) !important; }
+.lg-glass[data-ag=photo]:not([data-glyph=ink]) > :is(a, button, span) { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.35)); }
+.lg-sheet-panel.lg-glass { --lg-glass: var(--ag-sheet); --lg-blur: 28px; }
+.lg-segmented, .segw .lg-tab-bar-glass { --lg-glass: var(--ag-surface); }
+/* selected option: navy-tinted fill + navy rim + ✓ + weight (never colour alone) */
+.lg-glass[data-ag][data-on] { --lg-glass-clear: color-mix(in srgb, var(--navy) 9%, var(--surf) 80%); --ag-g: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy), 0 1px 3px rgba(29,31,66,.12); }
+.lg-sheet-panel .lg-glass[data-ag=surface]:not([data-on]) { --lg-glass-clear: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; }
+
+/* glass hosts: layout only, never a background */
+.ib, .save, .gmapg, .sendg { border-radius: 50%; flex: none; }
+.chipg, .pillg, .rate, .go2, .det, .lkg, .copyg, .fclrg, .ctag, .showg, .cityg, .loc { border-radius: var(--r-pill); flex: none; display: inline-flex; }
+.ib > button, .save > button, .gmapg > a { display: grid; place-items: center; width: var(--hit); height: var(--hit); border: 0; background: none; border-radius: 50%; position: relative; color: var(--ink); }
+.ib svg { width: 20px; height: 20px; }
+.gmapg svg { width: 19px; height: 19px; }
+.save svg { width: 18px; height: 18px; transition: scale var(--dur-fast) var(--spring); }
+.save > button[aria-pressed="true"] svg { fill: currentColor; scale: 1.12; }
+:is(.ib, .save, .gmapg, .go2, .det, .chipg, .lkg, .copyg, .fclrg, .ctag, .showg, .cityg, .sendg, .loc) > :is(a, button):not(:disabled):active { scale: var(--press-btn); }
+:is(.ib, .save, .gmapg, .go2, .det, .chipg, .lkg, .copyg, .fclrg, .ctag, .showg, .cityg, .sendg, .loc) > :is(a, button) { transition: scale var(--dur-press) var(--out); }
+
+/* chips: ≥44, bold enough to read on glass */
+.chip { display: inline-flex; align-items: center; gap: 6px; height: var(--hit); padding-inline: var(--s4); border: 0; background: none; border-radius: var(--r-pill); font-size: .875rem; font-weight: 600; color: var(--ink); }
+.chip svg { width: 0; height: 16px; opacity: 0; transition: width var(--dur-fast) var(--spring), opacity var(--dur-press); }
+.chip[aria-pressed="true"] svg { width: 16px; opacity: 1; }
+.chipg[data-on] .chip { font-weight: 800; }
+.pillg > span { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding-inline: var(--s3); font-size: var(--fs-sm); font-weight: 700; }
+
+/* ===== status (shape + text, never colour alone) ===== */
+.st { display: inline-flex; align-items: center; gap: 5px; }
+.st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; translate: 0 -1px; }
+.st.open { color: var(--ok-text); } .st.open::before { background: var(--ok); }
+.st.closed { color: var(--soon-text); } .st.closed::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--crit); }
+.st.unknown { color: var(--muted); } .st.unknown::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+
+/* ===== facts strip: one baseline, reflows under large text ===== */
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.2em), 1fr)); row-gap: 6px; font-size: var(--fs-xs); line-height: 1.45; color: var(--muted2); }
+.info > span { display: grid; align-content: start; gap: 1px; padding-inline: var(--sp-in); min-width: 0; }
+.info > span:first-child { padding-inline-start: 0; } .info > span:last-child { padding-inline-end: 0; }
+.info > span + span { border-inline-start: 1px solid var(--line); }
+.info b { font-size: var(--fs-base); line-height: 1.5; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.info b .cur { font-size: var(--fs-xs); font-weight: 500; color: var(--muted2); }
+.info small { font-size: inherit; overflow-wrap: anywhere; }
+
+/* ===== shell: one card anatomy, clear photo joined to a light info surface ===== */
+.shell { position: relative; isolation: isolate; overflow: clip; border-radius: var(--r-card); background: var(--surf); box-shadow: var(--sh-card); }
+.hit { position: absolute; inset: 0; z-index: 2; border: 0; background: none; border-radius: var(--r-card); cursor: pointer; }
+.shell:has(> .hit:active) { scale: var(--press-card); }
+/* the hit area fills a clipped card: draw the ring inside it (light edge, then navy) so the clip cannot cut it (WCAG 2.4.7) */
+.hit:focus-visible { outline-offset: -4px; box-shadow: inset 0 0 0 2px var(--surf); }
+.shell { transition: scale var(--dur-press) var(--out); }
+.media { position: relative; overflow: hidden; border-radius: var(--r-card) var(--r-card) 0 0; background: var(--photo-wait); }
+.media > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mtop { position: absolute; top: var(--s3); inset-inline: var(--s3); z-index: 3; display: flex; align-items: flex-start; gap: var(--s2); pointer-events: none; }
+.mtop > * { pointer-events: auto; }
+.mgrp { display: flex; gap: var(--s2); margin-inline-start: auto; }
+.rate > span { display: inline-flex; align-items: center; height: 36px; padding-inline: var(--s3); font-size: .875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* rail card (home «قريب منك», «أماكن تشبهه», map) */
+.hc { flex: none; width: var(--rail-card); scroll-snap-align: start; padding: 0; }
+.hc .media { aspect-ratio: 16 / 10; }
+.hc .info-wrap { position: relative; z-index: 2; padding: var(--s3) var(--pad-in) var(--pad-in); pointer-events: none; }
+.hc .info-wrap :is(button, a) { pointer-events: auto; }
+.hc .hd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s2); min-width: 0; margin-bottom: var(--s2); }
+.hc .hd h3 { font: 700 var(--fs-lg)/1.35 var(--font-serif); color: var(--ink); max-width: 100%; text-wrap: balance; }
+.hc .hd p { font-size: var(--fs-sm); color: var(--muted); min-width: 0; }
+.hc .why { display: flex; align-items: center; gap: 6px; margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 500; color: var(--navy); }
+.hc .why img { width: 14px; height: 14px; flex: none; }
+.go2 { position: absolute; bottom: 14px; inset-inline-end: var(--s3); z-index: 3; }
+.go2 > a { display: inline-flex; align-items: center; gap: 6px; height: var(--hit); padding-inline: var(--s3) 14px; font-size: .875rem; font-weight: 800; text-decoration: none; border-radius: var(--r-pill); }
+.go2 svg { width: 16px; height: 16px; }
+
+/* list card, model A */
+.lc .media { height: var(--media-list); }
+.lc .bd { position: relative; z-index: 2; padding: var(--s3) var(--pad-in) var(--pad-in); display: grid; pointer-events: none; container-type: inline-size; }
+.lc .bd :is(button, a, [tabindex]) { pointer-events: auto; }
+.lc .ttl { display: flex; align-items: center; gap: var(--s2) var(--sp-in); flex-wrap: wrap; }
+.lc .ttl h3 { flex: 1 1 5em; min-width: 0; font: 700 var(--fs-xl)/1.5 var(--font-serif); text-wrap: balance; }
+.lc .sub { font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.lc .info { margin-top: var(--sp-in); }
+.lc .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--dur-expand) var(--spring), opacity var(--dur-reveal) var(--out); }
+.lc .more > div { overflow: hidden; min-height: 0; display: grid; gap: var(--s2); padding-top: var(--sp-in); }
+.lc.x .more { grid-template-rows: 1fr; opacity: 1; }
+.lc .ab2 { font-size: .875rem; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lc .its { font-size: var(--fs-sm); line-height: 1.6; color: var(--muted2); }
+.lc .its b { font-weight: 700; color: var(--ink); }
+.cacts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--s2); align-items: center; margin-top: 14px; position: relative; z-index: 3; }
+@container (max-width: 16em) { .cacts { grid-template-columns: minmax(0, 1fr); } }
+.cacts .det { width: 100%; }
+.det > button { width: 100%; min-height: var(--hit); padding: 6px var(--s3); border: 0; background: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--fs-sm); line-height: 1.3; border-radius: var(--r-pill); }
+.det.pri > button { font-weight: 800; font-size: .875rem; color: var(--navy); }
+.det.xw > button { font-weight: 700; color: var(--ink); }
+.det svg { width: 14px; height: 14px; rotate: 180deg; }
+.det.xw svg.chev { width: 15px; height: 15px; color: var(--muted2); rotate: 0deg; transition: rotate var(--dur-turn) var(--spring); }
+.det.xw > button[aria-expanded="true"] svg.chev { rotate: 180deg; }
+
+/* result card (Suhail) */
+.card { background: var(--white); border-radius: var(--r-result); padding: var(--s2); box-shadow: var(--sh-result); border: 0; width: 100%; text-align: start; display: block; color: inherit; font: inherit; }
+.card:focus-visible { box-shadow: var(--sh-result), 0 0 0 2px var(--surf); } /* keep its elevation while focused */
+.ph { position: relative; height: var(--media-result); border-radius: var(--r-photo); overflow: hidden; background: var(--photo-wait); }
+.ph > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lab { position: absolute; top: var(--sp-in); inset-inline-start: var(--sp-in); border-radius: var(--r-pill); }
+.lab > span { display: inline-flex; padding: 5px var(--s3); font-size: var(--fs-sm); font-weight: 700; }
+.cb { padding: var(--s3) var(--sp-in) var(--s2); display: grid; gap: 6px; }
+.cb h3 { font: 700 var(--fs-lg)/1.45 var(--font-serif); }
+.cb .why { font-size: .875rem; line-height: 1.65; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--fs-sm); color: var(--muted); }
+.meta > span { display: inline-flex; align-items: center; gap: 5px; }
+.meta svg { width: 15px; height: 15px; }
+.est { font-size: .6875rem; border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0 6px; color: var(--muted); }
+
+/* skeleton */
+.skel { background: var(--white); border-radius: var(--r-result); padding: var(--s2); }
+.skel .ph { background: linear-gradient(100deg, var(--skel) 30%, var(--skel-hi) 50%, var(--skel) 70%); background-size: 200% 100%; animation: sh var(--dur-shimmer) linear infinite; }
+.skel i { display: block; height: 14px; border-radius: 7px; margin: 14px var(--sp-in) 0; background: var(--skel); }
+.skel i + i { width: 60%; margin-top: var(--sp-in); margin-bottom: var(--s3); }
+@keyframes sh { to { background-position: -200% 0; } }
+
+/* states */
+.state { text-align: center; padding: var(--s8) 18px; line-height: 1.75; }
+.state h3 { font: 700 var(--fs-lg)/1.5 var(--font-serif); margin-bottom: var(--s1); }
+.state p { color: var(--muted); font-size: var(--fs-base); }
+.fups { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: 18px; }
+.state .fups { justify-content: center; }
+.retry { margin-top: var(--s4); }
+
+/* category card */
+.wc { position: relative; flex: none; width: var(--cat-card-w); height: var(--cat-card-h); border-radius: var(--r-cat); overflow: hidden; isolation: isolate; color: #fff; border: 0; padding: 0; scroll-snap-align: start; display: flex; align-items: flex-end; background: var(--cat-bg); }
+/* stacking: photo 0 → fade 1 → word 2 */
+.wc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.wc::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--photo-fade); pointer-events: none; }
+.wc .w { position: relative; z-index: 2; display: block;padding: 0 14px var(--sp-in); font: 700 var(--fs-word)/1.6 var(--font-serif); font-feature-settings: "swsh"; white-space: nowrap; text-align: start; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+
+/* section header + rails */
+.sh { display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gut) var(--sp-in); }
+.sh-t { font: 700 var(--fs-lg)/1.5 var(--font-serif); }
+.sh-t small { display: block; font: 500 var(--fs-sm)/1.5 var(--font-sans); color: var(--muted); }
+.rail, .hrail { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gut); overscroll-behavior-x: contain; }
+.rail { gap: var(--sp-in); padding: 2px var(--gut) 6px; }
+.hrail { gap: var(--gap-card); padding: var(--s1) var(--gut) var(--sp-in); }
+.rail::-webkit-scrollbar, .hrail::-webkit-scrollbar { display: none; }
+/* rail motion lives in the photo, compositor-only, opt-in (V4 §5.3) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hrail > .hc .media > img { animation: settle linear both; animation-timeline: view(inline); animation-range: cover 0% cover 100%; }
+    @keyframes settle { 0% { scale: 1.08; } 35%, 65% { scale: 1; } 100% { scale: 1.08; } }
+  }
+}
+
+/* images appear without a pop: fade the decoded photo in (opacity only) */
+@media (prefers-reduced-motion: no-preference) {
+  .media > img, .ph > img { animation: img-in var(--dur-base) var(--out) both; }
+  @keyframes img-in { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc .more, .save svg, .det.xw svg.chev, .chip svg, .shell { transition-duration: 1ms !important; }
+  .skel .ph { animation: none; }
+}
+@media (prefers-contrast: more) { .info small { color: var(--ink); } }

@@ -23,6 +23,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}/~offline`,
     reuseExistingServer: false, // a stale server with other env/build must never be reused
     timeout: 120_000,
-    env: { SUHAIL_EXTERNAL: "off" },
+    env: { SUHAIL_EXTERNAL: "off", SUHAIL_DEV_PAGES: "1" }, // dev pages only for the design-system snapshots
   },
 });

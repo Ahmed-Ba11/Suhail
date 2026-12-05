@@ -3,6 +3,8 @@ import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "glisse/styles.css";
 import "./globals.css";
+import { cssVars } from "@/lib/design/tokens";
+import { MotionRoot } from "@/lib/motion/MotionRoot";
 
 const sans = localFont({
   variable: "--font-thmanyah-sans",
@@ -27,14 +29,15 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F4EFE6",
+  themeColor: cssVars.bg,
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await headers(); // per-request nonce CSP requires dynamic rendering
   return (
-    <html lang="ar" dir="rtl" className={`${sans.variable} ${serif.variable}`}>
-      <body>{children}</body>
+    // data-theme="light": glisse follows the system dark mode otherwise (V4 §6.1); Suhail is light-only by design.
+    <html lang="ar" dir="rtl" data-theme="light" className={`${sans.variable} ${serif.variable}`}>
+      <body><MotionRoot>{children}</MotionRoot></body>
     </html>
   );
 }

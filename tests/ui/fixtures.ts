@@ -1,0 +1,27 @@
+import type { PlaceVM } from "@/lib/view/types";
+
+export const vm = (over: Partial<PlaceVM> = {}): PlaceVM => ({
+  id: "riyadh_test_cafe",
+  city: "riyadh",
+  cat: "cafe",
+  name: "كافيه التجربة",
+  nameEn: "Test Cafe",
+  hood: "العليا",
+  about: "قهوة مختصة وجلسات هادئة.",
+  desc: "قهوة مختصة",
+  fit: ["الشغل", "الأصحاب"],
+  items: ["لاتيه", "كيكة"],
+  pos: ["القهوة"],
+  neg: ["الزحمة"],
+  spend: { low: 30, high: 50, exact: false },
+  hours: null,
+  phone: "+966500000000",
+  web: "https://example.com",
+  menu: null,
+  reserve: null,
+  nav: "https://www.google.com/maps/dir/?api=1&destination=x",
+  gpid: "ChIJtest",
+  sub: [],
+  img: { card: "/places/riyadh_test_cafe/card.webp", full: "/places/riyadh_test_cafe/full.webp" },
+  ...over,
+});

@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "suhail-ui-build",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3200"],
+      "port": 3200
+    },
+    {
       "name": "design-preview",
       "runtimeExecutable": "python",
       "runtimeArgs": [
