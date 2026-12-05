@@ -90,3 +90,14 @@
 .dock .mini > a { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: var(--ink); }
 .dock .mini svg { width: 20px; height: 20px; }
 .dock .cta:focus-visible, .dock .mini > a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+/* after «دلّني»: «رحت لـ…؟» sits above the dock; recording is the user's choice (privacy: خطاك) */
+.went { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); z-index: 56; border-radius: var(--r-card); }
+.went > div { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); }
+.went p { font-weight: 700; font-size: var(--fs-base); }
+.went-b { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.wb { display: inline-flex; align-items: center; min-height: var(--hit); padding-inline: var(--s4); border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-weight: 700; font-size: var(--fs-sm); text-decoration: none; }
+.wb.pri { background: var(--navy); color: var(--white); }
+.wb:active { scale: .97; }
+.wb:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .went { animation: dockin var(--dur-panel) var(--spring) both; } }

@@ -20,6 +20,7 @@ import { cssVars } from "@/lib/design/tokens";
 import { CATS } from "@/lib/view/cats";
 import { cityMeta } from "@/lib/view/cities";
 import { norm } from "@/lib/view/format";
+import { journeyCard, nextKinds, recentVisit } from "@/lib/view/journey";
 import { followSort, fromAgent, IDEAS, intent, reply, results, suggest, type Sort } from "@/lib/view/search-local";
 import type { PlaceVM } from "@/lib/view/types";
 import { CitySheet } from "../CitySheet";
@@ -67,6 +68,14 @@ export function Home({ places }: { places: PlaceVM[] }) {
   const st = useRef({ view: view as View, pendingKb: false, mode: null as null | "none" | "kb" | "view", raf: 0, timer: 0 as unknown as ReturnType<typeof setTimeout> });
   st.current.view = view;
   const homeView = view === "home";
+  // a place recorded in خطاك within this outing (six hours): offer the stop that usually follows it
+  const jr = useMemo(() => {
+    if (!ready) return null;
+    const v = recentVisit(s.khutak, now.getTime());
+    const prev = v ? pool.find((p) => p.id === v.id) : undefined;
+    const k = prev ? nextKinds(prev.cat, now)[0] : undefined;
+    return prev && k ? { prev, line: journeyCard(prev, k) } : null;
+  }, [ready, s.khutak, pool, now]);
 
   useEffect(() => { setTouch(matchMedia("(pointer: coarse)").matches); }, []);
   useEffect(() => {
@@ -271,6 +280,14 @@ export function Home({ places }: { places: PlaceVM[] }) {
       <div className="screen" ref={scr} onScroll={() => { if (st.current.view === "home") place("none"); }}
         aria-hidden={!homeView || undefined} inert={!homeView || undefined}>
         <Hero c={c} backdrop={homeView} onCity={() => setSheet(true)} />
+        {jr && (
+          <AG className="jcard" still>
+            <a href={"/journey?from=" + jr.prev.id} onClick={(e) => { e.preventDefault(); pushInApp(router, "/journey?from=" + jr.prev.id); }}>
+              <span className="jt"><b>كمّل مشوارك</b><span>{jr.line}</span></span>
+              <Icon name="back" />
+            </a>
+          </AG>
+        )}
         <SectionHeader title="على ويـن اليوم؟" />
         <div className="rail">
           {CAT_RAIL.map((k) => <CategoryCard key={k.cat} word={k.word} small={k.small} label={CATS[k.cat].t} img={k.img} onOpen={() => router.push("/list/" + k.cat)} />)}

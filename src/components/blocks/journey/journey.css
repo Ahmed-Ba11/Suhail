@@ -1,0 +1,40 @@
+/* «كمّل مشوارك» (prototype v24 journey): photo of the next stop, a sheet with the timeline, «دلّني» in the dock. */
+.jr { min-height: 100dvh; background: var(--bg); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+.jr-ph { position: relative; height: 260px; overflow: hidden; background: var(--photo-wait); }
+.jr-ph > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jr-top { position: absolute; inset-inline: var(--s4); top: calc(env(safe-area-inset-top, 0px) + 10px); display: flex; align-items: center; gap: var(--s2); }
+.jr-pill { border-radius: var(--r-pill); color: var(--white); }
+.jr-pill > span { display: block; padding: 10px var(--s4); font-size: var(--fs-sm); font-weight: 700; }
+
+.jr-sheet { position: relative; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--bg); padding: var(--s5, 24px) var(--gut) 0; }
+.jr-sheet h1 { font: 700 var(--fs-xl)/1.4 var(--font-serif); }
+.jr-lead { margin-top: 4px; font-size: var(--fs-base); line-height: 1.7; color: var(--muted); }
+
+.tl { position: relative; display: grid; gap: var(--s4); margin-top: var(--s4); padding-inline-start: 36px; list-style: none; }
+.tl::before { content: ""; position: absolute; top: 12px; bottom: 12px; inset-inline-start: 11px; width: 2px; background: linear-gradient(180deg, var(--navy), var(--navy) 60%, color-mix(in srgb, var(--navy) 18%, transparent)); }
+.stop { position: relative; display: grid; gap: var(--s2); font-size: var(--fs-base); }
+.stop.done, .stop.later { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 24px; }
+.dot { position: absolute; inset-inline-start: -36px; top: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--white); }
+.dot svg { width: 14px; height: 14px; }
+.stop.now .dot { top: 34px; }
+.dot.ring { background: var(--white); border: 2px solid var(--navy); }
+.dot.dash { background: transparent; border: 2px dashed color-mix(in srgb, var(--navy) 35%, transparent); }
+.muted { color: var(--muted); }
+
+.li { display: flex; gap: var(--s3); align-items: center; width: 100%; padding: var(--s2); border-radius: var(--r-card); background: var(--surf); box-shadow: var(--rim); border: 0; text-align: start; color: var(--ink); }
+.li img { flex: none; width: 72px; height: 72px; border-radius: var(--r-sm); object-fit: cover; }
+.li .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.li b { font: 700 var(--fs-lg)/1.35 var(--font-serif); }
+.li .muted, .li .facts { font-size: var(--fs-sm); }
+.li .facts { display: flex; flex-wrap: wrap; column-gap: var(--s2); }
+.li .facts > * + *::before { content: "· "; color: var(--muted); }
+.altr { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: var(--fs-sm); color: var(--muted); }
+.lnk { border: 0; background: none; color: var(--navy); font-weight: 700; font-size: var(--fs-sm); min-height: var(--hit); padding-inline: var(--s2); }
+.stop.none p { line-height: 1.7; }
+.stop.none .chipg { justify-self: start; }
+
+.jr-dock { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 5; display: flex; }
+.jr-dock .ctag { flex: 1; }
+.jr-dock .cta { display: flex; align-items: center; justify-content: center; gap: var(--s2); width: 100%; min-height: var(--hit-lg); font-weight: 700; color: var(--white); }
+.jr-dock .cta svg { width: 18px; height: 18px; }
+.jr-lost { display: grid; gap: var(--s2); align-content: center; justify-items: start; padding: var(--gut); }
