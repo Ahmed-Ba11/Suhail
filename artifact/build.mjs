@@ -1,0 +1,21 @@
+// Build the Suhail Artifact into artifact/dist (git-ignored: holds the user's own hero photos and fonts).
+// Usage: node artifact/build.mjs [mainCheckoutRoot]
+import {mkdirSync,copyFileSync,writeFileSync,rmSync,existsSync} from "node:fs";
+import {dirname,join,resolve} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+const here=dirname(fileURLToPath(import.meta.url)),repo=resolve(here,".."),main=resolve(process.argv[2]||repo);
+const v25=join(repo,"design/prototype/src-v25"),out=join(here,"dist");
+rmSync(out,{recursive:true,force:true});
+const cp=(a,b)=>{mkdirSync(dirname(join(out,b)),{recursive:true});copyFileSync(a,join(out,b));};
+cp(join(here,"index.html"),"index.html");cp(join(here,"app.js"),"app.js");
+for(const f of ["thmanyahsans-Regular","thmanyahsans-Medium","thmanyahsans-Bold","thmanyahserifdisplay-Bold"])cp(join(repo,"design/prototype/fonts",f+".woff2"),"fonts/"+f+".woff2");
+cp(join(repo,"design/prototype/img/suhail-star-clean.webp"),"img/star.webp");
+for(const c of ["riyadh","jeddah","makkah"]){const p=join(main,"design/prototype/src-v25/hero-photos/soft",c+"-l.jpg");cp(existsSync(p)?p:join(v25,"hero-photos/soft",c+"-l.jpg"),"img/hero-"+c+".jpg");}
+const {DETAILS}=await import(pathToFileURL(join(v25,"place-data.js")));
+// Our reviewed fields only. Event times are demo data (allowed for the demo); no Google-stored details are copied.
+const WHEN=["اليوم ٤ م – ١١ م","اليوم ٥ م – ١٢ ص","الخميس – السبت","طوال الأسبوع","اليوم من ٤ م"];
+const keep=["id","city","cat","n","en","addr","desc","about","fit","hours","web","reserve","items","low","high","nav","sub"];
+const data=Object.values(DETAILS).map((d,i)=>{const o={};for(const k of keep)o[k]=d[k];o.hood=(d.addr||"").split("،")[0].trim();if(d.cat==="event")o.when=WHEN[i%WHEN.length];o.free=d.low===0;
+  const src=join(repo,"data/images",d.id,"cover_card.webp");if(existsSync(src)){cp(src,"img/p/"+d.id+".webp");o.img="img/p/"+d.id+".webp";}return o;});
+writeFileSync(join(out,"data.js"),"window.SUHAIL_DATA="+JSON.stringify(data).replace(/</g,"\u003c")+";");
+console.log("built",out,data.length,"places");
