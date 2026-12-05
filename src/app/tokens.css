@@ -29,6 +29,7 @@
   --skel: #EEE8DE;
   --skel-hi: #F6F2EB;
   --cat-bg: #2A241E;
+  --check-ring: #C9C4BA;
   --scrim: rgba(20,18,30,.3);
   --photo-fade: linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62));
   --s1: 4px;
@@ -49,6 +50,7 @@
   --content-bottom: 124px;
   --hit: 44px;
   --hit-lg: 52px;
+  --row-tall: 64px;
   --cta-h: 54px;
   --thumb: 40px;
   --hero-h: 392px;

@@ -164,3 +164,39 @@
   .skel .ph { animation: none; }
 }
 @media (prefers-contrast: more) { .info small { color: var(--ink); } }
+
+/* ===== option list (city sheet, sort sheet): rows, thumb, star check ===== */
+.olist { border-radius: var(--r-md); background: var(--white); border: 1px solid var(--line); overflow: hidden; }
+.orow { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: var(--hit-lg); padding: 0 var(--s4); border: 0; background: none; font: inherit; font-size: var(--fs-base); color: var(--ink); text-align: start; cursor: pointer; }
+.olist.tall .orow { min-height: var(--row-tall); font-size: var(--fs-md); }
+.orow + .orow { border-top: 1px solid var(--line); }
+.orow:focus-visible { outline-offset: -4px; }
+.oth { width: var(--hit); height: var(--hit); border-radius: var(--r-sm); object-fit: cover; flex: none; background: var(--photo-wait); }
+.olabel { flex: 1; min-width: 0; font-weight: 500; }
+.check { width: 22px; height: 22px; flex: none; border-radius: var(--r-pill); border: 1.5px solid var(--check-ring); transition: border-color var(--dur-press) var(--out); }
+.orow[aria-checked="true"] > .check { border-color: transparent; background: url(/img/suhail-star.png) center / 24px no-repeat; filter: drop-shadow(0 0 5px rgba(242,181,68,.55)) drop-shadow(0 1px 2px rgba(23,25,58,.25)); }
+@media (prefers-reduced-motion: no-preference) { .orow[aria-checked="true"] > .check { animation: pick var(--dur-panel) var(--spring); } }
+@keyframes pick { from { scale: .6; opacity: .4; } }
+
+/* ===== sheet content (glisse Sheet holds it) ===== */
+.sheet-body { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s2) var(--gut) calc(env(safe-area-inset-bottom, 0px) + var(--s6)); }
+.sheet-note { font-size: var(--fs-xs); color: var(--muted); padding-inline: var(--s1); }
+.sheet-lead { font-size: var(--fs-body); line-height: 1.7; color: var(--ink); text-align: center; text-wrap: balance; }
+.sheet-icon { align-self: center; display: grid; place-items: center; width: var(--hit-lg); height: var(--hit-lg); border-radius: var(--r-pill); background: linear-gradient(180deg, var(--navy-2), var(--navy-deep)); color: var(--white); }
+.sheet-icon svg { width: 24px; height: 24px; }
+.sheet-actions { display: flex; gap: var(--s3); }
+.sheet-actions > * { flex: 1; min-height: var(--hit-lg); font-size: var(--fs-body); }
+.sheet-link { align-self: center; min-height: var(--hit); display: inline-flex; align-items: center; font-size: var(--fs-sm); color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.notice { padding-top: var(--s4); }
+.dlg-later { min-height: var(--hit); border: 0; background: none; font: inherit; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; width: 100%; }
+
+/* ===== tab bar (glisse TabBar) pinned above the home indicator; Suhail's star sits in a raised bubble ===== */
+.tabbar { position: fixed; inset-inline: var(--s4); bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s3)); z-index: 20; }
+.tb-star { width: 30px; height: 30px; filter: drop-shadow(0 4px 8px rgba(23,25,58,.22)); }
+
+/* ===== toast: one line on glass, top centre, under the status bar ===== */
+.toast-wrap { position: fixed; inset-inline: 0; top: calc(env(safe-area-inset-top, 0px) + var(--s3)); z-index: 70; display: flex; justify-content: center; pointer-events: none; padding-inline: var(--gut); }
+.toast { border-radius: var(--r-pill); }
+.toast > span { display: block; padding: 10px var(--s4); font-size: var(--fs-sm); font-weight: 500; color: var(--ink); text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: toast-in var(--dur-base) var(--out); } }
+@keyframes toast-in { from { opacity: 0; translate: 0 -12px; } }

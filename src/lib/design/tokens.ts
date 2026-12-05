@@ -29,6 +29,8 @@ export const cssVars = {
   "skel-hi": "#F6F2EB",
   /** category card behind its photo */
   "cat-bg": "#2A241E",
+  /** empty radio ring */
+  "check-ring": "#C9C4BA",
   scrim: "rgba(20,18,30,.3)",
   "photo-fade": "linear-gradient(180deg,rgba(14,12,10,0) 40%,rgba(14,12,10,.62))",
   // spacing scale
@@ -51,6 +53,8 @@ export const cssVars = {
   // sizes
   hit: "44px",
   "hit-lg": "52px",
+  /** tall option row (city sheet) */
+  "row-tall": "64px",
   "cta-h": "54px",
   "thumb": "40px",
   "hero-h": "392px",

@@ -5,6 +5,9 @@ import "glisse/styles.css";
 import "./globals.css";
 import { cssVars } from "@/lib/design/tokens";
 import { MotionRoot } from "@/lib/motion/MotionRoot";
+import { AppChrome } from "@/components/screens/AppChrome";
+
+const FIRST_RUN = `try{if(location.pathname==="/"){var s=JSON.parse(localStorage.getItem("suhail:v1")||"{}");if(!s||!s.city)location.replace("/welcome")}}catch(e){}`;
 
 const sans = localFont({
   variable: "--font-thmanyah-sans",
@@ -15,7 +18,7 @@ const sans = localFont({
     { path: "./fonts/thmanyahsans-Bold.woff2", weight: "700" },
   ],
 });
-const serif = localFont({ variable: "--font-thmanyah-serif", display: "swap", src: [{ path: "./fonts/thmanyahserifdisplay-Bold.woff2", weight: "700" }] });
+const serif = localFont({ variable: "--font-thmanyah-serif", display: "swap", src: [{ path: "./fonts/thmanyahserifdisplay-Bold.woff2", weight: "700" }, { path: "./fonts/thmanyahserifdisplay-Black.woff2", weight: "900" }] });
 
 export const metadata: Metadata = {
   title: "سهيل",
@@ -33,11 +36,15 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  await headers(); // per-request nonce CSP requires dynamic rendering
+  const nonce = (await headers()).get("x-nonce") ?? undefined; // per-request nonce CSP requires dynamic rendering
   return (
     // data-theme="light": glisse follows the system dark mode otherwise (V4 §6.1); Suhail is light-only by design.
     <html lang="ar" dir="rtl" data-theme="light" className={`${sans.variable} ${serif.variable}`}>
-      <body><MotionRoot>{children}</MotionRoot></body>
+      <head>
+        {/* first run: no city on this phone yet → the welcome, before the home paints (no flash). Reads one key, sends nothing. */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: FIRST_RUN }} />
+      </head>
+      <body><MotionRoot>{children}<AppChrome /></MotionRoot></body>
     </html>
   );
 }
