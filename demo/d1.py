@@ -87,10 +87,11 @@ def r_patch(s):
     return addjs(addjs(s, 'r.js'), 'r2.js')
 
 def r_fonts(s):
-    """D1-R F01: the Black (900) face was a relative url (404 inside the Artifact) → embedded; one serif family name everywhere."""
-    import base64
-    b = base64.b64encode((here.parent / 'assets/fonts/thmanyahserifdisplay-Black.woff2').read_bytes()).decode()
-    return sub(s, 'url(fonts/thmanyahserifdisplay-Black.woff2)', 'url(data:font/woff2;base64,' + b + ')')
+    """D1-R F01: the original prototype never shipped the Black face (404), so weight 900 rendered with the Bold face and a visible kashida. Black has no stretched tatweel, so we match the original: drop the broken url and let the embedded Bold serve 700-900."""
+    s = sub(s, '@font-face{font-family:"Thmanyah Serif";src:url(fonts/thmanyahserifdisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}', '')
+    m = re.search(r'(@font-face\{font-family:"Thmanyah Serif";src:url\(data:font/woff2;base64,[A-Za-z0-9+/=]+\) format\("woff2"\);font-weight:)700', s)
+    assert m
+    return s[:m.end(1)] + '700 900' + s[m.end():]
 
 PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux, r_patch, r_fonts]
 
