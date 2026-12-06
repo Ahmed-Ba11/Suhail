@@ -50,14 +50,14 @@ for (const w of [393, 360]) {
   // drag moves the map, and never opens a place
   const m0 = await S(p), root = await rect(p, '[data-view=map] .map');
   const p0 = await p.evaluate(() => __map.pinPos(1));
-  await p.mouse.move(root.x, root.y - 120); await p.mouse.down(); await p.mouse.move(root.x + 60, root.y - 60, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(200);
+  await p.mouse.move(root.x, root.y - 120); await p.mouse.down(); await p.mouse.move(root.x + 60, root.y - 60, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(1500);
   const m1 = await S(p);
   ok(Math.abs(m1.tx - m0.tx) > 20 || Math.abs(m1.ty - m0.ty) > 20, 'drag pans (dx=' + Math.round(m1.tx - m0.tx) + ' dy=' + Math.round(m1.ty - m0.ty) + ')');
   ok(m1.s === m0.s, 'drag keeps scale');
   ok((await curView(p)) === 'map', 'drag did not leave the map');
   // drag starting ON a marker: pans, does not select a different marker, does not open
   const pp = await p.evaluate(() => __map.pinPos(2)), selB = (await S(p)).sel;
-  await p.mouse.move(pp.x, pp.y); await p.mouse.down(); await p.mouse.move(pp.x + 40, pp.y + 30, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(200);
+  await p.mouse.move(pp.x, pp.y); await p.mouse.down(); await p.mouse.move(pp.x + 40, pp.y + 30, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(1500);
   ok((await S(p)).sel === selB && (await curView(p)) === 'map', 'drag that starts on a marker neither selects nor opens');
   // small wobble (<=8px) on a marker = tap -> selects
   const pw = await p.evaluate(() => __map.pinPos(3));
@@ -83,6 +83,19 @@ for (const w of [393, 360]) {
   await p.evaluate(() => { location.hash = 'map'; }); await p.waitForTimeout(900);
   const kc = await p.evaluate(() => ({ s: __map.state().sel, f: +document.querySelector('#mapRail .rcard.focus')?.dataset.i }));
   ok(kc.s === keep && kc.f === keep, 'tab away and back keeps selection ' + (keep + 1) + ' (now marker ' + (kc.s + 1) + ', card ' + (kc.f + 1) + ')');
+  // inertia: after a fast release the map keeps gliding, then stops; a new touch interrupts it; never leaves the world
+  await p.click('[data-mre]'); await p.waitForTimeout(500);
+  const ir = await rect(p, '[data-view=map] .map'), ix = ir.l + ir.w / 2, iy = ir.t + 330;
+  await p.mouse.move(ix - 60, iy); await p.mouse.down();
+  for (let i = 1; i <= 5; i++) { await p.mouse.move(ix - 60 + i * 24, iy + i * 6); await p.waitForTimeout(16); }
+  await p.mouse.up(); const g0 = await S(p); await p.waitForTimeout(120); const g1 = await S(p);
+  ok(Math.hypot(g1.tx - g0.tx, g1.ty - g0.ty) > 8, 'release keeps gliding (moved ' + Math.round(Math.hypot(g1.tx - g0.tx, g1.ty - g0.ty)) + 'px after release)');
+  await p.mouse.move(ix, iy); await p.mouse.down(); const g2 = await S(p); await p.waitForTimeout(150); const g3 = await S(p); await p.mouse.up();
+  ok(Math.abs(g3.tx - g2.tx) < 1 && Math.abs(g3.ty - g2.ty) < 1, 'touching the map stops the glide at once');
+  await p.mouse.move(ix - 60, iy); await p.mouse.down();
+  for (let i = 1; i <= 5; i++) { await p.mouse.move(ix - 60 + i * 40, iy); await p.waitForTimeout(16); }
+  await p.mouse.up(); await p.waitForTimeout(1500); const g4 = await S(p);
+  ok(g4.tx <= 0 && g4.ty <= 0 && g4.tx >= g4.vw - 1600 * g4.s - 1 && g4.ty >= g4.vh - 2000 * g4.s - 1, 'glide stays inside the world');
   // zoom buttons + limits
   await p.click('[data-mre]'); await p.waitForTimeout(600);
   const z0 = (await S(p)).s;
@@ -149,14 +162,17 @@ for (const city of ['riyadh', 'jeddah', 'makkah']) {
     const cn = { riyadh: 'الرياض', jeddah: 'جدة', makkah: 'مكة' }[city]; ok(p.cityName.includes(cn), city + ' map shows its own city (' + p.cityName + ')');
     const r = await p.evaluate(() => {
       const n = __map.state().n, cards = document.querySelectorAll('#mapRail .rcard').length;
-      const nums = [...document.querySelectorAll('.mk-n')].map(e => e.textContent);
+      const D = x => x.replace(/[^٠-٩]/g, '');
+      const mk = [...document.querySelectorAll('.mk-n')], cds = [...document.querySelectorAll('#mapRail .rcard')];
+      const content = mk.every((e, i) => { const c = cds[i], price = c && c.querySelector('b.num'); const has = price && /ر\.س/.test(price.textContent) && /[٠-٩]/.test(price.textContent);
+        return has ? (e.classList.contains('mk-p') && D(e.textContent) === D(price.textContent)) : (e.classList.contains('mk-i') && !!e.querySelector('svg') && !/[٠-٩0-9]/.test(e.textContent)); });
       const names = [...document.querySelectorAll('.mk-l')].map(e => e.textContent), cn = [...document.querySelectorAll('#mapRail .rcard b.t-sub')].map(e => e.textContent);
       const ctl = document.querySelector('.mp-ctl').getBoundingClientRect(), m = document.querySelector('[data-view=map] .map').getBoundingClientRect();
       const hit = [...document.querySelectorAll('.mk-n,.mk-l')].some(e => { const r = e.getBoundingClientRect(); return !(r.right < ctl.left || r.left > ctl.right || r.bottom < ctl.top || r.top > ctl.bottom); });
       const off = [...document.querySelectorAll('.mk-n')].some(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > m.width || r.top < m.top - 1 || r.bottom > m.bottom; });
-      return { n, cards, seq: nums.join('') === [...Array(n)].map((_, i) => String(i + 1).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])).join(''), same: names.join('|') === cn.join('|'), hit, off };
+      return { n, cards, seq: content, same: names.join('|') === cn.join('|'), hit, off };
     });
-    ok(r.n === r.cards && r.seq && r.same && !r.hit && !r.off, city + '/' + cat + ' markers=' + r.n + ' cards=' + r.cards + ' seq=' + r.seq + ' names=' + r.same + ' ctlOverlap=' + r.hit + ' off=' + r.off);
+    ok(r.n === r.cards && r.seq && r.same && !r.hit && !r.off, city + '/' + cat + ' markers=' + r.n + ' cards=' + r.cards + ' markerContent=' + r.seq + ' names=' + r.same + ' ctlOverlap=' + r.hit + ' off=' + r.off);
     await p.ctx.close();
   }
 }

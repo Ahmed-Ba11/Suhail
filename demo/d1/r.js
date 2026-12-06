@@ -69,7 +69,7 @@ const MP=[[114,300],[164,250],[72,362],[306,470],[150,560],[316,236]];
 let MAPCAT='cafe';
 function renderMap(){const c=cityId(),ks=keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
   const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
-  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n})));
+  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat})));
   $('#nearLbl').textContent=ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
   const tip=$('#tip');if(tip)tip.textContent=ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
   $('#mapChips').innerHTML=CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
