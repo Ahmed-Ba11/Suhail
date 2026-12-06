@@ -54,4 +54,4 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('.sheet-
 }
 /* D1 A20: a map card opens its own place (baseline opened whatever place was last rendered); back returns to the map with the same marker and card selected */
 document.addEventListener('click',e=>{const c=e.target.closest('#mapRail .rcard');if(!c)return;const img=(c.querySelector('img')||{}).getAttribute?.('src')||'';
-  const k=Object.keys(AGP).find(k=>'img/'+AGP[k].img+'.jpg'===img);if(!k)return;e.preventDefault();e.stopImmediatePropagation();openPlace(k);},true);
+  const k=Object.keys(AGP).find(k=>'img/'+AGP[k].img+'.jpg'===img);if(!k)return;window.__map&&__map.select(+c.dataset.i,{});e.preventDefault();e.stopImmediatePropagation();openPlace(k);},true);
