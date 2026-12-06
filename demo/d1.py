@@ -84,7 +84,7 @@ def r_patch(s):
     s = sub(s, "if(current==='place'){PL.stack.push(PL.k);renderPlace(k);}", "if(current==='place'){renderPlace(k);{const sc=views.place.querySelector('.scroll');if(sc)sc.scrollTop=0;}}")
     s = sub(s, "if(!location.hash.slice(1)&&savedCity){window.__wlRet=true;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===savedCity));applyCity();renderHome();show('home',false);}", "if(!location.hash.slice(1)&&savedCity){WL.ret=true;}")
     s = addcss(s, 'r.css')
-    return addjs(s, 'r.js')
+    return addjs(addjs(s, 'r.js'), 'r2.js')
 
 def r_fonts(s):
     """D1-R F01: the Black (900) face was a relative url (404 inside the Artifact) → embedded; one serif family name everywhere."""

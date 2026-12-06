@@ -7,7 +7,7 @@ const CATS=[['cafe','قهوة','وحلا'],['restaurant','مطاعم','قريب�
 const CATN={cafe:'قهوة وحلا',restaurant:'مطاعم',event:'فعاليات',tourism:'معالم وتجارب'};
 const keys=(c,cat)=>Object.keys(X).filter(k=>X[k].real&&X[k].city===c&&(!cat||(Array.isArray(cat)?cat.includes(X[k].cat):X[k].cat===cat))).sort((a,b)=>AGP[a].t-AGP[b].t||a.localeCompare(b));
 const LATE=/(?:^|[^\d])0?[0-4]:\d\d|[1-4] صباحًا|منتصف الليل|24/;
-window.__r={keys,cityId,CATN};
+window.__r={keys,cityId,CATN,LATE,AR};
 const SAVED=new Set(store.get('suhail.saved')?JSON.parse(store.get('suhail.saved')):[]);
 const saveIc=on=>'<svg class="ic s20'+(on?' f':'')+'" aria-hidden="true"><use href="#i-save"/></svg>';
 /* shared tools layer: save + Google Maps, top-left of the image, inside the image container */
@@ -65,14 +65,14 @@ document.addEventListener('click',e=>{let b;
 const MP=[[114,300],[164,250],[72,362],[306,470],[150,560],[316,236]];
 let MAPCAT='cafe';
 function renderMap(){const c=cityId(),ks=keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
-  const pins=$$('.map .pin');pins.forEach(p=>p.remove());
-  const svg=$('.map svg');ks.forEach((k,i)=>{const p=document.createElement('button');p.className='pin num'+(i===0?' on':'');p.dataset.pin=i;p.style.right=MP[i][0]+'px';p.style.top=MP[i][1]+'px';p.textContent=AGP[k].n.split(' ')[0];p.addEventListener('click',()=>{const cd=mr.querySelector('[data-i="'+i+'"]');if(cd&&!cd.classList.contains('focus'))mr.scrollTo({left:cd.offsetLeft-(mr.clientWidth-cd.offsetWidth)/2,behavior:'smooth'});$$('.map .pin').forEach(q=>q.classList.toggle('on',q===p));});svg.insertAdjacentElement('afterend',p);});
+  const pins=$$('[data-view=map] .map .pin');pins.forEach(p=>p.remove());
+  const svg=$('[data-view=map] .map svg');ks.forEach((k,i)=>{const p=document.createElement('button');p.className='pin num'+(i===0?' on':'');p.dataset.pin=i;p.style.right=MP[i][0]+'px';p.style.top=MP[i][1]+'px';p.textContent=AGP[k].n.split(' ')[0];p.addEventListener('click',()=>{const cd=mr.querySelector('[data-i="'+i+'"]');if(cd&&!cd.classList.contains('focus'))mr.scrollTo({left:cd.offsetLeft-(mr.clientWidth-cd.offsetWidth)/2,behavior:'smooth'});$$('[data-view=map] .map .pin').forEach(q=>q.classList.toggle('on',q===p));});svg.insertAdjacentElement('afterend',p);});
   const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
   $('#nearLbl').textContent=ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
   const tip=$('#tip');if(tip)tip.textContent=ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
   $('#mapChips').innerHTML=CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;MAPCAT=b.dataset.mc;renderMap();});
-const _ac=applyCity;applyCity=function(){_ac();renderMap();};
+const _ac=applyCity;applyCity=function(){_ac();renderMap();renderList();};
 
 /* visitor popup after the city is chosen (once); the answer is one state */
 (function(){const w=document.createElement('div');w.className='r-pop';w.id='whoPop';w.hidden=true;
@@ -100,5 +100,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cp]'
 /* tools on list cards (model A) */
 const _pc=placeCard;
 placeCard=function(k,v,o){const h=_pc(k,v,o);return(v==='feature'&&h.includes('class="media"'))?h.replace('<div class="media"><img','<div class="media">'+'<img').replace('decoding="async"></div>','decoding="async"></div>'+tools(k).replace('class="r-tools"','class="r-tools rl"')):h;};
-renderMap();
+renderMap();renderList();
 }

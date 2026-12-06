@@ -34,3 +34,4 @@
 /* glass over photos stays legible on light images: dim tint + blur, white glyphs */
 .r-tools .ib,.hc-go,.pl-hero #placeTop .ib{background:rgba(26,28,52,.38)!important;color:#fff!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),0 4px 14px -6px rgba(0,0,0,.35)}
 .r-tools .ib[aria-pressed="true"]{background:rgba(242,181,68,.55)!important}
+a.bp,a.bs{text-decoration:none}
