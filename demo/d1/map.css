@@ -19,3 +19,7 @@
 .mp-b{width:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
 .mp-re{padding:0 14px;border-radius:var(--pill);font-size:14px}
 @media (prefers-reduced-motion:reduce){.mk-n{transition:none}}
+
+/* N03 global rule: a place name is always written in full. Names wrap (2 lines or more) instead of being cut with an ellipsis. */
+.pc-name b,.pc.row-v .pc-txt b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+.pc-name small,.pc.row-v .pc-txt span{white-space:normal;overflow:visible;text-overflow:clip}

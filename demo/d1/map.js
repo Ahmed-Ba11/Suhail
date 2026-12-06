@@ -90,12 +90,11 @@ root.addEventListener('click',e=>{const b=e.target.closest('.mk');if(!b||suppres
 ctl.addEventListener('click',e=>{const z=e.target.closest('[data-mz]');if(z){zoomAt(st.vw/2,st.vh/2,+z.dataset.mz,240);return;}if(e.target.closest('[data-mre]'))fit(380);});
 
 /* rail → marker */
-let railAct=0,railT=0;const act=ms=>{railAct=1;clearTimeout(railT);if(ms)railT=setTimeout(()=>{railAct=0;},ms);};
-if(mr){mr.addEventListener('pointerdown',()=>act(0),{passive:true});mr.addEventListener('touchstart',()=>act(0),{passive:true});
-  for(const ev of ['pointerup','pointercancel','touchend','touchcancel'])mr.addEventListener(ev,()=>act(1400),{passive:true});
-  mr.addEventListener('wheel',()=>act(900),{passive:true});mr.addEventListener('keydown',()=>act(900));}
-if(mr)mr.addEventListener('scroll',()=>{cancelAnimationFrame(railRaf);railRaf=requestAnimationFrame(()=>{if(!railAct||performance.now()<railLock)return;const c=mr.getBoundingClientRect();let best=-1,bd=1e9;
+/* a real user gesture on the rail always wins over our own programmatic scroll */
+if(mr)for(const ev of ['pointerdown','touchstart','wheel','keydown'])mr.addEventListener(ev,()=>{railLock=0;},{passive:true});
+if(mr)mr.addEventListener('scroll',()=>{cancelAnimationFrame(railRaf);railRaf=requestAnimationFrame(()=>{const c=mr.getBoundingClientRect();let best=-1,bd=1e9;
   mr.querySelectorAll('.rcard').forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-(c.left+c.width/2));if(d<bd){bd=d;best=i;}});
+  if(performance.now()<railLock){if(best===sel)railLock=0;else return;}
   if(best>=0&&best!==sel)select(best,{pan:true});});},{passive:true});
 
 /* size */
