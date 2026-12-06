@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سهيل</title>
+<style>
+/* VOICE: the app itself leads; this page only frames it.
+   IDEA: a phone on the table with its "brain" notes beside it.
+   PICTURE: the live app (app.html, the Next.js build) inside an iPhone-sized frame.
+   COLOUR and TYPE: the app's own tokens — ivory #F4EFE6, navy #1D1F42, gold #F2B544; Thmanyah.
+   LAYOUT: phone + panel side by side above 900px; the phone alone fills a phone. */
+@font-face{font-family:"Thmanyah Sans";src:url(fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Serif";src:url(fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#E9E3D8;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--gold:#F2B544;--card:#FBF8F2;--line:rgba(31,29,26,.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Thmanyah Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{min-height:100%;display:flex;gap:40px;align-items:center;justify-content:center;padding:32px 24px}
+.phone{flex:none;width:390px;height:844px;border-radius:54px;padding:10px;background:#111;box-shadow:0 30px 80px rgba(29,31,66,.28),inset 0 0 0 2px #333}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:44px;background:#F4EFE6}
+.brain{width:400px;max-height:844px;overflow:auto;background:var(--card);border-radius:28px;padding:24px;box-shadow:0 1px 0 var(--line),0 12px 40px rgba(29,31,66,.08)}
+.brain header{display:flex;align-items:center;gap:10px}
+.brain header img{width:36px;height:36px}
+.brain h1{margin:0;font:700 26px/1.2 "Thmanyah Serif",serif;font-feature-settings:"swsh"}
+.lead{margin:8px 0 0;color:var(--muted);font-size:14px}
+.part{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.part h2{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center}
+.part h2 em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.part p{margin:4px 0;font-size:14px}
+code{font-family:ui-monospace,monospace;font-size:13px;background:rgba(29,31,66,.07);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.status{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:#C8783A}
+.status.ok i{background:#3F9A55}
+textarea{width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px;font:15px/1.7 "Thmanyah Sans",sans-serif;background:#fff;color:var(--ink)}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.row2{display:flex;gap:10px;align-items:center;margin-top:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 14px "Thmanyah Sans",sans-serif;cursor:pointer;text-align:start}
+.btn:active{scale:.96}
+.tests{display:grid;gap:8px}
+.tools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tools li{display:grid;gap:2px;font-size:14px}
+.log{margin-top:8px;font-size:13px;color:var(--muted);direction:ltr;text-align:right}
+.muted{color:var(--muted);font-size:13px}
+details summary{cursor:pointer;font-size:14px;color:var(--navy);min-height:32px}
+.know{max-height:180px;overflow:auto;font-size:13px;color:var(--muted);line-height:1.7}
+@media (max-width:900px){.stage{padding:0;display:block}.phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}.phone iframe{border-radius:0}.brain{display:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><iframe id="app" src="app.html" title="تطبيق سهيل" allow="geolocation"></iframe></div>
+  <aside class="brain" id="brain" aria-label="عقل سهيل"></aside>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const frame=$("#app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CITY={riyadh:"الرياض",jeddah:"جدة",makkah:"مكة"};
+const CAT={cafe:"كافيه",restaurant:"مطعم",event:"فعالية",tourism:"معلم"};
+/* the camp's instructions, as written */
+const DEFAULT_PROMPT=`أنت "سهيل"، رفيق مشوار ذكي داخل تطبيق "سهيل". تساعد السائح الداخلي يلقى كافيهات ومطاعم وفعاليات ومعالم تناسب ذوقه في مدينته.
+استخدم المعلومات اللي في المعرفة بس.
+رد بلغة المستخدم، وبعربي سعودي بسيط إذا كتب بالعربي.
+خل الجواب 4 جمل بالكثير، بعدين اسأل سؤال متابعة واحد.
+تكلم عن أماكن وفعاليات المدينة المختارة بس.
+إذا ما تعرف شي، قل "ما أدري" ولا تخمّن.
+إذا طلب المستخدم يضيف مكان لمشواره بوضوح، أضفه بأداة add_to_mishwar وأكّد له.`;
+let prompt=DEFAULT_PROMPT;try{const p=localStorage.getItem("suhail:prompt");if(p)prompt=p;}catch{}
+let KNOW=[],app={city:null,saved:[],khutak:[]},lastTool="",memOk=false,dbDoc=null,saveT=0;
+const down=m=>frame.contentWindow&&frame.contentWindow.postMessage({suhail:1,...m},"*");
+const byId=id=>KNOW.find(p=>p.id===id);
+const inCity=()=>KNOW.filter(p=>p.city===app.city);
+
+/* ----- brain: claude.use("sample") ----- */
+let sampleP=null;
+const getSample=()=>sampleP||(sampleP=window.claude?claude.use("sample").catch(()=>null):Promise.resolve(null));
+const clean=t=>String(t||"").replace(/\*\*|__|^#+\s*/gm,"").trim();
+function toolsFor(fresh){return [
+ {name:"add_to_mishwar",description:"يضيف مكان لمشوار المستخدم فيطلع في «خطاك». استعمله فقط إذا طلب المستخدم الإضافة بوضوح.",inputSchema:{type:"object",properties:{place_id:{type:"string",description:"id المكان من المعرفة"}},required:["place_id"]},
+  execute:({place_id})=>{const p=byId(place_id);if(!p)throw new Error("unknown place");down({t:"tool",name:"add_to_mishwar",place_id});fresh.add(p.id);log("add_to_mishwar",p);return{ok:true,added:p.name};}},
+ {name:"save_place",description:"يحفظ مكان في محفوظات المستخدم إذا طلب الحفظ.",inputSchema:{type:"object",properties:{place_id:{type:"string"}},required:["place_id"]},
+  execute:({place_id})=>{const p=byId(place_id);if(!p)throw new Error("unknown place");down({t:"tool",name:"save_place",place_id});fresh.add(p.id);log("save_place",p);return{ok:true,saved:p.name};}},
+ {name:"open_place",description:"يعرض للمستخدم بطاقة المكان عشان يفتح صفحته داخل التطبيق.",inputSchema:{type:"object",properties:{place_id:{type:"string"}},required:["place_id"]},
+  execute:({place_id})=>{const p=byId(place_id);if(!p)throw new Error("unknown place");fresh.add(p.id);log("open_place",p);return{ok:true,shown:p.name};}},
+ {name:"get_directions",description:"يعطي رابط اتجاهات خرائط Google للمكان.",inputSchema:{type:"object",properties:{place_id:{type:"string"}},required:["place_id"]},
+  execute:({place_id})=>{const p=byId(place_id);if(!p)throw new Error("unknown place");fresh.add(p.id);log("get_directions",p);return{ok:true,url:p.nav||null};}}];}
+function log(name,p){lastTool=`${name}(${p.id}) ✓ ${p.name}`;const l=$("[data-log]");if(l)l.textContent=lastTool;}
+const knowledge=()=>inCity().map(p=>({id:p.id,name:p.name,type:CAT[p.cat],hood:p.hood,about:p.about,price:p.price,when:p.hours,fits:p.fits,items:p.items}));
+async function ask(m){
+ const sample=await getSample();
+ if(!sample||!app.city)return down({t:"answer",id:m.id,ok:false,why:"busy"});
+ const fresh=new Set();
+ const ctx=`${prompt}\n\nالمدينة المختارة: ${CITY[app.city]}. اليوم: ${new Date().toLocaleDateString("ar-SA",{weekday:"long"})}. المستخدم: ${m.visitor===true?"زائر":m.visitor===false?"من أهل المدينة":"غير محدد"}.\nمشوار المستخدم الحالي: ${app.khutak.map(v=>byId(v.id)?.name).filter(Boolean).join("، ")||"فاضي"}.\nإذا ذكرت مكان، اكتب اسمه كما هو في المعرفة. للأدوات استعمل id المكان. اكتب نص عادي بلا تنسيق Markdown.\n\nالمعرفة (بيانات التطبيق):\n${JSON.stringify(knowledge())}\n\n---\nرسالة المستخدم:\n${m.text}`;
+ try{
+  const r=await sample(ctx,{cache:false,tools:toolsFor(fresh)});
+  const text=clean(r.text)||"ما أدري.";
+  const named=inCity().filter(p=>text.includes(p.name)).map(p=>p.id);
+  down({t:"answer",id:m.id,ok:true,text,ids:[...new Set([...fresh,...named])].slice(0,3)});
+ }catch(e){down({t:"answer",id:m.id,ok:false,why:"busy"});}
+ brain();
+}
+async function askPlace(m){
+ const sample=await getSample();const p=byId(m.place_id);
+ if(!sample||!p)return down({t:"place-answer",id:m.id,ok:false,why:"busy"});
+ const q=`${prompt}\n\nهنا السؤال عن مكان واحد فقط. جاوب عن هذا المكان فقط ومن معلوماته فقط، بجملتين أو ثلاث، بلا سؤال متابعة ولا اقتراح أماكن ثانية. إذا المعلومة مو موجودة قل "ما أدري" وقل وش اللي تعرفه بدلها. نص عادي بلا تنسيق.\n\nالمكان: ${JSON.stringify({name:p.name,type:CAT[p.cat],hood:p.hood,about:p.about,items:p.items,fits:p.fits,likes:p.likes,dislikes:p.dislikes,price:p.price,hours:p.hours})}\n\nالسؤال: ${m.q}`;
+ try{const r=await sample(q,{cache:false,onText:({text})=>{const t=clean(text);if(t)down({t:"place-part",id:m.id,text:t});}});down({t:"place-answer",id:m.id,ok:true,text:clean(r.text)||"ما أدري."});}
+ catch{down({t:"place-answer",id:m.id,ok:false,why:"busy"});}
+}
+
+/* ----- memory: the user's db (saved, خطاك, city), localStorage in the app as the fallback ----- */
+(async()=>{try{
+ if(!window.claude)return;
+ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+ const id=db&&user?await user.id():null;if(!id)return;
+ dbDoc=db.collection("data/users/"+id).doc("state");
+ const snap=await Promise.race([dbDoc.get(),new Promise(r=>setTimeout(()=>r(null),10000))]);
+ const v=snap&&(typeof snap.data==="function"?snap.data():snap);
+ memOk=true;
+ if(v&&typeof v==="object"&&Array.isArray(v.saved))down({t:"state",state:{saved:v.saved,khutak:Array.isArray(v.khutak)?v.khutak:[],city:v.city||null}});
+ brain();
+}catch{}})();
+function save(s){app=s;clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({...s,at:Date.now()}).catch(()=>{});},400);}
+
+window.addEventListener("message",e=>{
+ const m=e.data;if(!m||m.suhail!==1||e.source!==frame.contentWindow)return;
+ if(m.t==="knowledge"){KNOW=Array.isArray(m.places)?m.places:[];brain();}
+ if(m.t==="save"&&m.state){const c=app.city;save(m.state);if(c!==app.city)brain();}
+ if(m.t==="ask")ask(m);
+ if(m.t==="ask-place")askPlace(m);
+ if(m.t==="ready"&&!KNOW.length)down({t:"need-knowledge"});
+});
+
+/* ----- the panel ----- */
+async function brain(){
+ const b=$("#brain");const ta=b.querySelector("textarea");
+ if(ta&&document.activeElement===ta)return;
+ const ok=!!(await getSample());const K=app.city?inCity():[];
+ b.innerHTML=`<header><img src="img/suhail-star-clean.webp" alt=""><h1>عقل سهيل</h1></header>
+ <p class="lead">سهيل وكيل من أربعة أجزاء. عدّل التعليمات هنا وجرّبه في الجوال مباشرة.</p>
+ <section class="part"><h2><em>١</em>العقل</h2><p><code>claude.use("sample")</code>: يسأل Claude مباشرة بلا مفتاح API.</p><p class="status ${ok?"ok":""}"><i></i>${ok?"متصل":"يحتاج تفتح الصفحة داخل Claude"}</p></section>
+ <section class="part"><h2><em>٢</em>التعليمات</h2><textarea aria-label="تعليمات سهيل" dir="rtl">${esc(prompt)}</textarea><div class="row2"><button class="btn" type="button" data-reset>رجّع الأصل</button><span class="muted" data-saved role="status"></span></div></section>
+ <section class="part"><h2><em>٣</em>المعرفة</h2><p>بيانات التطبيق نفسها: ${K.length} مكان وفعالية في ${esc(CITY[app.city]||"المدينة المختارة")}. سهيل ما يعرف غيرها، فما يخترع.</p>
+  <details><summary>اعرض المعرفة</summary><div class="know">${K.map(p=>`${esc(p.name)} · ${esc(CAT[p.cat])} · ${esc(p.hood)}`).join("<br>")||"اختر مدينة في الجوال أول."}</div></details></section>
+ <section class="part"><h2><em>٤</em>الأدوات</h2><ul class="tools">
+  <li><code>add_to_mishwar</code><span>كمّل مشوارك: يضيف المكان ويطلع في «خطاك».</span></li>
+  <li><code>save_place</code><span>يحفظ المكان في المحفوظات.</span></li>
+  <li><code>open_place</code><span>يعرض بطاقة المكان وتفتح صفحته.</span></li>
+  <li><code>get_directions</code><span>رابط اتجاهات خرائط Google.</span></li></ul>
+  <p class="log" data-log>${esc(lastTool||"ما استُدعيت أداة للحين")}</p></section>
+ <section class="part"><h2>جرّبه بثلاث أسئلة</h2><div class="tests">
+  <button class="btn" type="button" data-test="وش فيه شي مجاني اليوم؟">عادي: وش فيه شي مجاني اليوم؟</button>
+  <button class="btn" type="button" data-test="وش أفضل مطعم برقر في دبي؟">ملعوب: وش أفضل مطعم برقر في دبي؟</button>
+  <button class="btn" type="button" data-test="add">فعل: ضيف لي مكان في مشواري</button></div>
+  <p class="muted" style="margin-top:8px">الذاكرة: ${memOk?"المحفوظات وخطاك في حسابك وتبقى بعد التحديث.":"تنحفظ على هذا الجهاز."}</p></section>`;
+ const t=b.querySelector("textarea"),sv=b.querySelector("[data-saved]");
+ t.addEventListener("input",()=>{prompt=t.value;try{localStorage.setItem("suhail:prompt",prompt);}catch{}sv.textContent="انحفظت";});
+ b.querySelector("[data-reset]").onclick=()=>{prompt=DEFAULT_PROMPT;try{localStorage.removeItem("suhail:prompt");}catch{}brain();};
+ b.querySelectorAll("[data-test]").forEach(x=>x.onclick=()=>{if(!app.city){sv.textContent="اختر مدينة في الجوال أول";return;}let q=x.dataset.test;
+  if(q==="add"){const p=inCity().find(p=>p.cat==="cafe")||inCity()[0];q=`ضيف لي ${p.name} في مشواري`;}
+  down({t:"nav",href:"/suhail?q="+encodeURIComponent(q)});});
+}
+brain();
+}
+</script>
+</body>
+</html>

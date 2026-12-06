@@ -1,0 +1,32 @@
+/* Artifact additions on top of the Next styles — values from the published prototype (v24), in Next tokens. */
+
+/* «اسألني عن المكان»: kashida title, the question, «أقرا…» with the star ring, the answer */
+.aq-head h2.sw { font-feature-settings: "swsh"; }
+.aq-orb { position: relative; }
+.aq-orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid transparent; opacity: 0; pointer-events: none; }
+.aq.busy .aq-orb::after { opacity: 1; border-top-color: #E89A2C; border-left-color: rgba(232,154,44,.35); }
+@media (prefers-reduced-motion: no-preference) { .aq.busy .aq-orb::after { animation: aqspin 1.2s linear infinite; } }
+@keyframes aqspin { to { rotate: 360deg; } }
+.aq-log { display: flex; flex-direction: column; gap: var(--s3); }
+.aq-log:empty { display: none; }
+.aq-turn { display: flex; flex-direction: column; gap: var(--s3); }
+.aq-q { align-self: flex-start; max-width: 90%; margin: 0; padding: 8px 14px; border-radius: 18px 18px 4px 18px; background: var(--navy); color: var(--white); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.aq-work { margin: 0; font-size: .8125rem; color: var(--muted); }
+.aq-a { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); border-radius: 18px; background: var(--white); border: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) { .aq-a { animation: aqrise .35s cubic-bezier(.22,1,.36,1) both; } }
+@keyframes aqrise { from { opacity: 0; translate: 0 8px; } }
+.aq-a p { margin: 0; font-size: .9375rem; line-height: 1.65; white-space: pre-line; }
+.aq-src { display: flex; flex-wrap: wrap; gap: 6px; }
+.aq-src .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--navy) 7%, transparent); color: var(--navy); font-size: .75rem; font-weight: 500; }
+.aq-retry { align-self: stretch; height: 44px; border: none; border-radius: var(--r-pill); background: var(--navy); color: var(--white); font: inherit; font-size: .875rem; font-weight: 700; }
+.aq-retry:active { scale: .96; }
+.aq-chips .chip:disabled { opacity: .5; }
+
+/* §7 search bar: star at the start (right), field RTL at 16px, send fixed and round on the left */
+.ask { align-items: center; padding-inline-start: 12px; }
+.ask-star { flex: none; display: grid; place-items: center; width: 24px; height: 24px; opacity: .9; }
+.ask-star svg { width: 20px; height: 20px; }
+.ask textarea { direction: rtl; text-align: start; font-size: 16px; min-width: 0; }
+.ask textarea::placeholder { direction: rtl; text-align: start; }
+.ask .send { width: 48px; height: 48px; display: grid; place-items: center; align-self: flex-end; }
+.ask .send button { width: 48px; height: 48px; border-radius: 50%; }
