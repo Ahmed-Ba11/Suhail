@@ -212,7 +212,8 @@ HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!
     case 'edit':setQ(S.res.query);S.res.editing=true;syncBar();focusBar();break;}},true);
 
 /* back to home (from a place) restores the overlay as it was; the bar is re-measured once */
-const _show=show;show=function(id,push){_show(id,push);if(id==='home')place('none');};
+/* M11: leaving a screen drops focus from any field that is not in the destination, in the same tick, so the keyboard never lingers over the next screen (never re-focused automatically) */
+const _show=show;show=function(id,push){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&views[id]&&!views[id].contains(a))a.blur();_show(id,push);if(id==='home')place('none');};
 /* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
 function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
   ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
