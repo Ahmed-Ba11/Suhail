@@ -18,7 +18,7 @@ function tools(k){const gm=window.__dp&&__dp.nav?__dp.nav(k):null,n=SAVED.has(k)
     (gm?'<a class="ib gphoto rim press" href="'+esc(gm)+'" target="_blank" rel="noopener" data-cp="'+esc(gm)+'" aria-label="افتح '+esc(AGP[k].n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>':'')+'</span>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=b.dataset.sv,on=!SAVED.has(k);on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));
-  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'انحفظ في محفوظاتك':'شلناه من محفوظاتك');},true);
+  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');},true);
 
 /* home card: natural photo, light info strip attached, دلّني on the image */
 function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
@@ -103,4 +103,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cp]'
 const _pc=placeCard;
 placeCard=function(k,v,o){const h=_pc(k,v,o);return(v==='feature'&&h.includes('class="media"'))?h.replace('<div class="media"><img','<div class="media">'+'<img').replace('decoding="async"></div>','decoding="async"></div>'+tools(k).replace('class="r-tools"','class="r-tools rl"')):h;};
 renderMap();renderList();
+
+/* M10 profile: real counts, honest scope, real in-app confirmation before deleting local data */
+const pfSavedKeys=()=>[...SAVED].filter(k=>X[k]&&X[k].real&&X[k].city===cityId());
+function pfRefresh(){const n=pfSavedKeys().length,el=$('#pfSavedN');if(el)el.textContent=AR(n);const w=$('#pfWho');if(w)w.textContent=(state.who==='local'?'من أهلها':'زائر')+' · '+state.origin+'، '+CITIES[WL.ci].n;const c=$('#pfConf');if(c){c.hidden=true;const d=$('#pfDel');d&&(d.hidden=false);}}
+const _sp=show;show=function(id,push){_sp(id,push);if(id==='profile')pfRefresh();};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n);return;}
+  if(e.target.closest('#pfDel')){$('#pfDel').hidden=true;$('#pfConf').hidden=false;$('#pfNo').focus();return;}
+  if(e.target.closest('#pfNo')){pfRefresh();return;}
+  if(e.target.closest('#pfYes')){try{Object.keys(localStorage).filter(k=>k.indexOf('suhail.')===0).forEach(k=>localStorage.removeItem(k));}catch(x){}SAVED.clear();toast('مسحنا بياناتك من هذا الجهاز');setTimeout(()=>location.reload(),700);}
+},true);
 }

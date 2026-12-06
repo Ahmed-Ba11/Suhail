@@ -1111,6 +1111,19 @@ body{padding:0!important;background:var(--bg)}
 /* D1 A16: tab bar centred; خطاك reads as not in this demo */
 #nav .d1-soon{opacity:.55}
 .d1-demo-note{line-height:1.6}
+/* M12: toast = a short quiet notice. It never catches taps, enters with a small soft rise, and sits below the hero's top edge */
+.toast{pointer-events:none;top:68px;transform:translate(-50%,-8px);transition:opacity .22s ease,transform .28s cubic-bezier(.32,.9,.3,1);max-width:calc(100% - 2*var(--m))}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .01s}}
+
+/* M10 profile hierarchy: identity card, three labelled groups, in-app delete confirmation */
+.pf-id{padding:var(--s4);align-items:center}
+.pf-grp{display:grid;gap:var(--s2)}
+.pf-gh{margin:0;padding-inline:var(--s2);font:600 .8125rem/1.5 "Thmanyah Sans",sans-serif;color:var(--muted)}
+.pf-del,.pf-del svg{color:#A0442A}
+.pf-conf{display:grid;gap:var(--s2);padding:var(--s4);border-top:1px solid var(--line)}
+.pf-conf[hidden]{display:none}
+.pf-conf .pf-yes{background:#A0442A!important;background-image:none!important;color:#fff!important}
 /* D1-R */
 .hc{position:relative;flex:none;width:292px;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1),0 10px 26px -18px rgba(31,29,26,.4);transition:scale .16s ease-out}
 .hc:has(.hc-hit:active){scale:.985}
@@ -1380,7 +1393,7 @@ a.bp,a.bs{text-decoration:none}
 <!-- PLACE -->
 <section class="view" data-view="place" data-status="light" data-tab="-1">
 <div class="scroll" id="plBody"></div>
-<div class="row between topbar" id="placeTop" style="position:absolute;top:56px;right:var(--m);left:var(--m);z-index:5"><button class="ib gphoto rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><button class="ib gphoto rim press" aria-label="احفظ" data-toast="انحفظ في محفوظاتك"><svg class="ic s20"><use href="#i-save"/></svg></button></div>
+<div class="row between topbar" id="placeTop" style="position:absolute;top:56px;right:var(--m);left:var(--m);z-index:5"><button class="ib gphoto rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><button class="ib gphoto rim press" aria-label="احفظ" data-toast="حفظنا المكان"><svg class="ic s20"><use href="#i-save"/></svg></button></div>
 <div class="fade"></div>
 <div class="bar" id="plBar"><button class="bp" style="flex:1" data-dir=""><svg class="ic f s20"><use href="#i-go"/></svg>دلّني</button><button class="ask-btn glass rim press" data-ask-jump><img src="img/suhail-star.png" alt="">اسألني</button></div>
 </section>
@@ -1481,16 +1494,18 @@ a.bp,a.bs{text-decoration:none}
 <section class="view" data-view="profile" data-tab="4">
 <div class="scroll"><div class="page g6">
 <h1 class="t-title sw">ملفي</h1>
-<div class="card row g3" style="padding:var(--s4)"><img src="img/suhail-star.png" alt="" style="width:40px;height:40px;flex:none"><div class="stack g1" style="flex:1"><b class="t-sub">احفظ ملفك</b><span class="t-cap muted" style="font-size:13px">عشان ما تضيع خطاك لو غيّرت جوالك.</span></div><button class="chip on" data-toast="سجّل بـ Apple أو Google أو رقم جوالك">احفظ</button></div>
-<div class="list">
-<button class="rrow" data-toast="محفوظاتك: 3 أماكن"><svg class="ic s20"><use href="#i-save"/></svg><span style="flex:1">المحفوظات</span><span class="muted num">3</span></button>
+<div class="card row g3 pf-id"><img src="img/suhail-star.png" alt="" style="width:40px;height:40px;flex:none"><div class="stack g1" style="flex:1"><b class="t-sub" id="pfWho">زائر</b><span class="t-cap muted">محفوظاتك وتفضيلاتك على هذا الجهاز فقط، بلا حساب.</span></div></div>
+<section class="pf-grp" aria-labelledby="pfG1"><h2 class="pf-gh" id="pfG1">محفوظاتي</h2><div class="list">
+<button class="rrow" id="pfSaved" type="button"><svg class="ic s20"><use href="#i-save"/></svg><span style="flex:1">الأماكن المحفوظة</span><span class="muted num" id="pfSavedN">٠</span></button></div></section>
+<section class="pf-grp" aria-labelledby="pfG2"><h2 class="pf-gh" id="pfG2">تفضيلاتي</h2><div class="list">
 <button class="rrow" data-sheet="city"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">المدينة</span><span class="muted" id="pfCity">الرياض</span></button>
 <button class="rrow" data-sheet="origin"><svg class="ic s20"><use href="#i-pin"/></svg><span style="flex:1">مكاني</span><span class="muted" id="whoRow">زائر · العزيزية</span></button>
-<button class="rrow" data-sheet="maps"><svg class="ic s20"><use href="#i-map"/></svg><span style="flex:1">تطبيق الخرائط</span><span class="muted">خرائط Google</span></button></div>
-<div class="list">
+<button class="rrow" data-sheet="maps"><svg class="ic s20"><use href="#i-map"/></svg><span style="flex:1">تطبيق الخرائط</span><span class="muted">خرائط Google</span></button></div></section>
+<section class="pf-grp" aria-labelledby="pfG3"><h2 class="pf-gh" id="pfG3">المساعدة والخصوصية</h2><div class="list">
 <button class="rrow" data-sheet="privacy"><svg class="ic s20"><use href="#i-lock"/></svg><span style="flex:1">وش يحفظ سهيل عني؟</span></button>
 <button class="rrow" data-sheet="about"><svg class="ic s20"><use href="#i-star"/></svg><span style="flex:1">عن سهيل</span></button>
-<button class="rrow" style="color:#A0442A" data-toast="في البروتوتايب ما نمسح شي"><svg class="ic s20" style="color:#A0442A"><use href="#i-trash"/></svg><span style="flex:1">امسح بياناتي</span></button></div>
+<button class="rrow pf-del" id="pfDel" type="button"><svg class="ic s20"><use href="#i-trash"/></svg><span style="flex:1">امسح بياناتي من هذا الجهاز</span></button>
+<div class="pf-conf" id="pfConf" hidden role="alertdialog" aria-labelledby="pfConfT"><b id="pfConfT">نمسح محفوظاتك وتفضيلاتك؟</b><span class="t-cap muted">ما نقدر نرجعها بعد المسح.</span><div class="row g2"><button type="button" class="bs" id="pfNo" style="flex:1">لا، خلّها</button><button type="button" class="bp pf-yes" id="pfYes" style="flex:1">امسح</button></div></div></div></section>
 </div></div>
 <div class="fade"></div>
 </section>
@@ -2498,7 +2513,7 @@ function tools(k){const gm=window.__dp&&__dp.nav?__dp.nav(k):null,n=SAVED.has(k)
     (gm?'<a class="ib gphoto rim press" href="'+esc(gm)+'" target="_blank" rel="noopener" data-cp="'+esc(gm)+'" aria-label="افتح '+esc(AGP[k].n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>':'')+'</span>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=b.dataset.sv,on=!SAVED.has(k);on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));
-  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'انحفظ في محفوظاتك':'شلناه من محفوظاتك');},true);
+  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');},true);
 
 /* home card: natural photo, light info strip attached, دلّني on the image */
 function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
@@ -2583,6 +2598,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-cp]'
 const _pc=placeCard;
 placeCard=function(k,v,o){const h=_pc(k,v,o);return(v==='feature'&&h.includes('class="media"'))?h.replace('<div class="media"><img','<div class="media">'+'<img').replace('decoding="async"></div>','decoding="async"></div>'+tools(k).replace('class="r-tools"','class="r-tools rl"')):h;};
 renderMap();renderList();
+
+/* M10 profile: real counts, honest scope, real in-app confirmation before deleting local data */
+const pfSavedKeys=()=>[...SAVED].filter(k=>X[k]&&X[k].real&&X[k].city===cityId());
+function pfRefresh(){const n=pfSavedKeys().length,el=$('#pfSavedN');if(el)el.textContent=AR(n);const w=$('#pfWho');if(w)w.textContent=(state.who==='local'?'من أهلها':'زائر')+' · '+state.origin+'، '+CITIES[WL.ci].n;const c=$('#pfConf');if(c){c.hidden=true;const d=$('#pfDel');d&&(d.hidden=false);}}
+const _sp=show;show=function(id,push){_sp(id,push);if(id==='profile')pfRefresh();};
+document.addEventListener('click',e=>{
+  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n);return;}
+  if(e.target.closest('#pfDel')){$('#pfDel').hidden=true;$('#pfConf').hidden=false;$('#pfNo').focus();return;}
+  if(e.target.closest('#pfNo')){pfRefresh();return;}
+  if(e.target.closest('#pfYes')){try{Object.keys(localStorage).filter(k=>k.indexOf('suhail.')===0).forEach(k=>localStorage.removeItem(k));}catch(x){}SAVED.clear();toast('مسحنا بياناتك من هذا الجهاز');setTimeout(()=>location.reload(),700);}
+},true);
 }
 
 /* D1-R F02: chat (INT/replies), plan and journey are generated from the selected city's real places; no legacy names anywhere. */
