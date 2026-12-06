@@ -29,7 +29,46 @@ const shim = (n) => join(HERE, "shims", n);
 /* file (relative to src) → [from, to] replacements */
 const PATCHES = {
   // §7 search bar: Suhail's star at the bar's start, RTL field, no timers (visualViewport events alone place the bar)
+  // the category list keeps its sort and filter when you come back from a place (contract B3-L6); this tab only
+  "components/screens/list/CategoryList.tsx": [
+    ['const [pick, setPick] = useState<SortMode | null>(null);',
+     'const kept = (() => { try { return JSON.parse(sessionStorage.getItem("suhail:list:" + cat) || "{}"); } catch { return {}; } })();\n  const [pick, setPick] = useState<SortMode | null>(kept.pick ?? null);'],
+    ['const [flt, setFlt] = useState<Filter>(NO_FILTER);',
+     'const [flt, setFlt] = useState<Filter>(kept.flt ?? NO_FILTER);\n  useEffect(() => { try { sessionStorage.setItem("suhail:list:" + cat, JSON.stringify({ pick, flt })); } catch { /* storage off */ } }, [cat, pick, flt]);'],
+  ],
   "components/screens/home/Home.tsx": [
+    // the home filter stays on home (contract B3-H1): a sheet whose choices filter the home picks
+    ['import { AG, CategoryCard, Icon, IconButton, PlaceCard, SectionHeader } from "@/components/ui";',
+     'import { AG, CategoryCard, Chip, Icon, IconButton, PlaceCard, SectionHeader, Sheet } from "@/components/ui";\nimport { BUDGET_CAP } from "@/lib/view/list-filter";'],
+    ['  const [sheet, setSheet] = useState(false);',
+     '  const [sheet, setSheet] = useState(false);\n  const [hf, setHf] = useState<{ cats: Category[]; budget: boolean }>({ cats: [], budget: false });\n  const [hfDraft, setHfDraft] = useState(hf);\n  const [hfOpen, setHfOpen] = useState(false);\n  const hfOn = hf.cats.length > 0 || hf.budget;\n  const hfPass = (d: PlaceVM, f: typeof hf) => (!f.cats.length || f.cats.includes(d.cat)) && (!f.budget || !!(d.spend && d.spend.low < BUDGET_CAP));'],
+    ['  const nearby = useMemo(() => {\n',
+     '  const nearby = useMemo(() => {\n    if (hfOn) return pool.filter((d) => hfPass(d, hf)).slice(0, 8);\n'],
+    ['  }, [pool, live, canNear]);', '  }, [pool, live, canNear, hf]); // eslint-disable-line react-hooks/exhaustive-deps'],
+    ['<SectionHeader title={canNear ? "قريب منك" : "مختارات من " + c.name}', '<SectionHeader title={hfOn ? "حسب تصفيتك" : canNear ? "قريب منك" : "مختارات من " + c.name}'],
+    ['onClick={() => router.push("/list/cafe?filter=1")}', 'aria-haspopup="dialog" onClick={() => { setHfDraft(hf); setHfOpen(true); }}'],
+    ['      <StartSheet open={sheet}',
+     `      <Sheet open={hfOpen} onOpenChange={setHfOpen} title="تصفية">
+        <div className="fsheet">
+          <div className="fgrps">
+            <section className="fgrp" aria-labelledby="hf-type">
+              <h3 id="hf-type">النوع</h3>
+              <div className="fo">{CAT_RAIL.map((k) => <Chip key={k.cat} tick on={hfDraft.cats.includes(k.cat)} onClick={() => setHfDraft((f) => ({ ...f, cats: f.cats.includes(k.cat) ? f.cats.filter((x) => x !== k.cat) : [...f.cats, k.cat] }))}>{CATS[k.cat].t}</Chip>)}</div>
+            </section>
+            <section className="fgrp" aria-labelledby="hf-b">
+              <h3 id="hf-b">الميزانية</h3>
+              <div className="fo"><Chip tick on={hfDraft.budget} onClick={() => setHfDraft((f) => ({ ...f, budget: !f.budget }))}>أقل من {BUDGET_CAP.toLocaleString("ar-SA")} ر.س للشخص</Chip></div>
+            </section>
+          </div>
+          <div className="fgo">
+            <AG className="fclr2g"><button type="button" className="fclr2" onClick={() => setHfDraft({ cats: [], budget: false })}>مسح</button></AG>
+            <AG kind="primary" className="showg">
+              <button type="button" className="show" onClick={() => { setHf(hfDraft); setHfOpen(false); }}>عرض النتائج ({pool.filter((d) => hfPass(d, hfDraft)).length.toLocaleString("ar-SA")})</button>
+            </AG>
+          </div>
+        </div>
+      </Sheet>
+      <StartSheet open={sheet}`],
     // the request lives in the hash route (#/?q=…), so back from a place shows the same results
     ['if (push) { window.history.pushState(null, "", url); pushed.current = true; } else window.history.replaceState(null, "", url);',
      'if (push) { window.history.pushState(null, "", "#" + url); pushed.current = true; } else window.history.replaceState(null, "", "#" + url); window.dispatchEvent(new PopStateEvent("popstate"));'],
