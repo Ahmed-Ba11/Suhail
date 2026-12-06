@@ -33,3 +33,8 @@
 #plBar .dp-mini{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink)}
 .dp-gm{display:grid;place-items:center;color:inherit;margin-inline-start:auto;margin-inline-end:8px}
 :is(.dp-cta,.dp-mini,.dp-lk a,.dp-gm,.dp-copy):focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* keyboard-aware dock (M05/M18): the bar leaves while the ask field has focus, and does not catch taps while hidden */
+#plBar{transition:opacity .2s ease,transform .25s cubic-bezier(.32,.9,.3,1)}
+.kb-open #plBar{opacity:0;transform:translateY(16px);pointer-events:none}
+.kb-open .dp-pb{padding-bottom:40vh}
+@media (prefers-reduced-motion:reduce){#plBar{transition:none}}

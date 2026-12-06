@@ -1071,6 +1071,11 @@ body{padding:0!important;background:var(--bg)}
 #plBar .dp-mini{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink)}
 .dp-gm{display:grid;place-items:center;color:inherit;margin-inline-start:auto;margin-inline-end:8px}
 :is(.dp-cta,.dp-mini,.dp-lk a,.dp-gm,.dp-copy):focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* keyboard-aware dock (M05/M18): the bar leaves while the ask field has focus, and does not catch taps while hidden */
+#plBar{transition:opacity .2s ease,transform .25s cubic-bezier(.32,.9,.3,1)}
+.kb-open #plBar{opacity:0;transform:translateY(16px);pointer-events:none}
+.kb-open .dp-pb{padding-bottom:40vh}
+@media (prefers-reduced-motion:reduce){#plBar{transition:none}}
 /* D1 A11: one light-glass button family; navy only for «دلّني». Static styles, no JS upgrade, so the glass is final from the first frame. A22: baseline press motion kept. */
 .bp:not(.dp-cta):not([data-dir]):not([data-sheet=maps]){color:var(--ink)!important;background-color:rgba(255,255,255,.62);background-image:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
 :is(.bp,.chip,.ib,.press):not(:disabled):active{transform:scale(.96)}
@@ -2392,6 +2397,11 @@ renderPlace=function(k){
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');if(!b)return;const w=$('#dpWk'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'إخفاء':'الأسبوع';});
 }
+/* M05/M18: keyboard-aware dock. While a place field is focused (keyboard up) the bottom bar steps out of the way and the field scrolls into the visible area; it returns right after blur. No transform competes with the host keyboard. */
+{const pv=views.place;let t=0;
+pv.addEventListener('focusin',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);pv.classList.add('kb-open');
+  setTimeout(()=>{const f=e.target.closest('.aq-in');f&&f.scrollIntoView({block:'center',behavior:'smooth'});},320);});
+pv.addEventListener('focusout',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);t=setTimeout(()=>{if(!pv.querySelector('.aq-in:focus-within'))pv.classList.remove('kb-open');},120);});}
 
 /* D1 A06: the list card ('feature' variant) becomes cards-v2 ListCard model A; uses the place-page helpers (window.__dp) */
 {

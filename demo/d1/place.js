@@ -51,3 +51,8 @@ renderPlace=function(k){
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');if(!b)return;const w=$('#dpWk'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'إخفاء':'الأسبوع';});
 }
+/* M05/M18: keyboard-aware dock. While a place field is focused (keyboard up) the bottom bar steps out of the way and the field scrolls into the visible area; it returns right after blur. No transform competes with the host keyboard. */
+{const pv=views.place;let t=0;
+pv.addEventListener('focusin',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);pv.classList.add('kb-open');
+  setTimeout(()=>{const f=e.target.closest('.aq-in');f&&f.scrollIntoView({block:'center',behavior:'smooth'});},320);});
+pv.addEventListener('focusout',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);t=setTimeout(()=>{if(!pv.querySelector('.aq-in:focus-within'))pv.classList.remove('kb-open');},120);});}
