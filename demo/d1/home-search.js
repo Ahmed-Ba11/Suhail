@@ -219,6 +219,9 @@ HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!
 
 /* back to home (from a place) restores the overlay as it was; the bar is re-measured once */
 const _show=show;show=function(id,push){_show(id,push);if(id==='home')place('none');};
-window.__hs={S,setView,cancel,run,place,geo,barY};
+/* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
+function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
+  ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
+window.__hs={S,setView,cancel,run,place,geo,barY,showList};
 hsCity();S.mounted=true;place("none");
 }

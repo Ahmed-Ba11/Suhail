@@ -71,7 +71,12 @@ def a04_a06_cards(s):
     """A04 category cards one size, kashida room; A06 list card model A."""
     return addjs(addcss(s, 'cards.css'), 'cards.js')
 
-PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards]
+def a12_a17_ux(s):
+    """A12 filter sheet, A13 city title, A15 demo start point, A16 خطاك entry, A17 back closes layer first. A14 verified as is."""
+    s = sub(s, '<h2 class="t-head sw">اختر مدينة</h2>', '<h2 class="t-head sw">اختر مدينتك</h2>')
+    return addjs(addcss(s, 'ux.css'), 'ux.js')
+
+PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:
