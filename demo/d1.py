@@ -76,7 +76,23 @@ def a12_a17_ux(s):
     s = sub(s, '<h2 class="t-head sw">اختر مدينة</h2>', '<h2 class="t-head sw">اختر مدينتك</h2>')
     return addjs(addcss(s, 'ux.css'), 'ux.js')
 
-PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux]
+def r_patch(s):
+    """D1-R: returning user still sees the navy splash; visitor popup replaces the system alert; place→place is a replace (back never walks through places); city-pure home/list/map."""
+    s = sub(s, "function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreload();status.classList.remove('light');",
+      "function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreload();status.classList.remove('light');"+"\n"+" if(WL.ret){WL.ret=false;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===store.get('suhail.city')));applyCity();renderHome();wlFade('splash','home',wlRM()?0:420);return;}")
+    s = sub(s, "$('#sysAlert').classList.add('on');const b=$('#sysAlert .sa-b.strong');if(b)b.focus({preventScroll:true});", "window.__whoPop&&__whoPop();")
+    s = sub(s, "if(current==='place'){PL.stack.push(PL.k);renderPlace(k);}", "if(current==='place'){renderPlace(k);{const sc=views.place.querySelector('.scroll');if(sc)sc.scrollTop=0;}}")
+    s = sub(s, "if(!location.hash.slice(1)&&savedCity){window.__wlRet=true;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===savedCity));applyCity();renderHome();show('home',false);}", "if(!location.hash.slice(1)&&savedCity){WL.ret=true;}")
+    s = addcss(s, 'r.css')
+    return addjs(s, 'r.js')
+
+def r_fonts(s):
+    """D1-R F01: the Black (900) face was a relative url (404 inside the Artifact) → embedded; one serif family name everywhere."""
+    import base64
+    b = base64.b64encode((here.parent / 'assets/fonts/thmanyahserifdisplay-Black.woff2').read_bytes()).decode()
+    return sub(s, 'url(fonts/thmanyahserifdisplay-Black.woff2)', 'url(data:font/woff2;base64,' + b + ')')
+
+PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux, r_patch, r_fonts]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:

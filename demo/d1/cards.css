@@ -10,7 +10,7 @@
 .lca .media img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent)}
 .lca .bd{position:relative;z-index:1;display:grid;gap:8px;padding:4px 14px 14px;pointer-events:none}
 .lca .bd :is(button,a){pointer-events:auto}
-.lca h3{font:700 1.375rem/1.5 "Thmanyah Serif Display",serif;text-wrap:balance}
+.lca h3{font:700 1.375rem/1.5 "Thmanyah Serif",serif;text-wrap:balance}
 .lca .sub{font-size:.8125rem;line-height:1.5;color:var(--muted)}
 .lca .info{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));font-size:.75rem;line-height:1.45;color:var(--muted)}
 .lca .info>span{display:grid;gap:1px;padding-inline:10px;min-width:0}.lca .info>span:first-child{padding-inline-start:0}

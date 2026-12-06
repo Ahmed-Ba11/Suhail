@@ -4,7 +4,7 @@
 .dp-rate{position:absolute;bottom:16px;left:var(--m);display:inline-flex;align-items:center;height:30px;padding-inline:10px;border-radius:999px;font-size:.8125rem;font-weight:700;color:#fff}
 .dp-pb{padding:16px var(--m) 112px;display:grid;gap:32px;line-height:1.7;background:var(--bg)}
 .dp-pb section{display:grid;gap:10px}
-.dp-pb h4{font:700 1.125rem/1.5 "Thmanyah Serif Display",serif}
+.dp-pb h4{font:700 1.125rem/1.5 "Thmanyah Serif",serif}
 .dp-top{gap:6px!important}.dp-top .pl-title{margin:0}
 .dp-addr{color:var(--muted);font-size:.875rem}
 .dp-about{font-size:.9375rem;line-height:1.8}

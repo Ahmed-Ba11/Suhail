@@ -24,22 +24,24 @@ openSheet=function(n){if(n==='origin'){$('#hoodQ').value='';renderHoods('');}if(
 const TYPES=[['cafe','قهوة وحلا'],['restaurant','مطاعم'],['event','فعاليات'],['tourism','تجارب ومعالم']];
 const F={type:[],cheap:false,open:false};
 const now=new Date();
-function pool(){return realIn(cityId()).filter(k=>(!F.type.length||F.type.includes(X[k].cat))&&(!F.cheap||(X[k].low!=null&&X[k].spendStatus!=='unknown'&&X[k].low<=60))&&(!F.open||(window.__dp&&__dp.open(k))));}
+const LS=()=>current==='section'&&window.__list?window.__list:null;
+function pool(){const l=LS();if(l)return l.pool();return realIn(cityId()).filter(k=>(!F.type.length||F.type.includes(X[k].cat))&&(!F.cheap||(X[k].low!=null&&X[k].spendStatus!=='unknown'&&X[k].low<100))&&(!F.open||(window.__dp&&__dp.open(k))));}
 function chip(on,attr,label){return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" '+attr+'>'+label+'</button>';}
-function fRender(){const sh=$('[data-sheetname="filter"] .sheet');
+function fRender(){const sh=$('[data-sheetname="filter"] .sheet');const l=LS(),FF=l?l.F:F;
   sh.querySelector('.sh-head h2').textContent='تصفية';
-  const types=TYPES.filter(([c])=>realIn(cityId()).some(k=>X[k].cat===c));
-  sh.querySelector('.sh-body').innerHTML='<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(F.type.includes(c),'data-ft="'+c+'"',t)).join('')+'</div></div>'+
-    '<div class="sec"><b class="t-sub">الوقت والميزانية</b><div class="row g2" style="flex-wrap:wrap">'+chip(F.open,'data-fo','مفتوح الحين')+chip(F.cheap,'data-fc','للشخص ٦٠ ر.س أو أقل')+'</div></div>';
+  const types=l?[...new Set(window.__r.keys(cityId(),l.cat).map(k=>AGP[k].type))].map(t=>[t,t]):TYPES.filter(([c])=>realIn(cityId()).some(k=>X[k].cat===c));
+  sh.querySelector('.sh-body').innerHTML='<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(FF.type.includes(c),'data-ft="'+esc(c)+'"',t)).join('')+'</div></div>'+
+    '<div class="sec"><b class="t-sub">الوقت والميزانية</b><div class="row g2" style="flex-wrap:wrap">'+chip(FF.open,'data-fo','مفتوح الحين')+chip(FF.cheap,'data-fc','أقل من ١٠٠ ر.س للشخص')+'</div></div>';
   const n=pool().length;
   sh.querySelector('.sh-foot').innerHTML='<button class="bs" style="flex:1" data-fclear>مسح</button><button class="bp" style="flex:1.4" data-fapply'+(n?'':' disabled')+'>'+(n?'عرض النتائج ('+AR(n)+')':'ما فيه نتائج')+'</button>';}
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
-  if(b=t('[data-ft]')){const c=b.dataset.ft;F.type=F.type.includes(c)?F.type.filter(x=>x!==c):[...F.type,c];fRender();}
-  else if(t('[data-fo]')){F.open=!F.open;fRender();}
-  else if(t('[data-fc]')){F.cheap=!F.cheap;fRender();}
-  else if(t('[data-fclear]')){F.type=[];F.open=false;F.cheap=false;fRender();}
-  else if(t('[data-fapply]')){const ks=pool();closeSheets();window.__hs&&__hs.showList&&__hs.showList(ks,'نتائج التصفية في '+cname(WL.ci));}
+  const FF=(LS()||{F}).F;
+  if(b=t('[data-ft]')){const c=b.dataset.ft;FF.type=FF.type.includes(c)?FF.type.filter(x=>x!==c):[...FF.type,c];fRender();}
+  else if(t('[data-fo]')){FF.open=!FF.open;fRender();}
+  else if(t('[data-fc]')){FF.cheap=!FF.cheap;fRender();}
+  else if(t('[data-fclear]')){FF.type=[];FF.open=false;FF.cheap=false;fRender();}
+  else if(t('[data-fapply]')){const l=LS();if(l){closeSheets();l.render();}else{const ks=pool();closeSheets();window.__hs&&__hs.showList&&__hs.showList(ks,'نتائج التصفية في '+cname(WL.ci));}}
 },true);
 
 /* A16: خطاك is not part of this demo; its tab says so instead of opening a dead screen */
