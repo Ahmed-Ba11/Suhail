@@ -142,7 +142,7 @@ mkdirSync(OUT, { recursive: true });
 for (const f of readdirSync(OUT)) rmSync(join(OUT, f), { recursive: true, force: true });
 const r = await build({
   entryPoints: { app: join(HERE, "main.tsx") }, bundle: true, outdir: OUT, format: "iife", platform: "browser", target: ["safari16", "chrome110"],
-  jsx: "automatic", minify: true, sourcemap: false, legalComments: "none", nodePaths: [join(NEXT, "node_modules")],
+  jsx: "automatic", minify: !process.env.DEBUG_BUILD, sourcemap: false, legalComments: "none", nodePaths: [join(NEXT, "node_modules")],
   loader: { ".md": "text", ".json": "json", ".woff2": "file" }, assetNames: "fonts/[name]",
   define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_GOOGLE_MAP_ID": "undefined", "process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY": "undefined" },
   banner: { js: "var process={env:{NODE_ENV:'production'}};" },
@@ -163,6 +163,24 @@ for (const f of readdirSync(join(OUT, "hero"))) if (f.endsWith(".avif")) rmSync(
 const data = JSON.parse(readFileSync(join(NEXT, "data/places/suhail-places.json"), "utf8"));
 const imgs = [...new Set(JSON.stringify(data).match(/data\/images\/[^"]+/g))];
 for (const i of imgs) { const to = join(OUT, i.replace(/^data\/images\//, "places/")); mkdirSync(dirname(to), { recursive: true }); cpSync(join(NEXT, i), to); }
+
+/* 3b) photos at twice their largest shown size, same names: the glass uploads the photo behind it to the GPU on every
+   mount, so a 1200px card photo shown at 310px cost ~1s per screen (measured). Never upscales. */
+const sharp = req("sharp");
+const fit = async (file, w, q) => {
+  const buf = readFileSync(file);
+  const m = await sharp(buf).metadata();
+  if (!m.width || m.width <= w) return;
+  const ext = file.split(".").pop().toLowerCase();
+  let s = sharp(buf).resize({ width: w, withoutEnlargement: true });
+  s = ext === "png" ? s.png({ compressionLevel: 9 }) : ext === "jpg" || ext === "jpeg" ? s.jpeg({ quality: q, mozjpeg: true }) : s.webp({ quality: q });
+  writeFileSync(file, await s.toBuffer());
+};
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+const jobs = [];
+for (const f of walk(join(OUT, "places"))) jobs.push(fit(f, /_card./.test(f) ? 640 : 800, 74));
+for (const f of walk(join(OUT, "img"))) jobs.push(fit(f, /suhail-star/.test(f) ? 264 : /welcome-/.test(f) ? 1080 : 400, 76));
+await Promise.all(jobs);
 
 /* 4) fonts (local, same files as next/font) + app.html */
 mkdirSync(join(OUT, "fonts"), { recursive: true });
