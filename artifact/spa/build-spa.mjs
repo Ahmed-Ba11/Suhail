@@ -119,6 +119,8 @@ const plugin = {
     };
     b.onResolve({ filter: /^(next\/(navigation|link|font\/local|headers)|node:fs|fs|node:path|path|server-only)$/ }, (a) => ({ path: map[a.path] }));
     b.onResolve({ filter: /^(react|react-dom|scheduler)(\/.*)?$/ }, (a) => ({ path: req.resolve(a.path) }));
+    // the glass is computed after the screen is up (artifact/spa/AG.tsx)
+    b.onResolve({ filter: /^\.\/AG$/ }, (x) => (/[\\/]components[\\/]ui$/.test(x.resolveDir) ? { path: join(HERE, "AG.tsx") } : undefined));
     b.onResolve({ filter: /^@\/lib\/client\/suhail-client$/ }, () => ({ path: join(HERE, "suhail-bridge.ts") }));
     b.onResolve({ filter: /^@\/app\/globals\.css$/ }, () => ({ path: gOut }));
     b.onResolve({ filter: /^@content\// }, (a) => ({ path: join(NEXT, "content", a.path.slice(9)) }));
