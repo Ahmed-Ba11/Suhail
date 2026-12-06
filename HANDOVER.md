@@ -18,7 +18,8 @@
 | الإنتاج (موقوف) | `docs/PROD-RESUME.md` — لا يُلمس |
 
 ## 3. المراجع الحاكمة (بالترتيب)
-1. `docs/briefs/d1-recovery-strict-v2.md` — **الحاكم الحالي** (F01–F11، بوابة قبول D1، بروتوكول §5.1).
+0. `docs/briefs/d1-final-visual-search-qa-v2.md` — **الحاكم الحالي (يتقدم على ما بعده)**: بحث مثبّت أعلى الشاشة، أدوات الصور يساراً، مطابقة «بعد» كاملة، زجاج فاتح متكيف.
+1. `docs/briefs/d1-recovery-strict-v2.md` — السابق (F01–F11، بوابة قبول D1، بروتوكول §5.1).
 2. `docs/briefs/hackathon-prototype-recovery-v4.md` — V4: النطاق، الجلسات D0–D4، الممنوعات.
 3. دليل المعسكر `fmKkEQQ3sVP7S7FvyDS9OvtXEc.pdf` (ص10–12، 14) — بنية العقل وبرومتاته **حرفياً** بتبديل الأسماء.
 4. `docs/briefs/v4-changes-prompt.md` (على main) + `design/prototype/src-v25/cards-v2-preview.html` + ملف المقارنة قبل/بعد.
