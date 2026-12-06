@@ -48,7 +48,15 @@ def a01_a03_home_search(s):
     s = sub(s, "const savedCity=store.get('suhail.city');", (here / 'd1/home-search.js').read_text(encoding='utf-8') + "\nconst savedCity=store.get('suhail.city');")
     return s
 
-PATCHES = [a23_shell, a01_a03_home_search]
+def a08_a10_a18_place(s):
+    """A08 facts row, A09 place page (cards-v2 order + dock), A10 ask block kept per place, A18 real links only."""
+    core = (here.parent / 'design/prototype/src-v25/app-core-v2.js').read_text(encoding='utf-8')
+    core = core[core.index('/* ---- place hours'):core.index('/* clear glass')].replace('export ', '')
+    js = (here / 'd1/place.js').read_text(encoding='utf-8').replace('/*@@CORE@@*/', core)
+    s = sub(s, '\n</style>', (here / 'd1/place.css').read_text(encoding='utf-8') + '\n</style>')
+    return sub(s, "const savedCity=store.get('suhail.city');", js + "\nconst savedCity=store.get('suhail.city');")
+
+PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:

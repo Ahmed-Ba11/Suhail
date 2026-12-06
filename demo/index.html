@@ -1034,6 +1034,41 @@ body{padding:0!important;background:var(--bg)}
 
 @media (prefers-reduced-motion:reduce){.hs-controls,[data-view=home]>.scroll,.hs-calm,.hs-res,.hs-sugg,#nav{transition-duration:.01s!important}
   .hs-card,.hs-cancel,.hs-hero>img,.hs-say.wait img,.hs-skel .hs-ph{animation:none!important}}
+/* D1 A08-A10 A18: place page per cards-v2 (order, 32px sections, dock) */
+[data-view=place] .pl-sheet{display:none}
+.dp-gal{position:relative}
+.dp-rate{position:absolute;bottom:16px;left:var(--m);display:inline-flex;align-items:center;height:30px;padding-inline:10px;border-radius:999px;font-size:.8125rem;font-weight:700;color:#fff}
+.dp-pb{padding:16px var(--m) 112px;display:grid;gap:32px;line-height:1.7;background:var(--bg)}
+.dp-pb section{display:grid;gap:10px}
+.dp-pb h4{font:700 1.125rem/1.5 "Thmanyah Serif Display",serif}
+.dp-top{gap:6px!important}.dp-top .pl-title{margin:0}
+.dp-addr{color:var(--muted);font-size:.875rem}
+.dp-about{font-size:.9375rem;line-height:1.8}
+.dp-facts{padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1),0 6px 18px -14px rgba(31,29,26,.3)}
+.dp-facts .info{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));font-size:.75rem;line-height:1.45;color:var(--muted)}
+.dp-facts .info>span{display:grid;align-content:start;gap:1px;padding-inline:10px;min-width:0}
+.dp-facts .info>span:first-child{padding-inline-start:0}.dp-facts .info>span:last-child{padding-inline-end:0}
+.dp-facts .info>span+span{border-inline-start:1px solid var(--line)}
+.dp-facts .info b{font-size:.9375rem;line-height:1.5;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dp-facts .info b .cur{font-size:.75rem;font-weight:500;color:var(--muted)}
+.dp-facts .st.open{color:var(--ok-ink)}.dp-facts .st.closed{color:var(--state-soon)}
+.dp-fit p{font-size:.9375rem}
+.dp-voxc,.dp-dl{display:grid;gap:8px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1);margin:0}
+.dp-voxc dt{font-size:.75rem;color:var(--muted)}.dp-voxc dd,.dp-dl dd{margin:0}
+.dp-hrow{display:flex;gap:12px;align-items:center;font-size:.875rem}
+.dp-hrow+.dp-hrow{border-top:1px solid var(--line);padding-top:8px}
+.dp-hrow dt{flex:none;width:64px;color:var(--muted);font-size:.8125rem}.dp-hrow dd{flex:1}
+.dp-hrow a{color:var(--navy)}
+.dp-wk[hidden]{display:none}.dp-wk{display:grid;gap:2px;margin-top:6px;font-size:.8125rem;color:var(--muted)}
+.dp-copy{flex:none;height:36px;padding-inline:12px;border:0;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.14);font-size:.8125rem;font-weight:500;color:var(--ink)}
+.dp-lk{display:flex;flex-wrap:wrap;gap:8px}
+.dp-lk a{display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:12px 14px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.14),0 2px 8px -4px rgba(31,29,26,.18);color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:500}
+.dp-sim .rail{margin-inline:calc(var(--m) * -1)}
+#plBar{display:flex;gap:8px;align-items:center}
+#plBar .dp-cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+#plBar .dp-mini{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink)}
+.dp-gm{display:grid;place-items:center;color:inherit;margin-inline-start:auto;margin-inline-end:8px}
+:is(.dp-cta,.dp-mini,.dp-lk a,.dp-gm,.dp-copy):focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 </style>
 
@@ -2036,6 +2071,145 @@ HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!
 const _show=show;show=function(id,push){_show(id,push);if(id==='home')place('none');};
 window.__hs={S,setView,cancel,run,place,geo,barY};
 hsCity();S.mounted=true;place("none");
+}
+
+/* D1 A08 A09 A10 A18: place page = cards-v2 PlacePage order, vanilla. Helpers between the markers are copied from src-v25/app-core-v2.js. */
+{
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const mins=p=>{let s=0;for(const c of p.id)s=(s*31+c.charCodeAt(0))%997;return 4+s%15;};
+/* ---- place hours: only simple, explicit schedules become open/closed; anything vague is "unknown" ---- */
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const VAGUE=/الغداء|العشاء|\sأو\s|حسب|راجع|صباح|مساء|ظهر|يحتاج|غير واضح|الويكند|أيام الأسبوع|منتصف/;
+const mm=(h,m)=>+h*60+ +m;
+function dayset(s){s=s.replace(/من|إلى/g,m=>m==="إلى"?"–":"").trim();
+  if(!s||/يومي/.test(s))return null;
+  const r=s.match(/(\S+)\s*–\s*(\S+)/);
+  if(r){const a=DAYS.indexOf(r[1]),b=DAYS.indexOf(r[2]);if(a<0||b<0)return undefined;const out=[];for(let i=a;;i=(i+1)%7){out.push(i);if(i===b)break;}return out;}
+  const ds=s.split(/\s*و\s*|\s+/).map(x=>DAYS.indexOf(x.replace(/^و/,"")));
+  return ds.length&&ds.every(d=>d>=0)?ds:undefined;}
+/* V4 review #4/#5: hours as the UI may show them. Confidence hedges («يحتاج تأكيد», «تقرير صحفي») → not shown at all;
+   other bracketed side notes are dropped; Arabic 12h times («9 صباحًا», «4 م», «1 ظهرًا») become 24h before parsing. */
+const UNCONF=/يحتاج تأكيد|تقرير صحفي/;
+const AMPM=/(\d{1,2})(?::(\d\d))?\s*(صباحًا|صباحا|ص|ظهرًا|ظهرا|مساءً|مساء|م)(?![ء-ي])/g;
+function cleanHours(text){
+  if(!text||UNCONF.test(text))return null;
+  return text.replace(/\s*\([^)]*\)\.?/g,"").replace(/منتصف الليل/g,"00:00").replace(AMPM,(_,h,m="00",p)=>{h=+h%12;if(/^(م|مساء|ظهر)/.test(p))h+=12;return String(h).padStart(2,"0")+":"+m;})
+    .replace(/\s*–\s*/g,"–").trim();}
+function hoursToday(raw,date){const text=cleanHours(raw);
+  if(!text||VAGUE.test(text))return null;
+  const day=date.getDay();let base=null,hit=null;
+  for(const seg of text.split("؛").map(s=>s.replace(/يوميًا|يوميا/g,"").trim())){
+    const full=seg.match(/(\d\d):(\d\d)–(\d\d):(\d\d)/),until=seg.match(/حتى\s*(\d\d):(\d\d)/);
+    if(!full&&!until)return null;
+    const ds=dayset(seg.slice(0,(full||until).index));if(ds===undefined)return null;
+    const prev=hit||base;
+    const open=full?mm(full[1],full[2]):prev?.open;if(open==null)return null;
+    let close=full?mm(full[3],full[4]):mm(until[1],until[2]);if(close<=open)close+=1440;
+    const v={open,close};
+    if(ds===null){if(!base)base=v;else return null;}
+    else if(ds.includes(day))hit=v;}
+  return hit||base;}
+const clock=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return AR((h%12)||12)+":"+AR(String(mi).padStart(2,"0"))+(h<12?" ص":" م");};
+function openState(text,date){
+  const now=date.getHours()*60+date.getMinutes();
+  const t=hoursToday(text,date);if(!t)return{state:"unknown",label:"الدوام غير مؤكد"};
+  const y=hoursToday(text,new Date(date.getTime()-864e5));
+  if(y&&y.close>1440&&now<y.close-1440)return{state:"open",label:"مفتوح · يقفل "+clock(y.close)};
+  if(now>=t.open&&now<t.close)return{state:"open",label:"مفتوح · يقفل "+clock(t.close)};
+  const nx=now<t.open?t:hoursToday(text,new Date(date.getTime()+864e5));
+  return{state:"closed",label:nx?"مغلق · يفتح "+clock(nx.open):"مغلق"};}
+
+/* ---- place actions: only real links, never placeholders ---- */
+const real=u=>typeof u==="string"&&/^https?:\/\//.test(u)&&!/\.example(\/|$)|example\.com/.test(u);
+function actions(d){return[
+  d.phone&&{k:"call",href:"tel:"+String(d.phone).replace(/[^\d+]/g,""),label:"اتصال"},
+  real(d.menu)&&{k:"menu",href:d.menu,label:"المنيو"},
+  real(d.reserve)&&{k:"reserve",href:d.reserve,label:d.cat==="event"?"التذاكر":"احجز"},
+  real(d.web)&&{k:"web",href:d.web,label:"الموقع"}].filter(Boolean);}
+/* hours text → readable lines (12h, Arabic digits). Unparsed text is returned as-is, never rewritten. */
+function hoursLines(raw){const text=cleanHours(raw)??raw;
+  if(!text)return[];
+  const t=s=>{const [h,m]=s.split(":");return clock(mm(h,m));};
+  const segs=text.split("؛").map(s=>s.trim()).filter(Boolean);
+  if(!segs.every(s=>/\d\d:\d\d–\d\d:\d\d|حتى\s*\d\d:\d\d/.test(s)))return[text];
+  return segs.map(s=>{const r=s.match(/(\d\d:\d\d)–(\d\d:\d\d)/),u=s.match(/حتى\s*(\d\d:\d\d)/);
+    const days=s.slice(0,(r||u).index).replace(/[:،]\s*$/,"").trim()||"يوميًا";
+    return days+": "+(r?t(r[1])+" إلى "+t(r[2]):"حتى "+t(u[1]))+s.slice((r||u).index+(r||u)[0].length).replace(/^\s*يوميًا/,"");});}
+/* today's hours as one line («١:٠٠ م – ١٢:٣٠ ص»); null when the schedule is vague, so the UI shows the raw text */
+function todayLine(text,date){const t=hoursToday(text,date);return t?clock(t.open)+" – "+clock(t.close):null;}
+/* why a similar place is suggested: a shared fit tag, else lower spend, else same kind. Never invented. */
+function simReason(base,s){
+  const tag=(s.fit||[]).find(t=>(base.fit||[]).includes(t));if(tag)return"مثله: "+tag;
+  const known=x=>x.low!=null&&x.spendStatus!=="unknown";
+  if(known(s)&&known(base)&&s.low<base.low)return"صرفه أقل";
+  return"من نفس النوع";}
+/* V4 §9: the decision facts (arrival · spend · hours), only what we can back.
+   Missing or unsupported → no cell (the strip reflows); estimated → «≈»; unknown hours → no cell. */
+const HIDE_SPEND=new Set(["unknown","archived_check_before_display"]);
+function factCells(d,now){
+  const out=[{key:"eta",value:"≈ "+AR(mins(d))+" د",label:"بالسيارة",approx:true}];
+  if(d.low!=null&&!HIDE_SPEND.has(d.spendStatus)){
+    const lo=Math.round(d.low),hi=d.high!=null?Math.round(d.high):lo,approx=d.spendStatus!=="published_ticket";
+    out.push({key:"spend",value:(approx?"≈ ":"")+(hi>lo?AR(lo)+"–"+AR(hi):AR(lo)),label:"للشخص",approx});}
+  const o=openState(d.hours,now);
+  if(o.state!=="unknown"){const [v,l=""]=o.label.split(" · ");out.push({key:"hours",value:v,label:l,state:o.state,approx:false});}
+  return out;}
+/* Google Maps link built only from the stored place_id (Google terms: we keep place_id, Maps shows the rest live) */
+function mapsUrl(d){return d&&d.gpid?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.n||"")+"&query_place_id="+encodeURIComponent(d.gpid):null;}
+/* rating capsule text, only for a real 1–5 rating; nothing when the data has none */
+function ratingLabel(r){return typeof r==="number"&&r>=1&&r<=5?AR(r.toFixed(1)).replace(".","٫"):null;}
+/* the hours row on the place page: {label,value,lines} or null (row hidden). Never states what the data does not say. */
+function hoursView(raw,date){
+  const today=todayLine(raw,date);
+  const week=[0,1,2,3,4,5,6].some(i=>hoursToday(raw,new Date(date.getTime()+i*864e5)));
+  const lines=week?hoursLines(raw):[];
+  if(today)return{label:"اليوم",value:today,lines};
+  if(week)return{label:"اليوم",value:"مغلق اليوم",lines};
+  if(raw&&!UNCONF.test(raw)&&/حسب اليوم/.test(raw))return{label:"الدوام",value:"يختلف حسب اليوم",lines:[]};
+  return null;}
+
+const itemsLabel=d=>d.cat==="cafe"?"من المنيو":d.cat==="restaurant"?"أبرز الأطباق":"أبرز ما فيه";
+const SV={call:'phone',menu:'menu',web:'search',reserve:'ticket'};
+const LOGS={};/* A10: answers stay with their place */
+function model(k){const P=AGP[k],E=X[k],sp=E.spendStatus;
+  return{id:k,n:P.n,cat:E.cat||'',hours:E.hours,phone:E.tel,menu:E.menuUrl,reserve:E.reserveUrl,web:E.web,gpid:E.gpid,
+    low:E.low!=null?E.low:(E.real?null:P.p||null),high:E.high,spendStatus:sp||(E.real?'unknown':'estimate'),fit:E.feats||[],items:E.items||[],
+    rating:typeof E.r==='number'?E.r:null,about:E.about||E.desc||'',nav:E.nav||null};}
+function factsHTML(d){const c=factCells(d,new Date());
+  return '<div class="info" style="--n:'+c.length+'">'+c.map(f=>'<span><b'+(f.key==='hours'?' class="st '+f.state+'"':'')+'>'+f.value+(f.key==='spend'?' <span class="cur">ر.س</span>':'')+'</b>'+(f.label?'<small>'+f.label+'</small>':'')+'</span>').join('')+'</div>';}
+const prevRender=renderPlace;
+renderPlace=function(k){
+  if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;
+  prevRender(k);const P=AGP[k],E=X[k],d=model(k),hv=hoursView(d.hours,new Date()),lines=hv?hv.lines:[];
+  const links=actions(d).filter(a=>a.k==='web'||a.k==='reserve'),aq=$('#aq');
+  const rt=ratingLabel(d.rating),gm=mapsUrl(d);
+  const sim=(E.sim||[]).map(s=>s[0]).filter(s=>AGP[s]&&X[s]);
+  const one=P.type.split(' · ')[0],hood=E.d||'';
+  const html=
+   '<div class="pl-hero dp-gal"><img src="img/'+P.img+'.jpg" alt="صورة '+esc(P.n)+'" class="ph" decoding="async">'+(rt?'<span class="dp-rate gphoto rim" aria-label="التقييم '+rt+' من ٥"><span aria-hidden="true">★ '+rt+'</span></span>':'')+'</div>'+
+   '<div class="dp-pb">'+
+   '<section class="dp-top"><h1 class="pl-title sw">'+esc(P.n)+'</h1><p class="dp-addr">'+esc(one)+(hood?' · '+esc(hood):'')+'</p>'+(d.about?'<p class="dp-about">'+esc(d.about)+'</p>':'')+'</section>'+
+   '<section class="dp-facts" aria-label="قبل ما تطلع">'+factsHTML(d)+'</section>'+
+   ((d.fit.length||d.items.length)?'<section class="dp-fit">'+(d.fit.length?'<p><b>يناسب:</b> '+esc(d.fit.join('، '))+'</p>':'')+(d.items.length?'<p><b>'+itemsLabel(d)+':</b> '+esc(d.items.join('، '))+'</p>':'')+'</section>':'')+
+   '<div id="dpAsk"></div>'+
+   ((E.like||E.dis)?'<section class="dp-vox"><h4>وش يقول الزوار</h4><dl class="dp-voxc">'+(E.like?'<div><dt>يمدحون</dt><dd>'+esc(E.like)+'</dd></div>':'')+(E.dis?'<div><dt>ينتقدون</dt><dd>'+esc(E.dis)+'</dd></div>':'')+'</dl></section>':'')+
+   ((hv||links.length||d.phone)?'<section class="dp-prac"><h4>معلومات المكان</h4><dl class="dp-dl">'+
+     (hv?'<div class="dp-hrow"><dt>'+hv.label+'</dt><dd>'+hv.value+(lines.length?'<span id="dpWk" class="dp-wk" hidden>'+lines.map(l=>'<span>'+l+'</span>').join('')+'</span>':'')+'</dd>'+(lines.length?'<button type="button" class="dp-copy press" aria-expanded="false" aria-controls="dpWk" data-dpweek>الأسبوع</button>':'')+'</div>':'')+
+     (d.phone?'<div class="dp-hrow"><dt>الهاتف</dt><dd><a href="tel:'+String(d.phone).replace(/[^\d+]/g,'')+'"><bdi class="num">'+esc(d.phone)+'</bdi></a></dd></div>':'')+
+     '</dl>'+(links.length?'<div class="dp-lk">'+links.map(a=>'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">'+icon(SV[a.k],'s16')+(a.k==='web'?'الموقع الرسمي':a.label)+'</a>').join('')+'</div>':'')+'</section>':'')+
+   (sim.length?'<section class="dp-sim"><h4>أماكن تشبهه</h4>'+rail(sim.map(s=>placeCard(s,'tile',{why:simReason(d,model(s))})).join(''))+'</section>':'')+
+   '</div>';
+  $('#plBody').innerHTML=html;$('#dpAsk').replaceWith(aq);
+  if(LOGS[k])$('#aqLog').innerHTML=LOGS[k];
+  /* top bar: back + Google Maps (from place_id) + save; dock: دلّني + call/menu minis */
+  const top=$('#placeTop');top.querySelector('.dp-gm')&&top.querySelector('.dp-gm').remove();
+  if(gm)top.lastElementChild.insertAdjacentHTML('beforebegin','<a class="ib gphoto rim press dp-gm" href="'+esc(gm)+'" target="_blank" rel="noopener" aria-label="افتح '+esc(P.n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>');
+  const nav=d.nav||gm,minis=actions(d).filter(a=>a.k==='call'||a.k==='menu');
+  $('#plBar').innerHTML=(nav?'<a class="bp dp-cta" href="'+esc(nav)+'" target="_blank" rel="noopener">'+icon('go','s20 f')+'دلّني</a>':'<button class="bp dp-cta" data-dir="'+k+'">'+icon('go','s20 f')+'دلّني</button>')+
+    minis.map(a=>'<a class="dp-mini glass rim press" href="'+esc(a.href)+'"'+(a.k==='call'?'':' target="_blank" rel="noopener"')+' aria-label="'+a.label+'">'+icon(SV[a.k],'s20')+'</a>').join('');
+  $('#plBar').dataset.k=k;
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');if(!b)return;const w=$('#dpWk'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'إخفاء':'الأسبوع';});
 }
 
 const savedCity=store.get('suhail.city');window.__wlRet=false;
