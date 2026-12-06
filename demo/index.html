@@ -2025,7 +2025,7 @@ function wlLeaveSplash(){if(current!=='splash')return;clearTimeout(wlT);wlPreloa
 function wlLeaveHello(){if(current!=='hello')return;wlEnter();wlPreload();status.classList.add('light');wlFade('hello','welcome',wlRM()?0:520);wlPlay();}
 $('#helloGo').addEventListener('click',wlLeaveHello);
 views.splash.addEventListener('click',wlLeaveSplash);
-function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);WL.askAfter=true;applyCity();renderHome();
+function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);store.set('suhail.onb','d1fix-1');WL.askAfter=true;applyCity();renderHome();
  status.classList.add('light');setTimeout(()=>status.classList.remove('light'),wlRM()?0:230);
  const h=views.home;h.querySelector('.scroll').scrollTop=0;
  const kids=[...h.querySelectorAll('.page>*'),...h.querySelectorAll('#homeBody>*')];kids.forEach((k,i)=>k.style.setProperty('--i',Math.min(i,9)));
@@ -2667,7 +2667,8 @@ build();
 }
 
 const savedCity=store.get('suhail.city');window.__wlRet=false;
-if(!location.hash.slice(1)&&savedCity){WL.ret=true;}
+/* N01: onboarding is tied to a version flag. Until a user finishes the flow of this version, a saved city or a #screen left in the link must not skip splash → hello → welcome → city. */
+const ONB_V='d1fix-1';if(store.get('suhail.onb')!==ONB_V){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}}else if(!location.hash.slice(1)&&savedCity){WL.ret=true;}
 }
 const start=(location.hash||'').slice(1);if(!window.__wlRet)show(screens[start]?start:'splash',false);
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(screens[h]&&h!==current)show(h,false);});
