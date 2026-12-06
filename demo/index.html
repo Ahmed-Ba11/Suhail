@@ -1183,6 +1183,10 @@ a.bp,a.bs{text-decoration:none}
 .dp-pb section>h4{margin:0 0 -2px}
 .dp-pb section:empty,.dp-pb [hidden]{display:none}
 
+
+/* N02: map-rail cards were dimmed to 72% opacity when not focused, so the row read as faded. Cards stay fully clear; focus is shown by lift + gold ring only. */
+#mapRail .rcard{opacity:1;transform:scale(.97)}
+#mapRail .rcard.focus{transform:none}
 /* ===== D1 design-system layer (derived from DESIGN.md + the approved v4 references; unifies, invents nothing) =====
    primitives -> semantic -> component. Loaded LAST so one set of values wins over the scattered ones.
    Base v24 tokens (--ink --muted --navy --line --s1..s8) are reused, never redefined. */
