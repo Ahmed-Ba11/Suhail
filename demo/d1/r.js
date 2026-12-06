@@ -3,6 +3,8 @@
 {
 const cityId=()=>CITIES[WL.ci].id;
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+/* M02/M13: category tile photos are chosen per city and category from the approved set (never a religious building). Cafe/restaurant fall back to the city's first place of that type. */
+const CATIMG={riyadh:{event:'p-riyadh_event_battlekart',tourism:'p-riyadh_visit_turaif'},jeddah:{event:'p-jeddah_event_derby',tourism:'p-jeddah_visit_waterfront'},makkah:{event:'p-makkah_marathon_2026',tourism:'p-makkah_hira_district'}};
 const CATS=[['cafe','قهوة','وحلا'],['restaurant','مطاعم','قريبة'],['event','فعاليات','وأنشطة'],['tourism','معالم','وتجارب']];
 const CATN={cafe:'قهوة وحلا',restaurant:'مطاعم',event:'فعاليات',tourism:'معالم وتجارب'};
 const keys=(c,cat)=>Object.keys(X).filter(k=>X[k].real&&X[k].city===c&&(!cat||(Array.isArray(cat)?cat.includes(X[k].cat):X[k].cat===cat))).sort((a,b)=>AGP[a].t-AGP[b].t||a.localeCompare(b));
@@ -30,7 +32,7 @@ const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+
 
 renderHome=function(){const box=$('#homeBody');if(!box)return;const c=cityId(),cn=CITIES[WL.ci].n,local=state.who==='local';
   const cats='<div class="rail" style="margin-top:var(--s4)">'+CATS.map(([cat,a,b])=>{const ks=keys(c,cat);if(!ks.length)return '';
-    return '<button class="wc cat press" data-cat="'+cat+'"><img src="img/'+AGP[ks[0]].img+'.jpg" alt=""><span class="n">'+b+'</span><span class="w sw">'+a+'</span></button>';}).join('')+'</div>';
+    return '<button class="wc cat press" data-cat="'+cat+'"><img src="img/'+((CATIMG[c]||{})[cat]||AGP[ks[0]].img)+'.jpg" alt=""><span class="n">'+b+'</span><span class="w sw">'+a+'</span></button>';}).join('')+'</div>';
   const near=keys(c,['cafe','restaurant']).slice(0,5);
   const first=near.length?sec('قريبة منك','الأقرب أولاً (تقديري من حيّك)','<button class="link" data-go="map">'+icon('map','s16')+'الخريطة</button>')+'<div class="rail cards" style="margin-top:var(--s3)">'+near.map(hc).join('')+'</div>':'';
   const hl=keys(c,['event','tourism']).slice(0,3);
