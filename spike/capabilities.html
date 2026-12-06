@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سهيل | اختبار قدرات المنصة</title>
+<style>
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f6f2ea;color:#1f1d1a;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}p.s{margin:0 0 16px;color:#6b665e;font-size:14px}
+.t{background:#fff;border-radius:16px;padding:14px;margin:0 0 10px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.t b{display:block}.t small{color:#6b665e;display:block;margin:2px 0 8px}
+button,a.b{display:inline-block;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#1d1f42;color:#fff;font:inherit;text-decoration:none;line-height:44px;margin-inline-end:8px}
+.r{margin-top:8px;font:13px/1.5 ui-monospace,monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;color:#333}
+#log{direction:ltr;text-align:left;font:12px/1.5 ui-monospace,monospace;background:#fff;border-radius:12px;padding:10px;white-space:pre-wrap}
+</style></head><body>
+<h1>اختبار قدرات المنصة</h1>
+<p class="s">اضغط كل زر على جوالك داخل Claude، ثم انسخ «السجل» في الأسفل وأرسله. لا تُحفظ ولا تُرسل أي إحداثيات؛ يظهر فقط نجاح أو رمز الخطأ.</p>
+
+<div class="t"><b>0. البيئة</b><small>أمان السياق وتوفر الواجهات</small><div class="r" id="env"></div></div>
+
+<div class="t"><b>1. الموقع (GPS)</b><small>يطلب الإذن عند الضغط فقط، مرة واحدة، بلا تتبع</small>
+<button id="gps">اطلب موقعي</button><div class="r" id="gpsR"></div></div>
+
+<div class="t"><b>2. الاتصال tel:</b><small>رقم تجريبي غير فعلي (555). لا يتصل فعلياً حتى لو فتح؛ ألغِ التأكيد إن ظهر.</small>
+<a class="b" id="tel1" href="tel:+966555550100">رابط tel مباشر</a><button id="tel2">tel عبر location</button>
+<div class="r" id="telR">اضغط ثم سجّل ما ظهر لك (تأكيد iOS / Toast المضيف / لا شيء) بالأسفل.</div>
+<button data-rec="tel:ios-confirm">ظهر تأكيد iOS</button><button data-rec="tel:host-toast-blocked">ظهر «لا يمكن فتحه»</button><button data-rec="tel:nothing">لا شيء</button></div>
+
+<div class="t"><b>3. النسخ (clipboard)</b><small>نسخ رقم تجريبي</small><button id="cp">انسخ</button><div class="r" id="cpR"></div></div>
+
+<div class="t"><b>4. روابط خارجية</b><small>Google Maps وموقع عام وAPPLE Maps</small>
+<a class="b" id="l1" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Makkah">خرائط Google</a>
+<a class="b" id="l2" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Makkah">خرائط Apple</a>
+<a class="b" id="l3" target="_blank" rel="noopener" href="https://www.visitsaudi.com">موقع ويب</a>
+<br><button data-rec="link:confirm-dialog">ظهر تأكيد Open Link</button><button data-rec="link:blocked">رُفض</button><button data-rec="link:opened-directly">فُتح مباشرة</button></div>
+
+<div class="t"><b>السجل</b><div id="log"></div><button id="copyLog" style="margin-top:8px">انسخ السجل</button></div>
+<script>
+const $=s=>document.querySelector(s),L=[];
+const log=(k,v)=>{L.push(k+': '+v);$('#log').textContent=L.join('\n');};
+const ua=navigator.userAgent.replace(/\s+/g,' ').slice(0,90);
+let pol='n/a';try{const f=document.featurePolicy||document.permissionsPolicy;pol=f&&f.allowsFeature?('geolocation allowed='+f.allowsFeature('geolocation')):'n/a'}catch(e){}
+const env={isSecureContext:window.isSecureContext,geolocation:'geolocation' in navigator,clipboard:!!(navigator.clipboard&&navigator.clipboard.writeText),permsAPI:!!navigator.permissions,policy:pol,top:window.top===window,ua};
+$('#env').textContent=JSON.stringify(env,null,1);log('env',JSON.stringify(env));
+if(navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{log('geo-permission-state',r.state)}).catch(e=>log('geo-permission-state','error '+e.name));
+$('#gps').onclick=()=>{if(!navigator.geolocation){$('#gpsR').textContent='غير متوفر';return log('gps','unavailable-api');}
+ const t=Date.now();navigator.geolocation.getCurrentPosition(p=>{const m=Date.now()-t+'ms';$('#gpsR').textContent='نجح (accuracy≈'+Math.round(p.coords.accuracy)+'m, '+m+') لم تُحفظ الإحداثيات';log('gps','SUPPORTED accuracy≈'+Math.round(p.coords.accuracy)+'m '+m)},
+  e=>{const c={1:'PERMISSION_DENIED',2:'POSITION_UNAVAILABLE',3:'TIMEOUT'}[e.code]||e.code;$('#gpsR').textContent='فشل: '+c;log('gps','BLOCKED/FAILED '+c+' '+(e.message||''))},{timeout:10000,maximumAge:0,enableHighAccuracy:false});};
+$('#tel1').addEventListener('click',()=>log('tel-link','clicked (سجّل النتيجة بالأزرار)'));
+$('#tel2').onclick=()=>{log('tel-location','assigned');try{location.href='tel:+966555550100'}catch(e){log('tel-location','threw '+e.name)}};
+$('#cp').onclick=()=>{(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText('+966555550100'):Promise.reject(new Error('no-api'))).then(()=>{$('#cpR').textContent='نجح';log('clipboard','SUPPORTED')},e=>{$('#cpR').textContent='فشل: '+e.name;log('clipboard','BLOCKED '+e.name)})};
+['l1','l2','l3'].forEach(i=>$('#'+i).addEventListener('click',()=>log('link-'+i,'clicked')));
+document.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>log('observed',b.dataset.rec));
+$('#copyLog').onclick=()=>{const t=L.join('\n');(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>log('copy-log','ok'),()=>{const r=document.createRange();r.selectNodeContents($('#log'));getSelection().removeAllRanges();getSelection().addRange(r);});};
+</script></body></html>

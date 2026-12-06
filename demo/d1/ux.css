@@ -14,3 +14,5 @@
 .pf-conf{display:grid;gap:var(--s2);padding:var(--s4);border-top:1px solid var(--line)}
 .pf-conf[hidden]{display:none}
 .pf-conf .pf-yes{background:#A0442A!important;background-image:none!important;color:#fff!important}
+
+.call-num{margin:0;font:700 1.75rem/1.4 "Thmanyah Sans",sans-serif;letter-spacing:.02em;text-align:center;user-select:text;-webkit-user-select:text}

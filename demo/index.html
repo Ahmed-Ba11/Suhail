@@ -1124,6 +1124,8 @@ body{padding:0!important;background:var(--bg)}
 .pf-conf{display:grid;gap:var(--s2);padding:var(--s4);border-top:1px solid var(--line)}
 .pf-conf[hidden]{display:none}
 .pf-conf .pf-yes{background:#A0442A!important;background-image:none!important;color:#fff!important}
+
+.call-num{margin:0;font:700 1.75rem/1.4 "Thmanyah Sans",sans-serif;letter-spacing:.02em;text-align:center;user-select:text;-webkit-user-select:text}
 /* D1-R */
 .hc{position:relative;flex:none;width:292px;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1),0 10px 26px -18px rgba(31,29,26,.4);transition:scale .16s ease-out}
 .hc:has(.hc-hit:active){scale:.985}
@@ -1561,6 +1563,11 @@ a.bp,a.bs{text-decoration:none}
 <div class="sh-body" style="gap:var(--s3)"><div class="list"><button class="rrow" data-go="journey" data-toast="فتحنا الاتجاهات · سجّلنا بينيدكت في خطاك"><svg class="ic s20"><use href="#i-map"/></svg><span style="flex:1;font-weight:500">خرائط Google</span><span class="t-cap muted">مستحسن</span></button><button class="rrow" data-go="journey" data-toast="فتحنا الاتجاهات في خرائط Apple"><svg class="ic s20"><use href="#i-map"/></svg><span style="flex:1;font-weight:500">خرائط Apple</span></button></div><p class="t-cap muted">نتذكر اختيارك، وتقدر تغيّره من ملفي. ولما ترجع أقترح محطتك الجاية.</p></div>
 <div style="height:24px"></div></div></div>
 
+<!-- SHEET: call (M06/M17: the host may block tel:, so the number is always shown and copyable here) -->
+<div class="sheet-layer" data-sheetname="call"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>
+<div class="sh-head"><h2 class="t-head sw" id="callTitle">اتصل</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
+<div class="sh-body" style="gap:var(--s3)"><p class="call-num num" id="callNum" dir="ltr"></p><p class="t-cap muted">إن ما فتح الاتصال من هنا، انسخ الرقم واتصل من جوالك.</p></div>
+<div class="sh-foot"><a class="bp" id="callGo" style="flex:1.2;display:flex;align-items:center;justify-content:center;text-decoration:none" href="#">افتح الاتصال</a><button class="bs" style="flex:1" id="callCopy" type="button">انسخ الرقم</button></div></div></div>
 <!-- SHEET: where are you -->
 <div class="sheet-layer" data-sheetname="origin"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>
 <div class="sh-head"><h2 class="t-head sw" id="originTitle">وين أنت؟</h2><button class="ib glass rim" data-close aria-label="إغلاق"><svg class="ic s16"><use href="#i-close"/></svg></button></div>
@@ -2417,6 +2424,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');
 pv.addEventListener('focusin',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);pv.classList.add('kb-open');
   setTimeout(()=>{const f=e.target.closest('.aq-in');f&&f.scrollIntoView({block:'center',behavior:'smooth'});},320);});
 pv.addEventListener('focusout',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);t=setTimeout(()=>{if(!pv.querySelector('.aq-in:focus-within'))pv.classList.remove('kb-open');},120);});}
+
+/* M06/M17: tel: links open an in-app sheet first (the host can block tel: with its own English toast). The number is shown, copyable, and «افتح الاتصال» still tries the real link. We never say a call happened. */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||a.id==='callGo')return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const k=(document.querySelector('#plBar')||{dataset:{}}).dataset.k,n=k&&AGP[k]?AGP[k].n:'المكان',tel=a.getAttribute('href').slice(4);
+  $('#callTitle').textContent='اتصل بـ'+n;$('#callNum').textContent=(window.X&&X[k]&&X[k].tel)||tel;$('#callGo').setAttribute('href','tel:'+tel);openSheet('call');},true);
+document.addEventListener('click',e=>{if(!e.target.closest('#callCopy'))return;const t=$('#callNum').textContent;
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نسخنا الرقم'),()=>{const r=document.createRange();r.selectNodeContents($('#callNum'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('حدّدنا الرقم، انسخه من القائمة');});});
 
 /* D1 A06: the list card ('feature' variant) becomes cards-v2 ListCard model A; uses the place-page helpers (window.__dp) */
 {

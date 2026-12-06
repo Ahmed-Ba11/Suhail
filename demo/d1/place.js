@@ -56,3 +56,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');
 pv.addEventListener('focusin',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);pv.classList.add('kb-open');
   setTimeout(()=>{const f=e.target.closest('.aq-in');f&&f.scrollIntoView({block:'center',behavior:'smooth'});},320);});
 pv.addEventListener('focusout',e=>{if(!e.target.closest('.aq-in'))return;clearTimeout(t);t=setTimeout(()=>{if(!pv.querySelector('.aq-in:focus-within'))pv.classList.remove('kb-open');},120);});}
+
+/* M06/M17: tel: links open an in-app sheet first (the host can block tel: with its own English toast). The number is shown, copyable, and «افتح الاتصال» still tries the real link. We never say a call happened. */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||a.id==='callGo')return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const k=(document.querySelector('#plBar')||{dataset:{}}).dataset.k,n=k&&AGP[k]?AGP[k].n:'المكان',tel=a.getAttribute('href').slice(4);
+  $('#callTitle').textContent='اتصل بـ'+n;$('#callNum').textContent=(window.X&&X[k]&&X[k].tel)||tel;$('#callGo').setAttribute('href','tel:'+tel);openSheet('call');},true);
+document.addEventListener('click',e=>{if(!e.target.closest('#callCopy'))return;const t=$('#callNum').textContent;
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('نسخنا الرقم'),()=>{const r=document.createRange();r.selectNodeContents($('#callNum'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);toast('حدّدنا الرقم، انسخه من القائمة');});});
