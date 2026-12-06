@@ -1,0 +1,14 @@
+/* D2 Agent: what Suhail executed (real tool events only), demo note, mishwar list, journey panel */
+.br-tr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.br-tr span{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;padding:3px 10px 3px 8px;border-radius:999px;background:rgba(29,31,66,.07);color:var(--navy,#1D1F42)}
+.br-tr svg{width:14px;height:14px;stroke:currentColor;fill:none}
+.br-note{font-size:12px;line-height:1.5;color:var(--muted,#6b6a66);margin:6px 0 0}
+.br-mish{margin:var(--s5,20px) var(--m,16px) 0;display:flex;flex-direction:column;gap:8px}
+.br-mish[hidden]{display:none}
+.br-mi{display:flex;align-items:center;gap:8px}.br-mi .li{flex:1;min-width:0}
+.br-j{margin:var(--s3,12px) var(--m,16px) 0;display:flex;flex-direction:column;gap:10px}
+.br-jgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.br-jgo img{width:20px;height:20px}
+.br-jo:empty{display:none}.br-jo{display:flex;flex-direction:column;gap:10px}
+.br-wait{font-size:14px;color:var(--muted,#6b6a66)}
+.ag-alts{display:flex;gap:10px;overflow-x:auto}

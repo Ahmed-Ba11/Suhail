@@ -33,7 +33,7 @@ def js():
                   'p': round(p['low']) if p.get('low') is not None and p.get('spendStatus') != 'unknown' else 0,
                   'open': 'الدوام غير مؤكد', 'conf': 'تقديري'}
         same = sorted([q for q in D.values() if q['id'] != k and q['city'] == p['city'] and q['cat'] == p['cat']], key=lambda q: mins(q['id']))[:3]
-        x[k] = {'real': 1, 'city': p['city'], 'cat': p['cat'], 'en': p.get('en') or '', 'd': p['addr'].split('،')[0].strip(),
+        x[k] = {'real': 1, 'city': p['city'], 'cat': p['cat'], 'en': p.get('en') or '', 'sub': p.get('sub') or [], 'd': p['addr'].split('،')[0].strip(),
                 'r': p.get('rating'), 'rc': None, 'book': 'احجز' if p.get('reserve') else None, 'menu': 1 if p.get('menu') else 0,
                 'menuUrl': p.get('menu'), 'reserveUrl': p.get('reserve'), 'tel': p.get('phone'), 'web': p.get('web'), 'ig': None,
                 'addr': p['addr'], 'hours': p.get('hours'), 'feats': p.get('fit') or [], 'like': '، '.join(p.get('pos') or []),

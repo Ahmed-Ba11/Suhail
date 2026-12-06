@@ -13,7 +13,7 @@ function barY({view,heroY,scrollTop,topY}){
 const HC={riyadh:{hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},jeddah:{hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},makkah:{hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
 const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشاء نجدي قريب","مطعم يناسب جمعة الربع"],jeddah:["قهوة مختصة قريبة","عشاء على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشاء عائلي قريب","حلا وقهوة بعد العشاء"]};
 const PHRASES=["قهوة مختصة قريبة","قهوة هادية أقدر أشتغل فيها","قهوة وحلا","قهوة بجلسات خارجية","عشاء عائلي قريب","عشاء هادي لشخصين","عشاء على البحر","مطعم سعره معقول","مطعم يناسب جمعة الربع","فطور متأخر"];
-const PLACES=Object.keys(X).filter(k=>X[k].real&&(X[k].cat==='cafe'||X[k].cat==='restaurant')).map(k=>({id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr,desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]}));
+const PLACES=Object.keys(X).filter(k=>X[k].real&&(X[k].cat==='cafe'||X[k].cat==='restaurant')).map(k=>({id:k,sub:X[k].sub||[],city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr,desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]}));
 const mins=p=>{let s=0;for(const c of p.id)s=(s*31+c.charCodeAt(0))%997;return 4+s%15;};
 const spend=p=>p.low!=null&&p.spendStatus!=="unknown"?(p.high&&p.high!==p.low?`${AR(Math.round(p.low))} إلى ${AR(Math.round(p.high))}`:`${AR(Math.round(p.low))}+`):null;
 const cityId=()=>CITIES[WL.ci].id,cityName=id=>(CITIES.find(c=>c.id===id)||CITIES[0]).n;
@@ -159,7 +159,7 @@ ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});
 const focusBar=()=>ta.focus({preventScroll:true});
 const dismissKb=()=>ta.blur();
-function cancel(){S.reqId++;clearPending();ta.blur();setQ("");S.res=null;renderRes();setView("home");}
+function cancel(){S.reqId++;clearPending();window.__brain&&__brain.reset('home');ta.blur();setQ("");S.res=null;renderRes();setView("home");}
 ask.addEventListener('click',e=>{if(!e.target.closest('.hs-send'))focusBar();});
 /* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
 const keep=e=>e.preventDefault();
@@ -170,8 +170,28 @@ $('#hsCalm').addEventListener('pointerdown',()=>{if(S.view==="search")dismissKb(
 sugg.addEventListener('click',e=>{if(e.target===sugg||e.target.classList.contains('hs-sheet'))dismissKb();});
 list.addEventListener('pointerdown',e=>{if(e.target.closest('.hs-it'))keep(e);});list.addEventListener('mousedown',e=>{if(e.target.closest('.hs-it'))keep(e);});
 
+const P2=k=>({id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]});
+/* D2: the brain answers the home ask bar. Follow-ups typed while results are showing continue the same conversation. */
+function brainRun(query,base){const id=++S.reqId;clearPending();ta.blur();setView("results");
+  const follow=!!(base||(S.res&&S.res.brain&&!S.res.editing)),q0=follow&&S.res?S.res.query:query;
+  if(!follow)__brain.reset('home');
+  S.res={query:q0,status:"loading",it:{kind:"describe"},items:[],shown:0,reply:"",sortBy:null,follow:follow?query:null,brain:1,partial:""};renderRes();syncBar();resEl.scrollTop=0;
+  let tm=0;
+  __brain.ask({surface:'home',text:query,onText:t=>{if(id!==S.reqId||!S.res)return;S.res.partial=t;clearTimeout(tm);tm=setTimeout(()=>{if(id===S.reqId&&S.res&&S.res.status==='loading')renderRes();},80);}}).then(r=>{
+    if(id!==S.reqId||!S.res||r.cancelled)return;clearTimeout(tm);
+    if(r.unavailable){S.res.brain=0;return runLocal(query,null,null,id);}
+    if(r.error){Object.assign(S.res,{status:'error',reply:r.text||r.msg,partial:'',trace:r.trace});return renderRes();}
+    const items=r.ids.map(k=>({p:P2(k),lab:null,why:r.why[k]}));
+    Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:r.text,partial:'',trace:r.trace,note:''});renderRes();});}
 function run(query,sortBy=null,base=null){
-  const id=++S.reqId;clearPending();const city=cityId(),it=base?base.it:intent(query,city);
+  if(window.__brain&&__brain.live())return brainRun(query,base);
+  return runLocal(query,sortBy,base);}
+function runLocal(query,sortBy,base,sameId){
+  const id=sameId||++S.reqId;clearPending();const city=cityId(),it=base?base.it:intent(query,city);
+  const lc=!base&&it.kind!=='name'&&window.__brain?__brain.local(query,city):null;
+  if(lc&&lc.constrained){ta.blur();setView("results");S.res={query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;
+    setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map(k=>({p:P2(k),lab:null,why:lc.why[k]}));
+      Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:lc.note});renderRes();},700);return;}
   ta.blur();setView("results");
   S.res={query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
   setTimeout(()=>{if(id!==S.reqId)return; /* stale reply ignored */
@@ -205,15 +225,18 @@ const skel='<div class="hs-skel" aria-hidden="true"><div class="hs-ph"></div><i>
 function card(r){const p=r.p,s=spend(p);
   return `<button type="button" class="hs-card" data-hs="open" data-v="${p.id}" aria-label="${esc((r.lab?r.lab+": ":"")+p.n)}">
     <div class="hs-ph"><img src="${img(p.id)}" alt="" loading="lazy">${r.lab?`<span class="hs-lab">${r.lab}</span>`:''}</div>
-    <div class="hs-cb"><h3>${esc(p.n)}</h3><p class="hs-why">${esc(why(p,r.lab))}</p>
+    <div class="hs-cb"><h3>${esc(p.n)}</h3><p class="hs-why">${esc(r.why||why(p,r.lab))}</p>
       <div class="hs-meta"><span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
 function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
   let b='';
-  if(r.status==="loading")b=`<p class="hs-say wait" role="status"><img src="${STAR}" alt="">${r.follow?`أطبّق «${esc(r.follow)}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="hs-cards">${skel+skel}</div>`;
-  if(r.status==="done")b=(r.reply?`<p class="hs-say"><img src="${STAR}" alt="">${esc(r.reply)}</p>`:'')+
+  const tr=(r.trace&&r.trace.length)?`<div class="br-tr" aria-label="ما نفّذه سهيل">${r.trace.map(x=>`<span>${I('<path d="M5 12l4 4 10-10"/>')}${esc(x.label)}</span>`).join('')}</div>`:'';
+  const nt=r.note?`<p class="br-note">${esc(r.note)}</p>`:'';
+  if(r.status==="loading")b=r.partial?`<p class="hs-say"><img src="${STAR}" alt="">${esc(r.partial).replace(/\n/g,'<br>')}</p><div class="hs-cards">${skel}</div>`:`<p class="hs-say wait" role="status"><img src="${STAR}" alt="">${r.follow?`أطبّق «${esc(r.follow)}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="hs-cards">${skel+skel}</div>`;
+  if(r.status==="error")b=`<div class="hs-state"><h3>تعذّر الرد</h3><p>${esc(r.reply)}</p><div class="hs-fups"><button type="button" class="hs-fup" data-hs="edit">عدّل طلبك</button></div></div>`;
+  if(r.status==="done")b=(r.reply?`<p class="hs-say"><img src="${STAR}" alt="">${esc(r.reply).replace(/\n/g,'<br>')}</p>`:'')+tr+nt+
     `<div class="hs-cards">${r.items.slice(0,r.shown).map(card).join('')}${r.shown<r.items.length?skel:''}</div>`+
     (r.shown>=r.items.length&&r.it.kind!=="name"?`<div class="hs-fups">${["أبغى أقرب","شي أرخص"].map(s=>`<button type="button" class="hs-fup" data-hs="fup" data-v="${s}">${s}</button>`).join('')}</div>`:'');
-  if(r.status==="empty")b=`<div class="hs-state"><h3>ما لقيت شي يطابق طلبك</h3><p>جرّب تختصر الوصف أو تغيّر النوع.</p><div class="hs-fups">${IDEAS[cityId()].slice(0,2).map(s=>`<button type="button" class="hs-fup" data-hs="idea" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+  if(r.status==="empty")b=`<div class="hs-state"><h3>${r.reply?'ما عندي نتيجة مؤكدة':'ما لقيت شي يطابق طلبك'}</h3><p>${r.reply?esc(r.reply).replace(/\n/g,'<br>'):'جرّب تختصر الوصف أو تغيّر النوع.'}</p>${tr}${nt}<div class="hs-fups">${IDEAS[cityId()].slice(0,2).map(s=>`<button type="button" class="hs-fup" data-hs="idea" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
   const keepTop=resEl.scrollTop;
   resEl.innerHTML=`<div class="hs-rhead"><div class="hs-ib hs-gl"><button type="button" aria-label="رجوع للرئيسية" data-hs="home">${Back}</button></div>
     <div class="hs-rq"><small>طلبك</small><b>${esc(r.query)}</b></div><button type="button" class="hs-edit" data-hs="edit">تعديل</button></div><div class="hs-rbody" aria-live="polite">${b}</div>`;

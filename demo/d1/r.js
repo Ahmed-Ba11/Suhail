@@ -20,6 +20,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!
   const k=b.dataset.sv,on=!SAVED.has(k);on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));
   document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');},true);
 
+window.__r.save=(k,on)=>{if(on===SAVED.has(k))return;on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');};
 /* home card: natural photo, light info strip attached, دلّني on the image */
 function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');

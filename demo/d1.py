@@ -84,8 +84,8 @@ def r_patch(s):
     s = sub(s, "if(current==='place'){PL.stack.push(PL.k);renderPlace(k);}", "if(current==='place'){renderPlace(k);{const sc=views.place.querySelector('.scroll');if(sc)sc.scrollTop=0;}}")
     s = sub(s, "if(!location.hash.slice(1)&&savedCity){window.__wlRet=true;WL.ci=Math.max(0,CITIES.findIndex(c=>c.id===savedCity));applyCity();renderHome();show('home',false);}", "/* N01: onboarding is tied to a version flag. Until a user finishes the flow of this version, a saved city or a #screen left in the link must not skip splash → hello → welcome → city. */\nconst ONB_V='d1fix-1';if(store.get('suhail.onb')!==ONB_V){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash='';}}}else if(!location.hash.slice(1)&&savedCity){WL.ret=true;}")
     s = sub(s, "function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);", "function wlGo(){if(current!=='welcome')return;store.set('suhail.city',CITIES[WL.ci].id);store.set('suhail.onb','d1fix-1');")
-    s = addcss(addcss(s, 'r.css'), 'map.css')
-    return addjs(addjs(addjs(s, 'map.js'), 'r.js'), 'r2.js')
+    s = addcss(addcss(addcss(s, 'r.css'), 'map.css'), 'brain.css')
+    return addjs(addjs(addjs(addjs(s, 'map.js'), 'r.js'), 'r2.js'), 'brain.js')
 
 def r_fonts(s):
     """D1-R F01: the original prototype never shipped the Black face (404), so weight 900 rendered with the Bold face and a visible kashida. Black has no stretched tatweel, so we match the original: drop the broken url and let the embedded Bold serve 700-900."""
