@@ -16,11 +16,13 @@ const {DETAILS}=await import(pathToFileURL(join(v25,"place-data.js")));
 const WHEN=["اليوم ٤ م – ١١ م","اليوم ٥ م – ١٢ ص","الخميس – السبت","طوال الأسبوع","اليوم من ٤ م"];
 // "وين أنت؟" lists real districts only; venues and streets stay as the place's area
 const HOODS={riyadh:["العليا","السليمانية","العقيق","النخيل","التعاون","المربع","الدرعية"],jeddah:["الخالدية","حراء","الشاطئ","الزهراء","السلامة","المحمدية","البلد"],makkah:["الشوقية","العوالي","الإسكان"]};
+// links that return 404 on check (2026-12-06)
+const BROKEN=new Set(["makkah_gurkan_sef:reserve"]);
 const ALIAS={"كافد":"العقيق"};
-const keep=["id","city","cat","n","en","addr","desc","about","fit","hours","web","reserve","items","low","high","nav","sub"];
+const keep=["id","city","cat","n","en","addr","desc","about","fit","hours","web","reserve","menu","phone","gpid","items","low","high","sub"];
 // natural blurbs: drop documentary phrasing ("يعلن الموقع الرسمي…", "بحسب دليل الفرع")
 const tidy=t=>t&&t.replace(/يعلن الموقع الرسمي للمقهى عن /g,"").replace(/^مساحة/,"مساحة").replace(/،? ?وتوجد جلسات خارجية بحسب دليل الفرع/g," مع جلسات خارجية").replace(/ وفق الموقع/g,"").replace(/\s+\./g,".").trim();
-const data=Object.values(DETAILS).map((d,i)=>{const o={};for(const k of keep)o[k]=d[k];o.about=tidy(o.about);o.desc=tidy(o.desc);o.addr=(d.addr||"").replace(/\s*\([^)]*\)/g,"").trim();const segs=o.addr.split("،").map(x=>x.trim()).filter(Boolean);
+const data=Object.values(DETAILS).map((d,i)=>{const o={};for(const k of keep)o[k]=d[k];o.about=tidy(o.about);if(BROKEN.has(d.id+":reserve"))o.reserve=null;if(o.web&&(o.web===o.reserve||o.web===o.menu))o.web=null;o.desc=tidy(o.desc);o.addr=(d.addr||"").replace(/\s*\([^)]*\)/g,"").trim();const segs=o.addr.split("،").map(x=>x.trim()).filter(Boolean);
   o.hood=segs.map(x=>ALIAS[x]||x).find(x=>(HOODS[d.city]||[]).includes(x))||null;
   o.area=o.hood||segs.find(x=>!/[0-9A-Za-z]/.test(x)&&x!=="مكة")||null;if(d.cat==="event")o.when=WHEN[i%WHEN.length];o.free=d.low===0;
   const src=join(repo,"data/images",d.id,"cover_card.webp");if(existsSync(src)){cp(src,"img/p/"+d.id+".webp");o.img="img/p/"+d.id+".webp";}return o;});

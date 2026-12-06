@@ -26,6 +26,7 @@ const I={
  dish:ic('<path d="M4 15a8 8 0 0 1 16 0zM3 18h18M12 5v2"/>',1.8),
  ticket:ic('<path d="M4 9a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V5H4z"/><path d="M14 6v10" stroke-dasharray="2 2.5"/>',1.8),
  landmark:ic('<path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6z"/>',1.8),
+ phone:ic('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
  ext:ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
 };
 const CATIC={cafe:I.cup,restaurant:I.dish,event:I.ticket,tourism:I.landmark};
@@ -67,8 +68,20 @@ const byId=id=>DATA.find(p=>p.id===id);
 const inCity=()=>DATA.filter(p=>p.city===S.city);
 const hoods=c=>[...new Set(DATA.filter(p=>p.city===c).map(p=>p.hood).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
 const price=p=>p.free?"دخول مجاني":(p.low!=null&&p.high!=null&&p.high>0?`≈ ${p.low}–${p.high} ر.س للشخص`:null);
-const metaOf=p=>[CATS[p.cat]?.one,p.area,p.when||null].filter(Boolean).join(" · ");
-const dirUrl=p=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent((p.en||p.n)+" "+(p.addr||"")+" "+(CITIES[p.city]?.n||""));
+const metaOf=p=>[CATS[p.cat]?.one,p.area,distOf(p),p.when||null].filter(Boolean).join(" · ");
+const qOf=p=>encodeURIComponent((p.en||p.n)+" "+(p.area||"")+" "+(CITIES[p.city]?.n||""));
+const dirUrl=p=>"https://www.google.com/maps/dir/?api=1&destination="+qOf(p)+(p.gpid?"&destination_place_id="+encodeURIComponent(p.gpid):"");
+const mapUrl=p=>"https://www.google.com/maps/search/?api=1&query="+qOf(p)+(p.gpid?"&query_place_id="+encodeURIComponent(p.gpid):"");
+const httpsOnly=u=>typeof u==="string"&&/^https:\/\//.test(u)?u:null;
+const phoneFmt=n=>{const d=String(n||"").replace(/\D/g,"");if(!d)return null;return d.length===9&&d.startsWith("920")?d.replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3"):d.length===10&&d.startsWith("05")?d.replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3"):d;};
+/* neighbourhood centres (approximate, public geography) for the nearest-neighbourhood guess and rough distances */
+const HOODXY={riyadh:{"العليا":[24.6948,46.6853],"السليمانية":[24.7036,46.7030],"العقيق":[24.7640,46.6280],"النخيل":[24.7450,46.6400],"التعاون":[24.7680,46.6860],"المربع":[24.6480,46.7120],"الدرعية":[24.7340,46.5760]},
+ jeddah:{"الخالدية":[21.5450,39.1450],"حراء":[21.5620,39.1420],"الشاطئ":[21.5900,39.1100],"الزهراء":[21.5650,39.1300],"السلامة":[21.5880,39.1500],"المحمدية":[21.6380,39.1500],"البلد":[21.4850,39.1870]},
+ makkah:{"الشوقية":[21.3700,39.8000],"العوالي":[21.3700,39.8550],"الإسكان":[21.3550,39.8350]}};
+let here=null; /* {lat,lng} from the device: memory only, never stored */
+const km=(a,b)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(b[0]-a[0]),dg=t(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+const origin=()=>here?[here.lat,here.lng]:(S.hood&&HOODXY[S.city]?.[S.hood])||null;
+const distOf=p=>{const o=origin(),x=p.hood&&HOODXY[p.city]?.[p.hood];if(!o||!x)return null;const d=km(o,x);return d<1?"≈ أقل من ١ كم":`≈ ${Math.round(d)} كم`;};
 
 /* ---------- router ---------- */
 let stack=[];const scrolls={};
@@ -164,12 +177,13 @@ where:()=>{const hs=hoods(S.city);return `<div class="top">${backBtn()}<h1>وي�
  <p class="lead">نقطة انطلاقك في ${esc(CITIES[S.city]?.n)}. نرتّب لك الأقرب على أساسها، وما نخزّن موقعك.</p>
  <button class="btn useLoc press" data-ag="primary" data-act="locate">${I.locate}استخدم موقعي الحالي</button>
  <h2 class="h2" style="margin-top:var(--sp-grp)">أو اختر حيّك</h2>
+ <div class="pad" style="margin-bottom:var(--sp-3)"><input class="field" style="width:100%" id="hoodQ" dir="auto" type="search" placeholder="ابحث عن حيّك" aria-label="ابحث عن حيّك" autocomplete="off"></div>
  <div class="hoods">${hs.map(h=>`<button class="chip press ${rv()}" data-ag="surface" data-hood="${esc(h)}" aria-pressed="${S.hood===h}">${esc(h)}</button>`).join("")}</div>
  <div class="pad" style="margin-top:var(--gut)"><button class="btn press" data-ag="surface" data-hood="">المدينة كلها</button></div>`;},
 home:()=>{const c=CITIES[S.city],L=inCity(),ev=L.filter(p=>p.cat==="event"),near=S.hood?L.filter(p=>p.hood===S.hood&&p.cat!=="event"):[],rest=L.filter(p=>p.cat!=="event"&&!near.includes(p)).slice(0,6);
  const u=uniq((p,vt)=>p.cat==="event"?mini(p,vt):cardA(p,vt));
  return `<header class="hero"><img id="heroImg" src="img/hero-${S.city}.jpg" alt="">
- <div class="hin"><button class="loc press" data-ag="photo" data-act="where" aria-label="نقطة الانطلاق: ${esc(S.hood||"المدينة كلها")}، ${esc(c.n)}. غيّرها">${I.pin}<span>${esc(S.hood?S.hood+"، "+c.n:c.n)}</span>${I.chev}</button>
+ <div class="hin"><button class="loc press" data-ag="photo" data-act="where" aria-label="نقطة الانطلاق: ${esc(S.hood||"المدينة كلها")}، ${esc(c.n)}. غيّرها">${I.pin}<span>${esc(here&&!S.hood?"موقعك الحالي، "+c.n:S.hood?S.hood+"، "+c.n:c.n)}</span>${I.chev}</button>
  <div class="hello"><h1><span class="kash">أهـــلاً</span> فيك</h1><p>وين ما تبي تروح، سهيل يدلّك.</p></div>
  <button class="sbar press" data-ag="photo" data-act="ask">${starImg()}<span class="ph">اسأل سهيل عن مشوارك</span><span class="go" aria-hidden="true">${I.send}</span></button></div></header>
  <div class="cats">${Object.entries(CATS).map(([k,v])=>`<button class="cat press ${rv()}" data-ag="surface" data-cat="${k}"><span class="ic">${CATIC[k]}</span>${v.n}</button>`).join("")}</div>
@@ -187,12 +201,16 @@ list:r=>{const f=r.f||{},sort=r.sort||"near";let L=inCity().filter(p=>p.cat===r.
  ${L.length?L.map(p=>cardA(p,true)).join(""):`<div class="empty" data-ag="surface"><b>ما لقينا شي بهالتصفية</b><p>شيل وحدة من التصفيات، أو اسأل سهيل يقترح لك.</p><button class="btn press" data-ag="primary" data-act="clearf">امسح التصفية</button></div>`}`;},
 place:r=>{const p=byId(r.id);if(!p)return `<div class="top">${backBtn()}<h1>ما لقينا المكان</h1></div>`;const inM=S.mishwar.includes(p.id),pr=price(p);
  const sim=inCity().filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,5);
- const facts=[p.when?[I.clock,p.when]:p.hours?[I.clock,p.hours]:null,pr?[I.wallet,pr]:null,p.addr?[I.pin,p.addr]:null].filter(Boolean);
+ const facts=[p.when?[I.clock,p.when]:p.hours?[I.clock,p.hours]:null,pr?[I.wallet,pr]:null].filter(Boolean);
+ const ph=phoneFmt(p.phone),links=[httpsOnly(p.reserve)&&[I.ticket,p.cat==="event"?"التذاكر":"احجز",p.reserve],httpsOnly(p.menu)&&[I.dish,"المنيو",p.menu],httpsOnly(p.web)&&[I.ext,"الموقع الرسمي",p.web]].filter(Boolean);
+ const d=distOf(p);
  const qs=p.cat==="event"?["متى أروح؟","يناسب العائلة؟"]:p.cat==="tourism"?["كم أحتاج وقت؟","يناسب العائلة؟"]:["وش أطلب؟","فيه جلسات برا؟"];
  return `<div class="pHero">${img(p,true)}<div class="tb">${backBtn("photo")}${saveBtn(p)}</div></div>
  <div class="pBody"><h1>${esc(p.n)}</h1><div class="kind">${esc([CATS[p.cat].one,p.area].filter(Boolean).join(" · "))}</div>
  <p class="lede">${esc(p.about||p.desc)}</p>
  ${facts.length?`<div class="facts" data-ag="surface">${facts.map(([i,t])=>`<div class="fact">${i}<span>${esc(t)}</span></div>`).join("")}</div>`:""}
+ <div class="locrow" data-ag="surface"><span class="lt">${I.pin}<span><b>${esc(p.area||CITIES[p.city].n)}</b>${p.addr&&p.addr!==p.area?`<small>${esc(p.addr)}</small>`:""}${d?`<small>${esc(d)} من ${here?"موقعك":esc(S.hood)} (تقريبي)</small>`:""}</span></span><a class="ib press" data-ag="surface" href="${esc(mapUrl(p))}" target="_blank" rel="noopener" aria-label="افتح ${esc(p.n)} في خرائط Google">${I.map}</a></div>
+ ${ph||links.length?`<div class="links">${ph?`<a class="btn press" data-ag="surface" href="tel:${esc(String(p.phone).replace(/\D/g,""))}">${I.phone}اتصال <bdi dir="ltr" class="num">${esc(ph)}</bdi></a>`:""}${links.map(([i,l,u])=>`<a class="btn press" data-ag="surface" href="${esc(u)}" target="_blank" rel="noopener">${i}${l}</a>`).join("")}</div>`:""}
  ${(p.items||[]).length?`<div class="sec"><h2>${p.cat==="cafe"||p.cat==="restaurant"?"وش تطلب":"وش تشوف"}</h2><div class="chips">${p.items.map(i=>`<span class="chip" data-ag="surface">${esc(i)}</span>`).join("")}</div></div>`:""}
  ${(p.fit||[]).length?`<div class="sec"><h2>يناسب</h2><div class="chips">${p.fit.map(i=>`<span class="chip" data-ag="surface">${esc(i)}</span>`).join("")}</div></div>`:""}
  <section class="ask" data-ag="surface" aria-labelledby="askT"><h2 id="askT">${starImg("ready",'id="pStar"')}اسألني عن المكان</h2>
@@ -251,6 +269,7 @@ const AFTER={
    const run=q=>askPlace(p,q,out,$("#pStar",el));
    el.querySelectorAll("[data-pq]").forEach(b=>b.addEventListener("click",()=>run(b.dataset.pq)));
    $("[data-pform]",el).addEventListener("submit",e=>{e.preventDefault();const q=e.target.q.value.trim();if(q){e.target.q.value="";run(q);}});},
+ where:el=>{const q=$("#hoodQ",el);q&&q.addEventListener("input",()=>{const v=q.value.trim();el.querySelectorAll(".hoods [data-hood]").forEach(b=>{b.hidden=!!v&&!b.dataset.hood.includes(v);});});},
  list:el=>{const s=$("[data-sort]",el);s&&s.addEventListener("change",()=>go({...cur(),sort:s.value},{replace:true}));},
  home:el=>{const h=$("#heroImg",el);if(!h||RM.matches)return;let raf=0;
    el.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(el.scrollTop,430);h.style.transform=`translate3d(0,${y*.3}px,0)`;});},{passive:true});},
@@ -300,16 +319,20 @@ function toggleMore(btn){const card=btn.closest(".cardA"),box=card.querySelector
 function citySheet(){openLayer(`<div class="sheetWrap" data-scrim><div class="sheet" data-ag="sheet" role="dialog" aria-modal="true" aria-labelledby="csT"><div class="grabZone"><div class="grab" aria-hidden="true"></div><h2 id="csT">اختر مدينتك</h2></div><p class="sub">نعرض لك أماكنها وفعالياتها.</p>
  ${Object.entries(CITIES).map(([k,c])=>`<button class="cityOpt press" data-ag="surface" data-city-pick="${k}" aria-pressed="${S.city===k}"><img src="img/hero-${k}.jpg" alt=""><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join("")}</div></div>`,
  L=>L.firstElementChild.addEventListener("click",e=>{if(e.target.hasAttribute("data-scrim"))closeLayer();}));}
-function locAlert(){openLayer(`<div class="alert"><div data-ag="sheet" role="alertdialog" aria-modal="true" aria-labelledby="laT" aria-describedby="laD"><div class="body">${starImg()}<h3 id="laT">نبدأ من وين أنت؟</h3><p id="laD">نستخدم موقعك مرة وحدة عشان نرتّب لك الأقرب، وما نخزّنه. أو اختر حيّك بنفسك.</p></div>
- <div class="acts"><button class="btn lg press" data-ag="primary" data-act="loc-allow">اسمح بالموقع</button><button class="btn lg press" data-ag="surface" data-act="loc-pick">أختار حيّي بنفسي</button></div></div></div>`);}
+function locAlert(){openLayer(`<div class="alert"><div data-ag="sheet" role="alertdialog" aria-modal="true" aria-labelledby="laT" aria-describedby="laD"><div class="body">${starImg()}<h3 id="laT">نبدأ من موقعك؟</h3><p id="laD">نستخدمه عشان نرتّب لك الأقرب، ويبقى في جهازك وما نخزّنه.</p></div>
+ <div class="acts"><button class="btn lg press" data-ag="primary" data-act="loc-allow">سماح</button><button class="btn lg press" data-ag="surface" data-act="loc-pick">لاحقاً</button></div></div></div>`);}
 /* the real browser request; its result is honoured, never faked */
 function requestLocation(btn){
- const fail=msg=>{if(layerOpen())closeLayer();if(cur().s!=="where")go({s:"where"});setTimeout(()=>toast(msg),60);};
- if(!("geolocation" in navigator))return fail("المتصفح ما يدعم تحديد الموقع، اختر حيّك");
- btn.disabled=true;btn.setAttribute("aria-busy","true");
- navigator.geolocation.getCurrentPosition(
-  ()=>{btn.disabled=false;/* no neighbourhood coordinates in our data, so we never guess a name */fail("تحدد موقعك. اختر أقرب حي لك من القائمة");},
-  err=>{btn.disabled=false;fail(err.code===1?"ما سمحت بالموقع، اختر حيّك من القائمة":"تعذّر تحديد موقعك، اختر حيّك");},
+ const toWhere=msg=>{if(layerOpen())closeLayer();if(cur().s!=="where")go({s:"where"});if(msg)setTimeout(()=>toast(msg),80);};
+ if(!("geolocation" in navigator))return toWhere("اختر حيّك، ونرتّب لك على أساسه");
+ const label=btn.innerHTML;btn.disabled=true;btn.setAttribute("aria-busy","true");btn.innerHTML=`${starImg("thinking")}نحدد موقعك…`;
+ let settled=false;const done=()=>{settled=true;btn.disabled=false;btn.removeAttribute("aria-busy");btn.innerHTML=label;};
+ /* an iframe without the permission refuses at once; a stalled request falls back too */
+ const guard=setTimeout(()=>{if(!settled){done();toWhere("ما قدرنا نحدد موقعك الحين. اختر حيّك");}},9000);
+ navigator.geolocation.getCurrentPosition(pos=>{clearTimeout(guard);done();here={lat:pos.coords.latitude,lng:pos.coords.longitude};
+   const H=HOODXY[S.city]||{};let best=null,bd=Infinity;for(const [h,xy] of Object.entries(H)){const d=km([here.lat,here.lng],xy);if(d<bd){bd=d;best=h;}}
+   S.hood=bd<15?best:null;S.onboarded=true;persist();if(layerOpen())closeLayer();go({s:"home"},{root:true});toast(S.hood?`أقرب حي لك: ${S.hood}`:"موقعك الحالي");},
+  err=>{clearTimeout(guard);done();toWhere(err.code===1?"تمام، اختر حيّك ونرتّب لك على أساسه":"ما قدرنا نحدد موقعك الحين. اختر حيّك");},
   {timeout:8000,maximumAge:60000});}
 
 /* ---------- agent ---------- */
