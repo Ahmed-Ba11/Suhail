@@ -2341,7 +2341,7 @@ function chip(on,attr,label){return '<button type="button" class="chip'+(on?' on
 function fRender(){const sh=$('[data-sheetname="filter"] .sheet');const l=LS(),FF=l?l.F:F;
   sh.querySelector('.sh-head h2').textContent='تصفية';
   const types=l?[...new Set(window.__r.keys(cityId(),l.cat).map(k=>AGP[k].type))].map(t=>[t,t]):TYPES.filter(([c])=>realIn(cityId()).some(k=>X[k].cat===c));
-  sh.querySelector('.sh-body').innerHTML='<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(FF.type.includes(c),'data-ft="'+esc(c)+'"',t)).join('')+'</div></div>'+
+  sh.querySelector('.sh-body').innerHTML=(types.length<2?'':'<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(FF.type.includes(c),'data-ft="'+esc(c)+'"',t)).join('')+'</div></div>')+
     '<div class="sec"><b class="t-sub">الوقت والميزانية</b><div class="row g2" style="flex-wrap:wrap">'+chip(FF.open,'data-fo','مفتوح الحين')+chip(FF.cheap,'data-fc','أقل من ١٠٠ ر.س للشخص')+'</div></div>';
   const n=pool().length;
   sh.querySelector('.sh-foot').innerHTML='<button class="bs" style="flex:1" data-fclear>مسح</button><button class="bp" style="flex:1.4" data-fapply'+(n?'':' disabled')+'>'+(n?'عرض النتائج ('+AR(n)+')':'ما فيه نتائج')+'</button>';}
@@ -2392,7 +2392,7 @@ function hc(k){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');
   return '<article class="hc"><button type="button" class="hc-hit" data-place="'+k+'" aria-label="تفاصيل '+esc(P.n)+'"></button>'+
     '<div class="hc-ph"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async">'+tools(k)+
-    '<button type="button" class="hc-go gphoto rim press" data-dir="'+k+'">'+icon('go','f s16')+'دلّني</button></div>'+
+    '<a class="hc-go gphoto rim press" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
     '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span></div></article>';}
 const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+'</div>'+(b||'')+'</div>';
 
@@ -2453,8 +2453,8 @@ const _ac=applyCity;applyCity=function(){_ac();renderMap();};
   const sw=store.get('suhail.who');if(sw==='local'||sw==='visitor')state.who=sw;})();
 
 /* place: save + map sit together top-left inside the image; back top-right; the bar scrolls with the image */
-const _rp=renderPlace;
-renderPlace=function(k){_rp(k);const top=$('#placeTop'),hero=$('#plBody .pl-hero');if(!top||!hero)return;
+const _rp=renderPlace,TOP=$('#placeTop');
+renderPlace=function(k){views.place.appendChild(TOP);_rp(k);const top=TOP,hero=$('#plBody .pl-hero');if(!top||!hero)return;
   const sv=top.querySelector('[data-save],button[aria-label="احفظ"],[data-sv]'),gm=top.querySelector('.dp-gm');
   top.querySelectorAll('.r-tools').forEach(x=>x.remove());
   if(sv)sv.remove();if(gm)gm.remove();

@@ -30,7 +30,7 @@ function chip(on,attr,label){return '<button type="button" class="chip'+(on?' on
 function fRender(){const sh=$('[data-sheetname="filter"] .sheet');const l=LS(),FF=l?l.F:F;
   sh.querySelector('.sh-head h2').textContent='تصفية';
   const types=l?[...new Set(window.__r.keys(cityId(),l.cat).map(k=>AGP[k].type))].map(t=>[t,t]):TYPES.filter(([c])=>realIn(cityId()).some(k=>X[k].cat===c));
-  sh.querySelector('.sh-body').innerHTML='<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(FF.type.includes(c),'data-ft="'+esc(c)+'"',t)).join('')+'</div></div>'+
+  sh.querySelector('.sh-body').innerHTML=(types.length<2?'':'<div class="sec"><b class="t-sub">النوع</b><div class="row g2" style="flex-wrap:wrap">'+types.map(([c,t])=>chip(FF.type.includes(c),'data-ft="'+esc(c)+'"',t)).join('')+'</div></div>')+
     '<div class="sec"><b class="t-sub">الوقت والميزانية</b><div class="row g2" style="flex-wrap:wrap">'+chip(FF.open,'data-fo','مفتوح الحين')+chip(FF.cheap,'data-fc','أقل من ١٠٠ ر.س للشخص')+'</div></div>';
   const n=pool().length;
   sh.querySelector('.sh-foot').innerHTML='<button class="bs" style="flex:1" data-fclear>مسح</button><button class="bp" style="flex:1.4" data-fapply'+(n?'':' disabled')+'>'+(n?'عرض النتائج ('+AR(n)+')':'ما فيه نتائج')+'</button>';}

@@ -23,7 +23,7 @@ function hc(k){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');
   return '<article class="hc"><button type="button" class="hc-hit" data-place="'+k+'" aria-label="تفاصيل '+esc(P.n)+'"></button>'+
     '<div class="hc-ph"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async">'+tools(k)+
-    '<button type="button" class="hc-go gphoto rim press" data-dir="'+k+'">'+icon('go','f s16')+'دلّني</button></div>'+
+    '<a class="hc-go gphoto rim press" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
     '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span></div></article>';}
 const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+'</div>'+(b||'')+'</div>';
 
@@ -84,8 +84,8 @@ const _ac=applyCity;applyCity=function(){_ac();renderMap();};
   const sw=store.get('suhail.who');if(sw==='local'||sw==='visitor')state.who=sw;})();
 
 /* place: save + map sit together top-left inside the image; back top-right; the bar scrolls with the image */
-const _rp=renderPlace;
-renderPlace=function(k){_rp(k);const top=$('#placeTop'),hero=$('#plBody .pl-hero');if(!top||!hero)return;
+const _rp=renderPlace,TOP=$('#placeTop');
+renderPlace=function(k){views.place.appendChild(TOP);_rp(k);const top=TOP,hero=$('#plBody .pl-hero');if(!top||!hero)return;
   const sv=top.querySelector('[data-save],button[aria-label="احفظ"],[data-sv]'),gm=top.querySelector('.dp-gm');
   top.querySelectorAll('.r-tools').forEach(x=>x.remove());
   if(sv)sv.remove();if(gm)gm.remove();
