@@ -24,9 +24,19 @@
 
 /* §7 search bar: star at the start (right), field RTL at 16px, send fixed and round on the left */
 .ask { align-items: center; padding-inline-start: 12px; }
-.ask-star { flex: none; display: grid; place-items: center; width: 24px; height: 24px; opacity: .9; }
-.ask-star svg { width: 20px; height: 20px; }
+.ask-star { flex: none; width: 22px; height: 22px; object-fit: contain; margin-inline-end: 2px; }
 .ask textarea { direction: rtl; text-align: start; font-size: 16px; min-width: 0; }
 .ask textarea::placeholder { direction: rtl; text-align: start; }
 .ask .send { width: 48px; height: 48px; display: grid; place-items: center; align-self: flex-end; }
 .ask .send button { width: 48px; height: 48px; border-radius: 50%; }
+
+/* Suhail empty state (prototype): plan button, time-of-day heading, 4-card grid */
+.sh-plan { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin-top: var(--s4); padding: 14px 18px; border: 0; border-radius: var(--r-card); background: var(--navy); color: var(--white); font: inherit; }
+.sh-plan b { font-size: var(--fs-body); font-weight: 700; }
+.sh-plan small { font-size: var(--fs-sm); opacity: .8; }
+.sh-plan:active, .sh-card:active { transform: scale(.97); }
+.sh-ih { display: flex; align-items: center; gap: 6px; align-self: stretch; margin: var(--s5) 2px var(--s2); font-size: var(--fs-sm); font-weight: 500; color: var(--muted); }
+.sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); width: 100%; }
+.sh-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); min-height: 92px; padding: 14px; border: 0; border-radius: var(--r-card); background: var(--white); color: var(--ink); font: inherit; font-size: var(--fs-base); font-weight: 500; line-height: 1.45; text-align: start; box-shadow: 0 1px 2px rgba(29,31,66,.06); transition: transform var(--dur-fast); }
+.sh-card svg { width: 22px; height: 22px; color: var(--navy); }
+.sh-in input { font-size: 16px; direction: rtl; text-align: start; }

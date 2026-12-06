@@ -33,7 +33,7 @@ const PATCHES = {
     // the request lives in the hash route (#/?q=…), so back from a place shows the same results
     ['if (push) { window.history.pushState(null, "", url); pushed.current = true; } else window.history.replaceState(null, "", url);',
      'if (push) { window.history.pushState(null, "", "#" + url); pushed.current = true; } else window.history.replaceState(null, "", "#" + url); window.dispatchEvent(new PopStateEvent("popstate"));'],
-    ['<textarea ref={ta} rows={1} value={q} dir="auto"', '<span className="ask-star" aria-hidden="true"><Icon name="spark" /></span>\n          <textarea ref={ta} rows={1} value={q} dir="rtl"'],
+    ['<textarea ref={ta} rows={1} value={q} dir="auto"', '<img className="ask-star" src="/img/suhail-star.png" alt="" aria-hidden="true" width={22} height={22} />\n          <textarea ref={ta} rows={1} value={q} dir="rtl"'],
     ['const onBlur = () => { place("kb"); setTimeout(() => place("kb"), 320); };', 'const onBlur = () => { clearPending(); place("kb"); };'],
     ['if (view === "results" && touch && geo().kb > 0) { const t = setTimeout(() => place("kb"), 500); return () => clearTimeout(t); }', 'if (view === "results" && touch && geo().kb > 0) { place("kb"); return; }'],
     ['      sv.timer = setTimeout(() => { sv.pendingKb = false; place("view"); }, 900);', ''],
@@ -48,6 +48,28 @@ const PATCHES = {
   const qp = useSearchParams().get("q");
   const sentQ = useRef<string | null>(null);
   useEffect(() => { if (ready && s.city && qp && sentQ.current !== qp) { sentQ.current = qp; void send(qp); } }, [ready, s.city, qp]); // eslint-disable-line react-hooks/exhaustive-deps`],
+    // Suhail's empty state as in the prototype: kashida greeting, «رتّب مشوار الليلة كامل», «اقتراحات لهالوقت» as a 4-card grid
+    ['<h1 id="suhT">', '<h1 id="suhT" className="sw">'],
+    ['<p>أدلّك على الأنسب لك في {c.name}، وأقول لك مصدري.</p>', '<p>أدلّك على الأنسب لك في {c.name}، وأرتّب معك مشوارك.</p>'],
+    ['            <div className="sh-ideas" role="group" aria-label="اقتراحات لهالوقت">\n              {timeIdeas(now, c.name).map((t) => <Chip key={t} onClick={() => void send(t)}>{t}</Chip>)}\n            </div>',
+     `            <>
+            <button type="button" className="sh-plan" onClick={() => void send(planAsk(now))}><b>{planTitle(now)}</b><small>محطات بالترتيب وأوقاتها، من مكانك</small></button>
+            <h2 className="sh-ih">{now.getHours() >= 18 || now.getHours() < 4 ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg> : <Icon name="clock" />}اقتراحات لهالوقت · {bandName(now)}</h2>
+            <div className="sh-grid" role="group" aria-label="اقتراحات لهالوقت">
+              {cardIdeas(now).map((t) => <button type="button" key={t.q} className="sh-card" onClick={() => void send(t.q)}><Icon name={t.i} /><span>{t.q}</span></button>)}
+            </div>
+            </>`],
+    ['export function SuhailScreen', `const bandName = (d: Date) => { const h = d.getHours(); return h >= 4 && h < 11 ? "الصبح" : h < 16 && h >= 11 ? "الظهر" : h < 18 && h >= 16 ? "العصر" : "الليل"; };
+const planTitle = (d: Date) => { const h = d.getHours(); return h >= 4 && h < 11 ? "رتّب مشوار اليوم كامل" : h >= 11 && h < 16 ? "رتّب مشوار العصر كامل" : "رتّب مشوار الليلة كامل"; };
+const planAsk = (d: Date) => planTitle(d).replace("رتّب", "رتّب لي") + ": محطات بالترتيب وأوقاتها من مكاني، وأضفها لمشواري";
+type Idea = { q: string; i: "clock" | "spark" | "ticket" | "pin" | "globe" };
+function cardIdeas(d: Date): Idea[] {
+  const h = d.getHours();
+  if (h >= 4 && h < 11) return [{ q: "فطور قريب يستاهل", i: "spark" }, { q: "قهوة هادية أشتغل فيها", i: "clock" }, { q: "وش الفعاليات اليوم؟", i: "ticket" }, { q: "معلم يستاهل الزيارة", i: "pin" }];
+  if (h >= 11 && h < 18) return [{ q: "غدا يناسب العائلة", i: "spark" }, { q: "مكان مكيّف أقضي فيه وقت", i: "clock" }, { q: "وش الفعاليات اليوم؟", i: "ticket" }, { q: "معلم يستاهل الزيارة", i: "pin" }];
+  return [{ q: "قهوة قريبة تقفل متأخر", i: "clock" }, { q: "عشا قريب من فندقك", i: "spark" }, { q: "وش الفعاليات الليلة؟", i: "ticket" }, { q: "معلم يستاهل الزيارة", i: "pin" }];
+}
+export function SuhailScreen`],
   ],
   // «اسألني عن المكان» answers inside the section (prototype v24): the question, «أقرا…» with the star ring, then the answer
   "components/screens/place/PlacePage.tsx": [
@@ -106,7 +128,7 @@ const plugin = {
       const rel = a.path.slice(SRC.length + 1).replace(/\\/g, "/");
       const list = PATCHES[rel];
       if (!list) return undefined;
-      let s = readFileSync(a.path, "utf8");
+      let s = readFileSync(a.path, "utf8").replace(/\r\n/g, "\n");
       for (const [from, to] of list) { if (!s.includes(from)) throw new Error("patch did not apply in " + rel + ": " + from.slice(0, 60)); s = s.replace(from, to); }
       return { contents: s, loader: a.path.endsWith("x") ? "tsx" : "ts", resolveDir: dirname(a.path) };
     });
