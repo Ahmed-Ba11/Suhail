@@ -74,3 +74,5 @@
 
 ## ⚠️ استئناف ديمو الهاكاثون (2026-12-06)
 العمل الحالي على فرع `hackathon-demo`. **ابدأ بقراءة `HANDOVER.md` في ذلك الفرع** (worktree `.claude/worktrees/hackathon-demo`)، ففيه الحالة والمفتوح والخطوة التالية بالضبط.
+
+- **2026-12-07:** ملاحظات N01–N05 مسجلة في `HANDOVER.md` §5 على فرع `hackathon-demo`؛ برومبت الإيجنت التالي في `NEXT-AGENT-PROMPT.md` هناك.
