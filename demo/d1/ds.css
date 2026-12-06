@@ -83,5 +83,5 @@
 .r-fb .r-bd{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--navy);color:#fff;font:700 11px/18px sans-serif;text-align:center;font-style:normal}
 .r-sort .r-fb::after{inset:-4px}
 
-/* owner decision (final, 2026-12-06): the «التفاصيل» arrow points right (›): the shared icon #i-back is already ›, so it is left unmirrored here, beside the label, same size and stroke as the other arrow */
-.lca .cacts button[data-place] svg{transform:none}
+/* owner decision (final, M03): the «التفاصيل» arrow points LEFT (‹ = forward in RTL). The shared #i-back glyph is › (used unmirrored by the real back buttons), so only this forward arrow is flipped */
+.lca .cacts button[data-place] svg{transform:scaleX(-1)}
