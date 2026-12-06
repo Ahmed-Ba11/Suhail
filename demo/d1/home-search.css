@@ -1,0 +1,124 @@
+
+/* ===== D1 A01–A03: hero-r3 («ضباب صافٍ») + search model A, ported from src-v25/app.html. Vanilla; Glisse → v24 glass ===== */
+[data-view=home]{--spring:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.23,1,.32,1)}
+[data-view=home]::before{display:none}
+[data-view=home] .page{padding-top:6px}
+.d1-legacy{display:none!important}
+/* photo glass (v24 .wl-g) and light glass (v24 .glass): stable from the first frame, no upgrade */
+.hs-gp{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(10,8,20,.3);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.hs-gl{background-color:rgba(255,255,255,.72);background-image:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,0) 55%);border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:0 8px 24px rgba(31,29,26,.1),inset 0 1px 0 rgba(255,255,255,.85)}
+
+/* home layer: fades out in search (opacity only) and keeps its scroll for the way back */
+[data-view=home]>.scroll{transition:opacity .3s var(--out);scrollbar-width:none;overscroll-behavior:contain}
+[data-view=home]:not(.hs-home)>.scroll{overflow:hidden;pointer-events:none;opacity:0}
+[data-view=home]:not(.hs-home)>.fade{opacity:0}
+.hs-calm{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s var(--out);background:linear-gradient(180deg,#F7F3EC,var(--bg) 40%)}
+[data-view=home]:not(.hs-home) .hs-calm{opacity:1}
+[data-view=home].hs-search .hs-calm{pointer-events:auto}
+.screen:has([data-view=home].on:not(.hs-home)) #nav{opacity:0;transform:translateY(24px);pointer-events:none}
+#nav{transition:opacity .25s var(--out,ease),transform .3s var(--out,ease)}
+
+/* hero A · blur l */
+.hs-hero{position:relative;height:392px;border-radius:0 0 34px 34px;overflow:hidden;isolation:isolate;color:#fff;box-shadow:0 14px 30px -18px rgba(31,29,26,.35);background:#5b5148}
+.hs-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:hsdev .6s var(--out)}
+@keyframes hsdev{from{opacity:0;scale:1.04}}
+.hs-hin{position:absolute;inset:16px 16px 16px;display:flex;flex-direction:column}
+.hs-copy{margin-top:auto;padding-inline:6px;padding-bottom:72px}
+.hs-hi{display:block;font-size:1.0625rem;line-height:1.5;font-weight:500;opacity:.9}
+.hs-g2{margin:0;font:700 2.75rem/1.45 "Thmanyah Serif",serif;font-feature-settings:"swsh";white-space:nowrap;padding-block:.02em .08em;text-shadow:0 1px 22px rgba(6,10,30,.28)}
+.hs-tag{margin:2px 0 0;font-size:.9375rem;line-height:1.6;font-weight:500;opacity:.86}
+.hs-loc{border-radius:999px;align-self:flex-start}
+.hs-loc>button{display:flex;align-items:center;gap:6px;height:36px;padding-inline:12px 10px;border:0;background:none;font:inherit;font-size:.875rem;font-weight:500;color:#fff;cursor:pointer}
+.hs-loc svg{width:16px;height:16px}.hs-loc .chev{width:12px;height:12px;opacity:.7}
+.hs-loc>button:focus-visible,.hs-flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
+
+/* the one bar: same textarea from home to results. Position is written by JS (transform only) */
+.hs-controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .44s var(--spring)}
+.hs-ask{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px;padding-inline-start:14px;border-radius:999px;transition:color .25s;cursor:text}
+.hs-star{width:22px;height:22px;flex:none;align-self:center;filter:drop-shadow(0 0 6px rgba(242,181,68,.35))}
+.hs-ask textarea{flex:1;border:0;background:none;outline:none;resize:none;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;
+  scrollbar-width:none;color:inherit;caret-color:currentColor;overscroll-behavior:contain;direction:rtl;text-align:right;min-width:0}
+.hs-ask textarea::-webkit-scrollbar{display:none}
+.hs-ask textarea::placeholder{color:currentColor;opacity:.78}
+.hs-home .hs-ask{color:#fff}
+[data-view=home]:not(.hs-home) .hs-ask{color:var(--ink)}
+.hs-home .hs-ask:focus-within{box-shadow:0 0 0 2px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(10,8,20,.3)}
+[data-view=home]:not(.hs-home) .hs-ask:focus-within{box-shadow:0 0 0 2px rgba(29,31,66,.18),0 8px 24px rgba(31,29,26,.1)}
+.hs-send{flex:none;transition:opacity .2s}
+.hs-send.off{opacity:.4;pointer-events:none}
+.hs-sendb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:#fff;color:#1D1F42;box-shadow:0 2px 8px rgba(10,8,20,.18);transition:background-color .25s,color .25s,transform .12s var(--out)}
+.hs-sendb:active{transform:scale(.94)}
+[data-view=home]:not(.hs-home) .hs-sendb{background:#1D1F42;color:#fff}
+.hs-sendb svg{width:20px;height:20px}
+.hs-flt{border-radius:50%;flex:none;overflow:hidden;width:52px;transition:opacity .2s,width .3s var(--spring),margin .3s var(--spring)}
+.hs-flt>button{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:#fff;cursor:pointer}
+.hs-flt svg{width:20px;height:20px}
+[data-view=home]:not(.hs-home) .hs-flt{opacity:0;width:0;margin-inline-start:-8px;pointer-events:none}
+.hs-cancel{flex:none;border:0;background:none;font:inherit;font-size:1rem;font-weight:500;color:var(--navy);height:52px;min-width:44px;padding-inline:4px;animation:hsfin .25s var(--out) both;cursor:pointer}
+.hs-home .hs-cancel{display:none}
+@keyframes hsfin{from{opacity:0;translate:-8px 0}}
+
+/* suggestions: white lists right above the bar; height is written by JS with the bar */
+.hs-sugg{position:absolute;inset-inline:0;top:0;height:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
+  padding:12px 16px 10px;opacity:0;pointer-events:none;transition:opacity .22s var(--out)}
+.hs-sugg>.hs-sheet{margin-top:auto}
+.hs-sugg::-webkit-scrollbar{display:none}
+.hs-search .hs-sugg{opacity:1;pointer-events:auto;transition-delay:.08s}
+.hs-grp{background:#fff;border-radius:22px;overflow:hidden}
+.hs-gt{font-size:.8125rem;font-weight:500;color:var(--muted);margin:12px 10px 6px}
+.hs-gt:first-child{margin-top:4px}
+.hs-it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;text-align:right;font:inherit;font-size:.9375rem;line-height:1.45;color:var(--ink);cursor:pointer}
+.hs-it+.hs-it{border-top:1px solid var(--line)}
+.hs-it:active{background:rgba(31,29,26,.06)}
+.hs-it svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.hs-it .th{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none}
+.hs-it small{display:block;font-size:.75rem;color:var(--muted)}
+.hs-it .go{margin-inline-start:auto;width:14px;height:14px;opacity:.5}
+.hs-hl{font-weight:700}
+.hs-hint{font-size:.875rem;line-height:1.7;color:var(--muted);text-align:center;padding:8px 18px;margin:0}
+
+/* results */
+.hs-res{position:absolute;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
+.hs-res::-webkit-scrollbar{display:none}
+.hs-results .hs-res{opacity:1;pointer-events:auto}
+.hs-rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:10px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
+.hs-ib{border-radius:50%;flex:none}.hs-ib>button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;border-radius:50%;color:var(--ink);cursor:pointer}.hs-ib svg{width:20px;height:20px}
+.hs-rq{flex:1}
+.hs-rq small{display:block;font-size:.75rem;color:var(--muted)}
+.hs-rq b{font:700 1.25rem/1.45 "Thmanyah Serif",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hs-edit{border:0;background:none;font:inherit;color:var(--navy);font-size:.875rem;font-weight:500;height:44px;padding-inline:6px;flex:none;cursor:pointer}
+.hs-rbody{padding:0 16px var(--barSpace,140px)}
+.hs-say{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.75;margin:4px 2px 16px}
+.hs-say img{width:22px;height:22px;flex:none;margin-top:3px}
+.hs-say.wait img{animation:hsbreathe 1.6s ease-in-out infinite}
+@keyframes hsbreathe{50%{scale:1.12;rotate:12deg}}
+.hs-cards{display:grid;gap:14px}
+.hs-card{background:#fff;border-radius:28px;padding:8px;box-shadow:0 12px 30px -14px rgba(31,29,26,.18);border:0;width:100%;text-align:right;display:block;font:inherit;color:var(--ink);cursor:pointer;animation:hsrise .35s var(--out) both;transition:scale .12s var(--out)}
+@keyframes hsrise{from{opacity:0;translate:0 8px}}
+.hs-card:active{scale:.985}
+.hs-ph{position:relative;height:176px;border-radius:22px;overflow:hidden;background:#E9E2D6}
+.hs-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hs-lab{position:absolute;top:10px;right:10px;border-radius:999px;color:#fff;font-size:.8125rem;font-weight:700;padding:5px 12px;background:rgba(24,18,12,.38);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);border:1px solid rgba(255,255,255,.22)}
+.hs-cb{padding:12px 10px 8px;display:grid;gap:6px}
+.hs-cb h3{margin:0;font:700 1.25rem/1.45 "Thmanyah Serif",serif}
+.hs-why{margin:0;font-size:.875rem;line-height:1.65}
+.hs-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8125rem;color:var(--muted)}
+.hs-meta span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hs-meta svg{width:15px;height:15px}
+.hs-est{font-size:.6875rem;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--muted)}
+.hs-skel{background:#fff;border-radius:28px;padding:8px}
+.hs-skel .hs-ph{background:linear-gradient(100deg,#EEE8DE 30%,#F6F2EB 50%,#EEE8DE 70%);background-size:200% 100%;animation:hssh 1.3s linear infinite}
+.hs-skel i{display:block;height:14px;border-radius:7px;margin:14px 10px 0;background:#EEE8DE}
+.hs-skel i+i{width:60%;margin-top:10px;margin-bottom:12px}
+@keyframes hssh{to{background-position:-200% 0}}
+.hs-fups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.hs-fup{border:1px solid var(--line);background:#fff;border-radius:999px;height:44px;padding-inline:16px;font:inherit;font-size:.875rem;font-weight:500;color:var(--ink);cursor:pointer}
+.hs-fup:active{background:#F1ECE3}
+.hs-state{text-align:center;padding:40px 18px;line-height:1.75}
+.hs-state h3{margin:0 0 4px;font:700 1.25rem/1.5 "Thmanyah Serif",serif}
+.hs-state p{margin:0;color:var(--muted);font-size:.9375rem}
+.hs-state .hs-fups{justify-content:center}
+.hs-sab{position:absolute;bottom:0;height:env(safe-area-inset-bottom,0px);width:1px;pointer-events:none;visibility:hidden}
+
+@media (prefers-reduced-motion:reduce){.hs-controls,[data-view=home]>.scroll,.hs-calm,.hs-res,.hs-sugg,#nav{transition-duration:.01s!important}
+  .hs-card,.hs-cancel,.hs-hero>img,.hs-say.wait img,.hs-skel .hs-ph{animation:none!important}}

@@ -12,7 +12,7 @@ def block(s, start, end, new, keep_end=True):
 
 def a23_shell(s):
     """A23: remove prototype shell (side index, iPhone frame, island, fake status bar, captions). UI fills the Artifact."""
-    s = sub(s, '<meta charset="utf-8">\n<title>بروتوتايب سهيل</title>', '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>سهيل</title>')
+    s = sub(s, '<meta charset="utf-8">\n<title>بروتوتايب سهيل</title>', '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>سهيل</title>')
     s = block(s, '<aside class="index"', '</aside>', '', keep_end=False)
     s = sub(s, '<div class="island" aria-hidden="true"></div>', '')
     s = sub(s, '<p class="caption" id="caption"></p>', '')
@@ -33,7 +33,22 @@ body{padding:0!important;background:var(--bg)}
 '''
     return sub(s, '\n</style>', css + '\n</style>')
 
-PATCHES = [a23_shell]
+import sys, shutil
+sys.path.insert(0, str(here / 'd1'))
+import data as d1data
+
+def a01_a03_home_search(s):
+    """A01 hero-r3, A02 star in the bar, A03 search model A (src-v25/app.html), one dataset (real places merged into AGP/X)."""
+    main = here.parent.parent.parent.parent / 'design/prototype/src-v25/hero-photos/soft'
+    for c in ('riyadh', 'jeddah', 'makkah'):
+        dst = here / 'img' / f'hero-{c}.jpg'
+        if not dst.exists(): shutil.copyfile(main / f'{c}-l.jpg', dst)
+    s = sub(s, 'function renderPlace(k){', '/* D1: real places in the v24 schema (d1/data.py) */\n' + d1data.js() + 'function renderPlace(k){')
+    s = sub(s, '\n</style>', (here / 'd1/home-search.css').read_text(encoding='utf-8') + '\n</style>')
+    s = sub(s, "const savedCity=store.get('suhail.city');", (here / 'd1/home-search.js').read_text(encoding='utf-8') + "\nconst savedCity=store.get('suhail.city');")
+    return s
+
+PATCHES = [a23_shell, a01_a03_home_search]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:
