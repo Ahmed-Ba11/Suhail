@@ -1,0 +1,221 @@
+{
+"issues": [],
+"lat": [
+[
+"riyadh",
+"returning",
+"cat-click",
+30
+],
+[
+"riyadh",
+"returning",
+"filter cafe",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"riyadh",
+"returning",
+"place-open",
+24
+],
+[
+"riyadh",
+"returning",
+"cat-click",
+39
+],
+[
+"riyadh",
+"returning",
+"filter restaurant",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"riyadh",
+"returning",
+"place-open",
+33
+],
+[
+"riyadh",
+"returning",
+"cat-click",
+32
+],
+[
+"riyadh",
+"returning",
+"filter event",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"riyadh",
+"returning",
+"place-open",
+32
+],
+[
+"riyadh",
+"returning",
+"cat-click",
+35
+],
+[
+"riyadh",
+"returning",
+"filter tourism",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"riyadh",
+"returning",
+"place-open",
+30
+],
+[
+"jeddah",
+"returning",
+"cat-click",
+62
+],
+[
+"jeddah",
+"returning",
+"filter cafe",
+"5 -> 2 apply=\"عرض النتائج (٢)\" empty=False"
+],
+[
+"jeddah",
+"returning",
+"place-open",
+39
+],
+[
+"jeddah",
+"returning",
+"cat-click",
+43
+],
+[
+"jeddah",
+"returning",
+"filter restaurant",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"jeddah",
+"returning",
+"place-open",
+39
+],
+[
+"jeddah",
+"returning",
+"cat-click",
+35
+],
+[
+"jeddah",
+"returning",
+"filter event",
+"3 -> 3 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"jeddah",
+"returning",
+"place-open",
+35
+],
+[
+"jeddah",
+"returning",
+"cat-click",
+31
+],
+[
+"jeddah",
+"returning",
+"filter tourism",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"jeddah",
+"returning",
+"place-open",
+31
+],
+[
+"makkah",
+"returning",
+"cat-click",
+28
+],
+[
+"makkah",
+"returning",
+"filter cafe",
+"4 -> 4 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"makkah",
+"returning",
+"place-open",
+22
+],
+[
+"makkah",
+"returning",
+"cat-click",
+34
+],
+[
+"makkah",
+"returning",
+"filter restaurant",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"makkah",
+"returning",
+"place-open",
+25
+],
+[
+"makkah",
+"returning",
+"cat-click",
+35
+],
+[
+"makkah",
+"returning",
+"filter event",
+"5 -> 5 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"makkah",
+"returning",
+"place-open",
+38
+],
+[
+"makkah",
+"returning",
+"cat-click",
+24
+],
+[
+"makkah",
+"returning",
+"filter tourism",
+"3 -> 3 apply=\"ما فيه نتائج\" empty=False"
+],
+[
+"makkah",
+"returning",
+"place-open",
+29
+]
+]
+}
