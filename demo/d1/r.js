@@ -114,4 +114,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#pfNo')){pfRefresh();return;}
   if(e.target.closest('#pfYes')){try{Object.keys(localStorage).filter(k=>k.indexOf('suhail.')===0).forEach(k=>localStorage.removeItem(k));}catch(x){}SAVED.clear();toast('مسحنا بياناتك من هذا الجهاز');setTimeout(()=>location.reload(),700);}
 },true);
+
+/* M15: coming back to a list restores where it was (scroll); filters live in L and are untouched by place navigation */
+let SSY=0;const _ss=show;show=function(id,push){const cv=current;if(cv==='section'&&id!=='section'){const sc=views.section.querySelector('.scroll');SSY=sc?sc.scrollTop:0;}
+  _ss(id,push);if(id==='section'&&push===false&&cv!=='section'){const sc=views.section.querySelector('.scroll');requestAnimationFrame(()=>{if(sc)sc.scrollTop=SSY;});}};
 }
