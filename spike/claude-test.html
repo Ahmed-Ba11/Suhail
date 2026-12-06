@@ -39,7 +39,8 @@ const INSTR=`أنت "سهيل"، رفيق مشوار ذكي داخل تطبيق 
 خل الجواب 4 جمل بالكثير، بعدين اسأل سؤال متابعة واحد.
 تكلم عن أماكن وفعاليات المدينة المختارة بس.
 إذا ما تعرف شي، قل "ما أدري" ولا تخمّن.
-إذا طلب المستخدم يضيف مكان لمشواره بوضوح، أضفه بأداة add_to_mishwar وأكّد له.`;
+إذا طلب المستخدم يضيف مكان لمشواره (مثل "ضيفه" أو "أبغاه" أو "إيه" بعد ما عرضت عليه الإضافة)، استدعِ أداة add_to_mishwar فوراً بمعرّف المكان، وبعدين أكّد له. لا تقول إنك أضفته بدون ما تستدعي الأداة.`;
+const hist=[];
 let sample=null, ctrl=null;
 claude.use("sample").then(s=>{sample=s;$("#meta").textContent=s?"العقل متاح":"العقل غير متاح في هذا العرض (not granted)";});
 $("#send").onclick=async()=>{
@@ -48,7 +49,7 @@ $("#send").onclick=async()=>{
   if(ctrl) ctrl.abort(); ctrl=new AbortController();
   const t0=performance.now(); let tFirst=null;
   $("#out").textContent="سهيل يفكر…";
-  const input=`${INSTR}\n\nالمدينة: جدة\nالمعرفة:\n${JSON.stringify(PLACES)}\n\nسؤال المستخدم: ${q}`;
+  const input=`${INSTR}\n\nالمدينة: جدة\nالمعرفة:\n${JSON.stringify(PLACES)}\n\nالمحادثة السابقة:\n${hist.map(h=>h.r+": "+h.t).join("\n")||"—"}\n\nمشواري الحالي: ${trip.map(p=>p.name).join("، ")||"فاضي"}\n\nرسالة المستخدم الآن: ${q}`;
   try{
     const r=await sample(input,{signal:ctrl.signal,cache:false,
       onText:({text})=>{if(tFirst===null&&text&&text!=="Thinking...")tFirst=performance.now();$("#out").textContent=text;},
@@ -57,6 +58,7 @@ $("#send").onclick=async()=>{
         execute:({place_id})=>{const p=PLACES.find(x=>x.id===place_id);if(!p)throw new Error("unknown place_id");
           if(trip.some(x=>x.id===p.id))return{ok:false,reason:"موجود مسبقاً"};trip.push(p);renderTrip();return{ok:true,name:p.name};}}]});
     $("#out").textContent=r.text;
+    hist.push({r:"المستخدم",t:q},{r:"سهيل",t:r.text});if(hist.length>12)hist.splice(0,2);
     const t1=performance.now();
     $("#meta").textContent=`أول نص: ${tFirst?Math.round(tFirst-t0):"—"}ms · الاكتمال: ${Math.round(t1-t0)}ms${r.truncated?" · مقطوع":""}`;
   }catch(e){$("#out").textContent="تعذر الرد: "+(e.code||"")+" "+(e.message||"");}
