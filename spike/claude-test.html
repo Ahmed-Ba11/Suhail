@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار عقل سهيل</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#F4EFE6;color:#1D1F42;margin:0;padding:20px;max-width:520px}
+  h1{font-size:20px;margin:0 0 4px}
+  p.hint{color:#666;font-size:14px;margin:0 0 16px}
+  .row{display:flex;gap:8px}
+  input{flex:1;font-size:16px;padding:12px 14px;border-radius:26px;border:1px solid #d9d2c4;background:#fff}
+  button{font-size:15px;padding:12px 18px;border-radius:26px;border:0;background:#1D1F42;color:#fff}
+  #out{white-space:pre-wrap;background:#fff;border-radius:16px;padding:14px;margin-top:14px;min-height:60px}
+  #meta{font-size:13px;color:#666;margin-top:8px}
+  ul{padding-inline-start:20px}
+</style>
+</head>
+<body>
+<h1>اختبار عقل سهيل (D0)</h1>
+<p class="hint">اكتب أي سؤال، أو اطلب: «ضيف ريشيو لمشواري».</p>
+<div class="row"><input id="q" placeholder="اسأل سهيل…" autocomplete="off"><button id="send">إرسال</button></div>
+<div id="out">—</div>
+<div id="meta"></div>
+<h2 style="font-size:16px">مشواري</h2>
+<ul id="trip"></ul>
+<script>
+const PLACES=[
+ {id:"jed_risho",name:"ريشيو",city:"جدة",type:"قهوة مختصة",price:"≈ ١٨ ر.س",hours:"يقفل ١٢ م"},
+ {id:"jed_kristo",name:"خريستو",city:"جدة",type:"مطعم يوناني",price:"≈ ٦٠ ر.س",hours:"يقفل ١ ص"},
+ {id:"jed_creamery",name:"كريمري رافلز",city:"جدة",type:"حلا ومخبوزات",price:"≈ ٣٠ ر.س",hours:"يقفل ١ ص"}
+];
+const trip=[];
+const $=s=>document.querySelector(s);
+function renderTrip(){const ul=$("#trip");ul.textContent="";trip.forEach(p=>{const li=document.createElement("li");li.textContent=p.name;ul.appendChild(li);});}
+const INSTR=`أنت "سهيل"، رفيق مشوار ذكي داخل تطبيق "سهيل". تساعد السائح الداخلي يلقى كافيهات ومطاعم وفعاليات ومعالم تناسب ذوقه في مدينته.
+استخدم المعلومات اللي في المعرفة بس.
+رد بلغة المستخدم، وبعربي سعودي بسيط إذا كتب بالعربي.
+خل الجواب 4 جمل بالكثير، بعدين اسأل سؤال متابعة واحد.
+تكلم عن أماكن وفعاليات المدينة المختارة بس.
+إذا ما تعرف شي، قل "ما أدري" ولا تخمّن.
+إذا طلب المستخدم يضيف مكان لمشواره بوضوح، أضفه بأداة add_to_mishwar وأكّد له.`;
+let sample=null, ctrl=null;
+claude.use("sample").then(s=>{sample=s;$("#meta").textContent=s?"العقل متاح":"العقل غير متاح في هذا العرض (not granted)";});
+$("#send").onclick=async()=>{
+  const q=$("#q").value.trim(); if(!q) return;
+  if(!sample){$("#out").textContent="العقل غير متاح هنا.";return;}
+  if(ctrl) ctrl.abort(); ctrl=new AbortController();
+  const t0=performance.now(); let tFirst=null;
+  $("#out").textContent="سهيل يفكر…";
+  const input=`${INSTR}\n\nالمدينة: جدة\nالمعرفة:\n${JSON.stringify(PLACES)}\n\nسؤال المستخدم: ${q}`;
+  try{
+    const r=await sample(input,{signal:ctrl.signal,cache:false,
+      onText:({text})=>{if(tFirst===null&&text&&text!=="Thinking...")tFirst=performance.now();$("#out").textContent=text;},
+      tools:[{name:"add_to_mishwar",description:"يضيف مكاناً من المعرفة إلى مشوار المستخدم. يُستدعى فقط عند طلب صريح.",
+        inputSchema:{type:"object",properties:{place_id:{type:"string"}},required:["place_id"]},
+        execute:({place_id})=>{const p=PLACES.find(x=>x.id===place_id);if(!p)throw new Error("unknown place_id");
+          if(trip.some(x=>x.id===p.id))return{ok:false,reason:"موجود مسبقاً"};trip.push(p);renderTrip();return{ok:true,name:p.name};}}]});
+    $("#out").textContent=r.text;
+    const t1=performance.now();
+    $("#meta").textContent=`أول نص: ${tFirst?Math.round(tFirst-t0):"—"}ms · الاكتمال: ${Math.round(t1-t0)}ms${r.truncated?" · مقطوع":""}`;
+  }catch(e){$("#out").textContent="تعذر الرد: "+(e.code||"")+" "+(e.message||"");}
+};
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#send").click();});
+</script>
+</body>
+</html>
