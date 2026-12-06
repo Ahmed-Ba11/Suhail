@@ -1,0 +1,448 @@
+{
+ "home": 324,
+ "target": 498,
+ "cycles": [
+  {
+   "i": 0,
+   "open": {
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.6,
+    "reversals": 0
+   },
+   "type": {
+    "n": 33,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 90,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.7,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 189,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 71.1,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 1,
+   "open": {
+    "n": 205,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.5,
+    "reversals": 0
+   },
+   "type": {
+    "n": 93,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 273,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.7,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 373,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.3,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 2,
+   "open": {
+    "n": 346,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.5,
+    "reversals": 0
+   },
+   "type": {
+    "n": 160,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 455,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.5,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 577,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.7,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 3,
+   "open": {
+    "n": 484,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.6,
+    "reversals": 0
+   },
+   "type": {
+    "n": 217,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 637,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 93.0,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 745,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.3,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 4,
+   "open": {
+    "n": 69,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.6,
+    "reversals": 0
+   },
+   "type": {
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 91,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.7,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 94,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.7,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 5,
+   "open": {
+    "n": 137,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.5,
+    "reversals": 0
+   },
+   "type": {
+    "n": 62,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 180,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.4,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 283,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.7,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 6,
+   "open": {
+    "n": 273,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.5,
+    "reversals": 0
+   },
+   "type": {
+    "n": 128,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 368,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.3,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 476,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.7,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 7,
+   "open": {
+    "n": 409,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.5,
+    "reversals": 0
+   },
+   "type": {
+    "n": 192,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 546,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.8,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 94,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.3,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 8,
+   "open": {
+    "n": 139,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.6,
+    "reversals": 0
+   },
+   "type": {
+    "n": 62,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 182,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.6,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 283,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.2,
+    "reversals": 0
+   }
+  },
+  {
+   "i": 9,
+   "open": {
+    "n": 277,
+    "start": 324,
+    "end": 444,
+    "mn": 324,
+    "mx": 444,
+    "maxstep": 18.6,
+    "reversals": 0
+   },
+   "type": {
+    "n": 124,
+    "start": 444,
+    "end": 444,
+    "mn": 444,
+    "mx": 444,
+    "maxstep": 0,
+    "reversals": 0
+   },
+   "kbclose": {
+    "n": 364,
+    "start": 444,
+    "end": 780,
+    "mn": 444,
+    "mx": 780,
+    "maxstep": 92.7,
+    "reversals": 0
+   },
+   "tohome": {
+    "n": 471,
+    "start": 780,
+    "end": 324,
+    "mn": 324,
+    "mx": 780,
+    "maxstep": 70.3,
+    "reversals": 0
+   }
+  }
+ ],
+ "bad": [
+  [
+   0,
+   "open overshoot above target",
+   324
+  ],
+  [
+   1,
+   "open overshoot above target",
+   324
+  ],
+  [
+   2,
+   "open overshoot above target",
+   324
+  ],
+  [
+   3,
+   "open overshoot above target",
+   324
+  ],
+  [
+   4,
+   "open overshoot above target",
+   324
+  ],
+  [
+   5,
+   "open overshoot above target",
+   324
+  ],
+  [
+   6,
+   "open overshoot above target",
+   324
+  ],
+  [
+   7,
+   "open overshoot above target",
+   324
+  ],
+  [
+   8,
+   "open overshoot above target",
+   324
+  ],
+  [
+   9,
+   "open overshoot above target",
+   324
+  ]
+ ]
+}

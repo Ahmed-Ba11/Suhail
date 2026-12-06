@@ -1,0 +1,557 @@
+{
+ "mode": "prog",
+ "cycles": [
+  [
+   {
+    "label": "open",
+    "n": 76,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 78.6,
+    "overlap": 14.1
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 71,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.9,
+    "overlap": 13.4
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 63.3,
+    "overlap": 9.1
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.8,
+    "overlap": 7.6
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 16.2
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 15.1
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.2,
+    "overlap": 12.7
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 93,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.5,
+    "overlap": 13.6
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.4,
+    "overlap": 12.8
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.9,
+    "overlap": 14.4
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ]
+ ],
+ "bad": [
+  [
+   0,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 76,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 78.6,
+    "overlap": 14.1
+   }
+  ],
+  [
+   0,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 76,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 78.6,
+    "overlap": 14.1
+   }
+  ],
+  [
+   1,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 71,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.9,
+    "overlap": 13.4
+   }
+  ],
+  [
+   1,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 71,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.9,
+    "overlap": 13.4
+   }
+  ],
+  [
+   2,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 63.3,
+    "overlap": 9.1
+   }
+  ],
+  [
+   2,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 63.3,
+    "overlap": 9.1
+   }
+  ],
+  [
+   3,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.8,
+    "overlap": 7.6
+   }
+  ],
+  [
+   3,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.8,
+    "overlap": 7.6
+   }
+  ],
+  [
+   4,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 16.2
+   }
+  ],
+  [
+   4,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 16.2
+   }
+  ],
+  [
+   5,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 15.1
+   }
+  ],
+  [
+   5,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 79.7,
+    "overlap": 15.1
+   }
+  ],
+  [
+   6,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.2,
+    "overlap": 12.7
+   }
+  ],
+  [
+   6,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.2,
+    "overlap": 12.7
+   }
+  ],
+  [
+   7,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.5,
+    "overlap": 13.6
+   }
+  ],
+  [
+   7,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 67.5,
+    "overlap": 13.6
+   }
+  ],
+  [
+   8,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.4,
+    "overlap": 12.8
+   }
+  ],
+  [
+   8,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 75.4,
+    "overlap": 12.8
+   }
+  ],
+  [
+   9,
+   "open reversals",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.9,
+    "overlap": 14.4
+   }
+  ],
+  [
+   9,
+   "open covered by kb",
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 1,
+    "maxstep": 69.9,
+    "overlap": 14.4
+   }
+  ]
+ ]
+}

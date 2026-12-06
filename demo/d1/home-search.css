@@ -33,7 +33,7 @@
 .hs-loc>button:focus-visible,.hs-flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
 
 /* the one bar: same textarea from home to results. Position is written by JS (transform only) */
-.hs-controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .44s var(--spring)}
+.hs-controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .36s cubic-bezier(.23,1,.32,1)}/* P0: no overshoot (the spring curve pushed the bar into the rising keyboard and back) */
 .hs-ask{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px;padding-inline-start:14px;border-radius:999px;transition:color .25s;cursor:text}
 .hs-star{width:22px;height:22px;flex:none;align-self:center;filter:drop-shadow(0 0 6px rgba(242,181,68,.35))}
 .hs-ask textarea{flex:1;border:0;background:none;outline:none;resize:none;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;

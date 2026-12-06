@@ -101,11 +101,12 @@ const _ac=applyCity;applyCity=function(){_ac();hsCity();};
 
 /* ---- bar position: ONE source (visualViewport) → transform, written in rAF ---- */
 function geo(){const frameH=HV.clientHeight,barH=bar.offsetHeight;let kb=0,vvTop=0,vvH=frameH;
-  if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}}
+  if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}
+    /* keyboard still animating: aim at its FINAL height (remembered, else proportional) so the bar moves once, with it, never chasing a moving target */
+    if(S.pendingKb){kb=S.kbEst;vvTop=0;vvH=window.innerHeight-kb;}}
   const safe=(sab.offsetHeight||0)+10;
   return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,frameH,barH,kb,vvTop,vvH,safe};}
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
-  if(S.pendingKb)return; /* wait for the keyboard so the bar moves once, not twice */
   const g=geo(),y=barY(g);
   bar.style.transition=mode==="none"?"none":mode==="kb"?"transform .25s cubic-bezier(.23,1,.32,1)":"";
   bar.style.transform=`translate3d(0,${y}px,0)`;
@@ -114,7 +115,10 @@ function apply(){S.raf=0;const mode=S.mode;S.mode=null;
 const RANK={none:0,kb:1,view:2};
 function place(mode){if(S.mode==null||RANK[mode]>RANK[S.mode])S.mode=mode;if(!S.raf)S.raf=requestAnimationFrame(apply);}
 const vv=window.visualViewport;
-const onVV=()=>{if(S.pendingKb&&kbHeight(window.innerHeight,vv)>0){S.pendingKb=false;clearTimeout(S.timer);place("view");return;}place("kb");};
+const onVV=()=>{const k=kbHeight(window.innerHeight,vv);
+  if(S.pendingKb){if(k>0){S.kbSeen=Math.max(S.kbSeen||0,k);clearTimeout(S.settle);S.settle=setTimeout(()=>{S.pendingKb=false;clearTimeout(S.timer);S.kbFinal=Math.max(S.kbFinal||0,S.kbSeen);S.kbSess=S.kbSeen;place("kb");},110);}return;}
+  if(k>0&&document.activeElement===ta){S.kbSess=Math.max(S.kbSess||0,k);S.kbFinal=S.kbSess;} /* learn only while typing, never from the closing animation */
+  place("kb");};
 vv&&vv.addEventListener("resize",onVV);vv&&vv.addEventListener("scroll",onVV);
 window.addEventListener("resize",()=>place("none"));
 new ResizeObserver(()=>place("none")).observe(bar);
@@ -143,7 +147,7 @@ function setQ(v){S.q=v;if(ta.value!==v)ta.value=v;
 /* iOS 26: offsetTop may stay >0 after the keyboard closes → re-measure after blur */
 ta.addEventListener('blur',()=>{place("kb");setTimeout(()=>place("kb"),320);});
 ta.addEventListener('focus',()=>{if(touch&&S.view==="home"&&kbHeight(window.innerHeight,window.visualViewport)===0){
-    S.pendingKb=true;clearTimeout(S.timer);S.timer=setTimeout(()=>{S.pendingKb=false;place("view");},900);}
+    S.pendingKb=true;S.kbSeen=0;S.kbSess=0;S.kbEst=S.kbFinal||Math.round(window.innerHeight*.4);clearTimeout(S.timer);S.timer=setTimeout(()=>{S.pendingKb=false;place("view");},900);}
   if(S.view==="home")setView("search");});
 ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});

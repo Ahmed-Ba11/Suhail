@@ -1,0 +1,296 @@
+{
+ "mode": "oneshot",
+ "cycles": [
+  [
+   {
+    "label": "open",
+    "n": 75,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 93,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 93,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.7,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 93,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.7,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.7,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 32,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.6,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 73,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 94,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ],
+  [
+   {
+    "label": "open",
+    "n": 72,
+    "start": 324,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   },
+   {
+    "label": "type",
+    "n": 31,
+    "start": 444,
+    "end": 444,
+    "reversals": 0,
+    "maxstep": 0,
+    "overlap": 0
+   },
+   {
+    "label": "close",
+    "n": 95,
+    "start": 444,
+    "end": 324,
+    "reversals": 0,
+    "maxstep": 18.5,
+    "overlap": 0
+   }
+  ]
+ ],
+ "bad": []
+}
