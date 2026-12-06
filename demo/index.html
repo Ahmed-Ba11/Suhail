@@ -1069,6 +1069,38 @@ body{padding:0!important;background:var(--bg)}
 #plBar .dp-mini{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink)}
 .dp-gm{display:grid;place-items:center;color:inherit;margin-inline-start:auto;margin-inline-end:8px}
 :is(.dp-cta,.dp-mini,.dp-lk a,.dp-gm,.dp-copy):focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* D1 A11: one light-glass button family; navy only for «دلّني». Static styles, no JS upgrade, so the glass is final from the first frame. A22: baseline press motion kept. */
+.bp:not(.dp-cta):not([data-dir]):not([data-sheet=maps]){color:var(--ink)!important;background-color:rgba(255,255,255,.62);background-image:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
+:is(.bp,.chip,.ib,.press):not(:disabled):active{transform:scale(.96)}
+/* D1 A04: category cards — one size, horizontal RTL rail, kashida never clipped (room by padding, font size unchanged) */
+.wc.cat{width:124px;height:136px}
+.wc.cat .w{bottom:0;right:0;left:0;padding:0 10px 12px 6px;line-height:1.25;overflow:visible}
+/* D1 A06: list card model A (cards-v2 ListCard) — light glass, «عرض المزيد/أقل» right, «التفاصيل» left, each card independent */
+.lca{position:relative;border-radius:24px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1),0 10px 26px -18px rgba(31,29,26,.4);transition:scale .16s ease-out}
+.lca:has(.lca-hit:active){scale:.985}
+.lca-hit{position:absolute;inset:0;border:0;background:none;border-radius:inherit;z-index:0}
+.lca .media{position:relative;height:150px;border-radius:24px 24px 0 0;overflow:hidden;transition:height .34s cubic-bezier(0.2,0,0,1);pointer-events:none}
+.lca.x .media{height:176px}
+.lca .media img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent)}
+.lca .bd{position:relative;z-index:1;display:grid;gap:8px;padding:4px 14px 14px;pointer-events:none}
+.lca .bd :is(button,a){pointer-events:auto}
+.lca h3{font:700 1.375rem/1.5 "Thmanyah Serif Display",serif;text-wrap:balance}
+.lca .sub{font-size:.8125rem;line-height:1.5;color:var(--muted)}
+.lca .info{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));font-size:.75rem;line-height:1.45;color:var(--muted)}
+.lca .info>span{display:grid;gap:1px;padding-inline:10px;min-width:0}.lca .info>span:first-child{padding-inline-start:0}
+.lca .info>span+span{border-inline-start:1px solid var(--line)}
+.lca .info b{font-size:.9375rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lca .info .st.open{color:var(--ok-ink)}.lca .info .st.closed{color:var(--state-soon)}
+.lca .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(0.2,0,0,1)}
+.lca.x .more{grid-template-rows:1fr}.lca .more>div{overflow:hidden;display:grid;gap:8px}
+.lca .ab2{font-size:.875rem;line-height:1.7}.lca .its{font-size:.8125rem;line-height:1.6;color:var(--muted)}.lca .its b{color:var(--ink)}
+.lca .cacts{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.lca .cacts button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;border:0;border-radius:999px;font-size:.875rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.16),0 2px 8px -4px rgba(31,29,26,.2)}
+.lca .cacts .xa svg{transition:rotate .3s cubic-bezier(0.2,0,0,1)}.lca.x .cacts .xa svg{rotate:180deg}
+.lca .cacts button:not(:disabled):active{transform:scale(.96)}
+.lca .cacts button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lca .media,.lca .more,.lca .cacts .xa svg{transition:none}}
+.rail .lca{flex:none;width:306px;scroll-snap-align:start}
 
 </style>
 
@@ -2177,6 +2209,11 @@ function model(k){const P=AGP[k],E=X[k],sp=E.spendStatus;
     rating:typeof E.r==='number'?E.r:null,about:E.about||E.desc||'',nav:E.nav||null};}
 function factsHTML(d){const c=factCells(d,new Date());
   return '<div class="info" style="--n:'+c.length+'">'+c.map(f=>'<span><b'+(f.key==='hours'?' class="st '+f.state+'"':'')+'>'+f.value+(f.key==='spend'?' <span class="cur">ر.س</span>':'')+'</b>'+(f.label?'<small>'+f.label+'</small>':'')+'</span>').join('')+'</div>';}
+/* one «دلّني» everywhere: stored nav link, else Google Maps from place_id, else a Google Maps search by name + city (demo places) */
+const CN={riyadh:'الرياض',jeddah:'جدة',makkah:'مكة'};
+function navUrl(k){const E=X[k],P=AGP[k];return E.nav||mapsUrl({n:P.n,gpid:E.gpid})||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.n+' '+(CN[E.city]||'مكة'));}
+directions=function(k){window.open(navUrl(k),'_blank','noopener');};
+window.__dp={model,facts:factsHTML,itemsLabel};
 const prevRender=renderPlace;
 renderPlace=function(k){
   if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;
@@ -2204,12 +2241,29 @@ renderPlace=function(k){
   /* top bar: back + Google Maps (from place_id) + save; dock: دلّني + call/menu minis */
   const top=$('#placeTop');top.querySelector('.dp-gm')&&top.querySelector('.dp-gm').remove();
   if(gm)top.lastElementChild.insertAdjacentHTML('beforebegin','<a class="ib gphoto rim press dp-gm" href="'+esc(gm)+'" target="_blank" rel="noopener" aria-label="افتح '+esc(P.n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>');
-  const nav=d.nav||gm,minis=actions(d).filter(a=>a.k==='call'||a.k==='menu');
-  $('#plBar').innerHTML=(nav?'<a class="bp dp-cta" href="'+esc(nav)+'" target="_blank" rel="noopener">'+icon('go','s20 f')+'دلّني</a>':'<button class="bp dp-cta" data-dir="'+k+'">'+icon('go','s20 f')+'دلّني</button>')+
+  const nav=navUrl(k),minis=actions(d).filter(a=>a.k==='call'||a.k==='menu');
+  $('#plBar').innerHTML='<a class="bp dp-cta" href="'+esc(nav)+'" target="_blank" rel="noopener">'+icon('go','s20 f')+'دلّني</a>'+
     minis.map(a=>'<a class="dp-mini glass rim press" href="'+esc(a.href)+'"'+(a.k==='call'?'':' target="_blank" rel="noopener"')+' aria-label="'+a.label+'">'+icon(SV[a.k],'s20')+'</a>').join('');
   $('#plBar').dataset.k=k;
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dpweek]');if(!b)return;const w=$('#dpWk'),on=w.hidden;w.hidden=!on;b.setAttribute('aria-expanded',on);b.textContent=on?'إخفاء':'الأسبوع';});
+}
+
+/* D1 A06: the list card ('feature' variant) becomes cards-v2 ListCard model A; uses the place-page helpers (window.__dp) */
+{
+let uid=0;const prevCard=placeCard;
+placeCard=function(k,v,o){if(v!=='feature'||!window.__dp)return prevCard(k,v,o);
+  const P=AGP[k],E=X[k],d=__dp.model(k),id='more-'+k+'-'+(++uid),one=P.type.split(' · ')[0];
+  const extra=(d.about?'<p class="ab2">'+esc(d.about)+'</p>':'')+(d.items.length?'<p class="its"><b>'+__dp.itemsLabel(d)+':</b> '+esc(d.items.join('، '))+'</p>':'')+(d.fit.length>1?'<p class="its"><b>يناسب:</b> '+esc(d.fit.slice(1).join('، '))+'</p>':'');
+  return '<article class="lca" data-id="'+k+'"><button type="button" class="lca-hit" tabindex="-1" aria-hidden="true" data-place="'+k+'"></button>'+
+    '<div class="media"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async"></div>'+
+    '<div class="bd"><h3>'+esc(P.n)+'</h3><p class="sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+(d.fit[0]?' · يناسب '+esc(d.fit[0]):'')+'</p>'+__dp.facts(d)+
+    (extra?'<div class="more" id="'+id+'" aria-hidden="true"><div>'+extra+'</div></div>':'')+
+    '<div class="cacts">'+(extra?'<button type="button" class="xa" aria-expanded="false" aria-controls="'+id+'" data-lcx>عرض المزيد'+icon('down','s16')+'</button>':'<span></span>')+
+    '<button type="button" data-place="'+k+'" aria-label="التفاصيل، '+esc(P.n)+'">التفاصيل'+icon('back','s16')+'</button></div></div></article>';};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lcx]');if(!b)return;e.stopPropagation();
+  const c=b.closest('.lca'),on=!c.classList.contains('x');c.classList.toggle('x',on);b.setAttribute('aria-expanded',on);
+  c.querySelector('.more').setAttribute('aria-hidden',!on);b.firstChild.textContent=on?'عرض أقل':'عرض المزيد';},true);
 }
 
 const savedCity=store.get('suhail.city');window.__wlRet=false;

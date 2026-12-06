@@ -12,6 +12,11 @@ function model(k){const P=AGP[k],E=X[k],sp=E.spendStatus;
     rating:typeof E.r==='number'?E.r:null,about:E.about||E.desc||'',nav:E.nav||null};}
 function factsHTML(d){const c=factCells(d,new Date());
   return '<div class="info" style="--n:'+c.length+'">'+c.map(f=>'<span><b'+(f.key==='hours'?' class="st '+f.state+'"':'')+'>'+f.value+(f.key==='spend'?' <span class="cur">ر.س</span>':'')+'</b>'+(f.label?'<small>'+f.label+'</small>':'')+'</span>').join('')+'</div>';}
+/* one «دلّني» everywhere: stored nav link, else Google Maps from place_id, else a Google Maps search by name + city (demo places) */
+const CN={riyadh:'الرياض',jeddah:'جدة',makkah:'مكة'};
+function navUrl(k){const E=X[k],P=AGP[k];return E.nav||mapsUrl({n:P.n,gpid:E.gpid})||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.n+' '+(CN[E.city]||'مكة'));}
+directions=function(k){window.open(navUrl(k),'_blank','noopener');};
+window.__dp={model,facts:factsHTML,itemsLabel};
 const prevRender=renderPlace;
 renderPlace=function(k){
   if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;
@@ -39,8 +44,8 @@ renderPlace=function(k){
   /* top bar: back + Google Maps (from place_id) + save; dock: دلّني + call/menu minis */
   const top=$('#placeTop');top.querySelector('.dp-gm')&&top.querySelector('.dp-gm').remove();
   if(gm)top.lastElementChild.insertAdjacentHTML('beforebegin','<a class="ib gphoto rim press dp-gm" href="'+esc(gm)+'" target="_blank" rel="noopener" aria-label="افتح '+esc(P.n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>');
-  const nav=d.nav||gm,minis=actions(d).filter(a=>a.k==='call'||a.k==='menu');
-  $('#plBar').innerHTML=(nav?'<a class="bp dp-cta" href="'+esc(nav)+'" target="_blank" rel="noopener">'+icon('go','s20 f')+'دلّني</a>':'<button class="bp dp-cta" data-dir="'+k+'">'+icon('go','s20 f')+'دلّني</button>')+
+  const nav=navUrl(k),minis=actions(d).filter(a=>a.k==='call'||a.k==='menu');
+  $('#plBar').innerHTML='<a class="bp dp-cta" href="'+esc(nav)+'" target="_blank" rel="noopener">'+icon('go','s20 f')+'دلّني</a>'+
     minis.map(a=>'<a class="dp-mini glass rim press" href="'+esc(a.href)+'"'+(a.k==='call'?'':' target="_blank" rel="noopener"')+' aria-label="'+a.label+'">'+icon(SV[a.k],'s20')+'</a>').join('');
   $('#plBar').dataset.k=k;
 };

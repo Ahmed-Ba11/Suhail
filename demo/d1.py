@@ -56,7 +56,22 @@ def a08_a10_a18_place(s):
     s = sub(s, '\n</style>', (here / 'd1/place.css').read_text(encoding='utf-8') + '\n</style>')
     return sub(s, "const savedCity=store.get('suhail.city');", js + "\nconst savedCity=store.get('suhail.city');")
 
-PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place]
+def a11_a22_glass(s):
+    """A11 light glass family, navy only for دلّني; A22 baseline motion kept."""
+    return addcss(s, 'glass.css')
+
+def addcss(s, name):
+    return sub(s, '\n</style>', (here / 'd1' / name).read_text(encoding='utf-8') + '\n</style>')
+
+def addjs(s, name, text=None):
+    js = text if text is not None else (here / 'd1' / name).read_text(encoding='utf-8')
+    return sub(s, "const savedCity=store.get('suhail.city');", js + "\nconst savedCity=store.get('suhail.city');")
+
+def a04_a06_cards(s):
+    """A04 category cards one size, kashida room; A06 list card model A."""
+    return addjs(addcss(s, 'cards.css'), 'cards.js')
+
+PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:

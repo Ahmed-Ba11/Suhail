@@ -1,0 +1,29 @@
+/* D1 A04: category cards — one size, horizontal RTL rail, kashida never clipped (room by padding, font size unchanged) */
+.wc.cat{width:124px;height:136px}
+.wc.cat .w{bottom:0;right:0;left:0;padding:0 10px 12px 6px;line-height:1.25;overflow:visible}
+/* D1 A06: list card model A (cards-v2 ListCard) — light glass, «عرض المزيد/أقل» right, «التفاصيل» left, each card independent */
+.lca{position:relative;border-radius:24px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.1),0 10px 26px -18px rgba(31,29,26,.4);transition:scale .16s ease-out}
+.lca:has(.lca-hit:active){scale:.985}
+.lca-hit{position:absolute;inset:0;border:0;background:none;border-radius:inherit;z-index:0}
+.lca .media{position:relative;height:150px;border-radius:24px 24px 0 0;overflow:hidden;transition:height .34s cubic-bezier(0.2,0,0,1);pointer-events:none}
+.lca.x .media{height:176px}
+.lca .media img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 52px),transparent)}
+.lca .bd{position:relative;z-index:1;display:grid;gap:8px;padding:4px 14px 14px;pointer-events:none}
+.lca .bd :is(button,a){pointer-events:auto}
+.lca h3{font:700 1.375rem/1.5 "Thmanyah Serif Display",serif;text-wrap:balance}
+.lca .sub{font-size:.8125rem;line-height:1.5;color:var(--muted)}
+.lca .info{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));font-size:.75rem;line-height:1.45;color:var(--muted)}
+.lca .info>span{display:grid;gap:1px;padding-inline:10px;min-width:0}.lca .info>span:first-child{padding-inline-start:0}
+.lca .info>span+span{border-inline-start:1px solid var(--line)}
+.lca .info b{font-size:.9375rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lca .info .st.open{color:var(--ok-ink)}.lca .info .st.closed{color:var(--state-soon)}
+.lca .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(0.2,0,0,1)}
+.lca.x .more{grid-template-rows:1fr}.lca .more>div{overflow:hidden;display:grid;gap:8px}
+.lca .ab2{font-size:.875rem;line-height:1.7}.lca .its{font-size:.8125rem;line-height:1.6;color:var(--muted)}.lca .its b{color:var(--ink)}
+.lca .cacts{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.lca .cacts button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:14px;border:0;border-radius:999px;font-size:.875rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.16),0 2px 8px -4px rgba(31,29,26,.2)}
+.lca .cacts .xa svg{transition:rotate .3s cubic-bezier(0.2,0,0,1)}.lca.x .cacts .xa svg{rotate:180deg}
+.lca .cacts button:not(:disabled):active{transform:scale(.96)}
+.lca .cacts button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lca .media,.lca .more,.lca .cacts .xa svg{transition:none}}
+.rail .lca{flex:none;width:306px;scroll-snap-align:start}

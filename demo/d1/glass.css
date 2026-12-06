@@ -1,0 +1,3 @@
+/* D1 A11: one light-glass button family; navy only for «دلّني». Static styles, no JS upgrade, so the glass is final from the first frame. A22: baseline press motion kept. */
+.bp:not(.dp-cta):not([data-dir]):not([data-sheet=maps]){color:var(--ink)!important;background-color:rgba(255,255,255,.62);background-image:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
+:is(.bp,.chip,.ib,.press):not(:disabled):active{transform:scale(.96)}
