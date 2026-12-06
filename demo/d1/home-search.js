@@ -103,7 +103,22 @@ const TOP_Y=12;
 function geo(){const barH=bar.offsetHeight;let kb=0;
   if(touch){const vv=window.visualViewport;if(vv){const r=Math.round(window.innerHeight-vv.height-vv.offsetTop);kb=r>=4?r:0;}} /* raw shrink: the content area follows every frame of the keyboard animation */
   return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,topY:TOP_Y,barH,kb};}
+/* N04: on home the bar used to be re-positioned from the scroll event, one frame or more behind Safari's native scroll, so it shook.
+   Now, while home is at rest, the bar lives INSIDE the scroller (#hsDock) and scrolls natively in the same frame. It leaves the
+   scroller only when home is left (on finger-down, before focus, so the keyboard is never dropped) and returns after travelling home. */
+const dock=document.createElement('div');dock.id='hsDock';dock.className='hs-dock';HS.querySelector('.hs-hero').after(dock);
+const sabEl=$('#hsSab');
+const docked=()=>bar.parentNode===dock;
+function refocus(f){if(f)try{ta.focus({preventScroll:true});}catch(e){}}
+function attach(){if(docked()||S.view!=='home')return;const f=document.activeElement===ta;
+  bar.style.transition='none';bar.style.transform=`translate3d(0,${HERO_Y}px,0)`;dock.appendChild(bar);refocus(f);}
+function detach(){if(!docked())return;const f=document.activeElement===ta;
+  bar.style.transition='none';bar.style.transform=`translate3d(0,${HERO_Y-(HS.scrollTop||0)}px,0)`;HV.insertBefore(bar,sabEl);void bar.offsetHeight;refocus(f);}
+let preT=0;
+bar.addEventListener('pointerdown',e=>{if(S.view!=='home'||!e.target.closest('#hsAsk'))return;detach();clearTimeout(preT);preT=setTimeout(()=>{if(S.view==='home')attach();},700);},true);
+bar.addEventListener('transitionend',e=>{if(e.target===bar&&e.propertyName==='transform'&&S.view==='home')attach();});
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
+  if(S.view==='home'&&(docked()||mode==='none')){attach();const g=geo();HV.style.setProperty("--hsTop",(HERO_Y-g.scrollTop+g.barH+10)+"px");HV.style.setProperty("--kb","0px");return;}
   const g=geo(),y=barY(g);
   bar.style.transition=mode==="none"?"none":"";
   bar.style.transform=`translate3d(0,${y}px,0)`;
@@ -117,7 +132,7 @@ const onVV=()=>{HV.style.setProperty("--kb",(S.view==="home"?0:geo().kb)+"px");}
 vv&&vv.addEventListener("resize",onVV);vv&&vv.addEventListener("scroll",onVV);
 window.addEventListener("resize",()=>place("none"));
 new ResizeObserver(()=>place("none")).observe(bar);
-HS.addEventListener("scroll",()=>{if(S.view==="home")place("none");},{passive:true});
+/* N04: no per-scroll work while docked; the native scroll moves the bar */
 const clearPending=()=>{};
 
 function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results');HV.classList.add('hs-'+v);
@@ -126,6 +141,7 @@ function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-
   sugg.setAttribute('aria-hidden',String(v!=='search'));resEl.setAttribute('aria-hidden',String(v!=='results'));
   fltB.tabIndex=home?0:-1;syncBar();if(v==='search')renderSugg();
   if(was===v)return;
+  if(was==="home")detach();
   place("view");}
 function syncBar(){const home=S.view==='home',ed=S.res&&S.res.editing;
   ta.placeholder=S.view==="results"&&!ed?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";

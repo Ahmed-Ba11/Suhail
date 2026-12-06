@@ -124,3 +124,7 @@
 
 @media (prefers-reduced-motion:reduce){.hs-controls,[data-view=home]>.scroll,.hs-calm,.hs-res,.hs-sugg,#nav{transition-duration:.01s!important}
   .hs-card,.hs-cancel,.hs-hero>img,.hs-say.wait img,.hs-skel .hs-ph{animation:none!important}}
+
+/* N04: the bar rides inside the home scroller while home is at rest */
+[data-view=home]>.scroll{position:relative}
+.hs-dock{position:absolute;top:0;inset-inline:0;height:0;z-index:30}

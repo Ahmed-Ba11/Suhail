@@ -43,7 +43,7 @@ def run(b,city,mode):
         else:
             pg.screenshot(path=f'docs/shots/audit-{city}-{mode}-popup.png');pg.evaluate("document.querySelector('[data-rw=visitor]').click()");pg.wait_for_timeout(500)
     else:
-        pg.goto(U);pg.evaluate(f"localStorage.clear();localStorage.setItem('suhail.city','{city}');localStorage.setItem('suhail.who','visitor')");pg.goto(U);pg.wait_for_timeout(500)
+        pg.goto(U);pg.evaluate(f"localStorage.clear();localStorage.setItem('suhail.city','{city}');localStorage.setItem('suhail.who','visitor');localStorage.setItem('suhail.onb','d1fix-1')");pg.goto(U);pg.wait_for_timeout(500)
         if pg.evaluate("document.querySelector('.view.on').dataset.view")!='splash':rec(city,mode,'splash','returning user missed splash')
         pg.wait_for_timeout(4000)
     if pg.evaluate("document.querySelector('.view.on').dataset.view")!='home':rec(city,mode,'home','not home: '+pg.evaluate("document.querySelector('.view.on').dataset.view"))
