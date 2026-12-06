@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سهيل — قبل وبعد</title>
+<style>body{margin:0;background:#F4EFE6;font:16px system-ui,sans-serif;color:#1d1b2e}h1{text-align:center;margin:24px 0 4px}p.s{text-align:center;color:#555;margin:0 0 24px}
+section{max-width:900px;margin:0 auto 40px;padding:0 16px}h2{font-size:20px;margin:0 0 12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;background:#fff;border-radius:16px;padding:10px}figcaption{font-weight:700;margin-bottom:8px}figcaption.a{color:#2a3a8a}img{width:100%;border-radius:10px;display:block;margin-bottom:8px}</style></head><body>
+<h1>قبل وبعد</h1><p class="s">قبل = أول نسخة من الجولة · بعد = النسخة المعتمدة الأخيرة</p>
+<script>
+const S=[["الرئيسية",["18-r5-home-card.jpg"],["40-ag-home-hero-riyadh.jpg","22-v4-home.jpg"]],
+["قائمة الأماكن",["03-list-A-compact.jpg","04-list-A-expanded.jpg"],["43-ag-list.jpg","26-v4-variant-A-button.jpg"]],
+["صفحة المكان — الأعلى",["07-details-top.jpg"],["24-v4-details-roka-0.jpg","30-notes-place-top.jpg"]],
+["اسألني والمعلومات",["08-details-ask-and-info.jpg"],["44-ag-place-ask.jpg","45-ag-place-info-dock.jpg"]],
+["الزوار وأماكن تشبهه",["14-details-similar-v2glass.jpg"],["31-notes-place-visitors.jpg","32-notes-place-info-similar.jpg"]],
+["التصفية واختيار المدينة",["39-filter-sheet.jpg"],["47-ag-filter-sheet.jpg","48-filter-simple.jpg","46-ag-city-sheet.jpg"]],
+["الزجاج فوق الصور",["33-glass-dark-photo-roka.jpg"],["35-glass-mixed-photo-camel.jpg","36-glass-home-rail.jpg"]]];
+document.write(S.map(([t,b,a])=>`<section><h2>${t}</h2><div class="row"><figure><figcaption>قبل</figcaption>${b.map(x=>`<img src="${x}" loading="lazy">`).join("")}</figure><figure><figcaption class="a">بعد</figcaption>${a.map(x=>`<img src="${x}" loading="lazy">`).join("")}</figure></div></section>`).join(""));
+</script></body></html>
