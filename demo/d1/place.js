@@ -37,7 +37,7 @@ renderPlace=function(k){
      (hv?'<div class="dp-hrow"><dt>'+hv.label+'</dt><dd>'+hv.value+(lines.length?'<span id="dpWk" class="dp-wk" hidden>'+lines.map(l=>'<span>'+l+'</span>').join('')+'</span>':'')+'</dd>'+(lines.length?'<button type="button" class="dp-copy press" aria-expanded="false" aria-controls="dpWk" data-dpweek>الأسبوع</button>':'')+'</div>':'')+
      (d.phone?'<div class="dp-hrow"><dt>الهاتف</dt><dd><a href="tel:'+String(d.phone).replace(/[^\d+]/g,'')+'"><bdi class="num">'+esc(d.phone)+'</bdi></a></dd></div>':'')+
      '</dl>'+(links.length?'<div class="dp-lk">'+links.map(a=>'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">'+icon(SV[a.k],'s16')+(a.k==='web'?'الموقع الرسمي':a.label)+'</a>').join('')+'</div>':'')+'</section>':'')+
-   (sim.length?'<section class="dp-sim"><h4>أماكن تشبهه</h4>'+rail(sim.map(s=>placeCard(s,'tile',{why:simReason(d,model(s))})).join(''))+'</section>':'')+
+   (sim.length?'<section class="dp-sim"><h4>أماكن تشبهه</h4>'+rail(sim.map(s=>window.__r&&__r.hc?__r.hc(s,simReason(d,model(s))):placeCard(s,'tile',{why:simReason(d,model(s))})).join(''))+'</section>':'')+
    '</div>';
   $('#plBody').innerHTML=html;$('#dpAsk').replaceWith(aq);
   if(LOGS[k])$('#aqLog').innerHTML=LOGS[k];

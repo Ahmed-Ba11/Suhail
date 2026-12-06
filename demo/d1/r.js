@@ -19,12 +19,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!
   document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'انحفظ في محفوظاتك':'شلناه من محفوظاتك');},true);
 
 /* home card: natural photo, light info strip attached, دلّني on the image */
-function hc(k){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
+function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');
   return '<article class="hc"><button type="button" class="hc-hit" data-place="'+k+'" aria-label="تفاصيل '+esc(P.n)+'"></button>'+
     '<div class="hc-ph"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async">'+tools(k)+
     '<a class="hc-go gphoto rim press" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
-    '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span></div></article>';}
+    '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span>'+(why?'<span class="hc-why">'+icon('go','s16')+esc(why)+'</span>':'')+'</div></article>';}
+window.__r.hc=hc;
 const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+'</div>'+(b||'')+'</div>';
 
 renderHome=function(){const box=$('#homeBody');if(!box)return;const c=cityId(),cn=CITIES[WL.ci].n,local=state.who==='local';
@@ -92,7 +93,6 @@ renderPlace=function(k){views.place.appendChild(TOP);_rp(k);const top=TOP,hero=$
   top.insertAdjacentHTML('beforeend',tools(k));
   hero.appendChild(top);
   /* copy fallback for external links (the host may refuse to open them) */
-  $$('#plBody .dp-lk a').forEach(a=>{if(a.nextElementSibling&&a.nextElementSibling.dataset.cp)return;a.insertAdjacentHTML('afterend','<button type="button" class="r-cp press" data-cp="'+esc(a.href)+'" aria-label="انسخ رابط '+esc(a.textContent)+'">نسخ</button>');});
   $('#plBar').dataset.k=k;};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-cp]');if(!b)return;e.preventDefault();e.stopPropagation();
   const u=b.dataset.cp;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('نسخنا الرابط'),()=>toast(u.replace(/^https?:\/\//,'').slice(0,40)));},true);
