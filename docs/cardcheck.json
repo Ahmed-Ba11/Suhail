@@ -1,0 +1,238 @@
+{
+ "cafe": {
+  "compact": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض المزيد",
+   "fits": true
+  },
+  "expanded": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض أقل",
+   "fits": true
+  },
+  "same_size": true
+ },
+ "restaurant": {
+  "compact": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض المزيد",
+   "fits": true
+  },
+  "expanded": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض أقل",
+   "fits": true
+  },
+  "same_size": true
+ },
+ "event": {
+  "compact": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض المزيد",
+   "fits": true
+  },
+  "expanded": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض أقل",
+   "fits": true
+  },
+  "same_size": true
+ },
+ "tourism": {
+  "compact": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض المزيد",
+   "fits": true
+  },
+  "expanded": {
+   "xaW": 128.2,
+   "xaH": 44,
+   "dW": 185.8,
+   "dH": 44,
+   "ratio": 1.45,
+   "gap": 8,
+   "dBg": "rgb(29, 31, 66)",
+   "dColor": "rgb(255, 255, 255)",
+   "xBg": "rgba(255, 255, 255, 0.55)",
+   "xBlur": "blur(16px) saturate(1.6)",
+   "xImg": "linear-gradient(160deg, rgba(255, 255, 2",
+   "svg": [
+    [
+     18,
+     18,
+     "2.25px"
+    ],
+    [
+     18,
+     18,
+     "2.25px"
+    ]
+   ],
+   "dLeftOfX": true,
+   "xText": "عرض أقل",
+   "fits": true
+  },
+  "same_size": true
+ }
+}

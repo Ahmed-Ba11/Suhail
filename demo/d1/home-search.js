@@ -6,10 +6,9 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const norm=s=>s.trim().replace(/\s+/g," ");
 /* ---- bar geometry: one source of truth (app-core.js, literal) ---- */
 function kbHeight(innerH,vv){if(!vv)return 0;const k=Math.round(innerH-vv.height-vv.offsetTop);return k>120?k:0;}
-function barY({view,heroY,scrollTop,frameH,barH,kb,vvTop,vvH,safe}){
-  if(view==="home")return heroY-scrollTop;
-  if(kb>0)return Math.round(vvTop+vvH-10-barH);
-  return frameH-safe-barH;}
+function barY({view,heroY,scrollTop,topY}){
+  /* top-anchored: the field never follows the keyboard. Home keeps the hero position. */
+  return view==="home"?heroY-scrollTop:topY;}
 /* ---- search (app-core.js, literal; PLACES is a view over AGP/X) ---- */
 const HC={riyadh:{hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},jeddah:{hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},makkah:{hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
 const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشاء نجدي قريب","مطعم يناسب جمعة الربع"],jeddah:["قهوة مختصة قريبة","عشاء على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشاء عائلي قريب","حلا وقهوة بعد العشاء"]};
@@ -99,31 +98,27 @@ function hsCity(){const id=cityId(),h=HC[id]||HC.riyadh,im=$('#hsImg'),src='img/
   if(S.view==='search')renderSugg();}
 const _ac=applyCity;applyCity=function(){_ac();hsCity();};
 
-/* ---- bar position: ONE source (visualViewport) → transform, written in rAF ---- */
-function geo(){const frameH=HV.clientHeight,barH=bar.offsetHeight;let kb=0,vvTop=0,vvH=frameH;
-  if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}
-    /* keyboard still animating: aim at its FINAL height (remembered, else proportional) so the bar moves once, with it, never chasing a moving target */
-    if(S.pendingKb){kb=S.kbEst;vvTop=0;vvH=window.innerHeight-kb;}}
-  const safe=(sab.offsetHeight||0)+10;
-  return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,frameH,barH,kb,vvTop,vvH,safe};}
+/* ---- top-anchored search (D1-V2 §4): the bar moves once (home -> top) and stays. The keyboard only trims the content area below it (--kb). ONE source: visualViewport, written in rAF. ---- */
+const TOP_Y=12;
+function geo(){const barH=bar.offsetHeight;let kb=0;
+  if(touch){const vv=window.visualViewport;if(vv){const r=Math.round(window.innerHeight-vv.height-vv.offsetTop);kb=r>=4?r:0;}} /* raw shrink: the content area follows every frame of the keyboard animation */
+  return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,topY:TOP_Y,barH,kb};}
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
   const g=geo(),y=barY(g);
-  bar.style.transition=mode==="none"?"none":mode==="kb"?"transform .25s cubic-bezier(.23,1,.32,1)":"";
+  bar.style.transition=mode==="none"?"none":"";
   bar.style.transform=`translate3d(0,${y}px,0)`;
-  sugg.style.height=Math.max(0,y-6)+"px";
-  HV.style.setProperty("--barSpace",(g.frameH-y+24)+"px");}
+  HV.style.setProperty("--hsTop",(y+g.barH+10)+"px");
+  HV.style.setProperty("--kb",(S.view==="home"?0:g.kb)+"px");}
 const RANK={none:0,kb:1,view:2};
 function place(mode){if(S.mode==null||RANK[mode]>RANK[S.mode])S.mode=mode;if(!S.raf)S.raf=requestAnimationFrame(apply);}
 const vv=window.visualViewport;
-const onVV=()=>{const k=kbHeight(window.innerHeight,vv);
-  if(S.pendingKb){if(k>0){S.kbSeen=Math.max(S.kbSeen||0,k);clearTimeout(S.settle);S.settle=setTimeout(()=>{S.pendingKb=false;clearTimeout(S.timer);S.kbFinal=Math.max(S.kbFinal||0,S.kbSeen);S.kbSess=S.kbSeen;place("kb");},110);}return;}
-  if(k>0&&document.activeElement===ta){S.kbSess=Math.max(S.kbSess||0,k);S.kbFinal=S.kbSess;} /* learn only while typing, never from the closing animation */
-  place("kb");};
+/* keyboard events only trim the content area (--kb), in the same frame; they never touch the bar transform or its transition (a keyboard animation must not cancel the bar travelling home) */
+const onVV=()=>{HV.style.setProperty("--kb",(S.view==="home"?0:geo().kb)+"px");}; /* same frame as the keyboard event: the content area never lags under it */
 vv&&vv.addEventListener("resize",onVV);vv&&vv.addEventListener("scroll",onVV);
 window.addEventListener("resize",()=>place("none"));
 new ResizeObserver(()=>place("none")).observe(bar);
 HS.addEventListener("scroll",()=>{if(S.view==="home")place("none");},{passive:true});
-const clearPending=()=>{S.pendingKb=false;clearTimeout(S.timer);};
+const clearPending=()=>{};
 
 function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results');HV.classList.add('hs-'+v);
   const home=v==='home';ask.classList.toggle('hs-gp',home);ask.classList.toggle('hs-gl',!home);
@@ -131,8 +126,6 @@ function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-
   sugg.setAttribute('aria-hidden',String(v!=='search'));resEl.setAttribute('aria-hidden',String(v!=='results'));
   fltB.tabIndex=home?0:-1;syncBar();if(v==='search')renderSugg();
   if(was===v)return;
-  /* leaving search with the keyboard still up: let the keyboard-close event move the bar once */
-  if(v==="results"&&touch&&geo().kb>0){setTimeout(()=>place("kb"),500);return;}
   place("view");}
 function syncBar(){const home=S.view==='home',ed=S.res&&S.res.editing;
   ta.placeholder=S.view==="results"&&!ed?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
@@ -141,14 +134,11 @@ function syncBar(){const home=S.view==='home',ed=S.res&&S.res.editing;
 function setQ(v){S.q=v;if(ta.value!==v)ta.value=v;
   ta.style.height="40px";ta.style.height=Math.min(ta.scrollHeight,112)+"px";
   ask.style.borderRadius=(v.length>28||v.includes("\n"))?"26px":"999px";
-  if(S.mounted&&!S.pendingKb){S.mode="none";cancelAnimationFrame(S.raf);S.raf=0;apply();}
+  if(S.mounted){place("none");}
   syncBar();if(S.view==='search')renderSugg();}
 
-/* iOS 26: offsetTop may stay >0 after the keyboard closes → re-measure after blur */
-ta.addEventListener('blur',()=>{place("kb");setTimeout(()=>place("kb"),320);});
-ta.addEventListener('focus',()=>{if(touch&&S.view==="home"&&kbHeight(window.innerHeight,window.visualViewport)===0){
-    S.pendingKb=true;S.kbSeen=0;S.kbSess=0;S.kbEst=S.kbFinal||Math.round(window.innerHeight*.4);clearTimeout(S.timer);S.timer=setTimeout(()=>{S.pendingKb=false;place("view");},900);}
-  if(S.view==="home")setView("search");});
+/* the field is already at the top when it is focused: focus comes straight from the tap (no timers, no waiting for the keyboard) */
+ta.addEventListener('focus',()=>{if(S.view==="home")setView("search");});
 ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});
 const focusBar=()=>ta.focus({preventScroll:true});
@@ -226,6 +216,6 @@ const _show=show;show=function(id,push){_show(id,push);if(id==='home')place('non
 /* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
 function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
   ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
-window.__hs={S,setView,cancel,run,place,geo,barY,showList};
+window.__hs={S,setView,cancel,run,place,geo,barY,showList,TOP_Y};
 hsCity();S.mounted=true;place("none");
 }

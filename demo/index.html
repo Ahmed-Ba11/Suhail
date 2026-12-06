@@ -945,7 +945,7 @@ body{padding:0!important;background:var(--bg)}
 .hs-loc>button:focus-visible,.hs-flt>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:999px}
 
 /* the one bar: same textarea from home to results. Position is written by JS (transform only) */
-.hs-controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .36s cubic-bezier(.23,1,.32,1)}/* P0: no overshoot (the spring curve pushed the bar into the rising keyboard and back) */
+.hs-controls{position:absolute;top:0;inset-inline:16px;z-index:30;display:flex;gap:8px;align-items:flex-end;will-change:transform;transform:translate3d(0,324px,0);transition:transform .28s cubic-bezier(.23,1,.32,1)}/* P0: no overshoot (the spring curve pushed the bar into the rising keyboard and back) */
 .hs-ask{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:52px;padding:6px;padding-inline-start:14px;border-radius:999px;transition:color .25s;cursor:text}
 .hs-star{width:22px;height:22px;flex:none;align-self:center;filter:drop-shadow(0 0 6px rgba(242,181,68,.35))}
 .hs-ask textarea{flex:1;border:0;background:none;outline:none;resize:none;font:inherit;font-size:16px;line-height:24px;font-weight:500;padding:8px 0;height:40px;max-height:112px;overflow-y:auto;
@@ -962,18 +962,20 @@ body{padding:0!important;background:var(--bg)}
 .hs-sendb:active{transform:scale(.94)}
 [data-view=home]:not(.hs-home) .hs-sendb{background:#1D1F42;color:#fff}
 .hs-sendb svg{width:20px;height:20px}
-.hs-flt{border-radius:50%;flex:none;overflow:hidden;width:52px;transition:opacity .2s,width .3s var(--spring),margin .3s var(--spring)}
+.hs-flt{border-radius:50%;flex:none;overflow:hidden;width:52px;transition:opacity .2s}
 .hs-flt>button{display:grid;place-items:center;width:52px;height:52px;border:0;background:none;color:#fff;cursor:pointer}
 .hs-flt svg{width:20px;height:20px}
-[data-view=home]:not(.hs-home) .hs-flt{opacity:0;width:0;margin-inline-start:-8px;pointer-events:none}
-.hs-cancel{flex:none;border:0;background:none;font:inherit;font-size:1rem;font-weight:500;color:var(--navy);height:52px;min-width:44px;padding-inline:4px;animation:hsfin .25s var(--out) both;cursor:pointer}
-.hs-home .hs-cancel{display:none}
+[data-view=home]:not(.hs-home) .hs-flt{opacity:0;pointer-events:none}
+/* the cancel button takes the filter button's slot (same 52px): the pill never changes size while the bar travels; only opacity cross-fades */
+.hs-cancel{position:absolute;inset-inline-end:0;bottom:0;width:52px;height:52px;padding:0;border:0;background:none;font:inherit;font-size:.9375rem;font-weight:600;color:var(--navy);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+[data-view=home]:not(.hs-home) .hs-cancel{opacity:1;pointer-events:auto}
+
 @keyframes hsfin{from{opacity:0;translate:-8px 0}}
 
 /* suggestions: white lists right above the bar; height is written by JS with the bar */
-.hs-sugg{position:absolute;inset-inline:0;top:0;height:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
+.hs-sugg{position:absolute;inset-inline:0;top:var(--hsTop,76px);bottom:var(--kb,0px);z-index:20;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;
   padding:12px 16px 10px;opacity:0;pointer-events:none;transition:opacity .22s var(--out)}
-.hs-sugg>.hs-sheet{margin-top:auto}
+.hs-sugg>.hs-sheet{margin-top:0}
 .hs-sugg::-webkit-scrollbar{display:none}
 .hs-search .hs-sugg{opacity:1;pointer-events:auto;transition-delay:.08s}
 .hs-grp{background:#fff;border-radius:22px;overflow:hidden}
@@ -990,7 +992,7 @@ body{padding:0!important;background:var(--bg)}
 .hs-hint{font-size:.875rem;line-height:1.7;color:var(--muted);text-align:center;padding:8px 18px;margin:0}
 
 /* results */
-.hs-res{position:absolute;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
+.hs-res{position:absolute;inset-inline:0;top:var(--hsTop,76px);bottom:var(--kb,0px);z-index:15;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity .25s var(--out)}
 .hs-res::-webkit-scrollbar{display:none}
 .hs-results .hs-res{opacity:1;pointer-events:auto}
 .hs-rhead{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:10px 16px 10px;background:linear-gradient(180deg,var(--bg) 78%,rgba(244,239,230,0))}
@@ -999,7 +1001,7 @@ body{padding:0!important;background:var(--bg)}
 .hs-rq small{display:block;font-size:.75rem;color:var(--muted)}
 .hs-rq b{font:700 1.25rem/1.45 "Thmanyah Serif",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hs-edit{border:0;background:none;font:inherit;color:var(--navy);font-size:.875rem;font-weight:500;height:44px;padding-inline:6px;flex:none;cursor:pointer}
-.hs-rbody{padding:0 16px var(--barSpace,140px)}
+.hs-rbody{padding:0 16px 24px}
 .hs-say{display:flex;gap:10px;align-items:flex-start;font-size:.9375rem;line-height:1.75;margin:4px 2px 16px}
 .hs-say img{width:22px;height:22px;flex:none;margin-top:3px}
 .hs-say.wait img{animation:hsbreathe 1.6s ease-in-out infinite}
@@ -1157,34 +1159,90 @@ a.bp,a.bs{text-decoration:none}
 .dp-pb section>h4{margin:0 0 -2px}
 .dp-pb section:empty,.dp-pb [hidden]{display:none}
 
-/* ===== D1-V2 batch 1 (v4 anatomy: clear photo, no mask, no scrim; one light surface joined to the photo) ===== */
-.lca,.hc{background:#FFFDF9;box-shadow:inset 0 0 0 .5px rgba(31,29,26,.08),0 12px 30px -16px rgba(31,29,26,.28)}
-.lca .media img{-webkit-mask-image:none;mask-image:none}
-.lca .media,.lca.x .media{height:148px}
-.hc-ph::after,.lca .media::after,.pl-hero::after{display:none}
-.lca .bd{padding:12px 14px 14px;gap:10px}
-.lca :is(h3,p,dl,dd),.hc :is(b,p,span){margin:0}
-.lca h3{line-height:1.4}
-.hc-in{background:#FFFDF9;padding:12px 14px 14px;gap:6px}
-.hc-why{display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--navy);line-height:1.5}
-.hc-why .ic{flex:none}
-/* tools: physical LEFT of the image container (save + map), «دلّني» bottom-left; back stays top-right */
-.r-tools,.r-tools.rl{inset-inline-start:auto;left:12px;right:auto;top:12px}
-.hc-go{inset-inline-start:auto;left:10px;right:auto;bottom:10px}
-/* adaptive light glass: frosted white ~66%, ink glyphs, hairline + soft shadow; legible on light and dark photos from the first frame */
-.r-tools .ib,.hc-go,.pl-hero #placeTop .ib{background:rgba(255,255,255,.66)!important;color:var(--ink)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.85),0 0 0 .5px rgba(31,29,26,.16),0 6px 16px -6px rgba(0,0,0,.35)!important;filter:none}
+/* ===== D1 design-system layer (derived from DESIGN.md + the approved v4 references; unifies, invents nothing) =====
+   primitives -> semantic -> component. Loaded LAST so one set of values wins over the scattered ones.
+   Base v24 tokens (--ink --muted --navy --line --s1..s8) are reused, never redefined. */
+:root{
+  /* spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;--ds-6:32px;
+  /* radii */
+  --ds-r-card:24px;--ds-r-media:16px;--ds-r-pill:999px;
+  /* surfaces */
+  --ds-surface:#FFFDF9;--ds-navy-top:#2B2E5C;--ds-navy-bot:#17193A;
+  /* shadows */
+  --ds-sh-card:inset 0 0 0 .5px rgba(31,29,26,.08),0 12px 30px -16px rgba(31,29,26,.28);
+  --ds-sh-ctl:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px -4px rgba(31,29,26,.2);
+  --ds-sh-photo:inset 0 0 0 .75px rgba(255,255,255,.85),0 0 0 .5px rgba(31,29,26,.16),0 6px 16px -6px rgba(0,0,0,.35);
+  --ds-sh-primary:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(23,25,58,.6);
+  /* glass materials (static, final from the first frame) */
+  --ds-glass-card:rgba(43,46,92,.06);          /* secondary glass on the light card surface */
+  --ds-glass-card-strong:rgba(43,46,92,.11);   /* the card's primary pill («التفاصيل») */
+  --ds-glass-photo:rgba(255,255,255,.66);      /* round controls over photos */
+  --ds-blur:blur(16px) saturate(1.6);
+  /* controls */
+  --ds-hit:44px;--ds-fs-btn:.875rem;--ds-fs-cap:.8125rem;--ds-fw-btn:600;--ds-fw-primary:800;
+  /* motion */
+  --ds-ease:cubic-bezier(.23,1,.32,1);--ds-ease-std:cubic-bezier(.2,0,0,1);--ds-t-fast:.16s;--ds-t-med:.3s;--ds-t-view:.36s;
+}
+
+/* ---- button family ---- */
+/* 1) primary navy: the one main action of a surface (دلّني dock, apply filter) */
+:is(.dp-cta,.sh-foot .bp[data-fapply]:not(:disabled)){color:#fff!important;background-color:var(--navy)!important;background-image:linear-gradient(180deg,var(--ds-navy-top),var(--ds-navy-bot))!important;box-shadow:var(--ds-sh-primary)!important}
+.sh-foot .bp[data-fapply]:disabled{background:rgba(31,29,26,.06)!important;background-image:none!important;color:var(--muted)!important;box-shadow:none!important}
+/* 2) secondary glass on a light card: part of the card, not a separate element */
+/* two equal-height controls fill the card: the main action (details) is wider and navy, the secondary (more/less) is light glass. Fixed columns => no width jump when the label flips. */
+.lca .cacts{display:grid;grid-template-columns:1fr 1.45fr;gap:var(--ds-2);margin-top:var(--ds-1)}
+.lca .cacts>span{grid-column:1}
+.lca .cacts button{height:var(--ds-hit);width:100%;min-width:0;justify-content:center;padding-inline:var(--ds-3);gap:6px;font-size:var(--ds-fs-btn);font-weight:var(--ds-fw-btn);line-height:1}
+.lca .cacts button svg{flex:none;width:18px;height:18px;stroke-width:2.25}
+/* secondary: light glass that lets the ivory card through (frost + highlight + rim), no grey fill */
+.lca .cacts .xa{color:var(--ink);background-color:rgba(255,255,255,.55);background-image:var(--ds-glass-hl);-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.16),inset 0 1px 0 rgba(255,255,255,.95),0 2px 8px -4px rgba(31,29,26,.18)}
+/* primary: navy, white text, arrow next to the label (it points left = forward in RTL) */
+.lca .cacts button[data-place]{grid-column:2;font-weight:var(--ds-fw-primary);color:#fff;background-color:var(--navy);background-image:linear-gradient(180deg,var(--ds-navy-top),var(--ds-navy-bot));box-shadow:var(--ds-sh-primary)}
+/* 3) round over photos: save, map, back, «دلّني» */
+.r-tools .ib,.hc-go,.pl-hero #placeTop .ib{background:var(--ds-glass-photo)!important;color:var(--ink)!important;-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:var(--ds-sh-photo)!important;filter:none}
+.r-tools,.r-tools.rl{inset-inline-start:auto;left:var(--ds-3);right:auto;top:var(--ds-3)}
+.hc-go{inset-inline-start:auto;left:10px;right:auto;bottom:10px;height:var(--ds-hit);padding-inline:var(--ds-4);font-size:var(--ds-fs-btn);font-weight:var(--ds-fw-btn)}
 .r-tools .ib svg,.hc-go svg,.pl-hero #placeTop .ib svg,.hc-go{color:var(--ink);text-shadow:none}
 .r-tools .ib[aria-pressed="true"]{background:rgba(255,255,255,.9)!important;color:var(--navy)!important}
 .r-tools .ib[aria-pressed="true"] svg{fill:currentColor}
-/* filter apply: navy primary when it can apply, clearly inert at zero */
-.sh-foot .bp[data-fapply]:not(:disabled){color:#fff!important;background-color:#1F2150!important;background-image:linear-gradient(180deg,#2B2E5C,#17193A)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(23,25,58,.6)!important}
-.sh-foot .bp[data-fapply]:disabled{background:rgba(31,29,26,.06)!important;background-image:none!important;color:var(--muted)!important;box-shadow:none!important}
-/* list card spacing: the collapsed «more» row (height 0) still paid two grid gaps; cancel one, and drop the inherited .info margin */
-.lca .bd{gap:8px}
+/* 4) text / link */
+.link{font-weight:var(--ds-fw-btn)}
+
+/* ---- cards: one anatomy (v4 §5.2/6.2): clear photo, no mask, no scrim; light surface joined on one straight edge ---- */
+.lca,.hc{background:var(--ds-surface);border-radius:var(--ds-r-card);box-shadow:var(--ds-sh-card)}
+.lca .media img{-webkit-mask-image:none;mask-image:none}
+.lca .media,.lca.x .media{height:148px}
+.hc-ph::after,.lca .media::after,.pl-hero::after{display:none}
+.lca .bd{padding:var(--ds-3) 14px 14px;gap:var(--ds-2)}
+.lca :is(h3,p,dl,dd),.hc :is(b,p,span){margin:0}
+.lca h3{line-height:1.4}
 .lca .info{margin:0}
-.lca:not(.x) .more{margin-top:-8px}
-.lca .more{transition:grid-template-rows .3s cubic-bezier(0.2,0,0,1),margin-top .3s cubic-bezier(0.2,0,0,1)}
-.lca .cacts{margin-top:2px}
+.lca:not(.x) .more{margin-top:calc(var(--ds-2)*-1)}
+.lca .more{transition:grid-template-rows var(--ds-t-med) var(--ds-ease-std),margin-top var(--ds-t-med) var(--ds-ease-std)}
+.hc-in{background:var(--ds-surface);padding:var(--ds-3) 14px 14px;gap:6px}
+.hc-why{display:flex;align-items:center;gap:6px;font-size:var(--ds-fs-cap);color:var(--navy);line-height:1.5}
+.hc-why .ic{flex:none}
+@media (prefers-reduced-motion:reduce){.lca .more{transition:none}}
+
+/* ---- ONE glass recipe (from glisse: frost + highlight + rim, no library), shared by every secondary control ---- */
+:root{--ds-glass-bg:rgba(255,255,255,.62);--ds-glass-hl:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);--ds-glass-sh:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
+/* variants: secondary glass (.bs, sheet buttons, icon buttons on ivory) and glass chip (.chip off) */
+:is(.bs,.chip:not(.on),.ib:not(.gphoto)):not(:disabled){background-color:var(--ds-glass-bg);background-image:var(--ds-glass-hl);-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:var(--ds-glass-sh);border-color:transparent;color:var(--ink)}
+.bs:not(:disabled){color:var(--navy)}
+.bs:disabled{background:rgba(31,29,26,.05);box-shadow:none;color:#8A857C}
+/* soft press on every button family */
+:is(.bp,.bs,.chip,.ib,.send,.hs-sendb,.lca .cacts button,.hc-go,.r-cp):not(:disabled):active{transform:scale(.96);transition:transform var(--ds-t-fast) var(--ds-ease)}
+@media (prefers-reduced-motion:reduce){:is(.bp,.bs,.chip,.ib,.send,.hs-sendb,.lca .cacts button,.hc-go):active{transition:none}}
+
+/* ---- list header: title row (back + title + count), then the sort row with the round filter at its physical left ---- */
+.r-lh{align-items:center}
+.r-lt{flex:1;display:grid;gap:0;min-width:0}
+.r-lt h1{margin:0}
+.r-sort .r-fb{margin-inline-start:auto;width:var(--h-chip);padding:0;justify-content:center;border-radius:50%}
+.r-sort .r-fb .ic{width:20px;height:20px}
+.r-fb .r-bd{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--navy);color:#fff;font:700 11px/18px sans-serif;text-align:center;font-style:normal}
+.r-sort .r-fb::after{inset:-4px}
 
 </style>
 
@@ -1973,10 +2031,9 @@ const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const norm=s=>s.trim().replace(/\s+/g," ");
 /* ---- bar geometry: one source of truth (app-core.js, literal) ---- */
 function kbHeight(innerH,vv){if(!vv)return 0;const k=Math.round(innerH-vv.height-vv.offsetTop);return k>120?k:0;}
-function barY({view,heroY,scrollTop,frameH,barH,kb,vvTop,vvH,safe}){
-  if(view==="home")return heroY-scrollTop;
-  if(kb>0)return Math.round(vvTop+vvH-10-barH);
-  return frameH-safe-barH;}
+function barY({view,heroY,scrollTop,topY}){
+  /* top-anchored: the field never follows the keyboard. Home keeps the hero position. */
+  return view==="home"?heroY-scrollTop:topY;}
 /* ---- search (app-core.js, literal; PLACES is a view over AGP/X) ---- */
 const HC={riyadh:{hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},jeddah:{hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},makkah:{hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
 const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشاء نجدي قريب","مطعم يناسب جمعة الربع"],jeddah:["قهوة مختصة قريبة","عشاء على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشاء عائلي قريب","حلا وقهوة بعد العشاء"]};
@@ -2066,31 +2123,27 @@ function hsCity(){const id=cityId(),h=HC[id]||HC.riyadh,im=$('#hsImg'),src='img/
   if(S.view==='search')renderSugg();}
 const _ac=applyCity;applyCity=function(){_ac();hsCity();};
 
-/* ---- bar position: ONE source (visualViewport) → transform, written in rAF ---- */
-function geo(){const frameH=HV.clientHeight,barH=bar.offsetHeight;let kb=0,vvTop=0,vvH=frameH;
-  if(touch){const vv=window.visualViewport;kb=kbHeight(window.innerHeight,vv);if(vv){vvTop=vv.offsetTop;vvH=vv.height;}
-    /* keyboard still animating: aim at its FINAL height (remembered, else proportional) so the bar moves once, with it, never chasing a moving target */
-    if(S.pendingKb){kb=S.kbEst;vvTop=0;vvH=window.innerHeight-kb;}}
-  const safe=(sab.offsetHeight||0)+10;
-  return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,frameH,barH,kb,vvTop,vvH,safe};}
+/* ---- top-anchored search (D1-V2 §4): the bar moves once (home -> top) and stays. The keyboard only trims the content area below it (--kb). ONE source: visualViewport, written in rAF. ---- */
+const TOP_Y=12;
+function geo(){const barH=bar.offsetHeight;let kb=0;
+  if(touch){const vv=window.visualViewport;if(vv){const r=Math.round(window.innerHeight-vv.height-vv.offsetTop);kb=r>=4?r:0;}} /* raw shrink: the content area follows every frame of the keyboard animation */
+  return{view:S.view,heroY:HERO_Y,scrollTop:HS.scrollTop||0,topY:TOP_Y,barH,kb};}
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
   const g=geo(),y=barY(g);
-  bar.style.transition=mode==="none"?"none":mode==="kb"?"transform .25s cubic-bezier(.23,1,.32,1)":"";
+  bar.style.transition=mode==="none"?"none":"";
   bar.style.transform=`translate3d(0,${y}px,0)`;
-  sugg.style.height=Math.max(0,y-6)+"px";
-  HV.style.setProperty("--barSpace",(g.frameH-y+24)+"px");}
+  HV.style.setProperty("--hsTop",(y+g.barH+10)+"px");
+  HV.style.setProperty("--kb",(S.view==="home"?0:g.kb)+"px");}
 const RANK={none:0,kb:1,view:2};
 function place(mode){if(S.mode==null||RANK[mode]>RANK[S.mode])S.mode=mode;if(!S.raf)S.raf=requestAnimationFrame(apply);}
 const vv=window.visualViewport;
-const onVV=()=>{const k=kbHeight(window.innerHeight,vv);
-  if(S.pendingKb){if(k>0){S.kbSeen=Math.max(S.kbSeen||0,k);clearTimeout(S.settle);S.settle=setTimeout(()=>{S.pendingKb=false;clearTimeout(S.timer);S.kbFinal=Math.max(S.kbFinal||0,S.kbSeen);S.kbSess=S.kbSeen;place("kb");},110);}return;}
-  if(k>0&&document.activeElement===ta){S.kbSess=Math.max(S.kbSess||0,k);S.kbFinal=S.kbSess;} /* learn only while typing, never from the closing animation */
-  place("kb");};
+/* keyboard events only trim the content area (--kb), in the same frame; they never touch the bar transform or its transition (a keyboard animation must not cancel the bar travelling home) */
+const onVV=()=>{HV.style.setProperty("--kb",(S.view==="home"?0:geo().kb)+"px");}; /* same frame as the keyboard event: the content area never lags under it */
 vv&&vv.addEventListener("resize",onVV);vv&&vv.addEventListener("scroll",onVV);
 window.addEventListener("resize",()=>place("none"));
 new ResizeObserver(()=>place("none")).observe(bar);
 HS.addEventListener("scroll",()=>{if(S.view==="home")place("none");},{passive:true});
-const clearPending=()=>{S.pendingKb=false;clearTimeout(S.timer);};
+const clearPending=()=>{};
 
 function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results');HV.classList.add('hs-'+v);
   const home=v==='home';ask.classList.toggle('hs-gp',home);ask.classList.toggle('hs-gl',!home);
@@ -2098,8 +2151,6 @@ function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-
   sugg.setAttribute('aria-hidden',String(v!=='search'));resEl.setAttribute('aria-hidden',String(v!=='results'));
   fltB.tabIndex=home?0:-1;syncBar();if(v==='search')renderSugg();
   if(was===v)return;
-  /* leaving search with the keyboard still up: let the keyboard-close event move the bar once */
-  if(v==="results"&&touch&&geo().kb>0){setTimeout(()=>place("kb"),500);return;}
   place("view");}
 function syncBar(){const home=S.view==='home',ed=S.res&&S.res.editing;
   ta.placeholder=S.view==="results"&&!ed?"تابع مع سهيل: أقرب، أرخص…":"اوصف لي طلعتك، وأنا أدلّك";
@@ -2108,14 +2159,11 @@ function syncBar(){const home=S.view==='home',ed=S.res&&S.res.editing;
 function setQ(v){S.q=v;if(ta.value!==v)ta.value=v;
   ta.style.height="40px";ta.style.height=Math.min(ta.scrollHeight,112)+"px";
   ask.style.borderRadius=(v.length>28||v.includes("\n"))?"26px":"999px";
-  if(S.mounted&&!S.pendingKb){S.mode="none";cancelAnimationFrame(S.raf);S.raf=0;apply();}
+  if(S.mounted){place("none");}
   syncBar();if(S.view==='search')renderSugg();}
 
-/* iOS 26: offsetTop may stay >0 after the keyboard closes → re-measure after blur */
-ta.addEventListener('blur',()=>{place("kb");setTimeout(()=>place("kb"),320);});
-ta.addEventListener('focus',()=>{if(touch&&S.view==="home"&&kbHeight(window.innerHeight,window.visualViewport)===0){
-    S.pendingKb=true;S.kbSeen=0;S.kbSess=0;S.kbEst=S.kbFinal||Math.round(window.innerHeight*.4);clearTimeout(S.timer);S.timer=setTimeout(()=>{S.pendingKb=false;place("view");},900);}
-  if(S.view==="home")setView("search");});
+/* the field is already at the top when it is focused: focus comes straight from the tap (no timers, no waiting for the keyboard) */
+ta.addEventListener('focus',()=>{if(S.view==="home")setView("search");});
 ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});
 const focusBar=()=>ta.focus({preventScroll:true});
@@ -2193,7 +2241,7 @@ const _show=show;show=function(id,push){_show(id,push);if(id==='home')place('non
 /* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
 function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
   ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
-window.__hs={S,setView,cancel,run,place,geo,barY,showList};
+window.__hs={S,setView,cancel,run,place,geo,barY,showList,TOP_Y};
 hsCity();S.mounted=true;place("none");
 }
 
@@ -2468,9 +2516,9 @@ const fcount=()=>(L.F.type.length?1:0)+(L.F.open?1:0)+(L.F.cheap?1:0);
 function renderList(){const pg=views.section.querySelector('.page');let ks=lpool();
   if(L.sort==='cheap')ks=ks.slice().sort((a,b)=>(AGP[a].p||9999)-(AGP[b].p||9999)||AGP[a].t-AGP[b].t);
   const n=fcount();
-  pg.innerHTML='<div class="row g3"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><h1 class="t-head sw" style="flex:1">'+CATN[L.cat]+'</h1>'+
-    '<button class="ib glass rim press r-fb" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','s20')+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
-    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">الأوفر</button><span class="muted t-cap" style="margin-inline-start:auto">'+AR(ks.length)+' مكان</span></div>'+
+  pg.innerHTML='<div class="row g3 r-lh"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><div class="r-lt"><h1 class="t-head sw">'+CATN[L.cat]+'</h1><span class="muted t-cap">'+AR(ks.length)+' مكان</span></div></div>'+
+    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">الأوفر</button>'+
+    '<button class="chip r-fb" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','s20')+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
     (ks.length?'<div class="stack g3">'+ks.map(k=>placeCard(k,'feature')).join('')+'</div>':'<div class="empty"><p class="t-body">ما فيه أماكن بهالتصفية.</p><button class="chip on" data-lclear>امسح التصفية</button></div>');}
 function openList(cat){L.cat=cat;L.sort='near';L.F={type:[],open:false,cheap:false};renderList();show('section');const s=views.section.querySelector('.scroll');if(s)s.scrollTop=0;}
 L.render=renderList;L.pool=lpool;

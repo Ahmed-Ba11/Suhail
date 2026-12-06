@@ -1,0 +1,84 @@
+/* ===== D1 design-system layer (derived from DESIGN.md + the approved v4 references; unifies, invents nothing) =====
+   primitives -> semantic -> component. Loaded LAST so one set of values wins over the scattered ones.
+   Base v24 tokens (--ink --muted --navy --line --s1..s8) are reused, never redefined. */
+:root{
+  /* spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --ds-1:4px;--ds-2:8px;--ds-3:12px;--ds-4:16px;--ds-5:24px;--ds-6:32px;
+  /* radii */
+  --ds-r-card:24px;--ds-r-media:16px;--ds-r-pill:999px;
+  /* surfaces */
+  --ds-surface:#FFFDF9;--ds-navy-top:#2B2E5C;--ds-navy-bot:#17193A;
+  /* shadows */
+  --ds-sh-card:inset 0 0 0 .5px rgba(31,29,26,.08),0 12px 30px -16px rgba(31,29,26,.28);
+  --ds-sh-ctl:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px -4px rgba(31,29,26,.2);
+  --ds-sh-photo:inset 0 0 0 .75px rgba(255,255,255,.85),0 0 0 .5px rgba(31,29,26,.16),0 6px 16px -6px rgba(0,0,0,.35);
+  --ds-sh-primary:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(23,25,58,.6);
+  /* glass materials (static, final from the first frame) */
+  --ds-glass-card:rgba(43,46,92,.06);          /* secondary glass on the light card surface */
+  --ds-glass-card-strong:rgba(43,46,92,.11);   /* the card's primary pill («التفاصيل») */
+  --ds-glass-photo:rgba(255,255,255,.66);      /* round controls over photos */
+  --ds-blur:blur(16px) saturate(1.6);
+  /* controls */
+  --ds-hit:44px;--ds-fs-btn:.875rem;--ds-fs-cap:.8125rem;--ds-fw-btn:600;--ds-fw-primary:800;
+  /* motion */
+  --ds-ease:cubic-bezier(.23,1,.32,1);--ds-ease-std:cubic-bezier(.2,0,0,1);--ds-t-fast:.16s;--ds-t-med:.3s;--ds-t-view:.36s;
+}
+
+/* ---- button family ---- */
+/* 1) primary navy: the one main action of a surface (دلّني dock, apply filter) */
+:is(.dp-cta,.sh-foot .bp[data-fapply]:not(:disabled)){color:#fff!important;background-color:var(--navy)!important;background-image:linear-gradient(180deg,var(--ds-navy-top),var(--ds-navy-bot))!important;box-shadow:var(--ds-sh-primary)!important}
+.sh-foot .bp[data-fapply]:disabled{background:rgba(31,29,26,.06)!important;background-image:none!important;color:var(--muted)!important;box-shadow:none!important}
+/* 2) secondary glass on a light card: part of the card, not a separate element */
+/* two equal-height controls fill the card: the main action (details) is wider and navy, the secondary (more/less) is light glass. Fixed columns => no width jump when the label flips. */
+.lca .cacts{display:grid;grid-template-columns:1fr 1.45fr;gap:var(--ds-2);margin-top:var(--ds-1)}
+.lca .cacts>span{grid-column:1}
+.lca .cacts button{height:var(--ds-hit);width:100%;min-width:0;justify-content:center;padding-inline:var(--ds-3);gap:6px;font-size:var(--ds-fs-btn);font-weight:var(--ds-fw-btn);line-height:1}
+.lca .cacts button svg{flex:none;width:18px;height:18px;stroke-width:2.25}
+/* secondary: light glass that lets the ivory card through (frost + highlight + rim), no grey fill */
+.lca .cacts .xa{color:var(--ink);background-color:rgba(255,255,255,.55);background-image:var(--ds-glass-hl);-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:inset 0 0 0 .5px rgba(31,29,26,.16),inset 0 1px 0 rgba(255,255,255,.95),0 2px 8px -4px rgba(31,29,26,.18)}
+/* primary: navy, white text, arrow next to the label (it points left = forward in RTL) */
+.lca .cacts button[data-place]{grid-column:2;font-weight:var(--ds-fw-primary);color:#fff;background-color:var(--navy);background-image:linear-gradient(180deg,var(--ds-navy-top),var(--ds-navy-bot));box-shadow:var(--ds-sh-primary)}
+/* 3) round over photos: save, map, back, «دلّني» */
+.r-tools .ib,.hc-go,.pl-hero #placeTop .ib{background:var(--ds-glass-photo)!important;color:var(--ink)!important;-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:var(--ds-sh-photo)!important;filter:none}
+.r-tools,.r-tools.rl{inset-inline-start:auto;left:var(--ds-3);right:auto;top:var(--ds-3)}
+.hc-go{inset-inline-start:auto;left:10px;right:auto;bottom:10px;height:var(--ds-hit);padding-inline:var(--ds-4);font-size:var(--ds-fs-btn);font-weight:var(--ds-fw-btn)}
+.r-tools .ib svg,.hc-go svg,.pl-hero #placeTop .ib svg,.hc-go{color:var(--ink);text-shadow:none}
+.r-tools .ib[aria-pressed="true"]{background:rgba(255,255,255,.9)!important;color:var(--navy)!important}
+.r-tools .ib[aria-pressed="true"] svg{fill:currentColor}
+/* 4) text / link */
+.link{font-weight:var(--ds-fw-btn)}
+
+/* ---- cards: one anatomy (v4 §5.2/6.2): clear photo, no mask, no scrim; light surface joined on one straight edge ---- */
+.lca,.hc{background:var(--ds-surface);border-radius:var(--ds-r-card);box-shadow:var(--ds-sh-card)}
+.lca .media img{-webkit-mask-image:none;mask-image:none}
+.lca .media,.lca.x .media{height:148px}
+.hc-ph::after,.lca .media::after,.pl-hero::after{display:none}
+.lca .bd{padding:var(--ds-3) 14px 14px;gap:var(--ds-2)}
+.lca :is(h3,p,dl,dd),.hc :is(b,p,span){margin:0}
+.lca h3{line-height:1.4}
+.lca .info{margin:0}
+.lca:not(.x) .more{margin-top:calc(var(--ds-2)*-1)}
+.lca .more{transition:grid-template-rows var(--ds-t-med) var(--ds-ease-std),margin-top var(--ds-t-med) var(--ds-ease-std)}
+.hc-in{background:var(--ds-surface);padding:var(--ds-3) 14px 14px;gap:6px}
+.hc-why{display:flex;align-items:center;gap:6px;font-size:var(--ds-fs-cap);color:var(--navy);line-height:1.5}
+.hc-why .ic{flex:none}
+@media (prefers-reduced-motion:reduce){.lca .more{transition:none}}
+
+/* ---- ONE glass recipe (from glisse: frost + highlight + rim, no library), shared by every secondary control ---- */
+:root{--ds-glass-bg:rgba(255,255,255,.62);--ds-glass-hl:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);--ds-glass-sh:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
+/* variants: secondary glass (.bs, sheet buttons, icon buttons on ivory) and glass chip (.chip off) */
+:is(.bs,.chip:not(.on),.ib:not(.gphoto)):not(:disabled){background-color:var(--ds-glass-bg);background-image:var(--ds-glass-hl);-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:var(--ds-glass-sh);border-color:transparent;color:var(--ink)}
+.bs:not(:disabled){color:var(--navy)}
+.bs:disabled{background:rgba(31,29,26,.05);box-shadow:none;color:#8A857C}
+/* soft press on every button family */
+:is(.bp,.bs,.chip,.ib,.send,.hs-sendb,.lca .cacts button,.hc-go,.r-cp):not(:disabled):active{transform:scale(.96);transition:transform var(--ds-t-fast) var(--ds-ease)}
+@media (prefers-reduced-motion:reduce){:is(.bp,.bs,.chip,.ib,.send,.hs-sendb,.lca .cacts button,.hc-go):active{transition:none}}
+
+/* ---- list header: title row (back + title + count), then the sort row with the round filter at its physical left ---- */
+.r-lh{align-items:center}
+.r-lt{flex:1;display:grid;gap:0;min-width:0}
+.r-lt h1{margin:0}
+.r-sort .r-fb{margin-inline-start:auto;width:var(--h-chip);padding:0;justify-content:center;border-radius:50%}
+.r-sort .r-fb .ic{width:20px;height:20px}
+.r-fb .r-bd{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--navy);color:#fff;font:700 11px/18px sans-serif;text-align:center;font-style:normal}
+.r-sort .r-fb::after{inset:-4px}

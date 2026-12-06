@@ -50,9 +50,9 @@ const fcount=()=>(L.F.type.length?1:0)+(L.F.open?1:0)+(L.F.cheap?1:0);
 function renderList(){const pg=views.section.querySelector('.page');let ks=lpool();
   if(L.sort==='cheap')ks=ks.slice().sort((a,b)=>(AGP[a].p||9999)-(AGP[b].p||9999)||AGP[a].t-AGP[b].t);
   const n=fcount();
-  pg.innerHTML='<div class="row g3"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><h1 class="t-head sw" style="flex:1">'+CATN[L.cat]+'</h1>'+
-    '<button class="ib glass rim press r-fb" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','s20')+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
-    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">الأوفر</button><span class="muted t-cap" style="margin-inline-start:auto">'+AR(ks.length)+' مكان</span></div>'+
+  pg.innerHTML='<div class="row g3 r-lh"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><div class="r-lt"><h1 class="t-head sw">'+CATN[L.cat]+'</h1><span class="muted t-cap">'+AR(ks.length)+' مكان</span></div></div>'+
+    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">الأوفر</button>'+
+    '<button class="chip r-fb" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','s20')+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
     (ks.length?'<div class="stack g3">'+ks.map(k=>placeCard(k,'feature')).join('')+'</div>':'<div class="empty"><p class="t-body">ما فيه أماكن بهالتصفية.</p><button class="chip on" data-lclear>امسح التصفية</button></div>');}
 function openList(cat){L.cat=cat;L.sort='near';L.F={type:[],open:false,cheap:false};renderList();show('section');const s=views.section.querySelector('.scroll');if(s)s.scrollTop=0;}
 L.render=renderList;L.pool=lpool;

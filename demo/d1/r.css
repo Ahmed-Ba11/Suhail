@@ -51,31 +51,3 @@ a.bp,a.bs{text-decoration:none}
 .dp-pb section>h4{margin:0 0 -2px}
 .dp-pb section:empty,.dp-pb [hidden]{display:none}
 
-/* ===== D1-V2 batch 1 (v4 anatomy: clear photo, no mask, no scrim; one light surface joined to the photo) ===== */
-.lca,.hc{background:#FFFDF9;box-shadow:inset 0 0 0 .5px rgba(31,29,26,.08),0 12px 30px -16px rgba(31,29,26,.28)}
-.lca .media img{-webkit-mask-image:none;mask-image:none}
-.lca .media,.lca.x .media{height:148px}
-.hc-ph::after,.lca .media::after,.pl-hero::after{display:none}
-.lca .bd{padding:12px 14px 14px;gap:10px}
-.lca :is(h3,p,dl,dd),.hc :is(b,p,span){margin:0}
-.lca h3{line-height:1.4}
-.hc-in{background:#FFFDF9;padding:12px 14px 14px;gap:6px}
-.hc-why{display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--navy);line-height:1.5}
-.hc-why .ic{flex:none}
-/* tools: physical LEFT of the image container (save + map), «دلّني» bottom-left; back stays top-right */
-.r-tools,.r-tools.rl{inset-inline-start:auto;left:12px;right:auto;top:12px}
-.hc-go{inset-inline-start:auto;left:10px;right:auto;bottom:10px}
-/* adaptive light glass: frosted white ~66%, ink glyphs, hairline + soft shadow; legible on light and dark photos from the first frame */
-.r-tools .ib,.hc-go,.pl-hero #placeTop .ib{background:rgba(255,255,255,.66)!important;color:var(--ink)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.85),0 0 0 .5px rgba(31,29,26,.16),0 6px 16px -6px rgba(0,0,0,.35)!important;filter:none}
-.r-tools .ib svg,.hc-go svg,.pl-hero #placeTop .ib svg,.hc-go{color:var(--ink);text-shadow:none}
-.r-tools .ib[aria-pressed="true"]{background:rgba(255,255,255,.9)!important;color:var(--navy)!important}
-.r-tools .ib[aria-pressed="true"] svg{fill:currentColor}
-/* filter apply: navy primary when it can apply, clearly inert at zero */
-.sh-foot .bp[data-fapply]:not(:disabled){color:#fff!important;background-color:#1F2150!important;background-image:linear-gradient(180deg,#2B2E5C,#17193A)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(23,25,58,.6)!important}
-.sh-foot .bp[data-fapply]:disabled{background:rgba(31,29,26,.06)!important;background-image:none!important;color:var(--muted)!important;box-shadow:none!important}
-/* list card spacing: the collapsed «more» row (height 0) still paid two grid gaps; cancel one, and drop the inherited .info margin */
-.lca .bd{gap:8px}
-.lca .info{margin:0}
-.lca:not(.x) .more{margin-top:-8px}
-.lca .more{transition:grid-template-rows .3s cubic-bezier(0.2,0,0,1),margin-top .3s cubic-bezier(0.2,0,0,1)}
-.lca .cacts{margin-top:2px}
