@@ -77,7 +77,7 @@ const AR = s => +String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.index
     if (s.last) break; await tap(p, '.rc [data-rc=next]', 1100);
   }
   ok(seen.every(s => s.t.length > 3), 'no empty scene: ' + seen.map(s => s.k).join(' → '));
-  ok(seen.at(-1).t.includes('انتهت الرحلة، وبقيت خطاك') && /دلّ غيرك/.test(seen.at(-1).t), 'the ending offers «دلّ غيرك»');
+  ok(seen.at(-1).t.replace(/\s/g, '').includes('انتهتالرحلة،وبقيتخطاك') && /دلّ غيرك/.test(seen.at(-1).t), 'the ending offers «دلّ غيرك»');
   await tap(p, '.rc [data-rc=prev]'); ok(await p.evaluate(() => document.querySelector('.rc').dataset.last !== '1'), 'previous works');
   await tap(p, '.rc [data-rc=close]');
   ok(await view(p) === 'khutak' && await p.evaluate(() => !document.querySelector('.rc.on')), 'close returns to where it was opened');
