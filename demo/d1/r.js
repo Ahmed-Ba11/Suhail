@@ -26,7 +26,7 @@ function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');
   return '<article class="hc"><button type="button" class="hc-hit" data-place="'+k+'" aria-label="تفاصيل '+esc(P.n)+'"></button>'+
     '<div class="hc-ph"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async">'+tools(k)+
-    '<a class="hc-go gphoto rim press" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
+    '<a class="hc-go gphoto rim press" data-jdir="'+k+'" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
     '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span>'+(why?'<span class="hc-why">'+icon('go','s16')+esc(why)+'</span>':'')+'</div></article>';}
 window.__r.hc=hc;
 const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+'</div>'+(b||'')+'</div>';
@@ -68,12 +68,16 @@ document.addEventListener('click',e=>{let b;
 /* map: pins and cards are the city's own places */
 const MP=[[114,300],[164,250],[72,362],[306,470],[150,560],[316,236]];
 let MAPCAT='cafe';
-function renderMap(){const c=cityId(),ks=keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
-  const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
-  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat})));
-  $('#nearLbl').textContent=ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
-  const tip=$('#tip');if(tip)tip.textContent=ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
-  $('#mapChips').innerHTML=CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
+function renderMap(){const c=cityId(),J=window.__j,all=J?J.MISH.ids:[];if(MAPCAT==='mish'&&!all.length)MAPCAT='cafe';
+  const mish=MAPCAT==='mish',ks=mish?all.slice():keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
+  const nx=mish?J.next():null,slots=ks.slice().sort(),stOf=k=>!mish?'':J.status(k)==='visited'?'done':J.status(k)==='skipped'?'skip':k===nx?'next':'';
+  const stTxt=(k,i)=>!mish?'':'<span class="t-cap muted">'+({done:'زرتها',skip:'تخطّيتها',next:'المحطة الجاية'}[stOf(k)]||'المحطة '+AR(i+1))+'</span>';
+  const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1">'+stTxt(k,i)+'<b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
+  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat,state:stOf(k),slot:mish?slots.indexOf(k):null})),mish?{route:true,sel:Math.max(0,ks.indexOf(nx))}:null);
+  $('#nearLbl').textContent=mish?'مشوارك: '+AR(ks.length)+(ks.length===1?' محطة':' محطات'):ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
+  const tip=$('#tip');if(tip)tip.textContent=mish?'الخط يوريك ترتيب محطاتك، مو طريق السيارة.':ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
+  $('#mapChips').innerHTML=(all.length?'<button class="chip'+(mish?' on glass-off':' glass rim')+'" style="border:none" data-mc="mish">'+icon('route','s16')+'مشواري</button>':'')+CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
+window.__rmap={refresh:renderMap,mish(){MAPCAT='mish';show('map');renderMap();}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;MAPCAT=b.dataset.mc;renderMap();});
 const _ac=applyCity;applyCity=function(){_ac();renderMap();renderList();};
 

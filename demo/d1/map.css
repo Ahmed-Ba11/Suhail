@@ -24,3 +24,8 @@
 /* N03 global rule: a place name is always written in full. Names wrap (2 lines or more) instead of being cut with an ellipsis. */
 .pc-name b,.pc.row-v .pc-txt b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
 .pc-name small,.pc.row-v .pc-txt span{white-space:normal;overflow:visible;text-overflow:clip}
+.mk-t{position:absolute;left:0;top:-39px;transform:translateX(-50%);white-space:nowrap;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.6;color:var(--navy);background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(29,31,66,.2);pointer-events:none}
+.mk.nx .mk-n{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--navy),0 8px 18px rgba(31,29,26,.25)}
+.mk.on .mk-t{top:-43px}
+.mk.done .mk-n,.mk.skip .mk-n{background:rgba(236,233,226,.95);color:rgba(29,31,66,.65)}
+.mk.done.on .mk-n{background:linear-gradient(180deg,#F8CB6E,#EBA838);color:var(--navy)}

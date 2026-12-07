@@ -16,7 +16,7 @@ function factsHTML(d){const c=factCells(d,new Date());
 const CN={riyadh:'الرياض',jeddah:'جدة',makkah:'مكة'};
 function navUrl(k){const E=X[k],P=AGP[k];return E.nav||mapsUrl({n:P.n,gpid:E.gpid})||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.n+' '+(CN[E.city]||'مكة'));}
 directions=function(k){window.open(navUrl(k),'_blank','noopener');};
-window.__dp={nav:navUrl,model,facts:factsHTML,itemsLabel,open:k=>openState(X[k].hours,new Date()).state==='open'};
+window.__dp={nav:navUrl,state:(k,d)=>openState(X[k].hours,d).state,model,facts:factsHTML,itemsLabel,open:k=>openState(X[k].hours,new Date()).state==='open'};
 const prevRender=renderPlace;
 renderPlace=function(k){
   if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;

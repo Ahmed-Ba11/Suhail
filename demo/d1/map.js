@@ -7,7 +7,7 @@ const root=document.querySelector('[data-view=map] .map'),mr=document.getElement
 const AR2=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st={s:1,tx:0,ty:0,vw:0,vh:0};
-let samples=[],items=[],sel=-1,anim=0,raf=0,suppress=false,pendingFit=true,railLock=0,railRaf=0,lastTap={t:0,x:0,y:0};
+let route=false,samples=[],items=[],sel=-1,anim=0,raf=0,suppress=false,pendingFit=true,railLock=0,railRaf=0,lastTap={t:0,x:0,y:0};
 const P=new Map();let g=null;
 
 /* seeded street grid, one per city (stable between visits) */
@@ -38,7 +38,10 @@ const minS=()=>Math.max(MINS,st.vw/W,st.vh/H);
 function clampS(o){o.s=Math.min(MAXS,Math.max(minS(),o.s));o.tx=Math.min(0,Math.max(st.vw-W*o.s,o.tx));o.ty=Math.min(0,Math.max(st.vh-H*o.s,o.ty));return o;}
 function paint(){if(!st.vw||!ctx)return;const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#F3EFE7';c.fillRect(0,0,st.vw,st.vh);
   c.setTransform(dpr*st.s,0,0,dpr*st.s,dpr*st.tx,dpr*st.ty);c.lineCap='round';c.lineJoin='round';
-  for(const o of wops){if(o.fill){c.fillStyle=o.fill;c.fill(o.p);}else{c.strokeStyle=o.stroke;c.lineWidth=o.w;c.stroke(o.p);}}}
+  for(const o of wops){if(o.fill){c.fillStyle=o.fill;c.fill(o.p);}else{c.strokeStyle=o.stroke;c.lineWidth=o.w;c.stroke(o.p);}}
+  if(route&&items.length>1){const line=(a,b,col,w,dash)=>{c.beginPath();c.moveTo(items[a].x,items[a].y);for(let i=a+1;i<=b;i++)c.lineTo(items[i].x,items[i].y);c.strokeStyle=col;c.lineWidth=w/st.s;c.setLineDash(dash?[2/st.s,9/st.s]:[]);c.stroke();};
+    let d=0;while(d<items.length-1&&items[d].state==='done')d++;
+    line(0,items.length-1,'#fff',9,false);if(d)line(0,d,'rgba(29,31,66,.35)',4,false);line(d,items.length-1,'#1D1F42',4,false);c.setLineDash([]);}}
 function draw(){raf=0;paint();
   for(const it of items)it.el.style.transform='translate3d('+(st.tx+it.x*st.s)+'px,'+(st.ty+it.y*st.s)+'px,0)';}
 const sched=()=>{if(!raf)raf=requestAnimationFrame(draw);};
@@ -64,11 +67,12 @@ function select(i,o){o=o||{};if(i<0||i>=items.length)return;sel=i;
   if(mr)mr.querySelectorAll('.rcard').forEach((c,j)=>c.classList.toggle('focus',j===i));
   if(o.scroll&&mr){const c=mr.querySelector('[data-i="'+i+'"]');if(c){railLock=performance.now()+900;c.scrollIntoView({behavior:rm()?'auto':'smooth',inline:'center',block:'nearest'});}}
   if(o.pan)panIn(i);}
-function set(list){const c=window.__r?__r.cityId():'x';wops=worldOps(c);pins.innerHTML='';
-  items=list.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='mk';b.dataset.mpin=i;b.setAttribute('aria-label',p.n+(p.p?'، ≈ '+AR2(p.p)+' ر.س':''));
-    b.innerHTML=(p.p?'<span class="mk-n mk-p num">≈'+AR2(p.p)+'<small>ر.س</small></span>':'<span class="mk-n mk-i"><svg class="ic s20" aria-hidden="true"><use href="#i-'+({cafe:'cup',restaurant:'dish',event:'ticket',tourism:'pin'}[p.cat]||'pin')+'"/></svg></span>')+'<span class="mk-l">'+p.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>';pins.append(b);
-    const pz=POS[i%POS.length];return{el:b,x:W/2+pz[0],y:H/2+pz[1]};});
-  sel=-1;if(items.length)select(0,{});fit(0);railTo(0);}
+const posOf=i=>POS[i]||[Math.round(Math.cos(i*2.4)*(230+i*6)),Math.round(Math.sin(i*2.4)*(260+i*6))];
+function set(list,o){const c=window.__r?__r.cityId():'x';wops=worldOps(c);pins.innerHTML='';route=!!(o&&o.route);
+  items=list.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='mk'+(p.state==='done'?' done':p.state==='next'?' nx':p.state==='skip'?' skip':'');b.dataset.mpin=i;b.setAttribute('aria-label',p.n+(p.p?'، ≈ '+AR2(p.p)+' ر.س':'')+(p.state==='done'?'، زرتها':p.state==='next'?'، المحطة الجاية':p.state==='skip'?'، تخطّيتها':''));
+    b.innerHTML=(p.p?'<span class="mk-n mk-p num">≈'+AR2(p.p)+'<small>ر.س</small></span>':'<span class="mk-n mk-i"><svg class="ic s20" aria-hidden="true"><use href="#i-'+({cafe:'cup',restaurant:'dish',event:'ticket',tourism:'pin'}[p.cat]||'pin')+'"/></svg></span>')+'<span class="mk-l">'+p.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'+(p.state==='done'?'<span class="mk-t">✓ زرتها</span>':p.state==='next'?'<span class="mk-t">الجاية</span>':'');pins.append(b);
+    const pz=posOf(p.slot!=null?p.slot:i);return{el:b,x:W/2+pz[0],y:H/2+pz[1],state:p.state};});
+  const s0=o&&o.sel||0;sel=-1;if(items.length)select(s0,{});fit(0);railTo(s0);if(s0)panIn(s0);}
 
 /* gestures */
 const mid=()=>{const a=[...P.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};};
@@ -112,5 +116,5 @@ function measure(){const m=root.getBoundingClientRect();if(!m.width)return;const
   if(pendingFit||first)fit(0);else{clampS(st);draw();}
   railTo(sel);}
 new ResizeObserver(measure).observe(root);
-window.__map={set,select,fit,state:()=>({...st,sel,n:items.length,minS:minS(),MAXS}),pinPos:i=>{const it=items[i];if(!it)return null;const b=it.el.querySelector('.mk-n').getBoundingClientRect(),m=root.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2};}};
+window.__map={set,select,fit,state:()=>({...st,sel,n:items.length,route:route?items.length:0,minS:minS(),MAXS}),pinPos:i=>{const it=items[i];if(!it)return null;const b=it.el.querySelector('.mk-n').getBoundingClientRect(),m=root.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2};}};
 }

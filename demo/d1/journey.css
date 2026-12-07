@@ -1,0 +1,33 @@
+/* D2 Journey: plan, journey, visit sheet, home entry. Light glass only; navy stays on «دلّني» (.dp-cta). */
+.j-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.j-row>.bs{flex:1 1 auto;padding:0 14px;font-size:14px;min-height:44px}
+.j-row>.chip{min-height:36px}
+.j-row>.chip:disabled{opacity:.4;cursor:default}
+.j-wide{width:100%;flex:none}
+.j-self{align-self:flex-start}
+.j-link{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--navy);min-height:44px;cursor:pointer;align-self:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.j-stop{display:flex;flex-direction:column;gap:8px}
+.j-mi{display:flex;align-items:center;gap:8px}.j-mi .li{flex:1;min-width:0}
+[data-view=plan] .txt b,[data-view=journey] .txt b,#visitBody .txt b{white-space:normal;overflow-wrap:anywhere}
+[data-view=plan] .txt,[data-view=journey] .txt,#visitBody .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+[data-view=plan] .page{padding-bottom:140px}
+.bp.j-dir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex:none;text-decoration:none}
+.sheet.j-body{position:static;transform:none;max-height:none;background:none;box-shadow:none;border-radius:0;transition:none;display:flex;flex-direction:column;gap:16px;overflow:visible}
+.j-body>#jSub:empty,.j-body>#jNext:empty{display:none}
+.j-body .br-j{margin:0}
+.j-body .tl:empty{display:none}
+.j-body .dot.j-on{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.j-body .dot.j-off{opacity:.45}
+.j-body .stop .j-row{margin-top:8px}
+#visitBody{max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.j-spend{display:flex;flex-direction:column;gap:6px}
+.j-spend input{height:52px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);padding:0 16px;font:inherit;font-size:18px;color:var(--ink)}
+.j-spend input:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.j-err{color:#8A2A1E;margin:0}.j-err:empty{display:none}
+#jHome{margin-top:var(--s4)}
+#jHome[hidden]{display:none}
+.j-home{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-m)}
+.j-home img{width:28px;height:28px;flex:none}
+.j-home span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.j-home small{font-size:13px;color:var(--muted)}
+.chip.j-addp{align-self:flex-start;margin-top:10px;min-height:40px}

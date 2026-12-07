@@ -60,6 +60,8 @@ for (const w of [393, 360]) {
   await p.mouse.move(pp.x, pp.y); await p.mouse.down(); await p.mouse.move(pp.x + 40, pp.y + 30, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(1500);
   ok((await S(p)).sel === selB && (await curView(p)) === 'map', 'drag that starts on a marker neither selects nor opens');
   // small wobble (<=8px) on a marker = tap -> selects
+  // recentre first: how far the previous drag glides depends on timing and can carry marker 4 off screen
+  await p.evaluate(() => __map.fit(0)); await p.waitForTimeout(300);
   const pw = await p.evaluate(() => __map.pinPos(3));
   await p.mouse.move(pw.x, pw.y); await p.mouse.down(); await p.mouse.move(pw.x + 3, pw.y + 2); await p.mouse.up(); await p.waitForTimeout(700);
   ok((await S(p)).sel === 3, 'tap with <=8px wobble selects marker 4');

@@ -1213,20 +1213,55 @@ a.bp,a.bs{text-decoration:none}
 /* N03 global rule: a place name is always written in full. Names wrap (2 lines or more) instead of being cut with an ellipsis. */
 .pc-name b,.pc.row-v .pc-txt b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
 .pc-name small,.pc.row-v .pc-txt span{white-space:normal;overflow:visible;text-overflow:clip}
+.mk-t{position:absolute;left:0;top:-39px;transform:translateX(-50%);white-space:nowrap;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.6;color:var(--navy);background:rgba(255,255,255,.94);box-shadow:0 0 0 1px rgba(29,31,66,.2);pointer-events:none}
+.mk.nx .mk-n{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--navy),0 8px 18px rgba(31,29,26,.25)}
+.mk.on .mk-t{top:-43px}
+.mk.done .mk-n,.mk.skip .mk-n{background:rgba(236,233,226,.95);color:rgba(29,31,66,.65)}
+.mk.done.on .mk-n{background:linear-gradient(180deg,#F8CB6E,#EBA838);color:var(--navy)}
 /* D2 Agent: what Suhail executed (real tool events only), demo note, mishwar list, journey panel */
 .br-tr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 .br-tr span{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;padding:3px 10px 3px 8px;border-radius:999px;background:rgba(29,31,66,.07);color:var(--navy,#1D1F42)}
 .br-tr svg{width:14px;height:14px;stroke:currentColor;fill:none}
 .br-note{font-size:12px;line-height:1.5;color:var(--muted,#6b6a66);margin:6px 0 0}
-.br-mish{margin:var(--s5,20px) var(--m,16px) 0;display:flex;flex-direction:column;gap:8px}
-.br-mish[hidden]{display:none}
-.br-mi{display:flex;align-items:center;gap:8px}.br-mi .li{flex:1;min-width:0}
 .br-j{margin:var(--s3,12px) var(--m,16px) 0;display:flex;flex-direction:column;gap:10px}
 .br-jgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .br-jgo img{width:20px;height:20px}
 .br-jo:empty{display:none}.br-jo{display:flex;flex-direction:column;gap:10px}
 .br-wait{font-size:14px;color:var(--muted,#6b6a66)}
 .ag-alts{display:flex;gap:10px;overflow-x:auto}
+/* D2 Journey: plan, journey, visit sheet, home entry. Light glass only; navy stays on «دلّني» (.dp-cta). */
+.j-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.j-row>.bs{flex:1 1 auto;padding:0 14px;font-size:14px;min-height:44px}
+.j-row>.chip{min-height:36px}
+.j-row>.chip:disabled{opacity:.4;cursor:default}
+.j-wide{width:100%;flex:none}
+.j-self{align-self:flex-start}
+.j-link{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--navy);min-height:44px;cursor:pointer;align-self:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.j-stop{display:flex;flex-direction:column;gap:8px}
+.j-mi{display:flex;align-items:center;gap:8px}.j-mi .li{flex:1;min-width:0}
+[data-view=plan] .txt b,[data-view=journey] .txt b,#visitBody .txt b{white-space:normal;overflow-wrap:anywhere}
+[data-view=plan] .txt,[data-view=journey] .txt,#visitBody .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+[data-view=plan] .page{padding-bottom:140px}
+.bp.j-dir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;flex:none;text-decoration:none}
+.sheet.j-body{position:static;transform:none;max-height:none;background:none;box-shadow:none;border-radius:0;transition:none;display:flex;flex-direction:column;gap:16px;overflow:visible}
+.j-body>#jSub:empty,.j-body>#jNext:empty{display:none}
+.j-body .br-j{margin:0}
+.j-body .tl:empty{display:none}
+.j-body .dot.j-on{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.j-body .dot.j-off{opacity:.45}
+.j-body .stop .j-row{margin-top:8px}
+#visitBody{max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.j-spend{display:flex;flex-direction:column;gap:6px}
+.j-spend input{height:52px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface);padding:0 16px;font:inherit;font-size:18px;color:var(--ink)}
+.j-spend input:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.j-err{color:#8A2A1E;margin:0}.j-err:empty{display:none}
+#jHome{margin-top:var(--s4)}
+#jHome[hidden]{display:none}
+.j-home{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-m)}
+.j-home img{width:28px;height:28px;flex:none}
+.j-home span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.j-home small{font-size:13px;color:var(--muted)}
+.chip.j-addp{align-self:flex-start;margin-top:10px;min-height:40px}
 /* ===== D1 design-system layer (derived from DESIGN.md + the approved v4 references; unifies, invents nothing) =====
    primitives -> semantic -> component. Loaded LAST so one set of values wins over the scattered ones.
    Base v24 tokens (--ink --muted --navy --line --s1..s8) are reused, never redefined. */
@@ -2471,7 +2506,7 @@ function factsHTML(d){const c=factCells(d,new Date());
 const CN={riyadh:'الرياض',jeddah:'جدة',makkah:'مكة'};
 function navUrl(k){const E=X[k],P=AGP[k];return E.nav||mapsUrl({n:P.n,gpid:E.gpid})||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.n+' '+(CN[E.city]||'مكة'));}
 directions=function(k){window.open(navUrl(k),'_blank','noopener');};
-window.__dp={nav:navUrl,model,facts:factsHTML,itemsLabel,open:k=>openState(X[k].hours,new Date()).state==='open'};
+window.__dp={nav:navUrl,state:(k,d)=>openState(X[k].hours,d).state,model,facts:factsHTML,itemsLabel,open:k=>openState(X[k].hours,new Date()).state==='open'};
 const prevRender=renderPlace;
 renderPlace=function(k){
   if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;
@@ -2603,7 +2638,7 @@ const root=document.querySelector('[data-view=map] .map'),mr=document.getElement
 const AR2=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st={s:1,tx:0,ty:0,vw:0,vh:0};
-let samples=[],items=[],sel=-1,anim=0,raf=0,suppress=false,pendingFit=true,railLock=0,railRaf=0,lastTap={t:0,x:0,y:0};
+let route=false,samples=[],items=[],sel=-1,anim=0,raf=0,suppress=false,pendingFit=true,railLock=0,railRaf=0,lastTap={t:0,x:0,y:0};
 const P=new Map();let g=null;
 
 /* seeded street grid, one per city (stable between visits) */
@@ -2634,7 +2669,10 @@ const minS=()=>Math.max(MINS,st.vw/W,st.vh/H);
 function clampS(o){o.s=Math.min(MAXS,Math.max(minS(),o.s));o.tx=Math.min(0,Math.max(st.vw-W*o.s,o.tx));o.ty=Math.min(0,Math.max(st.vh-H*o.s,o.ty));return o;}
 function paint(){if(!st.vw||!ctx)return;const c=ctx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#F3EFE7';c.fillRect(0,0,st.vw,st.vh);
   c.setTransform(dpr*st.s,0,0,dpr*st.s,dpr*st.tx,dpr*st.ty);c.lineCap='round';c.lineJoin='round';
-  for(const o of wops){if(o.fill){c.fillStyle=o.fill;c.fill(o.p);}else{c.strokeStyle=o.stroke;c.lineWidth=o.w;c.stroke(o.p);}}}
+  for(const o of wops){if(o.fill){c.fillStyle=o.fill;c.fill(o.p);}else{c.strokeStyle=o.stroke;c.lineWidth=o.w;c.stroke(o.p);}}
+  if(route&&items.length>1){const line=(a,b,col,w,dash)=>{c.beginPath();c.moveTo(items[a].x,items[a].y);for(let i=a+1;i<=b;i++)c.lineTo(items[i].x,items[i].y);c.strokeStyle=col;c.lineWidth=w/st.s;c.setLineDash(dash?[2/st.s,9/st.s]:[]);c.stroke();};
+    let d=0;while(d<items.length-1&&items[d].state==='done')d++;
+    line(0,items.length-1,'#fff',9,false);if(d)line(0,d,'rgba(29,31,66,.35)',4,false);line(d,items.length-1,'#1D1F42',4,false);c.setLineDash([]);}}
 function draw(){raf=0;paint();
   for(const it of items)it.el.style.transform='translate3d('+(st.tx+it.x*st.s)+'px,'+(st.ty+it.y*st.s)+'px,0)';}
 const sched=()=>{if(!raf)raf=requestAnimationFrame(draw);};
@@ -2660,11 +2698,12 @@ function select(i,o){o=o||{};if(i<0||i>=items.length)return;sel=i;
   if(mr)mr.querySelectorAll('.rcard').forEach((c,j)=>c.classList.toggle('focus',j===i));
   if(o.scroll&&mr){const c=mr.querySelector('[data-i="'+i+'"]');if(c){railLock=performance.now()+900;c.scrollIntoView({behavior:rm()?'auto':'smooth',inline:'center',block:'nearest'});}}
   if(o.pan)panIn(i);}
-function set(list){const c=window.__r?__r.cityId():'x';wops=worldOps(c);pins.innerHTML='';
-  items=list.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='mk';b.dataset.mpin=i;b.setAttribute('aria-label',p.n+(p.p?'، ≈ '+AR2(p.p)+' ر.س':''));
-    b.innerHTML=(p.p?'<span class="mk-n mk-p num">≈'+AR2(p.p)+'<small>ر.س</small></span>':'<span class="mk-n mk-i"><svg class="ic s20" aria-hidden="true"><use href="#i-'+({cafe:'cup',restaurant:'dish',event:'ticket',tourism:'pin'}[p.cat]||'pin')+'"/></svg></span>')+'<span class="mk-l">'+p.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>';pins.append(b);
-    const pz=POS[i%POS.length];return{el:b,x:W/2+pz[0],y:H/2+pz[1]};});
-  sel=-1;if(items.length)select(0,{});fit(0);railTo(0);}
+const posOf=i=>POS[i]||[Math.round(Math.cos(i*2.4)*(230+i*6)),Math.round(Math.sin(i*2.4)*(260+i*6))];
+function set(list,o){const c=window.__r?__r.cityId():'x';wops=worldOps(c);pins.innerHTML='';route=!!(o&&o.route);
+  items=list.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='mk'+(p.state==='done'?' done':p.state==='next'?' nx':p.state==='skip'?' skip':'');b.dataset.mpin=i;b.setAttribute('aria-label',p.n+(p.p?'، ≈ '+AR2(p.p)+' ر.س':'')+(p.state==='done'?'، زرتها':p.state==='next'?'، المحطة الجاية':p.state==='skip'?'، تخطّيتها':''));
+    b.innerHTML=(p.p?'<span class="mk-n mk-p num">≈'+AR2(p.p)+'<small>ر.س</small></span>':'<span class="mk-n mk-i"><svg class="ic s20" aria-hidden="true"><use href="#i-'+({cafe:'cup',restaurant:'dish',event:'ticket',tourism:'pin'}[p.cat]||'pin')+'"/></svg></span>')+'<span class="mk-l">'+p.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'+(p.state==='done'?'<span class="mk-t">✓ زرتها</span>':p.state==='next'?'<span class="mk-t">الجاية</span>':'');pins.append(b);
+    const pz=posOf(p.slot!=null?p.slot:i);return{el:b,x:W/2+pz[0],y:H/2+pz[1],state:p.state};});
+  const s0=o&&o.sel||0;sel=-1;if(items.length)select(s0,{});fit(0);railTo(s0);if(s0)panIn(s0);}
 
 /* gestures */
 const mid=()=>{const a=[...P.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};};
@@ -2708,7 +2747,7 @@ function measure(){const m=root.getBoundingClientRect();if(!m.width)return;const
   if(pendingFit||first)fit(0);else{clampS(st);draw();}
   railTo(sel);}
 new ResizeObserver(measure).observe(root);
-window.__map={set,select,fit,state:()=>({...st,sel,n:items.length,minS:minS(),MAXS}),pinPos:i=>{const it=items[i];if(!it)return null;const b=it.el.querySelector('.mk-n').getBoundingClientRect(),m=root.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2};}};
+window.__map={set,select,fit,state:()=>({...st,sel,n:items.length,route:route?items.length:0,minS:minS(),MAXS}),pinPos:i=>{const it=items[i];if(!it)return null;const b=it.el.querySelector('.mk-n').getBoundingClientRect(),m=root.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2};}};
 }
 
 /* D1-R: city-pure home / list / map, visitor popup, save+map tools, replace-detail back contract.
@@ -2739,7 +2778,7 @@ function hc(k,why){const P=AGP[k],E=X[k],one=P.type.split(' · ')[0];
   const f='<span class="num">≈'+AR(P.t)+' د بالسيارة</span>'+(P.p?'<span class="num">≈'+AR(P.p)+' ر.س</span>':'');
   return '<article class="hc"><button type="button" class="hc-hit" data-place="'+k+'" aria-label="تفاصيل '+esc(P.n)+'"></button>'+
     '<div class="hc-ph"><img src="img/'+P.img+'.jpg" alt="" loading="lazy" decoding="async">'+tools(k)+
-    '<a class="hc-go gphoto rim press" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
+    '<a class="hc-go gphoto rim press" data-jdir="'+k+'" href="'+esc(window.__dp?__dp.nav(k):'#')+'" target="_blank" rel="noopener" data-cp="'+esc(window.__dp?__dp.nav(k):'')+'">'+icon('go','f s16')+'دلّني</a></div>'+
     '<div class="hc-in"><b class="sw">'+esc(P.n)+'</b><span class="hc-sub">'+esc(one)+(E.d?' · '+esc(E.d):'')+'</span><span class="hc-f">'+f+'</span>'+(why?'<span class="hc-why">'+icon('go','s16')+esc(why)+'</span>':'')+'</div></article>';}
 window.__r.hc=hc;
 const sec=(t,s,b)=>'<div class="h-sec"><div><h2 class="sw">'+t+'</h2>'+(s?'<p>'+s+'</p>':'')+'</div>'+(b||'')+'</div>';
@@ -2781,12 +2820,16 @@ document.addEventListener('click',e=>{let b;
 /* map: pins and cards are the city's own places */
 const MP=[[114,300],[164,250],[72,362],[306,470],[150,560],[316,236]];
 let MAPCAT='cafe';
-function renderMap(){const c=cityId(),ks=keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
-  const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
-  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat})));
-  $('#nearLbl').textContent=ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
-  const tip=$('#tip');if(tip)tip.textContent=ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
-  $('#mapChips').innerHTML=CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
+function renderMap(){const c=cityId(),J=window.__j,all=J?J.MISH.ids:[];if(MAPCAT==='mish'&&!all.length)MAPCAT='cafe';
+  const mish=MAPCAT==='mish',ks=mish?all.slice():keys(c,MAPCAT==='all'?['cafe','restaurant','event','tourism']:MAPCAT).slice(0,6);
+  const nx=mish?J.next():null,slots=ks.slice().sort(),stOf=k=>!mish?'':J.status(k)==='visited'?'done':J.status(k)==='skipped'?'skip':k===nx?'next':'';
+  const stTxt=(k,i)=>!mish?'':'<span class="t-cap muted">'+({done:'زرتها',skip:'تخطّيتها',next:'المحطة الجاية'}[stOf(k)]||'المحطة '+AR(i+1))+'</span>';
+  const mr=$('#mapRail');mr.innerHTML=ks.map((k,i)=>'<button class="rcard'+(i===0?' focus':'')+'" data-i="'+i+'" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt stack g1" style="flex:1">'+stTxt(k,i)+'<b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(AGP[k].type.split(' · ')[0])+(X[k].d?' · '+esc(X[k].d):'')+'</span><b class="t-cap num" style="font-size:13px">'+(AGP[k].p?'<i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'<span class="muted" style="font-weight:400">الصرف غير مؤكد</span>')+'</b></span></button>').join('');
+  window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat,state:stOf(k),slot:mish?slots.indexOf(k):null})),mish?{route:true,sel:Math.max(0,ks.indexOf(nx))}:null);
+  $('#nearLbl').textContent=mish?'مشوارك: '+AR(ks.length)+(ks.length===1?' محطة':' محطات'):ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
+  const tip=$('#tip');if(tip)tip.textContent=mish?'الخط يوريك ترتيب محطاتك، مو طريق السيارة.':ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
+  $('#mapChips').innerHTML=(all.length?'<button class="chip'+(mish?' on glass-off':' glass rim')+'" style="border:none" data-mc="mish">'+icon('route','s16')+'مشواري</button>':'')+CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
+window.__rmap={refresh:renderMap,mish(){MAPCAT='mish';show('map');renderMap();}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;MAPCAT=b.dataset.mc;renderMap();});
 const _ac=applyCity;applyCity=function(){_ac();renderMap();renderList();};
 
@@ -2833,7 +2876,7 @@ let SSY=0;const _ss=show;show=function(id,push){const cv=current;if(cv==='sectio
   _ss(id,push);if(id==='section'&&push===false&&cv!=='section'){const sc=views.section.querySelector('.scroll');requestAnimationFrame(()=>{if(sc)sc.scrollTop=SSY;});}};
 }
 
-/* D1-R F02: chat (INT/replies), plan and journey are generated from the selected city's real places; no legacy names anywhere. */
+/* D1-R F02: chat (INT/replies) is generated from the selected city's real places; no legacy names anywhere. */
 {
 const R=window.__r,AR=R.AR,nm=k=>AGP[k].n,one=k=>AGP[k].type.split(' · ')[0];
 function pools(){const c=R.cityId();return{cafe:R.keys(c,'cafe'),rest:R.keys(c,'restaurant'),ev:R.keys(c,'event'),tour:R.keys(c,'tourism')};}
@@ -2851,23 +2894,236 @@ function build(){const P=pools(),cn=CITIES[WL.ci].n,food=[...P.cafe,...P.rest],l
   mk('landmark',S('أفهم طلبك: معلم','أدوّر في معالم '+cn,'أرتّبها حسب القرب'),P.tour,'من معالم '+cn,['رتّبها في مشوار','شي ثاني'],['معلم'],(b,a)=>nm(b)+' من معالم '+cn+(a.length?'، وعندك بدائل.':'.'));
   const ks=['late','dinner','events','newp','landmark'];const qs=['قهوة تقفل متأخر','عشا قريب منك','وش الفعاليات؟','مكان جديد ما جربته','معلم يستاهل الزيارة'];
   ks.forEach((k,i)=>{const b=INT[k].best?INT[k].best[0]:null;replies[i]=b?[qs[i],INT[k].say,AGP[b].img,nm(b)]:[qs[i],INT[k].say,'suhail-star','سهيل'];});
-  /* plan: tourism/event → cafe → restaurant */
-  const st=[P.tour[0]||P.ev[0],P.cafe[0],P.rest[0]].filter(Boolean),tm=['4:30 م','6:15 م','8:00 م'],alts=[P.tour.concat(P.ev).slice(1,3),P.cafe.slice(1,3),P.rest.slice(1,3)];
-  const tl=$('[data-view=plan] .tl');
-  if(tl)tl.innerHTML=st.map((k,i)=>'<div class="stop"><span class="dot">'+AR(i+1)+'</span><button class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt="'+esc(nm(k))+'"><span class="txt"><span class="t-cap muted num">'+tm[i]+' · ≈'+AR(AGP[k].t)+' د بالسيارة</span><b class="t-sub sw">'+esc(nm(k))+'</b><span class="t-cap muted">'+esc(one(k))+(AGP[k].p?' · <i class="ap">≈</i>'+AR(AGP[k].p)+' ر.س':'')+'</span></span></button>'+(alts[i].length?'<div class="alt"><span class="t-cap muted">بدائل:</span>'+alts[i].map(a=>'<button class="chip" data-place="'+a+'">'+esc(nm(a))+'</button>').join('')+'</div>':'')+'</div>').join('');
-  const pm=$('[data-view=plan] .msg.me');if(pm)pm.textContent='أبي أزور مكان، بعده قهوة وعشا.';
-  const ps=$('[data-view=plan] .msg.su');if(ps)ps.textContent='رتّبت لك '+AR(st.length)+' محطات في '+cn+'، والأوقات والمسافات تقديرية. ولكل محطة بدائل لو تبي تغيّر.';
-  /* journey */
-  const J=$('[data-view=journey]');if(!J)return;const done=P.cafe[0]||P.rest[0],next=P.rest[0]&&P.rest[0]!==done?P.rest[0]:(P.cafe[1]||P.cafe[0]);if(!done||!next)return;
-  const imgs=J.querySelectorAll('.map img');if(imgs[0])imgs[0].src='img/'+AGP[done].img+'.jpg';if(imgs[1])imgs[1].src='img/'+AGP[next].img+'.jpg';
-  const lab=[...J.querySelectorAll('.map span')].find(s=>/·/.test(s.textContent)&&/د$/.test(s.textContent.trim()));if(lab)lab.textContent=nm(next)+' · ≈'+AR(AGP[next].t)+' د';
-  const sub=J.querySelector('.sheet .t-body');if(sub)sub.textContent='المحطة الجاية في '+cn+': '+nm(next)+'، وبديل جاهز لو غيّرت رأيك.';
-  const jt=J.querySelector('.tl');if(jt)jt.innerHTML='<div class="stop row between" style="min-height:24px"><span class="dot"><svg class="ic s16"><use href="#i-check"/></svg></span><span class="muted t-body" style="font-size:14px">'+esc(nm(done))+'</span></div>'+
-    '<div class="stop"><span class="dot" style="background:#fff;border:2px solid var(--navy)"></span><button class="li press" data-place="'+next+'"><img src="img/'+AGP[next].img+'.jpg" alt=""><span class="txt"><b class="t-sub sw">'+esc(nm(next))+'</b><span class="t-cap muted">'+esc(one(next))+' · ≈'+AR(AGP[next].t)+' د</span>'+(AGP[next].p?'<span class="t-cap num"><i class="ap">≈</i>'+AR(AGP[next].p)+' ر.س</span>':'')+'</span></button></div>'+
-    '<div class="stop row between" style="min-height:24px"><span class="dot" style="background:transparent;border:2px dashed rgba(29,31,66,.35)"></span><span class="faint t-body" style="font-size:14px">بعده؟</span><button class="navy" data-go="plan" style="border:none;background:none;font-weight:700;cursor:pointer;font-size:13px;min-height:44px">رتّب باقي المشوار</button></div>';
-  const jb=J.querySelector('.sheet > div:last-child');if(jb&&window.__dp)jb.innerHTML='<a class="bp" style="display:flex;justify-content:center;width:100%" href="'+esc(__dp.nav(next))+'" target="_blank" rel="noopener">دلّني على '+esc(nm(next))+'</a>';}
+}
 const _a=applyCity;applyCity=function(){_a();build();};
 build();
+}
+
+/* D2 Journey: one mishwar state for plan, journey, home, place page, map and the brain.
+   A visit exists only after the user says «إيه، رحت». No coordinates in the data, so ordering uses stop kind, published hours and neighbourhood only. */
+{
+const R=window.__r,AR=R.AR;
+const cityId=()=>CITIES[WL.ci].id,cityN=()=>CITIES[WL.ci].n;
+const inCity=k=>!!(X[k]&&X[k].real&&X[k].city===cityId());
+const nm=k=>AGP[k].n;
+const CATK={cafe:'كافيه',restaurant:'مطعم',event:'فعالية',tourism:'معلم'};
+const kind=k=>(X[k].sub&&X[k].sub[0])||CATK[X[k].cat];
+const meta=k=>esc(kind(k))+(X[k].d?' · '+esc(X[k].d):'');
+const MOOD={liked:'أعجبتني',ok:'عادية',no:'ما ناسبتني'};
+const STARTS={now:'الحين',asr:'العصر',night:'بالليل'};
+const read=(k,d)=>{try{const v=JSON.parse(store.get(k)||'null');return v==null?d:v;}catch(e){return d;}};
+
+/* ---------- state ---------- */
+let ids=[],J={start:null,manual:false,st:{},pend:null},PROP=null,WANT=null,ADD=null,SHEET=null,tried={};
+const IK=()=>'suhail.mish.'+cityId(),JK=()=>'suhail.jour.'+cityId();
+function load(){const a=read(IK(),[]);ids=Array.isArray(a)?[...new Set(a.filter(inCity))]:[];
+  const j=read(JK(),null),o=j&&typeof j==='object'?j:{};
+  J={start:STARTS[o.start]?o.start:null,manual:!!o.manual,st:{},pend:o.pend&&inCity(o.pend.id)?{id:o.pend.id,asked:!!o.pend.asked}:null};
+  for(const k of ids)if(o.st&&o.st[k]&&o.st[k].s)J.st[k]=o.st[k];
+  PROP=null;WANT=null;ADD=null;SHEET=null;tried={};}
+function save(){store.set(IK(),JSON.stringify(ids));store.set(JK(),JSON.stringify(J));}
+const visits=()=>{const v=read('suhail.visits',[]);return Array.isArray(v)?v.filter(x=>x&&x.id):[];};
+const putVisits=v=>store.set('suhail.visits',JSON.stringify(v));
+const status=k=>(J.st[k]&&J.st[k].s)||'planned';
+const done=k=>status(k)==='visited'||status(k)==='skipped';
+const pending=()=>ids.filter(k=>!done(k));
+const next=()=>pending()[0]||null;
+const MISH={get ids(){return ids;},get visited(){return ids.filter(k=>status(k)==='visited');},get skipped(){return ids.filter(k=>status(k)==='skipped');}};
+
+/* ---------- ordering ---------- */
+function baseDate(start){const d=new Date();if(start==='asr')d.setHours(16,0,0,0);else if(start==='night')d.setHours(20,0,0,0);return d;}
+function ranks(h){if(h>=19||h<4)return{restaurant:0,event:1,cafe:2,tourism:3};if(h>=15)return{tourism:0,cafe:1,event:2,restaurant:3};
+  if(h>=11)return{restaurant:0,cafe:1,tourism:2,event:3};return{cafe:0,tourism:1,event:2,restaurant:3};}
+const hoursAt=(k,d)=>window.__dp&&__dp.state?__dp.state(k,d):'unknown';
+const slotTime=(start,i)=>new Date(baseDate(start).getTime()+i*75*6e4);
+function order(list,start){if(!start)return list.slice();const rk=ranks(baseDate(start).getHours()),left=list.slice(),out=[];
+  while(left.length){const t=slotTime(start,out.length),prev=out.length?X[out[out.length-1]].d:null;let best=0,bs=1e9;
+    left.forEach((k,i)=>{const s=rk[X[k].cat]*10+(hoursAt(k,t)==='closed'?1000:0)-(prev&&X[k].d===prev?1:0)+i*.01;if(s<bs){bs=s;best=i;}});
+    out.push(left.splice(best,1)[0]);}
+  return out;}
+function why(list,i,start){const k=list[i],p=[];
+  if(start){const h=hoursAt(k,slotTime(start,i));p.push(h==='open'?'دوامه المعلن يغطي وقتك':h==='closed'?'ممكن يكون مقفل وقتها':'دوامه غير مؤكد');}
+  if(i&&X[list[i-1]].d&&X[list[i-1]].d===X[k].d)p.push('بنفس حي اللي قبله');
+  return p.join(' · ');}
+function reorder(){const fixed=ids.filter(done);ids=fixed.concat(order(pending(),J.start));}
+const auto=()=>{if(J.start&&!J.manual)reorder();};
+
+/* ---------- edits ---------- */
+function add(k){if(!inCity(k)||ids.includes(k))return false;ids.push(k);PROP=null;auto();changed();return true;}
+function remove(k){ids=ids.filter(x=>x!==k);delete J.st[k];if(J.pend&&J.pend.id===k)J.pend=null;if(!ids.length){J.start=null;J.manual=false;WANT=null;}changed();}
+function move(k,d){const p=pending(),i=p.indexOf(k),n=i+d;if(i<0||n<0||n>=p.length)return;[p[i],p[n]]=[p[n],p[i]];ids=ids.filter(done).concat(p);J.manual=true;changed();}
+function setStart(s){if(!STARTS[s])return;J.start=s;J.manual=false;reorder();changed();}
+function clearAll(){ids=[];J={start:null,manual:false,st:{},pend:null};WANT=null;PROP=null;changed();}
+
+/* ---------- suggestions (city data only, never added without the user) ---------- */
+const WANTS={food:['restaurant','cafe'],sights:['tourism','event','cafe']};
+function pick(cat,used,start,district){const t=slotTime(start||'now',0);
+  const pool=R.keys(cityId(),cat).filter(k=>!used.includes(k));
+  const sc=(k,i)=>(hoursAt(k,t)==='closed'?100:0)-(district&&X[k].d===district?2:0)-(hoursAt(k,t)==='open'?1:0)+i*.01;
+  return pool.map((k,i)=>[k,sc(k,i)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])[0]||null;}
+function propose(want,start){const out=[];for(const c of WANTS[want]){const k=pick(c,out,start,out.length?X[out[0]].d:null);if(k)out.push(k);}return order(out,start);}
+function suggest(){const last=ids[ids.length-1]||null,c=last?X[last].cat:null;
+  const want=c==='restaurant'?'cafe':c==='cafe'?'restaurant':'cafe';
+  return pick(want,ids.concat(visits().map(v=>v.id)),'now',last?X[last].d:null);}
+function swap(k){const used=ids.concat(tried[k]||[]);let n=pick(X[k].cat,used,J.start,X[k].d);
+  if(!n){tried[k]=[];n=pick(X[k].cat,ids,J.start,X[k].d);}
+  if(!n){toast('ما عندي بديل من نفس النوع');return null;}
+  tried[n]=(tried[k]||[]).concat(k);ids[ids.indexOf(k)]=n;delete J.st[k];if(J.pend&&J.pend.id===k)J.pend=null;changed();return n;}
+
+/* ---------- visit: دلّني → return → confirm ---------- */
+function going(k){if(!inCity(k))return;J.pend={id:k,asked:false};if(ids.includes(k)&&!done(k))J.st[k]={s:'going'};
+  save();setTimeout(()=>render(),0);}
+function confirm(k){if(!inCity(k))return null;const cur=J.st[k],again=J.pend&&J.pend.id===k;
+  if(cur&&cur.s==='visited'&&!again)return cur.vid;
+  if(!ids.includes(k))ids.push(k);
+  const vid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),v=visits();
+  v.push({vid,id:k,city:cityId(),at:new Date().toISOString(),mood:null,spend:null});putVisits(v);
+  const was=ids.filter(x=>x!==k&&done(x));J.st[k]={s:'visited',vid};
+  ids=was.concat(k,ids.filter(x=>x!==k&&!was.includes(x)));
+  if(again)J.pend=null;changed();return vid;}
+function notYet(k){if(J.pend&&J.pend.id===k)J.pend=null;if(status(k)==='going')delete J.st[k];changed();}
+function skip(k){if(J.pend&&J.pend.id===k)J.pend=null;if(ids.includes(k)&&status(k)!=='visited')J.st[k]={s:'skipped'};changed();}
+function feedback(vid,f){const v=visits(),x=v.find(y=>y.vid===vid);if(!x)return;if('mood' in f)x.mood=MOOD[f.mood]?f.mood:null;if('spend' in f)x.spend=f.spend;putVisits(v);changed();}
+function parseSpend(s){const t=String(s==null?'':s).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');
+  return /^\d{1,5}(\.\d{1,2})?$/.test(t)?Number(t):null;}
+const visitOf=k=>{const s=J.st[k];return s&&s.vid?visits().find(v=>v.vid===s.vid)||null:null;};
+const visitLine=v=>v?[v.mood?MOOD[v.mood]:'',v.spend!=null?'صرفت '+AR(v.spend)+' ر.س':''].filter(Boolean).join(' · '):'';
+
+/* ---------- the visit sheet (one question at a time) ---------- */
+const btn=(j,label,cls,extra)=>'<button type="button" class="'+(cls||'chip')+'" data-j="'+j+'"'+(extra||'')+'>'+label+'</button>';
+const dirA=(k,label)=>'<a class="bp dp-cta j-dir" data-jdir="'+k+'" href="'+esc(__dp.nav(k))+'" target="_blank" rel="noopener">'+icon('go','s20 f')+label+'</a>';
+function sheet(){const t=$('#visitTitle'),b=$('#visitBody');if(!t||!b)return;
+  const s=SHEET||(J.pend?{step:0,k:J.pend.id}:null);
+  if(!s||!inCity(s.k)){t.textContent='ما فيه زيارة تنتظر تأكيدك';b.innerHTML='<p class="t-body muted">لما تضغط «دلّني» وترجع، أسألك هنا.</p>';return;}
+  const k=s.k;
+  if(s.step===0&&status(k)==='visited'){t.textContent='رحت '+nm(k)+' مرة ثانية؟';
+    b.innerHTML='<p class="t-cap muted">عندي لك زيارة مسجلة هنا. أسجّل وحدة جديدة بس إذا رحت مرة ثانية.</p>'+btn('vyes','إيه، زيارة جديدة','bp j-wide')+btn('vno','لا، نفس الزيارة','bs j-wide');return;}
+  if(s.step===0){t.textContent='رحت '+nm(k)+'؟';
+    b.innerHTML='<p class="t-cap muted">ما أتتبع موقعك، فأنت اللي تأكد لي.</p>'+btn('vyes','إيه، رحت','bp j-wide')+'<div class="j-row">'+btn('vno','لسه','bs')+btn('vskip','تخطّيت المكان','bs')+'</div>';return;}
+  if(s.step===1){t.textContent='كيف كانت '+nm(k)+'؟';
+    b.innerHTML='<p class="t-cap muted" role="status">سجّلت زيارتك.</p><div class="j-row">'+Object.keys(MOOD).map(m=>btn('mood',MOOD[m],'bs',' data-w="'+m+'"')).join('')+'</div>'+btn('fskip','تخطّي','j-link');return;}
+  if(s.step===2){const v=visits().find(x=>x.vid===s.vid);t.textContent='كم صرفت تقريباً؟';
+    b.innerHTML='<label class="j-spend"><span class="t-cap muted">بالريال، للي دفعته أنت. اختياري.</span><input id="jSpend" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="8" value="'+(v&&v.spend!=null?v.spend:'')+'" aria-describedby="jSpendErr"></label><p id="jSpendErr" class="t-cap j-err" role="alert"></p>'+btn('spend','سجّل المبلغ','bp j-wide')+btn('sskip','ما أدري، تخطّي','j-link');return;}
+  const n=next(),sg=n?null:suggest(),k2=n||sg;
+  t.textContent=k2?'ودك نكمّل؟':'خلّصت مشوارك';
+  b.innerHTML=(k2?'<button type="button" class="li press" data-j="open" data-k="'+k2+'"><img src="img/'+AGP[k2].img+'.jpg" alt=""><span class="txt"><span class="t-cap muted">'+(n?'المحطة الجاية':'اقتراح مني، مو مضاف')+'</span><b class="t-sub sw">'+esc(nm(k2))+'</b><span class="t-cap muted">'+meta(k2)+'</span></span></button>'+dirA(k2,'دلّني')+
+     '<div class="j-row">'+(n?btn('swap','غيّر المحطة','bs',' data-k="'+n+'"'):btn('add','أضفها لمشواري','bs',' data-k="'+sg+'"'))+btn('brain','كمّل مع سهيل','bs')+'</div>':'<p class="t-body muted">تقدر تضيف محطة ثانية متى ما ودك.</p>')+btn('done','خلاص كذا','j-link');}
+visitStep=function(){sheet();};
+function ask(k){SHEET={step:0,k};if(J.pend&&J.pend.id===k){J.pend.asked=true;save();}openSheet('visit');}
+const busy=()=>current==='splash'||current==='hello'||current==='welcome';
+function askPend(){if(J.pend&&!J.pend.asked&&inCity(J.pend.id)&&!busy())ask(J.pend.id);}
+let hid=false,blurAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hid=true;else if(hid){hid=false;blurAt=0;askPend();}});
+window.addEventListener('blur',()=>{blurAt=Date.now();});
+window.addEventListener('focus',()=>{if(blurAt&&Date.now()-blurAt>4000)askPend();blurAt=0;});
+/* opened from an older entry point: never show a stale step */
+document.addEventListener('click',e=>{if(e.target.closest('[data-sheet=visit]'))SHEET=null;},true);
+/* every «دلّني» (place page, cards, journey) only remembers where you were heading */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jdir],.dp-cta,[data-dir]');if(!a)return;
+  const k=a.dataset.jdir||a.dataset.dir||(a.closest('#plBar')?a.closest('#plBar').dataset.k:PL.k);going(k);},true);
+$$('[data-sheetname=maps] .rrow').forEach(b=>{b.removeAttribute('data-go');b.removeAttribute('data-toast');b.setAttribute('data-close','');});
+
+/* ---------- plan screen ---------- */
+const PV=views.plan,JV=views.journey;
+const back='<button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button>';
+PV.innerHTML='<div class="scroll"><div class="page g4"><div class="row g3">'+back+'<h1 class="t-head sw">مشوارك اليوم</h1></div><div id="jPlan" class="stack g4"></div></div></div><div class="fade"></div><div class="bar" id="jBar"></div>';
+const say=(h,cls)=>'<div class="ag-say '+(cls||'')+'"><img src="img/suhail-star.png" alt=""><span>'+h+'</span></div>';
+const askTime=()=>'<div class="j-ask stack g2">'+say('متى ناوي تبدأ؟')+'<div class="j-row" role="group" aria-label="وقت البداية">'+Object.keys(STARTS).map(s=>btn('start',STARTS[s],'chip',' data-w="'+s+'"')).join('')+'</div></div>';
+const stopCard=(k,label,extra)=>'<button type="button" class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt">'+(label?'<span class="t-cap muted">'+label+'</span>':'')+'<b class="t-sub sw">'+esc(nm(k))+'</b><span class="t-cap muted">'+meta(k)+'</span>'+(extra?'<span class="t-cap muted">'+extra+'</span>':'')+'</span></button>';
+const act=(j,k,label,aria,off)=>'<button type="button" class="chip" data-j="'+j+'" data-k="'+k+'" aria-label="'+aria+' '+esc(nm(k))+'"'+(off?' disabled':'')+'>'+label+'</button>';
+function addBox(){if(!ADD)return btn('addopen','أضف محطة','bs j-wide');
+  const cats=['cafe','restaurant','tourism','event'].filter(c=>R.keys(cityId(),c).length),list=R.keys(cityId(),ADD).filter(k=>!ids.includes(k));
+  return '<section id="jAdd" class="stack g2" aria-label="أضف محطة"><div class="j-row" role="group" aria-label="نوع المحطة">'+cats.map(c=>btn('addcat',CATK[c],'chip'+(c===ADD?' on':''),' data-w="'+c+'" aria-pressed="'+(c===ADD)+'"')).join('')+'</div>'+
+    (list.length?list.slice(0,6).map(k=>'<div class="j-mi">'+stopCard(k)+act('add',k,'أضف','أضف')+'</div>').join(''):'<p class="t-cap muted">كلها في مشوارك.</p>')+btn('addclose','إغلاق','j-link')+'</section>';}
+function renderPlan(){const box=$('#jPlan'),bar=$('#jBar');let h='';
+  if(!ids.length){
+    if(PROP){h=say('هذا اقتراحي في '+esc(cityN())+' ('+STARTS[PROP.start]+'). ما أضيفه إلا إذا اعتمدته.')+'<div id="jProp" class="stack g2">'+PROP.ids.map((k,i)=>'<div class="j-stop" data-prop="'+k+'">'+stopCard(k,'',why(PROP.ids,i,PROP.start))+'<div class="j-row">'+act('pswap',k,'بدّلها','بدّل')+act('prm',k,'احذفها','احذف')+'</div></div>').join('')+'</div>'+btn('reset','غيّر طلبي','j-link');}
+    else if(WANT&&!J.start){h=askTime();}
+    else h='<div class="j-ask stack g2">'+say('وش ودك يكون مشوارك؟')+'<div class="j-row">'+btn('want','قهوة وأكل','chip',' data-w="food"')+btn('want','معالم وفعاليات','chip',' data-w="sights"')+btn('want','أختار بنفسي','chip',' data-w="self"')+'</div></div>';
+    if(!PROP&&(ADD||WANT==='self'))h+=addBox();
+    bar.innerHTML=PROP?btn('approve','اعتمد المشوار','bp j-wide'):'';}
+  else{const p=pending();
+    if(p.length>1&&!J.start&&!J.manual)h+=askTime();
+    else if(J.manual)h+=say('هذا ترتيبك أنت. أقدر أرتّبه لك حسب الوقت والدوام.')+(J.start?btn('auto','خلّ سهيل يرتّبها','chip j-self'):askTime());
+    else if(J.start)h+=say('رتّبتها على إنك تبدأ '+STARTS[J.start]+'، حسب نوع المحطة والدوام المعلن والحي. ما أحسب مسافات الطريق.')+btn('retime','غيّر الوقت','chip j-self');
+    h+='<div id="brMish" class="stack g3">'+ids.map((k,i)=>{const s=status(k),pi=p.indexOf(k);
+      return '<div class="j-stop" data-stop="'+k+'">'+stopCard(k,s==='visited'?'زرتها':s==='skipped'?'تخطّيتها':'المحطة '+AR(i+1),s==='visited'?visitLine(visitOf(k)):s==='skipped'?'':why(ids,i,J.start))+
+        '<div class="j-row">'+(pi>=0?act('up',k,'قدّمها','قدّم',pi===0)+act('down',k,'أخّرها','أخّر',pi===p.length-1):'')+act('rm',k,'إزالة','أزل')+'</div></div>';}).join('')+'</div>'+
+      '<p class="t-cap muted">الإضافة مو زيارة ولا صرف.</p>'+addBox()+(p.length?'':btn('clear','ابدأ مشوار جديد','j-link'));
+    bar.innerHTML=btn('begin',p.length&&ids.length>p.length?'كمّل المشوار':'ابدأ المشوار','bp j-wide');}
+  box.innerHTML=h;}
+
+/* ---------- journey screen ---------- */
+JV.innerHTML='<div class="scroll"><div class="page g4"><div class="row g3">'+back+'<h1 class="t-head sw">كمّل مشوارك</h1></div><div class="sheet j-body"><p class="t-body muted" id="jSub"></p><div id="jNext" class="stack g2"></div>'+
+  '<section id="brJ" class="br-j"><button class="bs br-jgo" type="button"><img src="img/suhail-star.png" alt="">كمّل مشواري مع سهيل</button><div class="br-jo" aria-live="polite"></div></section><div class="tl"></div><div id="jMore" class="j-row"></div></div></div></div>';
+function renderJourney(want){const n=want&&inCity(want)?want:next(),inList=n&&ids.includes(n);
+  $('#jSub').textContent=inList?'المحطة '+AR(ids.indexOf(n)+1)+' من '+AR(ids.length)+'.':ids.length?(next()?'':'خلّصت محطاتك.'):'ما عندك محطات بعد. اطلب من سهيل يقترح لك.';
+  $('#jNext').innerHTML=n?stopCard(n,inList?'المحطة الجاية':'اقتراح مني، مو مضاف')+dirA(n,'دلّني على '+esc(nm(n)))+'<div class="j-row">'+(inList?btn('ask','رحت؟ أكّد','bs',' data-k="'+n+'"')+btn('swap','غيّر المحطة','bs',' data-k="'+n+'"')+btn('skipnow','تخطّها','bs',' data-k="'+n+'"'):btn('add','أضفها لمشواري','bs',' data-k="'+n+'"'))+'</div>':'';
+  JV.querySelector('.tl').innerHTML=ids.map((k,i)=>{const s=status(k),on=k===n,v=s==='visited'?visitOf(k):null;
+    return '<div class="stop"><span class="dot'+(on?' j-on':'')+(s==='skipped'?' j-off':'')+'">'+(s==='visited'?icon('check','s16'):AR(i+1))+'</span>'+stopCard(k,s==='visited'?'زرتها':s==='skipped'?'تخطّيتها':on?'المحطة الجاية':'',v?visitLine(v):'')+(v?'<div class="j-row">'+act('edit',k,'عدّل رأيك أو المبلغ','عدّل تقييم')+'</div>':'')+'</div>';}).join('');
+  $('#jMore').innerHTML=(ids.length?btn('map','شوف مشوارك على الخريطة','bs j-wide'):'')+btn('plan',ids.length?'رتّب أو عدّل المشوار':'ابدأ مشوارك','bs j-wide');}
+
+/* ---------- home entry + place page button ---------- */
+const HE=document.createElement('section');HE.id='jHome';HE.hidden=true;$('#homeBody').insertAdjacentElement('beforebegin',HE);
+function renderHomeCard(){const p=J.pend,n=next();HE.hidden=!p&&!n;
+  HE.innerHTML=p?'<div class="j-home glass rim"><img src="img/suhail-star.png" alt=""><span><b>رحت '+esc(nm(p.id))+'؟</b><small>أكّد لي وأقترح اللي بعده.</small></span>'+btn('ask','جاوب','chip',' data-k="'+p.id+'"')+'</div>':
+    n?'<div class="j-home glass rim"><img src="img/suhail-star.png" alt=""><span><b>كمّل مشوارك</b><small>الجاية: '+esc(nm(n))+'</small></span>'+btn('journey','كمّل','chip')+'</div>':'';}
+function placeBtn(){const k=PL.k,top=views.place.querySelector('.dp-top');if(!top||!inCity(k))return;const has=ids.includes(k);
+  let b=top.querySelector('.j-addp');if(!b){b=document.createElement('button');b.type='button';top.appendChild(b);}
+  b.className='chip j-addp';b.dataset.j=has?'plan':'add';b.dataset.k=k;b.innerHTML=has?icon('check','s16')+'في مشوارك':icon('route','s16')+'أضف لمشواري';}
+const _rp=renderPlace;renderPlace=function(k){_rp(k);placeBtn();};
+
+/* ---------- render ---------- */
+let mapDirty=false;
+function render(n){renderPlan();renderJourney(n);renderHomeCard();placeBtn();
+  if(window.__rmap){if(current==='map')__rmap.refresh();else mapDirty=true;}}
+function changed(){save();render();}
+const _sh=show;show=function(id,push){_sh(id,push);if(id==='map'&&mapDirty&&window.__rmap){mapDirty=false;__rmap.refresh();}};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b||b.disabled)return;const a=b.dataset.j,k=b.dataset.k,w=b.dataset.w,s=SHEET;
+  const step=(n,more)=>{SHEET=Object.assign({},s,{step:n},more);sheet();};
+  switch(a){
+  case 'want':WANT=w;if(w==='self')ADD='cafe';else if(J.start)PROP={want:w,start:J.start,ids:propose(w,J.start)};renderPlan();break;
+  case 'start':if(ids.length)setStart(w);else{J.start=w;if(WANT&&WANT!=='self')PROP={want:WANT,start:w,ids:propose(WANT,w)};save();renderPlan();}break;
+  case 'retime':J.start=null;J.manual=false;save();if(pending().length>1)renderPlan();else{renderPlan();$('#jPlan').insertAdjacentHTML('afterbegin',askTime());}break;
+  case 'auto':J.manual=false;reorder();changed();break;
+  case 'reset':PROP=null;WANT=null;J.start=null;save();renderPlan();break;
+  case 'approve':if(PROP){ids=PROP.ids.slice();J.start=PROP.start;J.manual=false;PROP=null;WANT=null;changed();toast('اعتمدنا مشوارك');}break;
+  case 'pswap':{const n=pick(X[k].cat,PROP.ids,PROP.start,X[k].d);if(n){PROP.ids[PROP.ids.indexOf(k)]=n;renderPlan();}else toast('ما عندي بديل من نفس النوع');break;}
+  case 'prm':PROP.ids=PROP.ids.filter(x=>x!==k);if(!PROP.ids.length){PROP=null;WANT=null;}renderPlan();break;
+  case 'addopen':ADD='cafe';renderPlan();break;
+  case 'addclose':ADD=null;renderPlan();break;
+  case 'addcat':ADD=w;renderPlan();break;
+  case 'add':if(add(k)){toast('أضفنا '+nm(k)+' لمشوارك');if($('[data-sheetname=visit].on'))sheet();}break;
+  case 'up':move(k,-1);break;
+  case 'down':move(k,1);break;
+  case 'rm':remove(k);toast('أزلناه من مشوارك');break;
+  case 'clear':clearAll();break;
+  case 'begin':case 'journey':show('journey');break;
+  case 'plan':show('plan');break;
+  case 'open':closeSheets();openPlace(k);break;
+  case 'map':window.__rmap&&__rmap.mish();break;
+  case 'ask':ask(k);break;
+  case 'swap':if(swap(k)&&$('[data-sheetname=visit].on'))sheet();break;
+  case 'skipnow':skip(k);break;
+  case 'edit':{const v=visitOf(k);if(v){SHEET={step:1,k,vid:v.vid};openSheet('visit');}break;}
+  case 'vyes':if(s&&s.step===0){const vid=confirm(s.k);step(1,{vid});}break;
+  case 'vno':if(s){const was=status(s.k)==='visited';notYet(s.k);closeSheets();toast(was?'تمام، زيارتك الأولى محفوظة':'تمام، تبقى في خطتك');}break;
+  case 'vskip':if(s){const was=ids.includes(s.k);skip(s.k);if(was)step(3);else closeSheets();}break;
+  case 'mood':feedback(s.vid,{mood:w});step(2);break;
+  case 'fskip':step(2);break;
+  case 'spend':{const v=parseSpend($('#jSpend').value);if(v===null){$('#jSpendErr').textContent='اكتب رقم بالريال، مثل ٨٥.';$('#jSpend').focus();return;}feedback(s.vid,{spend:v});step(3);break;}
+  case 'sskip':step(3);break;
+  case 'brain':closeSheets();show('journey');$('#brJ .br-jgo').click();break;
+  case 'done':closeSheets();SHEET=null;break;
+  }});
+
+const _ac=applyCity;applyCity=function(){_ac();load();render();};
+/* a reload after «دلّني» is a return too: ask once the home screen is up */
+function boot(n){if(current==='home')return askPend();if(n<40)setTimeout(()=>boot(n+1),300);}
+setTimeout(()=>boot(0),600);
+load();render();
+window.__j={name:nm,MISH,add,remove,move,setStart,order,next,suggest,going,confirm,notYet,skip,feedback,parseSpend,status,visits,visitOf,ask,render,reload:load,get start(){return J.start;}};
 }
 
 /* D2 Agent: Suhail's brain. Camp guide pp.10-12,14: Brain (claude.use("sample")) + Instructions (verbatim, names swapped, see d1/brain-prompts.md) + Knowledge (the selected city's places only) + Tools that really change the UI.
@@ -2947,16 +3203,9 @@ function whyOf(k,a){a=a||{};const E=X[k],p=[],s=spendOf(k);
   if(!p.length){if(E.pos&&E.pos.length)p.push('يمدحون فيه '+E.pos.slice(0,2).join(' و'));else if(E.feats&&E.feats.length)p.push('يناسب '+E.feats.slice(0,2).join(' و'));else if(E.sub&&E.sub.length)p.push(E.sub.slice(0,2).join(' · '));}
   return p.join(' · ');}
 
-/* ---------- mishwar state (one list for map/chat/place; saved per city) ---------- */
-const MK=()=>'suhail.mish.'+cityId();
-const MISH={ids:[],visited:[]};
-function mishLoad(){try{MISH.ids=JSON.parse(store.get(MK())||'[]').filter(k=>X[k]&&X[k].real&&X[k].city===cityId());}catch(e){MISH.ids=[];}MISH.visited=[];}
-function mishSave(){try{store.set(MK(),JSON.stringify(MISH.ids));}catch(e){}}
-function renderMish(){try{jRender();}catch(e){}const pv=$('[data-view=plan]');if(!pv)return;let box=$('#brMish');
-  if(!box){const tl=pv.querySelector('.tl');if(!tl)return;box=document.createElement('section');box.id='brMish';box.className='br-mish';tl.insertAdjacentElement('afterend',box);}
-  box.hidden=!MISH.ids.length;if(!MISH.ids.length){box.innerHTML='';return;}
-  box.innerHTML='<h2 class="t-sub sw">أضفتها لمشوارك</h2><p class="t-cap muted">بطلبك أنت. الإضافة مو زيارة ولا صرف.</p>'+MISH.ids.map(k=>'<div class="br-mi"><button class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc((X[k].sub&&X[k].sub[0])||CATK[X[k].cat])+(X[k].d?' · '+esc(X[k].d):'')+'</span></span></button><button class="chip" data-brrm="'+k+'" aria-label="أزل '+esc(AGP[k].n)+' من مشواري">إزالة</button></div>').join('');}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-brrm]');if(!b)return;MISH.ids=MISH.ids.filter(k=>k!==b.dataset.brrm);mishSave();renderMish();toast('أزلناه من مشوارك');});
+/* ---------- mishwar state: one list owned by journey.js ---------- */
+const J=window.__j,MISH=J.MISH;
+const ST={planned:'مخطط',going:'طلب الاتجاهات، ما تأكدت الزيارة',visited:'تأكدت زيارته',skipped:'تخطّاه'};
 
 /* ---------- state of the brain ---------- */
 const BR={sample:null,tools:false,tier:'default',hist:{},ctl:{},ready:false,last:{}};
@@ -2983,7 +3232,7 @@ function mkTools(ctx){const T=ctx.trace,L=ctx.later;
   {name:'add_to_mishwar',description:'يضيف مكاناً من المعرفة إلى مشوار المستخدم. يُستدعى فقط عند طلب صريح للإضافة.',
    inputSchema:{type:'object',properties:{place_id:{type:'string'}},required:['place_id']},
    execute:a=>{const k=need(a.place_id);if(MISH.ids.includes(k))return{ok:false,reason:'موجود في المشوار من قبل',name:AGP[k].n};
-     MISH.ids.push(k);mishSave();renderMish();T.push({tool:'add_to_mishwar',label:'أضفت '+AGP[k].n+' لمشوارك',id:k});toast('أضفنا '+AGP[k].n+' لمشوارك');return{ok:true,name:AGP[k].n,mishwar_count:MISH.ids.length};}},
+     J.add(k);T.push({tool:'add_to_mishwar',label:'أضفت '+AGP[k].n+' لمشوارك',id:k});toast('أضفنا '+AGP[k].n+' لمشوارك');return{ok:true,name:AGP[k].n,mishwar_count:MISH.ids.length};}},
   {name:'save_place',description:'يحفظ مكاناً في محفوظات المستخدم. يُستدعى فقط عند طلب صريح للحفظ.',
    inputSchema:{type:'object',properties:{place_id:{type:'string'}},required:['place_id']},
    execute:a=>{const k=need(a.place_id);R.save(k,true);T.push({tool:'save_place',label:'حفظت '+AGP[k].n,id:k});return{ok:true,name:AGP[k].n};}},
@@ -2991,16 +3240,16 @@ function mkTools(ctx){const T=ctx.trace,L=ctx.later;
    inputSchema:{type:'object',properties:{place_id:{type:'string'}},required:['place_id']},
    execute:a=>{const k=need(a.place_id);L.push(()=>openPlace(k));T.push({tool:'open_place',label:'فتحت صفحة '+AGP[k].n,id:k});return{ok:true,name:AGP[k].n,note:'تُفتح الصفحة بعد ردك'};}},
   {name:'continue_journey',description:'يرجع حالة مشوار المستخدم (المحطات المضافة، ما تأكدت زيارته) ويقترح المحطة التالية من أماكن المدينة. الإضافة للمشوار ليست زيارة.',
-   execute:()=>{const planned=MISH.ids.map(k=>({id:k,name:AGP[k].n,زيارة_مؤكدة:MISH.visited.includes(k)}));const left=MISH.ids.filter(k=>!MISH.visited.includes(k));
-     let next=left[0]||null,why='محطة أضفتها قبل';
-     if(!next){const hasFood=MISH.ids.some(k=>X[k].cat==='restaurant'),hasCafe=MISH.ids.some(k=>X[k].cat==='cafe');const want=hasCafe&&!hasFood?'restaurant':'cafe';const pool=keysOf().filter(k=>X[k].cat===want&&!MISH.ids.includes(k));next=pool[0]||null;why='ما فيه محطات مضافة بعد، فهذا اقتراح مكمّل';}
+   execute:()=>{const planned=MISH.ids.map(k=>({id:k,name:AGP[k].n,الحالة:ST[J.status(k)],زيارة_مؤكدة:J.status(k)==='visited'}));
+     let next=J.next(),why='المحطة التالية في ترتيب مشوارك';
+     if(!next){next=J.suggest();why=MISH.ids.length?'خلصت محطاتك، فهذا اقتراح مكمّل غير مضاف':'ما فيه محطات مضافة بعد، فهذا اقتراح مكمّل';}
      ctx.journey=next;ctx.jcalled=true;T.push({tool:'continue_journey',label:next?'جهّزت محطتك الجاية: '+AGP[next].n:'ما فيه محطة جاية بعد',id:next});L.push(()=>{if(current!=='journey')show('journey');});
      return{محطات_المشوار:planned,المحطة_المقترحة:next?Object.assign(rec(next,false),{سبب:why}):null,ملاحظة:'ما فيه تتبع لموقع المستخدم: الزيارة ما تتأكد إلا بإقراره.'};}}
   ];}
 
 /* ---------- ask ---------- */
 function stateBlock(surf,place,lastIds){const lines=[];
-  lines.push('المشوار الحالي: '+(MISH.ids.map(k=>AGP[k].n+' ('+k+')').join('، ')||'فاضي'));
+  lines.push('المشوار الحالي بالترتيب: '+(MISH.ids.map(k=>AGP[k].n+' ('+k+'، '+ST[J.status(k)]+')').join('، ')||'فاضي'));
   const sv=(()=>{try{return JSON.parse(store.get('suhail.saved')||'[]').filter(inCity);}catch(e){return[];}})();
   lines.push('المحفوظات: '+(sv.map(k=>AGP[k].n+' ('+k+')').join('، ')||'لا شيء'));
   if(place)lines.push('المستخدم يتصفح الآن صفحة المكان: '+AGP[place].n+' ('+place+')، فأي «هو/هذا/المكان» يقصد به هذا المكان.');
@@ -3077,12 +3326,13 @@ function hasSample(){return BR.sample!==null;}
    if(r.cancelled)return;
    if(r.error){done(r.text||r.msg,[],{},r.trace,null);return;}
    if(!r.unavailable)return done(r.text,r.ids,r.why,r.trace,null);}
+  {const q=nz(text);if(/(رتب|سو|خطط).{0,12}مشوار/.test(q)||/كمل.{0,8}مشوار/.test(q)){const to=/كمل/.test(q)?'journey':'plan';done(to==='plan'?'أبشر، نرتّبه سوا.':'أبشر، هذي محطتك الجاية.',[],{},[],NOTE_LIVE_OFF);return setTimeout(()=>show(to),500);}}
   const l=local(text);
   if(l.constrained)return setTimeout(()=>done(l.text,l.ids,l.why,[],l.note),350);
   setTimeout(()=>done('أقدر أساعدك في كافيهات ومطاعم وفعاليات ومعالم '+cityN()+'. وش ودك فيه؟ مثلاً: «مطعم إيطالي بأقل من ١٠٠ للشخص».',[],{},[],NOTE_LIVE_OFF),350);};
  log.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(!b)return;
   if(b.dataset.bf==='cheaper')agAsk('أبغى أوفر');
-  else if(b.dataset.bf==='add'){const k=b.dataset.k;if(!MISH.ids.includes(k)){MISH.ids.push(k);mishSave();renderMish();}toast('أضفنا '+AGP[k].n+' لمشوارك');b.disabled=true;b.textContent='أُضيف';}},true);
+  else if(b.dataset.bf==='add'){const k=b.dataset.k;J.add(k);if(!MISH.ids.includes(k)){toast('هذا المكان من مدينة ثانية');return;}toast('أضفنا '+AGP[k].n+' لمشوارك');b.disabled=true;b.textContent='أُضيف';}},true);
  /* the baseline starter chips and follow chips send their text through the brain, never to canned replies */
  bindChat=function(b){b.addEventListener('click',()=>agAsk(b.textContent.trim()));};
  document.querySelectorAll('[data-chat]').forEach(b=>{if(!b.dataset.brb){b.dataset.brb=1;b.addEventListener('click',e=>{e.stopImmediatePropagation();agAsk(b.textContent.trim());},true);}});
@@ -3125,34 +3375,20 @@ const aqNote='أجاوبك من معلومات المكان اللي عندي، 
   fin('<div class="aq-a"><p>'+esc(r.text).replace(/\n/g,'<br>')+'</p>'+traceHTML(r.trace)+'</div>');}
 }
 
-/* journey: one state (MISH) drives plan, chat and the journey screen. The journey screen lists only the user's own stops; nothing is «visited» until the user says so (no canned «done» stop). */
-const KIND=k=>(X[k].sub&&X[k].sub[0])||CATK[X[k].cat];
-const defNext=()=>MISH.ids.find(k=>!MISH.visited.includes(k))||null;
-function jRender(next){const J=$('[data-view=journey]');if(!J)return;if(next===undefined)next=defNext();
-  const sh=J.querySelector('.sheet'),sub=sh&&sh.querySelector('.t-body'),tl=sh&&sh.querySelector('.tl'),imgs=J.querySelectorAll('.map img');
-  if(sub)sub.textContent=next?'المحطة الجاية: '+AGP[next].n+'.':(MISH.ids.length?'كل محطاتك مؤكدة الزيارة.':'ما عندك محطات بعد. اطلب من سهيل يضيف لك أو يقترح.');
-  if(imgs[0])imgs[0].style.display='none';
-  if(imgs[1]){imgs[1].style.display=next?'':'none';if(next)imgs[1].src='img/'+AGP[next].img+'.jpg';}
-  const lab=[...J.querySelectorAll('.map span')].find(s=>/·/.test(s.textContent)&&/د$/.test(s.textContent.trim()));if(lab)lab.style.display='none';
-  const pill=[...J.querySelectorAll('span,div,b')].find(s=>s.children.length===0&&/^المحطة\s/.test(s.textContent.trim())&&/من/.test(s.textContent));if(pill)pill.textContent=MISH.ids.length?'مشوارك: '+AR(MISH.ids.length)+(MISH.ids.length===1?' محطة':' محطات'):'مشوارك فاضي';
-  if(tl)tl.innerHTML=MISH.ids.map(k=>{const on=k===next;return '<div class="stop"><span class="dot" style="'+(on?'background:#fff;border:2px solid var(--navy)':'')+'"></span><button class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt">'+(on?'<span class="t-cap muted">المحطة الجاية</span>':'')+'<b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(KIND(k))+(X[k].d?' · '+esc(X[k].d):'')+'</span></span></button></div>';}).join('')+
-   '<div class="stop row between" style="min-height:24px"><span class="dot" style="background:transparent;border:2px dashed rgba(29,31,66,.35)"></span><span class="faint t-body" style="font-size:14px">'+(MISH.ids.length?'بعده؟':'ابدأ مشوارك')+'</span><button class="navy" data-go="plan" style="border:none;background:none;font-weight:700;cursor:pointer;font-size:13px;min-height:44px">رتّب باقي المشوار</button></div>';
-  const jb=sh&&sh.querySelector(':scope > div:last-child');if(jb&&window.__dp)jb.innerHTML=next?'<a class="bp" style="display:flex;justify-content:center;width:100%" href="'+esc(__dp.nav(next))+'" target="_blank" rel="noopener">دلّني على '+esc(AGP[next].n)+'</a>':'';}
+/* journey: the screen is rendered by journey.js; the brain only adds Suhail's words and its suggestion */
 function jOut(say,next,trace,note){const out=$('#brJ .br-jo');if(!out)return;
-  out.innerHTML='<div class="ag-say"><img src="img/suhail-star.png" alt=""><span>'+esc(say).replace(/\n/g,'<br>')+'</span></div>'+traceHTML(trace)+(note?'<p class="br-note t-cap muted">'+esc(note)+'</p>':'');jRender(next);}
-function mountJourney(){const J=$('[data-view=journey]');if(!J||$('#brJ'))return;const sh=J.querySelector('.sheet');if(!sh)return;
-  const box=document.createElement('section');box.id='brJ';box.className='br-j';box.innerHTML='<button class="bp br-jgo" type="button"><img src="img/suhail-star.png" alt="">كمّل مشواري مع سهيل</button><div class="br-jo" aria-live="polite"></div>';
-  const tl=sh.querySelector('.tl');tl?tl.insertAdjacentElement('beforebegin',box):sh.appendChild(box);
+  J.render(next);out.innerHTML='<div class="ag-say"><img src="img/suhail-star.png" alt=""><span>'+esc(say).replace(/\n/g,'<br>')+'</span></div>'+traceHTML(trace)+(note?'<p class="br-note t-cap muted">'+esc(note)+'</p>':'');}
+function mountJourney(){const box=$('#brJ');if(!box)return;
   box.querySelector('.br-jgo').addEventListener('click',async()=>{const out=box.querySelector('.br-jo');
    out.innerHTML='<p class="br-wait shimmer">سهيل يفكّر…</p>';
    if(live()){const r=await brainAsk({surface:'journey',text:'كمّل مشواري',onText:t=>{const wt=out.querySelector('.br-wait');if(wt)wt.textContent=t.length>50?'سهيل يكتب…':t;}});
     if(r.cancelled)return;if(r.error)return jOut(r.text||r.msg,undefined,r.trace);if(!r.unavailable){if(!r.jcalled)jOut(r.text,undefined,r.trace);return;}}
-   const nx=defNext()||keysOf().find(k=>X[k].cat==='cafe'&&!MISH.ids.includes(k))||null;
-   jOut(nx?(MISH.ids.length?'محطتك الجاية من مشوارك: '+AGP[nx].n+'.':'ما عندك محطات مضافة بعد. اقتراح مكمّل: '+AGP[nx].n+'.'):'ما عندي محطة أقترحها الحين.',nx,[],NOTE_LIVE_OFF);});}
+   const nx=J.next()||J.suggest();
+   jOut(nx?(J.next()?'محطتك الجاية من مشوارك: '+AGP[nx].n+'.':'ما عندك محطة تنتظر. اقتراحي: '+AGP[nx].n+'، وما أضيفه إلا إذا قلت.'):'ما عندي محطة أقترحها الحين.',nx,[],NOTE_LIVE_OFF);});}
 
-const _ac=applyCity;applyCity=function(){_ac();mishLoad();renderMish();BR.hist={};const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';};
-mountJourney();mishLoad();renderMish();{const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';}
-window.__brain={open:k=>openPlace(k),go:v=>show(v),live,ask:brainAsk,local,search,parse,reset,MISH,knowledge,INSTR,LEGEND,rec,mkTools,whyOf,renderMish,get BR(){return BR;},setSample(s,t){BR.sample=s;BR.tools=t!==false;BR.ready=true;},hasSample,traceHTML,NOTE_LIVE_OFF};
+let brCity=cityId();const _ac=applyCity;applyCity=function(){_ac();if(cityId()!==brCity){brCity=cityId();Object.values(BR.ctl).forEach(c=>c.abort());BR.ctl={};}BR.hist={};const o=$('#brJ .br-jo');if(o)o.innerHTML='';const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';};
+mountJourney();{const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';}
+window.__brain={open:k=>openPlace(k),go:v=>show(v),live,ask:brainAsk,local,search,parse,reset,MISH,knowledge,INSTR,LEGEND,rec,mkTools,whyOf,get BR(){return BR;},setSample(s,t){BR.sample=s;BR.tools=t!==false;BR.ready=true;},hasSample,traceHTML,NOTE_LIVE_OFF};
 }
 
 const savedCity=store.get('suhail.city');window.__wlRet=false;
