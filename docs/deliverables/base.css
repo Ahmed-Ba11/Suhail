@@ -1,0 +1,32 @@
+/* هوية ورقية مشتقة من DESIGN-SYSTEM.md */
+@page{size:A4;margin:13mm 14mm}
+:root{--bg:#F4EFE6;--surface:#FFFDF9;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--line:rgba(31,29,26,.1);--gold:#EBA838}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.5pt/1.65 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max-width:182mm;margin:0 auto}
+@media screen{body{padding:24px 16px}}
+h1,h2{font-family:"Thmanyah Serif Display",serif;color:var(--navy);font-weight:700;font-feature-settings:"swsh"}
+h1{font-size:27pt;line-height:1.25}
+h2{font-size:14.5pt;line-height:1.4;margin:5mm 0 2mm;break-after:avoid}
+h3{font-size:11pt;color:var(--navy);margin-bottom:1mm;break-after:avoid}
+header{display:flex;justify-content:space-between;align-items:center;gap:8mm;border-bottom:.6mm solid var(--navy);padding-bottom:4mm;margin-bottom:4mm}
+header img{width:17mm;height:17mm;object-fit:contain;margin:2mm}
+header p{color:var(--muted)}
+p+p{margin-top:1.5mm}
+ul,ol{padding-inline-start:5mm}
+li{margin-bottom:.8mm}
+li::marker{color:var(--navy)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:5mm;padding:4mm 5mm;break-inside:avoid}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.wide{grid-column:1/-1}
+.lead{font-size:12pt;line-height:1.7}
+.note{color:var(--muted);font-size:8.8pt}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:9.4pt;line-height:1.55}
+th,td{border:1px solid var(--line);padding:1.6mm 2.5mm;text-align:start;vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:700}
+tr{break-inside:avoid}
+.shots{display:flex;gap:6mm;justify-content:center;align-items:flex-start;break-inside:avoid;margin-top:3mm}
+.shots figure{width:50mm;text-align:center}
+.shots img{width:100%;border-radius:5mm;border:1px solid var(--line)}
+.page{break-before:page}
+@media screen and (max-width:600px){.grid{grid-template-columns:1fr}.shots{flex-wrap:wrap}}
