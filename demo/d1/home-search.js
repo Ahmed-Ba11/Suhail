@@ -11,8 +11,8 @@ function barY({view,heroY,scrollTop,topY}){
   return view==="home"?heroY-scrollTop:topY;}
 /* ---- search (app-core.js, literal; PLACES is a view over AGP/X) ---- */
 const HC={riyadh:{hood:"العليا",g2:"نوّرت الريـاض",pos:"86% 50%"},jeddah:{hood:"الشاطئ",g2:"نوّرت جـدة",pos:"50% 55%"},makkah:{hood:"العزيزية",g2:"نوّرت مكـة",pos:"50% 60%"}};
-const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشاء نجدي قريب","مطعم يناسب جمعة الربع"],jeddah:["قهوة مختصة قريبة","عشاء على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشاء عائلي قريب","حلا وقهوة بعد العشاء"]};
-const PHRASES=["قهوة مختصة قريبة","قهوة هادية أقدر أشتغل فيها","قهوة وحلا","قهوة بجلسات خارجية","عشاء عائلي قريب","عشاء هادي لشخصين","عشاء على البحر","مطعم سعره معقول","مطعم يناسب جمعة الربع","فطور متأخر"];
+const IDEAS={riyadh:["قهوة هادية أقدر أشتغل فيها","عشا نجدي قريب","عشا يناسب جمعة الأصحاب"],jeddah:["قهوة مختصة قريبة","عشا على البحر","كافيه بجلسة هادية"],makkah:["قهوة مختصة في العوالي","عشا عائلي قريب","حلا وقهوة بعد العشا"]};
+const PHRASES=["قهوة مختصة قريبة","قهوة هادية أقدر أشتغل فيها","قهوة وحلا","قهوة بجلسات خارجية","عشا عائلي قريب","عشا هادي لشخصين","عشا على البحر","مطعم سعره معقول","عشا يناسب جمعة الأصحاب","فطور متأخر"];
 const PLACES=Object.keys(X).filter(k=>X[k].real&&(X[k].cat==='cafe'||X[k].cat==='restaurant')).map(k=>({id:k,sub:X[k].sub||[],city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr,desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]}));
 const mins=p=>{let s=0;for(const c of p.id)s=(s*31+c.charCodeAt(0))%997;return 4+s%15;};
 const spend=p=>p.low!=null&&p.spendStatus!=="unknown"?(p.high&&p.high!==p.low?`${AR(Math.round(p.low))} إلى ${AR(Math.round(p.high))}`:`${AR(Math.round(p.low))}+`):null;
@@ -42,7 +42,7 @@ function why(p,lab){
   return p.pos.length?"يمدحون فيه "+p.pos.slice(0,2).join(" و")+".":p.desc;}
 function reply(it,city,n,sortBy){
   const c=cityName(city);
-  if(it.kind==="name")return `هذا «${it.place.n}» في ${c}، وتحته خياران قريبان من نفس النوع لو حاب تقارن.`;
+  if(it.kind==="name")return `هذا «${it.place.n}» في ${c}، وتحته خيارين من نفس النوع لو تبي تقارن.`;
   if(sortBy==="near")return "رتبت لك نفس الطلب حسب الأقرب لك.";
   if(sortBy==="cheap")return "رتبت لك نفس الطلب من الأوفر، والأسعار تقديرية.";
   const what=it.cat==="cafe"?"كافيه":it.cat==="restaurant"?"مطعم":"مكان";
@@ -237,7 +237,7 @@ function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
   const tr=(r.trace&&r.trace.length)?`<div class="br-tr" aria-label="ما نفّذه سهيل">${r.trace.map(x=>`<span>${I('<path d="M5 12l4 4 10-10"/>')}${esc(x.label)}</span>`).join('')}</div>`:'';
   const nt=r.note?`<p class="br-note">${esc(r.note)}</p>`:'';
   if(r.status==="loading")b=r.partial?`<p class="hs-say"><img src="${STAR}" alt="">${esc(r.partial).replace(/\n/g,'<br>')}</p><div class="hs-cards">${skel}</div>`:`<p class="hs-say wait" role="status"><img src="${STAR}" alt="">${r.follow?`أطبّق «${esc(r.follow)}» على طلبك…`:"سهيل يقرأ طلبك ويختار لك…"}</p><div class="hs-cards">${skel+skel}</div>`;
-  if(r.status==="error")b=`<div class="hs-state"><h3>تعذّر الرد</h3><p>${esc(r.reply)}</p><div class="hs-fups"><button type="button" class="hs-fup" data-hs="edit">عدّل طلبك</button></div></div>`;
+  if(r.status==="error")b=`<div class="hs-state"><h3>ما قدرت أرد</h3><p>${esc(r.reply)}</p><div class="hs-fups"><button type="button" class="hs-fup" data-hs="edit">عدّل طلبك</button></div></div>`;
   if(r.status==="done")b=(r.reply?`<p class="hs-say"><img src="${STAR}" alt="">${esc(r.reply).replace(/\n/g,'<br>')}</p>`:'')+tr+nt+
     `<div class="hs-cards">${r.items.slice(0,r.shown).map(card).join('')}${r.shown<r.items.length?skel:''}</div>`+
     (r.shown>=r.items.length&&r.it.kind!=="name"?`<div class="hs-fups">${["أبغى أقرب","شي أرخص"].map(s=>`<button type="button" class="hs-fup" data-hs="fup" data-v="${s}">${s}</button>`).join('')}</div>`:'');
