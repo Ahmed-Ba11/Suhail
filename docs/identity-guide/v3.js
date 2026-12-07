@@ -129,7 +129,7 @@
   phone.addEventListener('change', () => drawer(false, false));
 
   /* ---- image viewer ---- */
-  const lb = $('#lb'), big = $('#lb img');
+  const lb = $('#lb'), big = lb.appendChild(document.createElement('img'));   // filled when opened
   $$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
     const img = $('img', b);
     big.src = img.src;

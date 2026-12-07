@@ -145,6 +145,7 @@ figcaption b{display:block;color:var(--ink);font-size:16px}
 .made{font-size:14px;color:var(--text2);margin-top:36px;max-width:46em}
 .navy .made{color:rgba(244,239,230,.76)}
 .todo{font-size:14px;color:var(--text2);border-top:1px dashed var(--line);padding-top:14px;margin-top:40px}
+.navy .todo{color:#F4EFE6;border-color:rgba(255,255,255,.28)}
 .swatches{display:grid;grid-template-columns:5fr 3fr 2fr 1fr;height:190px;border-radius:24px;overflow:hidden}
 .swatches button{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:14px;font-size:13px;line-height:1.5;text-align:right;direction:ltr}
 .swatches button[data-copied]::after{content:"انتسخ"}
