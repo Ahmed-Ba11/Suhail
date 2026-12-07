@@ -1,0 +1,46 @@
+// Records the app journey for slide 9. Run from the repo root: node docs/pitch/record-demo.mjs
+// Needs playwright + ffmpeg. demo/img/hero-*.jpg are local-only photos and must exist.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../demo');
+const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'suhail-rec-')).split(path.sep).join('/');
+const OUT = path.join(HERE, 'media');
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const serve = () => new Promise(res => { const s = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/$/, '/index.html')); if (!f.startsWith(path.normalize(ROOT)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); s.listen(0, '127.0.0.1', () => res([s, `http://127.0.0.1:${s.address().port}/index.html`])); });
+fs.mkdirSync(DIR + '/f'); fs.mkdirSync(OUT, { recursive: true });
+const [s, U] = await serve(); const b = await chromium.launch({ args: ['--force-device-scale-factor=2'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'ar-SA' });
+await c.addInitScript(() => addEventListener('pointerdown', e => { const d = document.createElement('div'); d.style.cssText = `position:fixed;left:${e.clientX - 22}px;top:${e.clientY - 22}px;width:44px;height:44px;border-radius:50%;background:rgba(29,31,66,.28);border:2px solid rgba(255,255,255,.85);z-index:2147483647;pointer-events:none`; document.documentElement.appendChild(d); d.animate([{ transform: 'scale(.5)', opacity: 1 }, { transform: 'scale(1.25)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => d.remove(); }, true));
+const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+const cdp = await c.newCDPSession(p); const frames = [];
+cdp.on('Page.screencastFrame', f => { const n = `${DIR}/f/${String(frames.length).padStart(5, '0')}.jpg`; fs.writeFileSync(n, Buffer.from(f.data, 'base64')); frames.push([n, f.metadata.timestamp]); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
+await p.goto(U);
+await p.evaluate(list => Promise.all(list.map(n => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = 'img/' + n; }))), fs.readdirSync(path.join(ROOT, 'img')));
+await p.goto('about:blank'); await p.evaluate(() => 0); await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.goto('about:blank'); await p.goto(U);
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 780, maxHeight: 1688, everyNthFrame: 1 });
+const w = ms => p.waitForTimeout(ms);
+const tap = async (sel, ms = 1600) => { await p.locator(sel).locator('visible=true').first().click({ timeout: 6000 }); await w(ms); };
+const still = n => p.screenshot({ path: `${OUT}/${n}.png` });
+const marks = []; const t0 = Date.now(); const mark = n => marks.push([n, ((Date.now() - t0) / 1000).toFixed(1)]);
+await w(3800); mark('hello');
+await tap('#helloGo', 3200); mark('welcome');
+await tap('#wlGo', 1800); await tap('[data-rw=visitor]', 2200); mark('home');
+await tap('#nav [data-go=chat]', 1500);
+await tap('#agQ', 500); await p.locator('#agQ').pressSequentially('ابغا عشا ايطالي', { delay: 90 }); await w(500); mark('ask');
+await tap('#agSend', 3800); await still('chat-italian'); mark('reply');
+await tap('[data-bf=add]', 1600);
+await p.evaluate(() => __brain.go('plan')); await w(2600); await still('plan-italian'); mark('plan');
+await p.evaluate(() => __brain.go('home')); await w(1000);
+await tap('#nav [data-go=khutak]', 2600); mark('khutak');
+await tap('[data-view=khutak] [data-krecap]', 2200); mark('recap');
+for (let i = 0; i < 14; i++) { if (await p.evaluate(() => document.querySelector('.rc')?.dataset.last === '1')) break; await tap('.rc [data-rc=next]', 1300); }
+await w(5500); mark('finale');
+await cdp.send('Page.stopScreencast'); await w(300);
+let list = ''; for (let i = 0; i < frames.length; i++) list += `file '${frames[i][0]}'\nduration ${Math.max(0.001, (frames[i + 1]?.[1] ?? frames[i][1] + 1) - frames[i][1]).toFixed(4)}\n`;
+list += `file '${frames.at(-1)[0]}'\n`; fs.writeFileSync(DIR + '/list.txt', list);
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', DIR + '/list.txt', '-vf', 'fps=30,scale=780:1688:flags=lanczos', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT + '/app-demo.mp4']);
+console.log('frames', frames.length, 'errors', errs, JSON.stringify(marks));
+await b.close(); s.close(); fs.rmSync(DIR, { recursive: true, force: true });

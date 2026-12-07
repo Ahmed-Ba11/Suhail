@@ -1,0 +1,5 @@
+# outputs embed posters, mockups and third-party photos: keep local, the repo is public
+media/
+*.pptx
+*.pdf
+*.mp4
