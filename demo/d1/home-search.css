@@ -126,5 +126,5 @@
   .hs-card,.hs-cancel,.hs-hero>img,.hs-say.wait img,.hs-skel .hs-ph{animation:none!important}}
 
 /* N04: the bar rides inside the home scroller while home is at rest */
-[data-view=home]>.scroll{position:relative}
+/* A1 (D4): never make this scroller position:relative — it must stay absolute/inset:0, or it grows to its content and cannot scroll. The absolute scroller already contains the dock. */
 .hs-dock{position:absolute;top:0;inset-inline:0;height:0;z-index:30}

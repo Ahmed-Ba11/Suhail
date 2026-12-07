@@ -15,7 +15,7 @@
 .mk.on .mk-l{background:rgba(255,248,232,.9);box-shadow:0 0 0 1.5px rgba(235,168,56,.8),0 6px 16px rgba(31,29,26,.2);top:28px}
 .mk:focus-visible .mk-n{outline:2px solid var(--navy);outline-offset:3px}
 [data-view=map] .map>.glass{pointer-events:none}
-.mp-ctl{position:absolute;left:var(--m);z-index:4;display:flex;flex-direction:row;gap:8px;align-items:center}
+.mp-ctl{position:absolute;left:var(--m);z-index:4;display:flex;flex-direction:column;gap:8px;align-items:flex-start;direction:rtl}
 .mp-b,.mp-re{border:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--navy);cursor:pointer;height:44px;font-weight:700}
 .mp-b{width:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
 .mp-re{padding:0 14px;border-radius:var(--pill);font-size:14px}

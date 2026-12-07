@@ -87,6 +87,16 @@ def r_patch(s):
     s = addcss(addcss(addcss(addcss(s, 'r.css'), 'map.css'), 'brain.css'), 'journey.css')
     return addjs(addjs(addjs(addjs(addjs(s, 'map.js'), 'r.js'), 'r2.js'), 'journey.js'), 'brain.js')
 
+def d4_patch(s):
+    """D4-A5: no strip reserved for the removed fake status bar; headers start at the safe area."""
+    top = 'calc(env(safe-area-inset-top,0px) + 12px)'
+    for old in ('style="position:absolute;top:56px;right:var(--m);left:var(--m);z-index:5"', 'style="position:absolute;top:56px;right:0;left:0;z-index:5"'):
+        assert old in s, old
+        s = s.replace(old, old.replace('top:56px', 'top:' + top))
+    s = sub(s, 'style="position:absolute;top:172px;right:var(--m);left:var(--m)', 'style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 128px);right:var(--m);left:var(--m)')
+    s = sub(s, 'style="padding-top:116px;padding-bottom:150px"', 'style="padding-top:calc(env(safe-area-inset-top,0px) + 80px);padding-bottom:150px"')
+    return addcss(s, 'd4.css')
+
 def r_fonts(s):
     """D1-R F01: the original prototype never shipped the Black face (404), so weight 900 rendered with the Bold face and a visible kashida. Black has no stretched tatweel, so we match the original: drop the broken url and let the embedded Bold serve 700-900."""
     s = sub(s, '@font-face{font-family:"Thmanyah Serif";src:url(fonts/thmanyahserifdisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}', '')
@@ -98,7 +108,7 @@ def ds_layer(s):
     """D1-V2: one token + component layer (ds.css) loaded last."""
     return addcss(s, 'ds.css')
 
-PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux, r_patch, r_fonts, ds_layer]
+PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux, r_patch, r_fonts, ds_layer, d4_patch]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
 for p in PATCHES:

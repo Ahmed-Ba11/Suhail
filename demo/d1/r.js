@@ -113,13 +113,13 @@ const pfSavedKeys=()=>[...SAVED].filter(k=>X[k]&&X[k].real&&X[k].city===cityId()
 function pfRefresh(){const n=pfSavedKeys().length,el=$('#pfSavedN');if(el)el.textContent=AR(n);const w=$('#pfWho');if(w)w.textContent=(state.who==='local'?'من أهلها':'زائر')+' · '+state.origin+'، '+CITIES[WL.ci].n;const c=$('#pfConf');if(c){c.hidden=true;const d=$('#pfDel');d&&(d.hidden=false);}}
 const _sp=show;show=function(id,push){_sp(id,push);if(id==='profile')pfRefresh();};
 document.addEventListener('click',e=>{
-  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n);return;}
+  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n,'profile');return;}
   if(e.target.closest('#pfDel')){$('#pfDel').hidden=true;$('#pfConf').hidden=false;$('#pfNo').focus();return;}
   if(e.target.closest('#pfNo')){pfRefresh();return;}
   if(e.target.closest('#pfYes')){try{Object.keys(localStorage).filter(k=>k.indexOf('suhail.')===0).forEach(k=>localStorage.removeItem(k));}catch(x){}SAVED.clear();toast('مسحنا بياناتك من هذا الجهاز');setTimeout(()=>location.reload(),700);}
 },true);
 
-/* M15: coming back to a list restores where it was (scroll); filters live in L and are untouched by place navigation */
-let SSY=0;const _ss=show;show=function(id,push){const cv=current;if(cv==='section'&&id!=='section'){const sc=views.section.querySelector('.scroll');SSY=sc?sc.scrollTop:0;}
-  _ss(id,push);if(id==='section'&&push===false&&cv!=='section'){const sc=views.section.querySelector('.scroll');requestAnimationFrame(()=>{if(sc)sc.scrollTop=SSY;});}};
+/* M15 / D4-A6: going back restores where that screen was scrolled; filters live in L and are untouched by place navigation */
+const SSY={},_ss=show;show=function(id,push){const cv=current;if(cv!==id){const sc=views[cv]&&views[cv].querySelector('.scroll');if(sc)SSY[cv]=sc.scrollTop;}
+  _ss(id,push);if(push===false&&cv!==id&&id!=='chat'){const sc=views[id]&&views[id].querySelector('.scroll'),y=SSY[id]||0;if(sc){sc.scrollTop=y;requestAnimationFrame(()=>{sc.scrollTop=y;});}}};
 }

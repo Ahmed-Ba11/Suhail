@@ -115,7 +115,8 @@ function attach(){if(docked()||S.view!=='home')return;const f=document.activeEle
 function detach(){if(!docked())return;const f=document.activeElement===ta;
   bar.style.transition='none';bar.style.transform=`translate3d(0,${HERO_Y-(HS.scrollTop||0)}px,0)`;HV.insertBefore(bar,sabEl);void bar.offsetHeight;refocus(f);}
 let preT=0;
-bar.addEventListener('pointerdown',e=>{if(S.view!=='home'||!e.target.closest('#hsAsk'))return;detach();clearTimeout(preT);preT=setTimeout(()=>{if(S.view==='home')attach();},700);},true);
+/* D4-A1: leave the scroller on finger-UP of a real tap (still before focus); on finger-down it stole the drag, so the page could not be scrolled from the bar */
+bar.addEventListener('pointerup',e=>{if(S.view!=='home'||!e.target.closest('#hsAsk'))return;detach();clearTimeout(preT);preT=setTimeout(()=>{if(S.view==='home')attach();},700);},true);
 bar.addEventListener('transitionend',e=>{if(e.target===bar&&e.propertyName==='transform'&&S.view==='home')attach();});
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
   if(S.view==='home'&&(docked()||mode==='none')){attach();const g=geo();HV.style.setProperty("--hsTop",(HERO_Y-g.scrollTop+g.barH+10)+"px");HV.style.setProperty("--kb","0px");return;}
@@ -135,7 +136,7 @@ new ResizeObserver(()=>place("none")).observe(bar);
 /* N04: no per-scroll work while docked; the native scroll moves the bar */
 const clearPending=()=>{};
 
-function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results');HV.classList.add('hs-'+v);
+function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results','hs-list');HV.classList.add('hs-'+v);
   const home=v==='home';ask.classList.toggle('hs-gp',home);ask.classList.toggle('hs-gl',!home);
   HS.setAttribute('aria-hidden',String(!home));if(home)HS.removeAttribute('inert');else HS.setAttribute('inert','');
   sugg.setAttribute('aria-hidden',String(v!=='search'));resEl.setAttribute('aria-hidden',String(v!=='results'));
@@ -159,7 +160,8 @@ ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});
 const focusBar=()=>ta.focus({preventScroll:true});
 const dismissKb=()=>ta.blur();
-function cancel(){S.reqId++;clearPending();window.__brain&&__brain.reset('home');ta.blur();setQ("");S.res=null;renderRes();setView("home");}
+function cancel(){const from=S.res&&S.res.from;S.reqId++;clearPending();window.__brain&&__brain.reset('home');ta.blur();setQ("");S.res=null;renderRes();setView("home");
+  if(from){hist.pop();show(from,false);} /* a list opened from another screen goes back there */}
 ask.addEventListener('click',e=>{if(!e.target.closest('.hs-send'))focusBar();});
 /* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
 const keep=e=>e.preventDefault();
@@ -186,13 +188,14 @@ function brainRun(query,base){const id=++S.reqId;clearPending();ta.blur();setVie
 function run(query,sortBy=null,base=null){
   /* «آخر طلباتك» = what this person really asked in this visit, per city (kept in memory only) */
   if(!base&&query){const c=cityId(),R=S.recent||(S.recent={});R[c]=[query].concat((R[c]||[]).filter(q=>q!==query)).slice(0,3);}
+  if(window.__brain&&(S.view!=='results'||!S.res||S.res.editing))__brain.reset('home'); /* a new request, not a follow-up */
   if(window.__brain&&__brain.live())return brainRun(query,base);
   return runLocal(query,sortBy,base);}
 function runLocal(query,sortBy,base,sameId){
   const id=sameId||++S.reqId;clearPending();const city=cityId(),it=base?base.it:intent(query,city);
-  const lc=!base&&it.kind!=='name'&&window.__brain?__brain.local(query,city):null;
-  if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;
-    setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map(k=>({p:P2(k),lab:null,why:lc.why[k]}));
+  const lc=it.kind!=='name'&&window.__brain?__brain.local(query,city,'home'):null;
+  if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query:base?base.query:query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
+    setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map((k,i)=>({p:P2(k),lab:i||lc.alt?null:lc.a.sort==='near'?'الأقرب':lc.a.sort==='cheap'?'الأوفر':null,why:lc.why[k]}));
       Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:lc.note});renderRes();},700);return;}
   ta.blur();setView("results");
   S.res={query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
@@ -228,7 +231,7 @@ function card(r){const p=r.p,s=spend(p);
   return `<button type="button" class="hs-card" data-hs="open" data-v="${p.id}" aria-label="${esc((r.lab?r.lab+": ":"")+p.n)}">
     <div class="hs-ph"><img src="${img(p.id)}" alt="" loading="lazy">${r.lab?`<span class="hs-lab">${r.lab}</span>`:''}</div>
     <div class="hs-cb"><h3>${esc(p.n)}</h3><p class="hs-why">${esc(r.why||why(p,r.lab))}</p>
-      <div class="hs-meta">${r.why?'':`<span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>`}${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
+      <div class="hs-meta">${/د بالسيارة/.test(r.why||'')?'':`<span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>`}${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
 function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
   let b='';
   const tr=(r.trace&&r.trace.length)?`<div class="br-tr" aria-label="ما نفّذه سهيل">${r.trace.map(x=>`<span>${I('<path d="M5 12l4 4 10-10"/>')}${esc(x.label)}</span>`).join('')}</div>`:'';
@@ -240,8 +243,8 @@ function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
     (r.shown>=r.items.length&&r.it.kind!=="name"?`<div class="hs-fups">${["أبغى أقرب","شي أرخص"].map(s=>`<button type="button" class="hs-fup" data-hs="fup" data-v="${s}">${s}</button>`).join('')}</div>`:'');
   if(r.status==="empty")b=`<div class="hs-state"><h3>${r.reply?'ما عندي نتيجة مؤكدة':'ما لقيت شي يطابق طلبك'}</h3><p>${r.reply?esc(r.reply).replace(/\n/g,'<br>'):'جرّب تختصر الوصف أو تغيّر النوع.'}</p>${tr}${nt}<div class="hs-fups">${IDEAS[cityId()].slice(0,2).map(s=>`<button type="button" class="hs-fup" data-hs="idea" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
   const keepTop=resEl.scrollTop;
-  resEl.innerHTML=`<div class="hs-rhead"><div class="hs-ib hs-gl"><button type="button" aria-label="رجوع للرئيسية" data-hs="home">${Back}</button></div>
-    <div class="hs-rq"><small>طلبك</small><b>${esc(r.query)}</b></div><button type="button" class="hs-edit" data-hs="edit">تعديل</button></div><div class="hs-rbody" aria-live="polite">${b}</div>`;
+  resEl.innerHTML=`<div class="hs-rhead"><div class="hs-ib hs-gl"><button type="button" aria-label="رجوع" data-hs="home">${Back}</button></div>
+    <div class="hs-rq">${r.list?'':'<small>طلبك</small>'}<b>${esc(r.query)}</b></div>${r.list?'':'<button type="button" class="hs-edit" data-hs="edit">تعديل</button>'}</div><div class="hs-rbody" aria-live="polite">${b}</div>`;
   resEl.scrollTop=keepTop;}
 HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!HV.contains(el))return;e.preventDefault();e.stopPropagation();const v=el.dataset.v;
   switch(el.dataset.hs){
@@ -256,8 +259,8 @@ HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!
 /* M11: leaving a screen drops focus from any field that is not in the destination, in the same tick, so the keyboard never lingers over the next screen (never re-focused automatically) */
 const _show=show;show=function(id,push){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&views[id]&&!views[id].contains(a))a.blur();_show(id,push);if(id==='home')place('none');};
 /* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
-function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
-  ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
+function showList(ks,title,from){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
+  ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null,list:true,from:from||null};HV.classList.add('hs-list');renderRes();syncBar();resEl.scrollTop=0;}
 window.__hs={S,setView,cancel,run,place,geo,barY,showList,TOP_Y};
 hsCity();S.mounted=true;place("none");
 }

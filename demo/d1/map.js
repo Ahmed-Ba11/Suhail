@@ -30,7 +30,7 @@ function worldOps(city){const r=rng([...city].reduce((a,c)=>a*31+c.charCodeAt(0)
 const world=document.createElement('canvas');world.className='mp-world';world.setAttribute('aria-hidden','true');const ctx=world.getContext('2d',{alpha:false});let wops=[],dpr=1;
 const pins=document.createElement('div');pins.className='mp-pins';
 const ctl=document.createElement('div');ctl.className='mp-ctl';
-ctl.innerHTML='<button type="button" class="mp-b glass rim press" data-mz="1.5" aria-label="كبّر الخريطة"><span aria-hidden="true">+</span></button><button type="button" class="mp-b glass rim press" data-mz="0.667" aria-label="صغّر الخريطة"><span aria-hidden="true">−</span></button><button type="button" class="mp-re glass rim press" data-mre aria-label="رجّع الخريطة لأماكنك"><svg class="ic s16" aria-hidden="true"><use href="#i-pin"/></svg>رجّعني</button>';
+ctl.innerHTML='<button type="button" class="mp-b glass rim press" data-mz="1.5" aria-label="كبّر الخريطة"><span aria-hidden="true">+</span></button><button type="button" class="mp-b glass rim press" data-mz="0.667" aria-label="صغّر الخريطة"><span aria-hidden="true">−</span></button><button type="button" class="mp-re glass rim press" data-mre aria-label="وسّط الخريطة على كل الأماكن"><svg class="ic s16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>وسّط الخريطة</button>';
 root.querySelectorAll(':scope>svg,:scope>.pin').forEach(e=>e.remove());
 root.prepend(world);root.append(pins,ctl);
 

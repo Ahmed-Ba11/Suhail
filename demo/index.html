@@ -1038,7 +1038,7 @@ body{padding:0!important;background:var(--bg)}
   .hs-card,.hs-cancel,.hs-hero>img,.hs-say.wait img,.hs-skel .hs-ph{animation:none!important}}
 
 /* N04: the bar rides inside the home scroller while home is at rest */
-[data-view=home]>.scroll{position:relative}
+/* A1 (D4): never make this scroller position:relative — it must stay absolute/inset:0, or it grows to its content and cannot scroll. The absolute scroller already contains the dock. */
 .hs-dock{position:absolute;top:0;inset-inline:0;height:0;z-index:30}
 /* D1 A08-A10 A18: place page per cards-v2 (order, 32px sections, dock) */
 [data-view=place] .pl-sheet{display:none}
@@ -1204,7 +1204,7 @@ a.bp,a.bs{text-decoration:none}
 .mk.on .mk-l{background:rgba(255,248,232,.9);box-shadow:0 0 0 1.5px rgba(235,168,56,.8),0 6px 16px rgba(31,29,26,.2);top:28px}
 .mk:focus-visible .mk-n{outline:2px solid var(--navy);outline-offset:3px}
 [data-view=map] .map>.glass{pointer-events:none}
-.mp-ctl{position:absolute;left:var(--m);z-index:4;display:flex;flex-direction:row;gap:8px;align-items:center}
+.mp-ctl{position:absolute;left:var(--m);z-index:4;display:flex;flex-direction:column;gap:8px;align-items:flex-start;direction:rtl}
 .mp-b,.mp-re{border:none;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--navy);cursor:pointer;height:44px;font-weight:700}
 .mp-b{width:44px;border-radius:50%;font-size:24px;line-height:1;padding:0}
 .mp-re{padding:0 14px;border-radius:var(--pill);font-size:14px}
@@ -1357,6 +1357,17 @@ a.bp,a.bs{text-decoration:none}
 .r-card.gphoto{background:rgba(250,247,242,.96);color:var(--ink)}
 .r-card.gphoto h2{color:var(--ink)}
 .r-card.gphoto p,.r-card.gphoto .r-later{color:var(--muted);text-shadow:none}
+/* D4-A5: headers start at the top of the Artifact frame (the 56-62px belonged to the prototype's fake status bar) */
+.page{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+[data-view=home] .page{padding-top:6px}
+.ag-head{top:calc(env(safe-area-inset-top,0px) + 12px)}
+.viewer .vtop{top:calc(env(safe-area-inset-top,0px) + 12px)}
+.toast{top:calc(env(safe-area-inset-top,0px) + 16px)}
+/* D4-A1: at rest on home the one-line field must not trap the drag (a textarea is its own scroll container) */
+[data-view=home].hs-home .hs-ask textarea{overscroll-behavior:auto;overflow-y:hidden}
+/* a list opened from elsewhere (saved, filter) has one header: its own */
+[data-view=home].hs-list .hs-controls{visibility:hidden}
+[data-view=home].hs-list .hs-res{top:0}
 
 </style>
 
@@ -1486,7 +1497,7 @@ a.bp,a.bs{text-decoration:none}
 <!-- PLACE -->
 <section class="view" data-view="place" data-status="light" data-tab="-1">
 <div class="scroll" id="plBody"></div>
-<div class="row between topbar" id="placeTop" style="position:absolute;top:56px;right:var(--m);left:var(--m);z-index:5"><button class="ib gphoto rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><button class="ib gphoto rim press" aria-label="احفظ" data-toast="حفظنا المكان"><svg class="ic s20"><use href="#i-save"/></svg></button></div>
+<div class="row between topbar" id="placeTop" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:var(--m);left:var(--m);z-index:5"><button class="ib gphoto rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><button class="ib gphoto rim press" aria-label="احفظ" data-toast="حفظنا المكان"><svg class="ic s20"><use href="#i-save"/></svg></button></div>
 <div class="fade"></div>
 <div class="bar" id="plBar"><button class="bp" style="flex:1" data-dir=""><svg class="ic f s20"><use href="#i-go"/></svg>دلّني</button><button class="ask-btn glass rim press" data-ask-jump><img src="img/suhail-star.png" alt="">اسألني</button></div>
 </section>
@@ -1497,7 +1508,7 @@ a.bp,a.bs{text-decoration:none}
 <span style="position:absolute;top:318px;left:280px;width:40px;height:40px;border-radius:var(--r-s);background:#fff;padding:3px;box-shadow:0 6px 14px rgba(31,29,26,.2)"><img src="img/benedict-food.jpg" alt="" style="width:100%;height:100%;border-radius:9px;object-fit:cover;filter:saturate(.7)"></span>
 <span style="position:absolute;top:132px;left:100px;width:64px;height:64px;border-radius:var(--r-m);background:#fff;padding:3px;box-shadow:0 12px 26px rgba(23,25,58,.28)"><img src="img/ratio-latte.jpg" alt="" style="width:100%;height:100%;border-radius:17px;object-fit:cover"><img src="img/suhail-star.png" alt="" style="position:absolute;top:-12px;right:-12px;width:28px;height:28px"></span>
 <span style="position:absolute;top:208px;left:84px;height:28px;padding:0 12px;border-radius:var(--pill);background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center">ريشيو · 4 د</span></div>
-<div class="row g2" style="position:absolute;top:56px;right:var(--m);left:var(--m);z-index:5"><button class="ib glass rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><div class="glass rim row between" style="flex:1;height:var(--h-ctl);border-radius:var(--pill);padding:0 var(--s4);font-size:14px"><b>مشوارك اليوم</b><span class="muted">المحطة 1 من 2</span></div></div>
+<div class="row g2" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:var(--m);left:var(--m);z-index:5"><button class="ib glass rim press" data-back aria-label="رجوع"><svg class="ic s20"><use href="#i-back"/></svg></button><div class="glass rim row between" style="flex:1;height:var(--h-ctl);border-radius:var(--pill);padding:0 var(--s4);font-size:14px"><b>مشوارك اليوم</b><span class="muted">المحطة 1 من 2</span></div></div>
 <div class="sheet" style="transform:none;max-height:none;background:rgba(247,243,236,.96)"><div class="grab"></div>
 <div class="stack g1" style="padding:var(--s3) var(--m) 0"><h1 class="t-head sw" style="font-size:24px">كمّل مشوارك</h1><p class="t-body muted" style="font-size:14px">بعد الفطور: قهوة مختصة على بعد 4 دقايق مشي، في طريقك للفندق.</p></div>
 <div class="tl" style="margin:var(--s4) var(--m) 0">
@@ -1530,8 +1541,8 @@ a.bp,a.bs{text-decoration:none}
 <section class="view" data-view="map" data-tab="1">
 <div class="map"><svg width="402" height="874" viewBox="0 0 402 874" style="position:absolute;inset:0"><rect x="20" y="360" width="128" height="96" rx="24" fill="#DDE7D4"/><rect x="250" y="420" width="100" height="64" rx="16" fill="#E9E4DA"/><g fill="none" stroke-linecap="round"><path d="M-20 330 L420 300" stroke="#E1DACC" stroke-width="19"/><path d="M190 120 L222 900" stroke="#E1DACC" stroke-width="19"/><path d="M-20 330 L420 300" stroke="#fff" stroke-width="16"/><path d="M190 120 L222 900" stroke="#fff" stroke-width="16"/><path d="M-20 190 L420 176" stroke="#fff" stroke-width="7"/><path d="M66 120 L88 720" stroke="#fff" stroke-width="7"/><path d="M346 120 L372 720" stroke="#fff" stroke-width="7"/><path d="M-20 510 L420 486" stroke="#fff" stroke-width="7"/></g><circle id="ring" cx="288" cy="300" r="92" fill="rgba(29,31,66,.06)" stroke="rgba(29,31,66,.25)" stroke-width="1.5" stroke-dasharray="4 5" style="transition:all .5s var(--spring)"/></svg>
 <button class="pin num on" data-pin="0" style="right:114px;top:300px">45 ر.س</button><button class="pin num" data-pin="1" style="right:164px;top:250px">18 ر.س</button><button class="pin num" data-pin="2" style="right:72px;top:362px">60 ر.س</button><button class="pin num dim" style="right:306px;top:470px">35 ر.س</button><button class="pin num dim" style="right:150px;top:560px">70 ر.س</button><button class="pin num dim" style="right:316px;top:236px">25 ر.س</button>
-<div class="glass rim row g2" style="position:absolute;top:172px;right:var(--m);left:var(--m);border-radius:var(--r-m);padding:var(--s3);align-items:flex-start;font-size:13px;line-height:1.5"><img src="img/suhail-star.png" alt="" style="width:20px;height:20px;flex:none"><span id="tip">حول بينيدكت 3 أماكن على 5 دقايق مشي. ريشيو يناسب قهوة بعده.</span></div></div>
-<div class="stack g3" style="position:absolute;top:56px;right:0;left:0;z-index:5">
+<div class="glass rim row g2" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 128px);right:var(--m);left:var(--m);border-radius:var(--r-m);padding:var(--s3);align-items:flex-start;font-size:13px;line-height:1.5"><img src="img/suhail-star.png" alt="" style="width:20px;height:20px;flex:none"><span id="tip">حول بينيدكت 3 أماكن على 5 دقايق مشي. ريشيو يناسب قهوة بعده.</span></div></div>
+<div class="stack g3" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:0;left:0;z-index:5">
 <div style="padding:0 var(--m)"><button class="ask glass rim" data-go="chat"><span class="mark"><img src="img/suhail-star.png" alt=""></span><span style="flex:1">اوصف لي المكان اللي تبيه</span></button></div>
 <div class="rail" id="mapChips" style="margin:0;gap:var(--s2);padding-block:4px"><button class="chip glass rim" data-sheet="filter" style="border:none"><svg class="ic s16"><use href="#i-filter"/></svg>تصفية</button><button class="chip on" style="border:none">قهوة وحلا</button><button class="chip glass rim" style="border:none">مطاعم</button><button class="chip glass rim" style="border:none">فعاليات</button><button class="chip glass rim" style="border:none">معالم</button><button class="chip glass rim" style="border:none"><svg class="ic s16"><use href="#i-walk"/></svg>على مشي</button></div></div>
 <div class="stack g3" style="position:absolute;right:0;left:0;bottom:110px;z-index:5"><div class="row between" style="padding:0 var(--m)"><span class="tag glass rim" id="nearLbl" style="height:32px;padding:0 12px;font-size:13px">حول بينيدكت: 3 أماكن</span><span class="tag glass rim" style="height:28px;padding:0 10px;font-size:12px">خريطة تجريبية</span></div>
@@ -1556,7 +1567,7 @@ a.bp,a.bs{text-decoration:none}
 <div class="ag-head glass rim"><button class="ib press" data-back aria-label="رجوع" style="background:none"><svg class="ic s20"><use href="#i-back"/></svg></button>
 <span class="ag-orb" id="agOrb" aria-hidden="true"><img src="img/suhail-star.png" alt=""><i></i></span>
 <span class="stack" style="flex:1;gap:0"><b class="t-sub" style="font-size:16px">سهيل</b><span class="t-cap muted ag-status" id="agStatus" role="status" aria-live="polite">جاهز يساعدك</span></span></div>
-<div class="scroll" id="chatScroll"><div class="page g4" style="padding-top:116px;padding-bottom:150px">
+<div class="scroll" id="chatScroll"><div class="page g4" style="padding-top:calc(env(safe-area-inset-top,0px) + 80px);padding-bottom:150px">
 <div id="chatIntro" class="stack g3" style="align-items:center;text-align:center;padding-top:var(--s4)">
 <div style="position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center"><span style="position:absolute;inset:0;border-radius:var(--pill);background:radial-gradient(circle,rgba(242,181,68,.25),rgba(242,181,68,0) 68%);animation:breathe 5s ease-in-out infinite"></span><img src="img/suhail-star.png" alt="سهيل" class="star sure" style="width:76px;height:76px"></div>
 <h1 class="t-title sw rise">مساء الخير، وش في بالك؟</h1>
@@ -2261,7 +2272,8 @@ function attach(){if(docked()||S.view!=='home')return;const f=document.activeEle
 function detach(){if(!docked())return;const f=document.activeElement===ta;
   bar.style.transition='none';bar.style.transform=`translate3d(0,${HERO_Y-(HS.scrollTop||0)}px,0)`;HV.insertBefore(bar,sabEl);void bar.offsetHeight;refocus(f);}
 let preT=0;
-bar.addEventListener('pointerdown',e=>{if(S.view!=='home'||!e.target.closest('#hsAsk'))return;detach();clearTimeout(preT);preT=setTimeout(()=>{if(S.view==='home')attach();},700);},true);
+/* D4-A1: leave the scroller on finger-UP of a real tap (still before focus); on finger-down it stole the drag, so the page could not be scrolled from the bar */
+bar.addEventListener('pointerup',e=>{if(S.view!=='home'||!e.target.closest('#hsAsk'))return;detach();clearTimeout(preT);preT=setTimeout(()=>{if(S.view==='home')attach();},700);},true);
 bar.addEventListener('transitionend',e=>{if(e.target===bar&&e.propertyName==='transform'&&S.view==='home')attach();});
 function apply(){S.raf=0;const mode=S.mode;S.mode=null;
   if(S.view==='home'&&(docked()||mode==='none')){attach();const g=geo();HV.style.setProperty("--hsTop",(HERO_Y-g.scrollTop+g.barH+10)+"px");HV.style.setProperty("--kb","0px");return;}
@@ -2281,7 +2293,7 @@ new ResizeObserver(()=>place("none")).observe(bar);
 /* N04: no per-scroll work while docked; the native scroll moves the bar */
 const clearPending=()=>{};
 
-function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results');HV.classList.add('hs-'+v);
+function setView(v){const was=S.view;S.view=v;HV.classList.remove('hs-home','hs-search','hs-results','hs-list');HV.classList.add('hs-'+v);
   const home=v==='home';ask.classList.toggle('hs-gp',home);ask.classList.toggle('hs-gl',!home);
   HS.setAttribute('aria-hidden',String(!home));if(home)HS.removeAttribute('inert');else HS.setAttribute('inert','');
   sugg.setAttribute('aria-hidden',String(v!=='search'));resEl.setAttribute('aria-hidden',String(v!=='results'));
@@ -2305,7 +2317,8 @@ ta.addEventListener('input',e=>setQ(e.target.value));
 ta.addEventListener('keydown',e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();submit();}if(e.key==="Escape")cancel();});
 const focusBar=()=>ta.focus({preventScroll:true});
 const dismissKb=()=>ta.blur();
-function cancel(){S.reqId++;clearPending();window.__brain&&__brain.reset('home');ta.blur();setQ("");S.res=null;renderRes();setView("home");}
+function cancel(){const from=S.res&&S.res.from;S.reqId++;clearPending();window.__brain&&__brain.reset('home');ta.blur();setQ("");S.res=null;renderRes();setView("home");
+  if(from){hist.pop();show(from,false);} /* a list opened from another screen goes back there */}
 ask.addEventListener('click',e=>{if(!e.target.closest('.hs-send'))focusBar();});
 /* keep focus in the textarea on touch/mouse down so the first tap acts (action runs on click) */
 const keep=e=>e.preventDefault();
@@ -2332,13 +2345,14 @@ function brainRun(query,base){const id=++S.reqId;clearPending();ta.blur();setVie
 function run(query,sortBy=null,base=null){
   /* «آخر طلباتك» = what this person really asked in this visit, per city (kept in memory only) */
   if(!base&&query){const c=cityId(),R=S.recent||(S.recent={});R[c]=[query].concat((R[c]||[]).filter(q=>q!==query)).slice(0,3);}
+  if(window.__brain&&(S.view!=='results'||!S.res||S.res.editing))__brain.reset('home'); /* a new request, not a follow-up */
   if(window.__brain&&__brain.live())return brainRun(query,base);
   return runLocal(query,sortBy,base);}
 function runLocal(query,sortBy,base,sameId){
   const id=sameId||++S.reqId;clearPending();const city=cityId(),it=base?base.it:intent(query,city);
-  const lc=!base&&it.kind!=='name'&&window.__brain?__brain.local(query,city):null;
-  if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;
-    setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map(k=>({p:P2(k),lab:null,why:lc.why[k]}));
+  const lc=it.kind!=='name'&&window.__brain?__brain.local(query,city,'home'):null;
+  if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query:base?base.query:query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
+    setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map((k,i)=>({p:P2(k),lab:i||lc.alt?null:lc.a.sort==='near'?'الأقرب':lc.a.sort==='cheap'?'الأوفر':null,why:lc.why[k]}));
       Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:lc.note});renderRes();},700);return;}
   ta.blur();setView("results");
   S.res={query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
@@ -2374,7 +2388,7 @@ function card(r){const p=r.p,s=spend(p);
   return `<button type="button" class="hs-card" data-hs="open" data-v="${p.id}" aria-label="${esc((r.lab?r.lab+": ":"")+p.n)}">
     <div class="hs-ph"><img src="${img(p.id)}" alt="" loading="lazy">${r.lab?`<span class="hs-lab">${r.lab}</span>`:''}</div>
     <div class="hs-cb"><h3>${esc(p.n)}</h3><p class="hs-why">${esc(r.why||why(p,r.lab))}</p>
-      <div class="hs-meta">${r.why?'':`<span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>`}${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
+      <div class="hs-meta">${/د بالسيارة/.test(r.why||'')?'':`<span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>`}${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
 function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
   let b='';
   const tr=(r.trace&&r.trace.length)?`<div class="br-tr" aria-label="ما نفّذه سهيل">${r.trace.map(x=>`<span>${I('<path d="M5 12l4 4 10-10"/>')}${esc(x.label)}</span>`).join('')}</div>`:'';
@@ -2386,8 +2400,8 @@ function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
     (r.shown>=r.items.length&&r.it.kind!=="name"?`<div class="hs-fups">${["أبغى أقرب","شي أرخص"].map(s=>`<button type="button" class="hs-fup" data-hs="fup" data-v="${s}">${s}</button>`).join('')}</div>`:'');
   if(r.status==="empty")b=`<div class="hs-state"><h3>${r.reply?'ما عندي نتيجة مؤكدة':'ما لقيت شي يطابق طلبك'}</h3><p>${r.reply?esc(r.reply).replace(/\n/g,'<br>'):'جرّب تختصر الوصف أو تغيّر النوع.'}</p>${tr}${nt}<div class="hs-fups">${IDEAS[cityId()].slice(0,2).map(s=>`<button type="button" class="hs-fup" data-hs="idea" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
   const keepTop=resEl.scrollTop;
-  resEl.innerHTML=`<div class="hs-rhead"><div class="hs-ib hs-gl"><button type="button" aria-label="رجوع للرئيسية" data-hs="home">${Back}</button></div>
-    <div class="hs-rq"><small>طلبك</small><b>${esc(r.query)}</b></div><button type="button" class="hs-edit" data-hs="edit">تعديل</button></div><div class="hs-rbody" aria-live="polite">${b}</div>`;
+  resEl.innerHTML=`<div class="hs-rhead"><div class="hs-ib hs-gl"><button type="button" aria-label="رجوع" data-hs="home">${Back}</button></div>
+    <div class="hs-rq">${r.list?'':'<small>طلبك</small>'}<b>${esc(r.query)}</b></div>${r.list?'':'<button type="button" class="hs-edit" data-hs="edit">تعديل</button>'}</div><div class="hs-rbody" aria-live="polite">${b}</div>`;
   resEl.scrollTop=keepTop;}
 HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!HV.contains(el))return;e.preventDefault();e.stopPropagation();const v=el.dataset.v;
   switch(el.dataset.hs){
@@ -2402,8 +2416,8 @@ HV.addEventListener('click',e=>{const el=e.target.closest('[data-hs]');if(!el||!
 /* M11: leaving a screen drops focus from any field that is not in the destination, in the same tick, so the keyboard never lingers over the next screen (never re-focused automatically) */
 const _show=show;show=function(id,push){const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&views[id]&&!views[id].contains(a))a.blur();_show(id,push);if(id==='home')place('none');};
 /* D1 A12: show a filtered set in the same results layer (no ranking labels, no follow-ups) */
-function showList(ks,title){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
-  ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;}
+function showList(ks,title,from){const items=ks.map(k=>({p:{id:k,city:X[k].city,cat:X[k].cat,n:AGP[k].n,en:X[k].en||'',addr:X[k].addr||'',desc:X[k].desc||'',low:X[k].low,high:X[k].high,spendStatus:X[k].spendStatus,pos:X[k].pos||[]},lab:null}));
+  ++S.reqId;clearPending();setView('results');S.res={query:title,status:items.length?'done':'empty',it:{kind:'name'},items,shown:items.length,reply:'',sortBy:null,follow:null,list:true,from:from||null};HV.classList.add('hs-list');renderRes();syncBar();resEl.scrollTop=0;}
 window.__hs={S,setView,cancel,run,place,geo,barY,showList,TOP_Y};
 hsCity();S.mounted=true;place("none");
 }
@@ -2671,7 +2685,7 @@ function worldOps(city){const r=rng([...city].reduce((a,c)=>a*31+c.charCodeAt(0)
 const world=document.createElement('canvas');world.className='mp-world';world.setAttribute('aria-hidden','true');const ctx=world.getContext('2d',{alpha:false});let wops=[],dpr=1;
 const pins=document.createElement('div');pins.className='mp-pins';
 const ctl=document.createElement('div');ctl.className='mp-ctl';
-ctl.innerHTML='<button type="button" class="mp-b glass rim press" data-mz="1.5" aria-label="كبّر الخريطة"><span aria-hidden="true">+</span></button><button type="button" class="mp-b glass rim press" data-mz="0.667" aria-label="صغّر الخريطة"><span aria-hidden="true">−</span></button><button type="button" class="mp-re glass rim press" data-mre aria-label="رجّع الخريطة لأماكنك"><svg class="ic s16" aria-hidden="true"><use href="#i-pin"/></svg>رجّعني</button>';
+ctl.innerHTML='<button type="button" class="mp-b glass rim press" data-mz="1.5" aria-label="كبّر الخريطة"><span aria-hidden="true">+</span></button><button type="button" class="mp-b glass rim press" data-mz="0.667" aria-label="صغّر الخريطة"><span aria-hidden="true">−</span></button><button type="button" class="mp-re glass rim press" data-mre aria-label="وسّط الخريطة على كل الأماكن"><svg class="ic s16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg>وسّط الخريطة</button>';
 root.querySelectorAll(':scope>svg,:scope>.pin').forEach(e=>e.remove());
 root.prepend(world);root.append(pins,ctl);
 
@@ -2876,15 +2890,15 @@ const pfSavedKeys=()=>[...SAVED].filter(k=>X[k]&&X[k].real&&X[k].city===cityId()
 function pfRefresh(){const n=pfSavedKeys().length,el=$('#pfSavedN');if(el)el.textContent=AR(n);const w=$('#pfWho');if(w)w.textContent=(state.who==='local'?'من أهلها':'زائر')+' · '+state.origin+'، '+CITIES[WL.ci].n;const c=$('#pfConf');if(c){c.hidden=true;const d=$('#pfDel');d&&(d.hidden=false);}}
 const _sp=show;show=function(id,push){_sp(id,push);if(id==='profile')pfRefresh();};
 document.addEventListener('click',e=>{
-  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n);return;}
+  if(e.target.closest('#pfSaved')){const ks=pfSavedKeys();if(!ks.length){toast('ما حفظت أماكن في '+CITIES[WL.ci].n+' بعد');return;}show('home');window.__hs&&__hs.showList(ks,'محفوظاتي في '+CITIES[WL.ci].n,'profile');return;}
   if(e.target.closest('#pfDel')){$('#pfDel').hidden=true;$('#pfConf').hidden=false;$('#pfNo').focus();return;}
   if(e.target.closest('#pfNo')){pfRefresh();return;}
   if(e.target.closest('#pfYes')){try{Object.keys(localStorage).filter(k=>k.indexOf('suhail.')===0).forEach(k=>localStorage.removeItem(k));}catch(x){}SAVED.clear();toast('مسحنا بياناتك من هذا الجهاز');setTimeout(()=>location.reload(),700);}
 },true);
 
-/* M15: coming back to a list restores where it was (scroll); filters live in L and are untouched by place navigation */
-let SSY=0;const _ss=show;show=function(id,push){const cv=current;if(cv==='section'&&id!=='section'){const sc=views.section.querySelector('.scroll');SSY=sc?sc.scrollTop:0;}
-  _ss(id,push);if(id==='section'&&push===false&&cv!=='section'){const sc=views.section.querySelector('.scroll');requestAnimationFrame(()=>{if(sc)sc.scrollTop=SSY;});}};
+/* M15 / D4-A6: going back restores where that screen was scrolled; filters live in L and are untouched by place navigation */
+const SSY={},_ss=show;show=function(id,push){const cv=current;if(cv!==id){const sc=views[cv]&&views[cv].querySelector('.scroll');if(sc)SSY[cv]=sc.scrollTop;}
+  _ss(id,push);if(push===false&&cv!==id&&id!=='chat'){const sc=views[id]&&views[id].querySelector('.scroll'),y=SSY[id]||0;if(sc){sc.scrollTop=y;requestAnimationFrame(()=>{sc.scrollTop=y;});}}};
 }
 
 /* D1-R F02: chat (INT/replies) is generated from the selected city's real places; no legacy names anywhere. */
@@ -3162,10 +3176,13 @@ const INSTR=`أنت "سهيل"، مرشد مرح داخل تطبيق "سهيل".
 /* data-format notes: they describe the knowledge fields, they are not behaviour rules */
 const LEGEND=`شرح حقول المعرفة:
 - «متوسط_صرف_الشخص»: تقدير صرف الشخص الواحد في المكان كله، وهو ليس سعر صنف ولا سعر منيو. «سعر_الدخول»: للفعاليات والمعالم. «حالة_السعر» تقول مدى تأكده. غير موجود = السعر غير متوفر.
-- المعرفة ما فيها أسعار أصناف، ولا مسافات، ولا موقف المستخدم، ولا مواقف سيارات، ولا مراجعات مباشرة. إذا سُئلت عنها قل إنها غير متوفرة عندك.
+- «دقائق_بالسيارة_تقدير»: تقدير من نقطة الانطلاق في العرض وليس تتبعاً؛ «الأقرب» يعني الأقل دقائق.
+- المعرفة ما فيها أسعار أصناف، ولا موقف المستخدم، ولا مواقف سيارات، ولا مراجعات مباشرة. إذا سُئلت عنها قل إنها غير متوفرة عندك.
 - «يمدحون» و«ينتقدون» ملخص مراجعات مخزّن مع المكان، وليس بحثاً حياً.
 - أداة search_places هي البحث الوحيد: ما تقول إنك بحثت إلا إذا استدعيتها فعلاً.
-- المعرفة أماكن هذه المدينة فقط. ما تذكر مكاناً من خارجها.`;
+- المعرفة أماكن هذه المدينة فقط. ما تذكر مكاناً من خارجها.
+- «طلبه الحالي» في حالة التطبيق يبقى سارياً في المتابعة («الأقرب»، «أرخص»): لا تغيّر النوع ولا المطبخ إلا إذا غيّرهم المستخدم.
+- إذا عرضت بديلاً لا يطابق الطلب، قل صراحة إنه بديل ووش اختلافه.`;
 
 /* ---------- knowledge: only the selected city's places ---------- */
 const STAT={estimated:'تقدير',unverified:'غير مؤكد',published_ticket:'سعر تذكرة منشور',archived_check_before_display:'من مصدر قديم ويحتاج تأكيد'};
@@ -3174,7 +3191,7 @@ function spendOf(k){const E=X[k];if(E.low==null||E.spendStatus==='unknown'||E.sp
   const lab=(E.cat==='event'||E.cat==='tourism')?'سعر_الدخول':'متوسط_صرف_الشخص';
   const v=E.high&&E.high!==E.low?Math.round(E.low)+'–'+Math.round(E.high)+' ر.س':(E.low===0?'مجاني':'حوالي '+Math.round(E.low)+' ر.س');
   return{lab,v,st:STAT[E.spendStatus]||'غير مؤكد',low:E.low,high:E.high};}
-function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,النوع:CATK[E.cat]||E.cat};
+function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,النوع:CATK[E.cat]||E.cat,دقائق_بالسيارة_تقدير:P.t};
   if(E.sub&&E.sub.length)o.المطبخ_أو_الطابع=E.sub.join('، ');
   if(E.d)o.الحي=E.d;if(sp){o[sp.lab]=sp.v;o.حالة_السعر=sp.st;}
   if(E.hours)o.الدوام=E.hours;if(E.feats&&E.feats.length)o.يناسب=E.feats.join('، ');
@@ -3187,7 +3204,7 @@ function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,
 const knowledge=()=>keysOf().map(k=>rec(k,false));
 
 /* ---------- constraint search (shared by Claude's search_places tool and the local fallback) ---------- */
-const CUIS=[[/ايطالي|بيتزا|باستا/,'إيطالي'],[/ياباني|سوشي|روباتا/,'ياباني'],[/برجر|برغر|برقر|بركر/,'برجر'],[/بحري|سمك|شرمب|ربيان|سي فود/,'بحري'],[/نجدي/,'نجدي'],[/حجازي/,'حجازي'],[/سعودي|كبسه|مندي/,'سعودي'],[/لبناني/,'لبناني'],[/تركي/,'تركي'],[/ستيك/,'ستيك'],[/مشاوي|كباب|شوي/,'مشاوي'],[/فرنسي/,'فرنسي'],[/متوسطي/,'متوسطي'],[/امريكي/,'أمريكي'],[/بيروفي/,'بيروفي'],[/شرق اوسطي|مصري/,'شرق أوسطي']];
+const CUIS=[[/ايطالي|ايتالي|italian|pizza|pasta|بيتزا|باستا/,'إيطالي'],[/ياباني|سوشي|روباتا|japanese|sushi/,'ياباني'],[/برجر|برغر|برقر|بركر|burger/,'برجر'],[/بحري|سمك|شرمب|ربيان|سي فود|seafood/,'بحري'],[/نجدي|najd/,'نجدي'],[/حجازي/,'حجازي'],[/سعودي|كبسه|مندي/,'سعودي'],[/لبناني|lebanese/,'لبناني'],[/تركي/,'تركي'],[/ستيك|steak/,'ستيك'],[/مشاوي|كباب|شوي/,'مشاوي'],[/فرنسي/,'فرنسي'],[/متوسطي/,'متوسطي'],[/امريكي/,'أمريكي'],[/بيروفي/,'بيروفي'],[/شرق اوسطي|مصري/,'شرق أوسطي']];
 const cuisineKey=t=>{const n=nz(t);const h=CUIS.find(([re])=>re.test(n));return h?h:null;};
 const subText=k=>nz(((X[k].sub||[]).join(' '))+' '+AGP[k].n+' '+(X[k].en||''));
 function cuisineOk(k,cu){const h=cuisineKey(cu);return h?h[0].test(subText(k)):subText(k).includes(nz(cu));}
@@ -3227,7 +3244,7 @@ function boot(){if(BR.ready)return;BR.ready=true;
   if(!(window.claude&&claude.use))return;
   Promise.resolve(claude.use('sample')).then(async s=>{if(!s)return;BR.sample=s;try{const l=await s.limits();BR.tools=!!(l&&l.tools);}catch(e){BR.tools=false;}}).catch(()=>{});}
 boot();
-const reset=surf=>{delete BR.hist[surf+':'+cityId()];};
+const reset=surf=>{delete BR.hist[surf+':'+cityId()];delete MEM[memKey(surf)];};
 
 /* ---------- tools (really change the UI) ---------- */
 const inCity=k=>X[k]&&X[k].real&&X[k].city===cityId();
@@ -3235,8 +3252,10 @@ function mkTools(ctx){const T=ctx.trace,L=ctx.later;
   const need=id=>{id=String(id||'');if(!inCity(id))throw new Error('معرّف مكان غير صحيح أو من مدينة ثانية: '+id);return id;};
   return[
   {name:'search_places',description:'يبحث في أماكن المدينة المختارة بالشروط ويرجع المطابق فقط مع أسبابه. استدعِه دائماً قبل ترشيح مكان عند أي طلب فيه نوع مكان أو مطبخ أو ميزانية أو مناسبة أو دوام. إذا رجع count=0 فمعناه ما فيه مطابق مؤكد: قل ذلك وعرض بدائل من available_cuisines ولا تخفف الشرط بنفسك.',
-   inputSchema:{type:'object',properties:{category:{type:'string',description:'cafe أو restaurant أو event أو tourism (اختياري)'},cuisine:{type:'string',description:'نوع المطبخ كما قاله المستخدم مثل إيطالي أو بحري'},max_spend:{type:'number',description:'أقصى متوسط صرف للشخص بالريال'},fits:{type:'string',description:'لمن يناسب: العائلات، الأصدقاء، المذاكرة...'},open_late:{type:'boolean'},text:{type:'string',description:'كلمات حرة للمطابقة عند الحاجة'}}},
-   execute:a=>{const r=search(a),res=r.ids.slice(0,6).map(k=>Object.assign(rec(k,false),{سبب_المطابقة:whyOf(k,a)}));
+   inputSchema:{type:'object',properties:{category:{type:'string',description:'cafe أو restaurant أو event أو tourism (اختياري)'},cuisine:{type:'string',description:'نوع المطبخ كما قاله المستخدم مثل إيطالي أو بحري'},max_spend:{type:'number',description:'أقصى متوسط صرف للشخص بالريال'},fits:{type:'string',description:'لمن يناسب: العائلات، الأصدقاء، المذاكرة...'},open_late:{type:'boolean'},sort:{type:'string',description:'near للأقرب أو cheap للأوفر'},text:{type:'string',description:'كلمات حرة للمطابقة عند الحاجة'}}},
+   execute:a=>{a=Object.assign({},a);const it=ctx.intent;if(it){if(it.cuisine)a.cuisine=it.cuisine;if(it.category)a.category=it.category;if(it.sort)a.sort=it.sort;}
+     let r=search(a),extra='';if(it){const rs=resolve(it,cityN());if((!r.ids.length||it.sort)&&rs.ids.length){r={ids:rs.ids,notes:rs.notes,available:r.available};extra=rs.lead;}}
+     r.ids=sortBy(r.ids,a.sort);if(extra)r.notes=r.notes.concat(extra);const res=r.ids.slice(0,6).map(k=>Object.assign(rec(k,false),{سبب_المطابقة:whyOf(k,a)}));
      ctx.search={a,ids:r.ids};T.push({tool:'search_places',label:'بحثت في أماكن '+cityN()+': '+AR(r.ids.length)+(r.ids.length===1?' نتيجة':' نتائج')});
      const o={count:r.ids.length,results:res};if(r.notes.length)o.ملاحظات=r.notes;if(a&&a.cuisine&&!r.ids.length){o.available_cuisines=r.available;o.ملاحظة='ما فيه مطابق مؤكد لهذا الشرط في '+cityN()+'.';}return o;}},
   {name:'ask_about_place',description:'يرجع كل ما نعرفه عن مكان واحد (عن المكان، يمدحون/ينتقدون، الدوام، الصرف للشخص، المنيو والحجز). استدعِه عند أي سؤال عن مكان بعينه. ما فيه أسعار أصناف ولا مواقف ولا مسافات.',
@@ -3277,7 +3296,12 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
   if(BR.ctl[surf])BR.ctl[surf].abort();const ctl=BR.ctl[surf]=new AbortController();
   const h=BR.hist[hk]||(BR.hist[hk]={turns:[],lastIds:[]});
   const lead=INSTR+'\n\nالمدينة: '+cityN()+'\nالمعرفة (أماكن '+cityN()+' فقط):\n'+JSON.stringify(knowledge())+'\n\n'+LEGEND+'\n\nحالة التطبيق:\n'+stateBlock(surf,o.place,h.lastIds);
-  const turns=[{role:'user',content:lead}].concat(h.turns.slice(-8),[{role:'user',content:o.text}]);
+  let run='';
+  if(surf==='home'||surf==='chat'){const now=parse(o.text),key=memKey(surf);
+    if(hasAny(now)&&!/اضف|ضيف|احفظ|افتح|كمل/.test(nz(o.text))){const it=ctx.intent=MEM[key]=merge(MEM[key],now);const rs=ctx.want=resolve(it,cityN());
+      run='\nطلبه الحالي (التزم به): '+whatOf(it)+(it.max_spend!=null?' تحت '+it.max_spend+' ر.س':'')+(it.open_now?'، فاتح الحين':'')+(it.sort==='near'?'، الأقرب أولاً':it.sort==='cheap'?'، الأوفر أولاً':'')+
+        '\nالمطابق من البيانات بالترتيب: '+(rs.ids.slice(0,4).map(k=>AGP[k].n+' ('+k+'، ≈'+AGP[k].t+' د)').join('، ')||'لا شيء')+(rs.lead?'\nملاحظة: '+rs.lead:'');}}
+  const turns=[{role:'user',content:lead+run}].concat(h.turns.slice(-8),[{role:'user',content:o.text}]);
   /* the leading turn and the first history turn are both «user»: the platform reads consecutive user turns as one */
   BR.last={surf,text:o.text,at:Date.now()};
   try{
@@ -3285,9 +3309,10 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
     if(BR.ctl[surf]!==ctl)return{cancelled:true};
     const text=clean(r.text);h.turns.push({role:'user',content:o.text},{role:'assistant',content:text});
     const pool=ctx.search?ctx.search.ids:keysOf();let ids=mentioned(text,keysOf());
+    if(ctx.want&&ctx.want.ids.length){const it=ctx.intent,ok=ids.filter(k=>ctx.want.ids.includes(k));ids=it.sort||!ok.length?ctx.want.ids:ok;}
     if(!ids.length&&ctx.about)ids=[ctx.about];
     ids=ids.slice(0,3);h.lastIds=ids.length?ids:h.lastIds;
-    const why={};ids.forEach(k=>{why[k]=whyOf(k,ctx.search&&ctx.search.a);});
+    const why={};ids.forEach(k=>{why[k]=ctx.want?whyFor(k,ctx.intent,ctx.want.alt):whyOf(k,ctx.search&&ctx.search.a);});
     ctx.later.forEach(f=>{try{f();}catch(e){}});
     if(ctx.jcalled)jOut(text,ctx.journey,ctx.trace);
     return{text,ids,why,trace:ctx.trace,truncated:r.truncated,journey:ctx.journey,jcalled:ctx.jcalled,search:ctx.search&&ctx.search.a};
@@ -3297,33 +3322,63 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
     return{error:true,text:(e&&e.text)||'',msg:ERR[e&&e.code]||'تعذّر الرد الحين. جرّب مرة ثانية.',trace:ctx.trace};}
 }
 
-/* ---------- local fallback: the same constraint filter, labelled as a demo, never claims a read or a live search ---------- */
+/* ---------- local understanding: intent is parsed, remembered per surface, and resolved from the city data ---------- */
 function parse(t){const n=dg(nz(t)),a={};const cu=cuisineKey(n);if(cu)a.cuisine=cu[1];
-  const cat=Object.keys(CATA).find(x=>CATA[x].test(n));if(cat&&cat!=='restaurant'||(cat==='restaurant'&&!a.cuisine))a.category=cat;
-  const m=n.match(/(?:اقل من|اقل|تحت|حدود|ما يزيد عن|لا يزيد عن|بحدود|max)\s*(\d{2,4})/)||n.match(/(\d{2,4})\s*(?:ريال|ر\.?س|sar)?\s*(?:او اقل|فاقل|للشخص)/);if(m)a.max_spend=+m[1];
-  if(/عايل|عائل|اطفال|اولاد/.test(n))a.fits='العائلات';else if(/اصدقاء|شله|ربع/.test(n))a.fits='الأصدقاء';else if(/مذاكر|دراس|شغل|عمل/.test(n))a.fits='المذاكرة';
-  if(/متاخر|يقفل متاخر|بعد 12|بعد ١٢|اخر الليل/.test(n))a.open_late=true;
+  const cafe=CATA.cafe.test(n),food=/مطعم|مطاعم|عشا|غدا|غدي|اكل|اتعشي|نتعشي|نتغدي/.test(n);
+  if(/فطور|افطر|نفطر/.test(n)&&!a.cuisine)a.meal='فطور';
+  else if(cafe&&!a.cuisine)a.category='cafe';
+  else if(food||a.cuisine)a.category='restaurant';
+  else{const cat=['event','tourism'].find(x=>CATA[x].test(n));if(cat)a.category=cat;}
+  const m=n.match(/(?:اقل من|اقل|تحت|حدود|ما يزيد عن|لا يزيد عن|اكثر من|ميزانيتي|max)\s*(\d{2,4})/)||n.match(/(\d{2,4})\s*(?:ريال|ر\.?س|sar)?\s*(?:او اقل|فاقل|للشخص)/);if(m)a.max_spend=+m[1];
+  if(/عايل|عائل|عوايل|عوائل|اطفال|اولاد|عيال|اهلي/.test(n))a.fits='العائلات';else if(/اصدقاء|شله|ربع|اخوياي/.test(n))a.fits='الأصدقاء';else if(/مذاكر|اذاكر|دراس|شغل|اشتغل|عمل/.test(n))a.fits='المذاكرة';
+  if(/متاخر|بعد 12|اخر الليل|سهر/.test(n))a.open_late=true;
+  if(/فاتح|مفتوح|فاتحين/.test(n))a.open_now=true;
+  if(/اقرب|قريب|جنبي|حولي/.test(n))a.sort='near';else if(/رخيص|ارخص|اوفر|معقول|اقتصادي/.test(n))a.sort='cheap';
   return a;}
+const MEM={},memKey=surf=>(surf||'chat')+':'+cityId();
+/* a message that names a kind of place starts a new request; a cuisine swaps the cuisine; anything else narrows the running one */
+function merge(prev,a){if(!prev)return a;if(a.cuisine)return Object.assign({},prev,{meal:undefined},a);if(a.category||a.meal)return a;return Object.assign({},prev,a);}
+const hasAny=a=>!!(a.category||a.cuisine||a.meal||a.max_spend!=null||a.fits||a.open_late||a.open_now||a.sort);
+const CATW={cafe:'قهوة',restaurant:'مطعم',event:'فعالية',tourism:'معلم'};
+const whatOf=a=>(a.meal?'مكان '+a.meal:CATW[a.category]||'مكان')+(a.cuisine?' '+a.cuisine:'')+(a.fits==='العائلات'?' يناسب العائلة':a.fits==='الأصدقاء'?' يناسب الربع':a.fits==='المذاكرة'?' للمذاكرة':'');
+const NEARCU={'إيطالي':['متوسطي','فرنسي'],'فرنسي':['متوسطي','إيطالي'],'نجدي':['سعودي','حجازي'],'حجازي':['سعودي'],'لبناني':['شرق أوسطي','تركي'],'ستيك':['مشاوي'],'مشاوي':['ستيك','تركي']};
+const priceOr=k=>{const s=spendOf(k);return s?s.low:1e6;};
+function sortBy(ids,sort){if(sort==='near')return ids.slice().sort((x,y)=>AGP[x].t-AGP[y].t);if(sort==='cheap')return ids.slice().sort((x,y)=>priceOr(x)-priceOr(y)||AGP[x].t-AGP[y].t);return ids;}
+const q1=a=>{const r=search({category:a.category,cuisine:a.cuisine,max_spend:a.max_spend,fits:a.fits,open_late:a.open_late});let ids=r.ids;
+  if(a.meal)ids=ids.filter(k=>(X[k].cat==='cafe'||X[k].cat==='restaurant')&&/فطور/.test(nz((X[k].feats||[]).join(' ')+' '+(X[k].sub||[]).join(' '))));
+  if(a.open_now)ids=ids.filter(k=>window.__dp&&__dp.open(k));
+  return{ids,notes:r.notes};};
+/* exact matches, or the nearest honest alternative with the dropped condition named */
+function resolve(a,cn){let r=q1(a),lead='',alt=null,used=Object.assign({},a);const what=whatOf(a);
+  const tryWithout=(keys,msg)=>{if(r.ids.length||!keys.some(k=>used[k]!=null&&used[k]!==false))return;const b=Object.assign({},used);keys.forEach(k=>delete b[k]);const r2=q1(b);if(r2.ids.length){r=r2;used=b;lead=msg();}};
+  tryWithout(['open_now','open_late'],()=>a.open_now?'ما أقدر أأكد إن فيه '+what+' فاتح الحين في '+cn+'. هذي المطابقة، وتأكد من دوامها.':'ما عندي دوام متأخر مؤكد في '+cn+'، فهذي أقرب الخيارات وتأكد من دوامها.');
+  tryWithout(['max_spend'],()=>'ما عندي '+what+' بسعر مؤكد تحت '+AR(a.max_spend)+' ر.س في '+cn+'. هذا الموجود، وانتبه للسعر.');
+  tryWithout(['fits'],()=>'ما عندي '+whatOf(a)+' مؤكد في '+cn+'. هذي بدائل من نفس النوع.');
+  if(!r.ids.length&&a.cuisine){alt=a.cuisine;const rest=keysOf().filter(k=>X[k].cat==='restaurant');const close=rest.filter(k=>(X[k].sub||[]).some(x=>(NEARCU[a.cuisine]||[]).includes(x)));
+    r={ids:sortBy(close.length?close:rest,'near'),notes:[]};
+    lead='ما عندي خيار '+a.cuisine+' مؤكد في '+cn+' حالياً. '+(close.length?'أقرب بديل له (مو '+a.cuisine+'):':'هذي بدائل من المطاعم (مو '+a.cuisine+'):');}
+  return{ids:sortBy(r.ids,a.sort),notes:r.notes,lead,alt};}
 const NOTE_DEMO='وضع تجريبي: بدون عقل Claude، فالفرز بسيط من بيانات المدينة.';
-function local(text,city){const a=parse(text),n=nz(text);const fresh=/جديد|ما جربت/.test(n);
-  /* loose = only a kind of place, no real condition: the home search keeps its own three picks for those */
-  const loose=!(a.cuisine||a.max_spend!=null||a.fits||a.open_late);
-  if(!(a.category||a.cuisine||a.max_spend!=null||a.fits||a.open_late||fresh))return{constrained:false,a};
-  let r=search(a);const cn=CN[city||cityId()]||cityN();let lead='';
+function whyFor(k,a,alt){const t=a.sort==='near'?'≈'+AR(AGP[k].t)+' د بالسيارة':'',sub=(X[k].sub||[]).slice(0,2).join(' و');
+  return(alt?['بديل، مو '+alt,sub?'مطبخ '+sub:'',t]:[whyOf(k,a),t]).filter(Boolean).join(' · ');}
+function local(text,city,surf){const now=parse(text),n=nz(text),fresh=/جديد|ما جربت/.test(n),key=memKey(surf),prev=MEM[key];
+  if(!hasAny(now)&&!fresh)return{constrained:false,a:now};
+  const a=merge(prev,now),follow=!!prev&&!(now.category||now.meal);MEM[key]=a;
+  /* loose = a first request that only names a kind of place: the home search keeps its own three picks for those */
+  const loose=!follow&&!fresh&&a.category!=="event"&&a.category!=="tourism"&&!(a.cuisine||a.meal||a.max_spend!=null||a.fits||a.open_late||a.open_now||a.sort);
+  const cn=CN[city||cityId()]||cityN();let r=resolve(a,cn);
   if(fresh){const seen=new Set(J.visits().map(v=>v.id).concat(MISH.ids));r.ids=r.ids.filter(k=>!seen.has(k)&&(a.category||X[k].cat==='cafe'||X[k].cat==='restaurant'));}
-  /* late hours are often unpublished: show the same kind and say so, never pretend they close late */
-  if(!r.ids.length&&a.open_late){const b=Object.assign({},a);delete b.open_late;const r2=search(b);if(r2.ids.length){r=r2;delete a.open_late;lead='ما عندي دوام متأخر مؤكد في '+cn+'، فهذي أقرب الخيارات وتأكد من دوامها.';}}
-  if(/قريب/.test(n))r.ids=r.ids.slice().sort((x,y)=>AGP[x].t-AGP[y].t);
-  let say;if(!r.ids.length){
-    const what=a.cuisine?'خيار '+a.cuisine+' مؤكد':'مكان بهالشروط';
-    say='ما عندي '+what+' في '+cn+' حالياً. يناسبك نوع ثاني؟';
-    if(a.cuisine&&r.available&&r.available.length)say+=' المتوفر في '+cn+': '+r.available.slice(0,5).join('، ')+'.';
-  }else say=lead||('لقيت '+(r.ids.length===1?'خيار واحد يطابق':r.ids.length===2?'خيارين يطابقون':'٣ خيارات تطابق')+' طلبك في '+cn+(r.notes.length?'. '+r.notes.join('، ')+'.':'.'));
-  const ids=r.ids.slice(0,3),why={};ids.forEach(k=>why[k]=whyOf(k,a));
-  return{constrained:true,loose,a,ids,why,text:say,note:NOTE_DEMO};}
+  const ids=r.ids.slice(0,3),why={};ids.forEach(k=>why[k]=whyFor(k,a,r.alt));
+  const nm1=ids.length?AGP[ids[0]].n:'';
+  let say=r.lead;
+  if(!ids.length)say='ما عندي '+whatOf(a)+' مؤكد في '+cn+' حالياً. تبي أوسّع الطلب؟';
+  else if(!say&&a.sort==='near')say=ids.length===1?'ما عندي إلا '+nm1+' يطابق ('+whatOf(a)+')، يبعد ≈'+AR(AGP[ids[0]].t)+' د.':'أقرب '+whatOf(a)+' لك: '+nm1+'، حوالي '+AR(AGP[ids[0]].t)+' د بالسيارة (تقدير).';
+  else if(!say&&a.sort==='cheap')say='رتبت لك '+whatOf(a)+' من الأوفر، والأسعار تقديرية.';
+  else if(!say)say='لقيت '+(r.ids.length===1?'خيار واحد يطابق':r.ids.length===2?'خيارين يطابقون':'٣ خيارات تطابق')+' طلبك في '+cn+(r.notes.length?'. '+r.notes.join('، ')+'.':'.');
+  return{constrained:true,loose,a,ids,why,alt:r.alt,text:say,note:NOTE_DEMO};}
 /* «أبغى أوفر»: same kind as the last top pick, lower known spend only */
-function cheaperThan(k){const s=k&&spendOf(k);if(!s)return{ids:[],why:{},text:k?'ما عندي سعر معروف أقارن عليه. قل لي حدّ صرفك.':'قل لي وش تدور، وبعدها أجيب لك الأوفر.'};
-  const ids=keysOf().filter(x=>X[x].cat===X[k].cat&&spendOf(x)&&spendOf(x).low<s.low).sort((a,b)=>spendOf(a).low-spendOf(b).low).slice(0,3),why={};
+function cheaperThan(k){const s=k&&spendOf(k),cu=(MEM[memKey('chat')]||{}).cuisine;if(!s)return{ids:[],why:{},text:k?'ما عندي سعر معروف أقارن عليه. قل لي حدّ صرفك.':'قل لي وش تدور، وبعدها أجيب لك الأوفر.'};
+  const ids=keysOf().filter(x=>X[x].cat===X[k].cat&&(!cu||cuisineOk(x,cu))&&spendOf(x)&&spendOf(x).low<s.low).sort((a,b)=>spendOf(a).low-spendOf(b).low).slice(0,3),why={};
   ids.forEach(x=>why[x]=whyOf(x,{max_spend:s.low}));
   return{ids,why,text:ids.length?'هذي أوفر من '+AGP[k].n+':':'ما عندي أوفر من '+AGP[k].n+' بسعر معروف في '+cityN()+'.'};}
 
@@ -3353,7 +3408,7 @@ function hasSample(){return BR.sample!==null;}
    if(!r.unavailable)return done(r.text,r.ids,r.why,r.trace,null);}
   {const q=nz(text);if(/(رتب|سو|خطط).{0,12}مشوار/.test(q)||/كمل.{0,8}مشوار/.test(q)){const to=/كمل/.test(q)?'journey':'plan';done(to==='plan'?'أبشر، نرتّبه سوا.':'أبشر، هذي محطتك الجاية.',[],{},[],NOTE_LIVE_OFF);return setTimeout(()=>show(to),500);}}
   if(/اوفر|ارخص/.test(nz(text))&&parse(text).max_spend==null){const c=cheaperThan(AG.lastBest);return setTimeout(()=>done(c.text,c.ids,c.why,[],NOTE_DEMO),350);}
-  const l=local(text);
+  const l=local(text,cityId(),'chat');
   if(l.constrained)return setTimeout(()=>done(l.text,l.ids,l.why,[],l.note),350);
   setTimeout(()=>done('أقدر أساعدك في كافيهات ومطاعم وفعاليات ومعالم '+cityN()+'. وش ودك فيه؟ مثلاً: «مطعم إيطالي بأقل من ١٠٠ للشخص».',[],{},[],NOTE_LIVE_OFF),350);};
  log.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(!b)return;

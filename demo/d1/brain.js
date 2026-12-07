@@ -23,10 +23,13 @@ const INSTR=`أنت "سهيل"، مرشد مرح داخل تطبيق "سهيل".
 /* data-format notes: they describe the knowledge fields, they are not behaviour rules */
 const LEGEND=`شرح حقول المعرفة:
 - «متوسط_صرف_الشخص»: تقدير صرف الشخص الواحد في المكان كله، وهو ليس سعر صنف ولا سعر منيو. «سعر_الدخول»: للفعاليات والمعالم. «حالة_السعر» تقول مدى تأكده. غير موجود = السعر غير متوفر.
-- المعرفة ما فيها أسعار أصناف، ولا مسافات، ولا موقف المستخدم، ولا مواقف سيارات، ولا مراجعات مباشرة. إذا سُئلت عنها قل إنها غير متوفرة عندك.
+- «دقائق_بالسيارة_تقدير»: تقدير من نقطة الانطلاق في العرض وليس تتبعاً؛ «الأقرب» يعني الأقل دقائق.
+- المعرفة ما فيها أسعار أصناف، ولا موقف المستخدم، ولا مواقف سيارات، ولا مراجعات مباشرة. إذا سُئلت عنها قل إنها غير متوفرة عندك.
 - «يمدحون» و«ينتقدون» ملخص مراجعات مخزّن مع المكان، وليس بحثاً حياً.
 - أداة search_places هي البحث الوحيد: ما تقول إنك بحثت إلا إذا استدعيتها فعلاً.
-- المعرفة أماكن هذه المدينة فقط. ما تذكر مكاناً من خارجها.`;
+- المعرفة أماكن هذه المدينة فقط. ما تذكر مكاناً من خارجها.
+- «طلبه الحالي» في حالة التطبيق يبقى سارياً في المتابعة («الأقرب»، «أرخص»): لا تغيّر النوع ولا المطبخ إلا إذا غيّرهم المستخدم.
+- إذا عرضت بديلاً لا يطابق الطلب، قل صراحة إنه بديل ووش اختلافه.`;
 
 /* ---------- knowledge: only the selected city's places ---------- */
 const STAT={estimated:'تقدير',unverified:'غير مؤكد',published_ticket:'سعر تذكرة منشور',archived_check_before_display:'من مصدر قديم ويحتاج تأكيد'};
@@ -35,7 +38,7 @@ function spendOf(k){const E=X[k];if(E.low==null||E.spendStatus==='unknown'||E.sp
   const lab=(E.cat==='event'||E.cat==='tourism')?'سعر_الدخول':'متوسط_صرف_الشخص';
   const v=E.high&&E.high!==E.low?Math.round(E.low)+'–'+Math.round(E.high)+' ر.س':(E.low===0?'مجاني':'حوالي '+Math.round(E.low)+' ر.س');
   return{lab,v,st:STAT[E.spendStatus]||'غير مؤكد',low:E.low,high:E.high};}
-function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,النوع:CATK[E.cat]||E.cat};
+function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,النوع:CATK[E.cat]||E.cat,دقائق_بالسيارة_تقدير:P.t};
   if(E.sub&&E.sub.length)o.المطبخ_أو_الطابع=E.sub.join('، ');
   if(E.d)o.الحي=E.d;if(sp){o[sp.lab]=sp.v;o.حالة_السعر=sp.st;}
   if(E.hours)o.الدوام=E.hours;if(E.feats&&E.feats.length)o.يناسب=E.feats.join('، ');
@@ -48,7 +51,7 @@ function rec(k,full){const E=X[k],P=AGP[k],sp=spendOf(k),o={id:k,الاسم:P.n,
 const knowledge=()=>keysOf().map(k=>rec(k,false));
 
 /* ---------- constraint search (shared by Claude's search_places tool and the local fallback) ---------- */
-const CUIS=[[/ايطالي|بيتزا|باستا/,'إيطالي'],[/ياباني|سوشي|روباتا/,'ياباني'],[/برجر|برغر|برقر|بركر/,'برجر'],[/بحري|سمك|شرمب|ربيان|سي فود/,'بحري'],[/نجدي/,'نجدي'],[/حجازي/,'حجازي'],[/سعودي|كبسه|مندي/,'سعودي'],[/لبناني/,'لبناني'],[/تركي/,'تركي'],[/ستيك/,'ستيك'],[/مشاوي|كباب|شوي/,'مشاوي'],[/فرنسي/,'فرنسي'],[/متوسطي/,'متوسطي'],[/امريكي/,'أمريكي'],[/بيروفي/,'بيروفي'],[/شرق اوسطي|مصري/,'شرق أوسطي']];
+const CUIS=[[/ايطالي|ايتالي|italian|pizza|pasta|بيتزا|باستا/,'إيطالي'],[/ياباني|سوشي|روباتا|japanese|sushi/,'ياباني'],[/برجر|برغر|برقر|بركر|burger/,'برجر'],[/بحري|سمك|شرمب|ربيان|سي فود|seafood/,'بحري'],[/نجدي|najd/,'نجدي'],[/حجازي/,'حجازي'],[/سعودي|كبسه|مندي/,'سعودي'],[/لبناني|lebanese/,'لبناني'],[/تركي/,'تركي'],[/ستيك|steak/,'ستيك'],[/مشاوي|كباب|شوي/,'مشاوي'],[/فرنسي/,'فرنسي'],[/متوسطي/,'متوسطي'],[/امريكي/,'أمريكي'],[/بيروفي/,'بيروفي'],[/شرق اوسطي|مصري/,'شرق أوسطي']];
 const cuisineKey=t=>{const n=nz(t);const h=CUIS.find(([re])=>re.test(n));return h?h:null;};
 const subText=k=>nz(((X[k].sub||[]).join(' '))+' '+AGP[k].n+' '+(X[k].en||''));
 function cuisineOk(k,cu){const h=cuisineKey(cu);return h?h[0].test(subText(k)):subText(k).includes(nz(cu));}
@@ -88,7 +91,7 @@ function boot(){if(BR.ready)return;BR.ready=true;
   if(!(window.claude&&claude.use))return;
   Promise.resolve(claude.use('sample')).then(async s=>{if(!s)return;BR.sample=s;try{const l=await s.limits();BR.tools=!!(l&&l.tools);}catch(e){BR.tools=false;}}).catch(()=>{});}
 boot();
-const reset=surf=>{delete BR.hist[surf+':'+cityId()];};
+const reset=surf=>{delete BR.hist[surf+':'+cityId()];delete MEM[memKey(surf)];};
 
 /* ---------- tools (really change the UI) ---------- */
 const inCity=k=>X[k]&&X[k].real&&X[k].city===cityId();
@@ -96,8 +99,10 @@ function mkTools(ctx){const T=ctx.trace,L=ctx.later;
   const need=id=>{id=String(id||'');if(!inCity(id))throw new Error('معرّف مكان غير صحيح أو من مدينة ثانية: '+id);return id;};
   return[
   {name:'search_places',description:'يبحث في أماكن المدينة المختارة بالشروط ويرجع المطابق فقط مع أسبابه. استدعِه دائماً قبل ترشيح مكان عند أي طلب فيه نوع مكان أو مطبخ أو ميزانية أو مناسبة أو دوام. إذا رجع count=0 فمعناه ما فيه مطابق مؤكد: قل ذلك وعرض بدائل من available_cuisines ولا تخفف الشرط بنفسك.',
-   inputSchema:{type:'object',properties:{category:{type:'string',description:'cafe أو restaurant أو event أو tourism (اختياري)'},cuisine:{type:'string',description:'نوع المطبخ كما قاله المستخدم مثل إيطالي أو بحري'},max_spend:{type:'number',description:'أقصى متوسط صرف للشخص بالريال'},fits:{type:'string',description:'لمن يناسب: العائلات، الأصدقاء، المذاكرة...'},open_late:{type:'boolean'},text:{type:'string',description:'كلمات حرة للمطابقة عند الحاجة'}}},
-   execute:a=>{const r=search(a),res=r.ids.slice(0,6).map(k=>Object.assign(rec(k,false),{سبب_المطابقة:whyOf(k,a)}));
+   inputSchema:{type:'object',properties:{category:{type:'string',description:'cafe أو restaurant أو event أو tourism (اختياري)'},cuisine:{type:'string',description:'نوع المطبخ كما قاله المستخدم مثل إيطالي أو بحري'},max_spend:{type:'number',description:'أقصى متوسط صرف للشخص بالريال'},fits:{type:'string',description:'لمن يناسب: العائلات، الأصدقاء، المذاكرة...'},open_late:{type:'boolean'},sort:{type:'string',description:'near للأقرب أو cheap للأوفر'},text:{type:'string',description:'كلمات حرة للمطابقة عند الحاجة'}}},
+   execute:a=>{a=Object.assign({},a);const it=ctx.intent;if(it){if(it.cuisine)a.cuisine=it.cuisine;if(it.category)a.category=it.category;if(it.sort)a.sort=it.sort;}
+     let r=search(a),extra='';if(it){const rs=resolve(it,cityN());if((!r.ids.length||it.sort)&&rs.ids.length){r={ids:rs.ids,notes:rs.notes,available:r.available};extra=rs.lead;}}
+     r.ids=sortBy(r.ids,a.sort);if(extra)r.notes=r.notes.concat(extra);const res=r.ids.slice(0,6).map(k=>Object.assign(rec(k,false),{سبب_المطابقة:whyOf(k,a)}));
      ctx.search={a,ids:r.ids};T.push({tool:'search_places',label:'بحثت في أماكن '+cityN()+': '+AR(r.ids.length)+(r.ids.length===1?' نتيجة':' نتائج')});
      const o={count:r.ids.length,results:res};if(r.notes.length)o.ملاحظات=r.notes;if(a&&a.cuisine&&!r.ids.length){o.available_cuisines=r.available;o.ملاحظة='ما فيه مطابق مؤكد لهذا الشرط في '+cityN()+'.';}return o;}},
   {name:'ask_about_place',description:'يرجع كل ما نعرفه عن مكان واحد (عن المكان، يمدحون/ينتقدون، الدوام، الصرف للشخص، المنيو والحجز). استدعِه عند أي سؤال عن مكان بعينه. ما فيه أسعار أصناف ولا مواقف ولا مسافات.',
@@ -138,7 +143,12 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
   if(BR.ctl[surf])BR.ctl[surf].abort();const ctl=BR.ctl[surf]=new AbortController();
   const h=BR.hist[hk]||(BR.hist[hk]={turns:[],lastIds:[]});
   const lead=INSTR+'\n\nالمدينة: '+cityN()+'\nالمعرفة (أماكن '+cityN()+' فقط):\n'+JSON.stringify(knowledge())+'\n\n'+LEGEND+'\n\nحالة التطبيق:\n'+stateBlock(surf,o.place,h.lastIds);
-  const turns=[{role:'user',content:lead}].concat(h.turns.slice(-8),[{role:'user',content:o.text}]);
+  let run='';
+  if(surf==='home'||surf==='chat'){const now=parse(o.text),key=memKey(surf);
+    if(hasAny(now)&&!/اضف|ضيف|احفظ|افتح|كمل/.test(nz(o.text))){const it=ctx.intent=MEM[key]=merge(MEM[key],now);const rs=ctx.want=resolve(it,cityN());
+      run='\nطلبه الحالي (التزم به): '+whatOf(it)+(it.max_spend!=null?' تحت '+it.max_spend+' ر.س':'')+(it.open_now?'، فاتح الحين':'')+(it.sort==='near'?'، الأقرب أولاً':it.sort==='cheap'?'، الأوفر أولاً':'')+
+        '\nالمطابق من البيانات بالترتيب: '+(rs.ids.slice(0,4).map(k=>AGP[k].n+' ('+k+'، ≈'+AGP[k].t+' د)').join('، ')||'لا شيء')+(rs.lead?'\nملاحظة: '+rs.lead:'');}}
+  const turns=[{role:'user',content:lead+run}].concat(h.turns.slice(-8),[{role:'user',content:o.text}]);
   /* the leading turn and the first history turn are both «user»: the platform reads consecutive user turns as one */
   BR.last={surf,text:o.text,at:Date.now()};
   try{
@@ -146,9 +156,10 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
     if(BR.ctl[surf]!==ctl)return{cancelled:true};
     const text=clean(r.text);h.turns.push({role:'user',content:o.text},{role:'assistant',content:text});
     const pool=ctx.search?ctx.search.ids:keysOf();let ids=mentioned(text,keysOf());
+    if(ctx.want&&ctx.want.ids.length){const it=ctx.intent,ok=ids.filter(k=>ctx.want.ids.includes(k));ids=it.sort||!ok.length?ctx.want.ids:ok;}
     if(!ids.length&&ctx.about)ids=[ctx.about];
     ids=ids.slice(0,3);h.lastIds=ids.length?ids:h.lastIds;
-    const why={};ids.forEach(k=>{why[k]=whyOf(k,ctx.search&&ctx.search.a);});
+    const why={};ids.forEach(k=>{why[k]=ctx.want?whyFor(k,ctx.intent,ctx.want.alt):whyOf(k,ctx.search&&ctx.search.a);});
     ctx.later.forEach(f=>{try{f();}catch(e){}});
     if(ctx.jcalled)jOut(text,ctx.journey,ctx.trace);
     return{text,ids,why,trace:ctx.trace,truncated:r.truncated,journey:ctx.journey,jcalled:ctx.jcalled,search:ctx.search&&ctx.search.a};
@@ -158,33 +169,63 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
     return{error:true,text:(e&&e.text)||'',msg:ERR[e&&e.code]||'تعذّر الرد الحين. جرّب مرة ثانية.',trace:ctx.trace};}
 }
 
-/* ---------- local fallback: the same constraint filter, labelled as a demo, never claims a read or a live search ---------- */
+/* ---------- local understanding: intent is parsed, remembered per surface, and resolved from the city data ---------- */
 function parse(t){const n=dg(nz(t)),a={};const cu=cuisineKey(n);if(cu)a.cuisine=cu[1];
-  const cat=Object.keys(CATA).find(x=>CATA[x].test(n));if(cat&&cat!=='restaurant'||(cat==='restaurant'&&!a.cuisine))a.category=cat;
-  const m=n.match(/(?:اقل من|اقل|تحت|حدود|ما يزيد عن|لا يزيد عن|بحدود|max)\s*(\d{2,4})/)||n.match(/(\d{2,4})\s*(?:ريال|ر\.?س|sar)?\s*(?:او اقل|فاقل|للشخص)/);if(m)a.max_spend=+m[1];
-  if(/عايل|عائل|اطفال|اولاد/.test(n))a.fits='العائلات';else if(/اصدقاء|شله|ربع/.test(n))a.fits='الأصدقاء';else if(/مذاكر|دراس|شغل|عمل/.test(n))a.fits='المذاكرة';
-  if(/متاخر|يقفل متاخر|بعد 12|بعد ١٢|اخر الليل/.test(n))a.open_late=true;
+  const cafe=CATA.cafe.test(n),food=/مطعم|مطاعم|عشا|غدا|غدي|اكل|اتعشي|نتعشي|نتغدي/.test(n);
+  if(/فطور|افطر|نفطر/.test(n)&&!a.cuisine)a.meal='فطور';
+  else if(cafe&&!a.cuisine)a.category='cafe';
+  else if(food||a.cuisine)a.category='restaurant';
+  else{const cat=['event','tourism'].find(x=>CATA[x].test(n));if(cat)a.category=cat;}
+  const m=n.match(/(?:اقل من|اقل|تحت|حدود|ما يزيد عن|لا يزيد عن|اكثر من|ميزانيتي|max)\s*(\d{2,4})/)||n.match(/(\d{2,4})\s*(?:ريال|ر\.?س|sar)?\s*(?:او اقل|فاقل|للشخص)/);if(m)a.max_spend=+m[1];
+  if(/عايل|عائل|عوايل|عوائل|اطفال|اولاد|عيال|اهلي/.test(n))a.fits='العائلات';else if(/اصدقاء|شله|ربع|اخوياي/.test(n))a.fits='الأصدقاء';else if(/مذاكر|اذاكر|دراس|شغل|اشتغل|عمل/.test(n))a.fits='المذاكرة';
+  if(/متاخر|بعد 12|اخر الليل|سهر/.test(n))a.open_late=true;
+  if(/فاتح|مفتوح|فاتحين/.test(n))a.open_now=true;
+  if(/اقرب|قريب|جنبي|حولي/.test(n))a.sort='near';else if(/رخيص|ارخص|اوفر|معقول|اقتصادي/.test(n))a.sort='cheap';
   return a;}
+const MEM={},memKey=surf=>(surf||'chat')+':'+cityId();
+/* a message that names a kind of place starts a new request; a cuisine swaps the cuisine; anything else narrows the running one */
+function merge(prev,a){if(!prev)return a;if(a.cuisine)return Object.assign({},prev,{meal:undefined},a);if(a.category||a.meal)return a;return Object.assign({},prev,a);}
+const hasAny=a=>!!(a.category||a.cuisine||a.meal||a.max_spend!=null||a.fits||a.open_late||a.open_now||a.sort);
+const CATW={cafe:'قهوة',restaurant:'مطعم',event:'فعالية',tourism:'معلم'};
+const whatOf=a=>(a.meal?'مكان '+a.meal:CATW[a.category]||'مكان')+(a.cuisine?' '+a.cuisine:'')+(a.fits==='العائلات'?' يناسب العائلة':a.fits==='الأصدقاء'?' يناسب الربع':a.fits==='المذاكرة'?' للمذاكرة':'');
+const NEARCU={'إيطالي':['متوسطي','فرنسي'],'فرنسي':['متوسطي','إيطالي'],'نجدي':['سعودي','حجازي'],'حجازي':['سعودي'],'لبناني':['شرق أوسطي','تركي'],'ستيك':['مشاوي'],'مشاوي':['ستيك','تركي']};
+const priceOr=k=>{const s=spendOf(k);return s?s.low:1e6;};
+function sortBy(ids,sort){if(sort==='near')return ids.slice().sort((x,y)=>AGP[x].t-AGP[y].t);if(sort==='cheap')return ids.slice().sort((x,y)=>priceOr(x)-priceOr(y)||AGP[x].t-AGP[y].t);return ids;}
+const q1=a=>{const r=search({category:a.category,cuisine:a.cuisine,max_spend:a.max_spend,fits:a.fits,open_late:a.open_late});let ids=r.ids;
+  if(a.meal)ids=ids.filter(k=>(X[k].cat==='cafe'||X[k].cat==='restaurant')&&/فطور/.test(nz((X[k].feats||[]).join(' ')+' '+(X[k].sub||[]).join(' '))));
+  if(a.open_now)ids=ids.filter(k=>window.__dp&&__dp.open(k));
+  return{ids,notes:r.notes};};
+/* exact matches, or the nearest honest alternative with the dropped condition named */
+function resolve(a,cn){let r=q1(a),lead='',alt=null,used=Object.assign({},a);const what=whatOf(a);
+  const tryWithout=(keys,msg)=>{if(r.ids.length||!keys.some(k=>used[k]!=null&&used[k]!==false))return;const b=Object.assign({},used);keys.forEach(k=>delete b[k]);const r2=q1(b);if(r2.ids.length){r=r2;used=b;lead=msg();}};
+  tryWithout(['open_now','open_late'],()=>a.open_now?'ما أقدر أأكد إن فيه '+what+' فاتح الحين في '+cn+'. هذي المطابقة، وتأكد من دوامها.':'ما عندي دوام متأخر مؤكد في '+cn+'، فهذي أقرب الخيارات وتأكد من دوامها.');
+  tryWithout(['max_spend'],()=>'ما عندي '+what+' بسعر مؤكد تحت '+AR(a.max_spend)+' ر.س في '+cn+'. هذا الموجود، وانتبه للسعر.');
+  tryWithout(['fits'],()=>'ما عندي '+whatOf(a)+' مؤكد في '+cn+'. هذي بدائل من نفس النوع.');
+  if(!r.ids.length&&a.cuisine){alt=a.cuisine;const rest=keysOf().filter(k=>X[k].cat==='restaurant');const close=rest.filter(k=>(X[k].sub||[]).some(x=>(NEARCU[a.cuisine]||[]).includes(x)));
+    r={ids:sortBy(close.length?close:rest,'near'),notes:[]};
+    lead='ما عندي خيار '+a.cuisine+' مؤكد في '+cn+' حالياً. '+(close.length?'أقرب بديل له (مو '+a.cuisine+'):':'هذي بدائل من المطاعم (مو '+a.cuisine+'):');}
+  return{ids:sortBy(r.ids,a.sort),notes:r.notes,lead,alt};}
 const NOTE_DEMO='وضع تجريبي: بدون عقل Claude، فالفرز بسيط من بيانات المدينة.';
-function local(text,city){const a=parse(text),n=nz(text);const fresh=/جديد|ما جربت/.test(n);
-  /* loose = only a kind of place, no real condition: the home search keeps its own three picks for those */
-  const loose=!(a.cuisine||a.max_spend!=null||a.fits||a.open_late);
-  if(!(a.category||a.cuisine||a.max_spend!=null||a.fits||a.open_late||fresh))return{constrained:false,a};
-  let r=search(a);const cn=CN[city||cityId()]||cityN();let lead='';
+function whyFor(k,a,alt){const t=a.sort==='near'?'≈'+AR(AGP[k].t)+' د بالسيارة':'',sub=(X[k].sub||[]).slice(0,2).join(' و');
+  return(alt?['بديل، مو '+alt,sub?'مطبخ '+sub:'',t]:[whyOf(k,a),t]).filter(Boolean).join(' · ');}
+function local(text,city,surf){const now=parse(text),n=nz(text),fresh=/جديد|ما جربت/.test(n),key=memKey(surf),prev=MEM[key];
+  if(!hasAny(now)&&!fresh)return{constrained:false,a:now};
+  const a=merge(prev,now),follow=!!prev&&!(now.category||now.meal);MEM[key]=a;
+  /* loose = a first request that only names a kind of place: the home search keeps its own three picks for those */
+  const loose=!follow&&!fresh&&a.category!=="event"&&a.category!=="tourism"&&!(a.cuisine||a.meal||a.max_spend!=null||a.fits||a.open_late||a.open_now||a.sort);
+  const cn=CN[city||cityId()]||cityN();let r=resolve(a,cn);
   if(fresh){const seen=new Set(J.visits().map(v=>v.id).concat(MISH.ids));r.ids=r.ids.filter(k=>!seen.has(k)&&(a.category||X[k].cat==='cafe'||X[k].cat==='restaurant'));}
-  /* late hours are often unpublished: show the same kind and say so, never pretend they close late */
-  if(!r.ids.length&&a.open_late){const b=Object.assign({},a);delete b.open_late;const r2=search(b);if(r2.ids.length){r=r2;delete a.open_late;lead='ما عندي دوام متأخر مؤكد في '+cn+'، فهذي أقرب الخيارات وتأكد من دوامها.';}}
-  if(/قريب/.test(n))r.ids=r.ids.slice().sort((x,y)=>AGP[x].t-AGP[y].t);
-  let say;if(!r.ids.length){
-    const what=a.cuisine?'خيار '+a.cuisine+' مؤكد':'مكان بهالشروط';
-    say='ما عندي '+what+' في '+cn+' حالياً. يناسبك نوع ثاني؟';
-    if(a.cuisine&&r.available&&r.available.length)say+=' المتوفر في '+cn+': '+r.available.slice(0,5).join('، ')+'.';
-  }else say=lead||('لقيت '+(r.ids.length===1?'خيار واحد يطابق':r.ids.length===2?'خيارين يطابقون':'٣ خيارات تطابق')+' طلبك في '+cn+(r.notes.length?'. '+r.notes.join('، ')+'.':'.'));
-  const ids=r.ids.slice(0,3),why={};ids.forEach(k=>why[k]=whyOf(k,a));
-  return{constrained:true,loose,a,ids,why,text:say,note:NOTE_DEMO};}
+  const ids=r.ids.slice(0,3),why={};ids.forEach(k=>why[k]=whyFor(k,a,r.alt));
+  const nm1=ids.length?AGP[ids[0]].n:'';
+  let say=r.lead;
+  if(!ids.length)say='ما عندي '+whatOf(a)+' مؤكد في '+cn+' حالياً. تبي أوسّع الطلب؟';
+  else if(!say&&a.sort==='near')say=ids.length===1?'ما عندي إلا '+nm1+' يطابق ('+whatOf(a)+')، يبعد ≈'+AR(AGP[ids[0]].t)+' د.':'أقرب '+whatOf(a)+' لك: '+nm1+'، حوالي '+AR(AGP[ids[0]].t)+' د بالسيارة (تقدير).';
+  else if(!say&&a.sort==='cheap')say='رتبت لك '+whatOf(a)+' من الأوفر، والأسعار تقديرية.';
+  else if(!say)say='لقيت '+(r.ids.length===1?'خيار واحد يطابق':r.ids.length===2?'خيارين يطابقون':'٣ خيارات تطابق')+' طلبك في '+cn+(r.notes.length?'. '+r.notes.join('، ')+'.':'.');
+  return{constrained:true,loose,a,ids,why,alt:r.alt,text:say,note:NOTE_DEMO};}
 /* «أبغى أوفر»: same kind as the last top pick, lower known spend only */
-function cheaperThan(k){const s=k&&spendOf(k);if(!s)return{ids:[],why:{},text:k?'ما عندي سعر معروف أقارن عليه. قل لي حدّ صرفك.':'قل لي وش تدور، وبعدها أجيب لك الأوفر.'};
-  const ids=keysOf().filter(x=>X[x].cat===X[k].cat&&spendOf(x)&&spendOf(x).low<s.low).sort((a,b)=>spendOf(a).low-spendOf(b).low).slice(0,3),why={};
+function cheaperThan(k){const s=k&&spendOf(k),cu=(MEM[memKey('chat')]||{}).cuisine;if(!s)return{ids:[],why:{},text:k?'ما عندي سعر معروف أقارن عليه. قل لي حدّ صرفك.':'قل لي وش تدور، وبعدها أجيب لك الأوفر.'};
+  const ids=keysOf().filter(x=>X[x].cat===X[k].cat&&(!cu||cuisineOk(x,cu))&&spendOf(x)&&spendOf(x).low<s.low).sort((a,b)=>spendOf(a).low-spendOf(b).low).slice(0,3),why={};
   ids.forEach(x=>why[x]=whyOf(x,{max_spend:s.low}));
   return{ids,why,text:ids.length?'هذي أوفر من '+AGP[k].n+':':'ما عندي أوفر من '+AGP[k].n+' بسعر معروف في '+cityN()+'.'};}
 
@@ -214,7 +255,7 @@ function hasSample(){return BR.sample!==null;}
    if(!r.unavailable)return done(r.text,r.ids,r.why,r.trace,null);}
   {const q=nz(text);if(/(رتب|سو|خطط).{0,12}مشوار/.test(q)||/كمل.{0,8}مشوار/.test(q)){const to=/كمل/.test(q)?'journey':'plan';done(to==='plan'?'أبشر، نرتّبه سوا.':'أبشر، هذي محطتك الجاية.',[],{},[],NOTE_LIVE_OFF);return setTimeout(()=>show(to),500);}}
   if(/اوفر|ارخص/.test(nz(text))&&parse(text).max_spend==null){const c=cheaperThan(AG.lastBest);return setTimeout(()=>done(c.text,c.ids,c.why,[],NOTE_DEMO),350);}
-  const l=local(text);
+  const l=local(text,cityId(),'chat');
   if(l.constrained)return setTimeout(()=>done(l.text,l.ids,l.why,[],l.note),350);
   setTimeout(()=>done('أقدر أساعدك في كافيهات ومطاعم وفعاليات ومعالم '+cityN()+'. وش ودك فيه؟ مثلاً: «مطعم إيطالي بأقل من ١٠٠ للشخص».',[],{},[],NOTE_LIVE_OFF),350);};
  log.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(!b)return;
