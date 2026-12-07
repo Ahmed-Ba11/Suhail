@@ -7,6 +7,16 @@
 <style>/*CSS*/</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="go" viewBox="0 0 24 24"><path d="M20 4L3.5 11l7 2.5 2.5 7z" fill="currentColor"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 10-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="near" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+ <symbol id="sort" viewBox="0 0 24 24"><path d="M7 5v14M4 16l3 3 3-3M14 7h7M14 12h5M14 17h3"/></symbol>
+ <symbol id="filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
 
 <header id="bar">
  <button class="icon" id="menu" type="button" aria-label="افتح الأقسام" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -40,7 +50,7 @@
   <a data-top href="#social">منشورات السوشيال</a>
   <a data-top href="#voice">أسلوب الكتابة</a>
  </div>
- <small>نموذج V3 للاعتماد، ٧ ديسمبر ٢٠٢٦</small>
+ <small>آخر تحديث ٧ ديسمبر ٢٠٢٦</small>
 </nav>
 <button class="icon" id="reopen" type="button" aria-label="افتح القائمة" aria-expanded="true" aria-controls="side"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
 <div id="veil"></div>
@@ -48,15 +58,18 @@
 <main>
 
 <section id="cover" data-title="الغلاف" data-k="دليل الهوية البصرية النجمة">
- <img class="city" src="{{a:W2-RUH.webp|900}}" alt="">
+ <svg class="sky" viewBox="0 0 1200 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-20 640 C 180 560, 330 760, 560 690 S 900 760, 1220 700" fill="none" stroke="#EBA838" stroke-width="1.4" stroke-dasharray="1 9" stroke-linecap="round" opacity=".75"/>
+  <g fill="#F4EFE6"><circle cx="560" cy="150" r="1.6"/><circle cx="640" cy="96" r="1"/><circle cx="472" cy="238" r="1.1"/><circle cx="1086" cy="132" r="1.4"/><circle cx="742" cy="188" r="1"/><circle cx="190" cy="86" r="1.3"/><circle cx="520" cy="762" r="1.2"/><circle cx="332" cy="724" r="1"/></g>
+ </svg>
  <div class="wrap">
   <img class="logo" src="{{a:logo-ivory|1100}}" alt="سهيل">
   <h1>دليل الهوية <span class="sw">البصرية</span></h1>
   <p>الإصدار الثالث، ٧ ديسمبر ٢٠٢٦</p>
  </div>
- <svg class="path" viewBox="0 0 1200 160" aria-hidden="true"><path d="M1210 40C980 10 900 150 660 120S300 20 -10 100"/></svg>
 </section>
 
+<div class="toc-print"><h2>المحتويات</h2><ul><li><a href="#story">قصة العلامة</a></li><li><a href="#inspiration">لوحة الإلهام</a></li><li><a href="#colors">الألوان</a></li><li><a href="#typography">الخطوط</a></li><li><a href="#logo">الشعار والأيقونة</a></li><li><a href="#ui">عناصر الواجهة</a></li><li><a href="#photography">الصور</a></li><li><a href="#screens">الشاشات</a></li><li><a href="#applications">تطبيقات الهوية</a></li><li><a href="#social">منشورات السوشيال</a></li><li><a href="#voice">أسلوب الكتابة</a></li></ul></div>
 <section id="story" data-title="قصة العلامة" data-k="الاسم المشكلة الحل الجمهور الرحلة النجم">
  <div class="wrap">
   <div class="head"><h2>قصة <span class="sw">العلامة</span></h2></div>
@@ -65,40 +78,97 @@
    <p><b>المشكلة.</b> لقهوة أو عشا أو فعالية، تلفّ بين الخرائط والمقاطع القصيرة ورسائل الأصحاب، وما تدري هل المكان يناسب ميزانيتك ومزاجك ومن معك.</p>
    <p><b>الحل.</b> رفيق مشوار للي يزور مدينة سعودية أو يسكنها. تقول له وش تبي بكلامك، يرشّح لك مكان ويقول لك ليش، ويرتّب معك اللي بعده، ويحفظ لك وين رحت.</p>
   </div>
+  <h3 class="sub" id="story-journey">الرحلة</h3>
+  <p class="intro">ثلاث خطوات لكل مرحلة. وإذا الشاشة ما توصّلك لمكانك، ما لها مكان.</p>
   <div class="journey">
    <div class="stop" data-reveal>
-    <div><h3>قبل المشوار: اختر مكانك</h3><p>تكتب طلبك بكلامك، ويرد سهيل بمكان واحد وسبب الترشيح، ثم «دلّني».</p></div>
+    <div><h3>قبل المشوار: اختر مكانك</h3><ol><li>اختر مدينتك: الرياض أو جدة أو مكة.</li><li>اكتب طلبك بكلامك.</li><li>اقرأ سبب الترشيح واضغط «دلّني».</li></ol></div>
     {{phone:chat-reply|270}}
    </div>
    <div class="stop" data-reveal>
-    <div><h3>أثناء المشوار: كمّل مشوارك</h3><p>المحطات مرتبة، والمحطة الجاية فوق. تأكّد «رحت؟» فتتقدم اللي بعدها.</p></div>
+    <div><h3>أثناء المشوار: كمّل مشوارك</h3><ol><li>أضف المكان لمشواري.</li><li>قل متى تبدأ، ونرتّب المحطات.</li><li>أكّد «رحت؟» وشوف المحطة اللي بعدها.</li></ol></div>
     {{phone:mishwar|270}}
    </div>
    <div class="stop" data-reveal>
-    <div><h3>بعد المشوار: ارجع لخطاك</h3><p>رحلاتك وما سجلته من صرف، و«دلّ غيرك» بدليل من تجربتك.</p><p class="note">الرحلات الظاهرة في اللقطة بيانات تجريبية.</p></div>
+    <div><h3>بعد المشوار: ارجع لخطاك</h3><ol><li>شوف رحلتك وما سجلته من صرف.</li><li>استرجعها على شكل كوكبة نجوم.</li><li>«دلّ غيرك» بدليل من تجربتك.</li></ol><p class="note">الرحلات الظاهرة في اللقطة بيانات تجريبية.</p></div>
     {{phone:khotak|270}}
    </div>
+  </div>
+  <h3 class="sub" id="story-audience">الجمهور والوعد</h3>
+  <div class="pair">
+   <p><b>السائح الداخلي</b> في مدن المملكة، ما يعرف المدينة ووقته قصير. <b>وساكن المدينة</b> حين يخطط لطلعة مع أهله أو أصحابه.</p>
+   <p class="promise">سهيل يدلّك على الأقرب والأوفر والأنسب.</p>
+  </div>
+  <h3 class="sub" id="story-idea">من الفكرة إلى النسخة الأولى</h3>
+  <div class="rules">
+   <div><h4>جملة المشكلة</h4><p>وين أروح الحين، وهل يناسبني؟ والجواب موزّع بين خرائط ومقاطع وقروبات.</p></div>
+   <div><h4>المستخدم الأول</h4><p>زائر لمدينة سعودية ما يعرف أحياءها، ويبي قهوة أو عشا أو فعالية اليوم.</p></div>
+   <div><h4>ثلاث مزايا أولاً</h4><p>ترشيح بسببه، ثم مشوار مرتّب، ثم خطاك. وكل ما لا يخدمها أُجّل.</p></div>
   </div>
  </div>
 </section>
 
-<section id="inspiration" data-title="لوحة الإلهام">
+<section id="inspiration" data-title="لوحة الإلهام" data-k="صور المدن الخامات الإضاءة">
  <div class="wrap">
-  <div class="head"><h2>لوحة <span class="sw">الإلهام</span></h2><p>طين نجدي ورواشين الحجاز، قهوة على خشب، وضوء آخر النهار. الإحساس: هادي ودليل.</p></div>
-  <p class="todo">قيد الإكمال في النسخة الكاملة: لوحة من ١٠ إلى ١٥ صورة حقيقية بمصادرها، تضم المدينة المعاصرة والتنقل.</p>
+  <div class="head"><h2>لوحة <span class="sw">الإلهام</span></h2><p>طين نجدي ورواشين الحجاز، مدينة معاصرة وطرقها، وقهوة على خشب. الإحساس في كلمتين: <b>هادي ودليل</b>.</p></div>
+  <h3 class="sub" id="inspiration-board">اللوحة</h3>
+  <div class="mood">
+   <figure class="m7 tall" data-reveal><img src="{{a:p-riyadh_visit_turaif.jpg|900}}" alt="طين حي طريف" loading="lazy"><figcaption><b>طين حي طريف</b>{{credit:riyadh_visit_turaif}}</figcaption></figure>
+   <figure class="m5" data-reveal><img src="{{a:p-riyadh_visit_bujairi.jpg|900}}" alt="إضاءة دافية، البجيري" loading="lazy"><figcaption><b>إضاءة دافية، البجيري</b>{{credit:riyadh_visit_bujairi}}</figcaption></figure>
+   <figure class="m5" data-reveal><img src="{{a:p-jeddah_visit_albalad.jpg|900}}" alt="رواشين البلد" loading="lazy"><figcaption><b>رواشين البلد</b>{{credit:jeddah_visit_albalad}}</figcaption></figure>
+   <figure class="m4" data-reveal><img src="{{a:p-riyadh_visit_kafd.jpg|900}}" alt="المدينة المعاصرة" loading="lazy"><figcaption><b>المدينة المعاصرة</b>{{credit:riyadh_visit_kafd}}</figcaption></figure>
+   <figure class="m4" data-reveal><img src="{{a:p-riyadh_visit_skybridge.jpg|900}}" alt="أضواء الطرق من فوق" loading="lazy"><figcaption><b>أضواء الطرق من فوق</b>{{credit:riyadh_visit_skybridge}}</figcaption></figure>
+   <figure class="m4" data-reveal><img src="{{a:p-riyadh_camelstep_taawun.jpg|900}}" alt="جدار وأقواس" loading="lazy"><figcaption><b>جدار وأقواس</b>{{credit:riyadh_camelstep_taawun}}</figcaption></figure>
+   <figure class="m5" data-reveal><img src="{{a:p-jeddah_cup_couch_salamah.jpg|900}}" alt="قهوة على خشب" loading="lazy"><figcaption><b>قهوة على خشب</b>{{credit:jeddah_cup_couch_salamah}}</figcaption></figure>
+   <figure class="m3" data-reveal><img src="{{a:p-makkah_medd.jpg|900}}" alt="ركن هادي" loading="lazy"><figcaption><b>ركن هادي</b>{{credit:makkah_medd}}</figcaption></figure>
+   <figure class="m4" data-reveal><img src="{{a:p-riyadh_bateel_kafd.jpg|900}}" alt="زجاج وضوء داخلي" loading="lazy"><figcaption><b>زجاج وضوء داخلي</b>{{credit:riyadh_bateel_kafd}}</figcaption></figure>
+   <figure class="m7" data-reveal><img src="{{a:p-riyadh_najdvillage_takhassusi.jpg|900}}" alt="سفرة الجمعة" loading="lazy"><figcaption><b>سفرة الجمعة</b>{{credit:riyadh_najdvillage_takhassusi}}</figcaption></figure>
+   <figure class="m5" data-reveal><img src="{{a:p-riyadh_roka_midtown.jpg|900}}" alt="طبق وخلفية هادئة" loading="lazy"><figcaption><b>طبق وخلفية هادئة</b>{{credit:riyadh_roka_midtown}}</figcaption></figure>
+  </div>
+  <p class="made">صور أماكن حقيقية من بيانات التطبيق، وتحت كل صورة مصدرها. حقوقها لأصحابها، وتُعرض هنا للهاكاثون.</p>
+  <h3 class="sub" id="inspiration-app">من المشهد إلى الواجهة</h3>
+  <div class="shots">
+   <figure data-reveal>{{phone:onb-1-welcome|240}}<figcaption><b>الصورة هي البطلة</b>مكان يملأ الشاشة، والكلام يقف تحته.</figcaption></figure>
+   <figure data-reveal>{{phone:place|240}}<figcaption><b>خلفية بلون الحجر</b>عاجي هادي حول الصورة، ما ينافسها.</figcaption></figure>
+   <figure data-reveal>{{phone:onb-0-hello|240}}<figcaption><b>نجمة واحدة تدلّ</b>من طابع الليل نأخذ النجمة فقط.</figcaption></figure>
+  </div>
  </div>
 </section>
 
-<section id="colors" data-title="الألوان" data-k="اللون كحلي عاجي ذهبي حبر Navy Ivory Gold Ink">
+<section id="colors" data-title="الألوان" data-k="اللون كحلي عاجي ذهبي حبر التدرج التباين Navy Ivory Gold Ink">
  <div class="wrap">
   <div class="head"><h2><span class="sw">الألوان</span></h2><p>العاجي يملأ، والكحلي يفعل، والحبر يُقرأ، والذهبي للنجمة. اضغط اللون لنسخ رمزه.</p></div>
+  <h3 class="sub" id="colors-source">من أين جاءت</h3>
+  <p class="intro">لكل لون أساسي أصل تشوفه في صورة من لوحتنا أو في النجمة. النقطة على الصورة، والرمز المعتمد في التطبيق تحتها.</p>
+  <div class="picks">
+   <div class="pick"><img src="{{a:p-riyadh_camelstep_taawun.jpg|900}}" alt="جدار فاتح بأقواس" loading="lazy"><i class="pin" style="right:22%;top:32%;background:#F4EFE6"><span>#F4EFE6</span></i></div>
+   <div class="pick"><img src="{{a:p-riyadh_visit_skybridge.jpg|900}}" alt="ليل المدينة من فوق" loading="lazy"><i class="pin" style="right:24%;top:14%;background:#1D1F42"><span>#1D1F42</span></i></div>
+   <div class="pick"><img src="{{a:p-jeddah_visit_albalad.jpg|900}}" alt="خشب الرواشين الداكن" loading="lazy"><i class="pin" style="right:50%;top:56%;background:#1F1D1A"><span>#1F1D1A</span></i></div>
+   <div class="pick star"><img src="{{a:star}}" alt="نجمة سهيل" loading="lazy"><i class="pin" style="right:50%;top:49%;background:#EBA838"><span>#EBA838</span></i></div>
+  </div>
+  <h3 class="sub" id="colors-main">الأساسية أربعة</h3>
   <div class="swatches">
    <button type="button" data-c="#F4EFE6" style="background:#F4EFE6;box-shadow:inset 0 0 0 1px rgba(31,29,26,.12)">Ivory #F4EFE6</button>
    <button type="button" data-c="#1D1F42" style="background:#1D1F42;color:#fff">Navy #1D1F42</button>
    <button type="button" data-c="#1F1D1A" style="background:#1F1D1A;color:#fff">Ink #1F1D1A</button>
    <button type="button" data-c="#EBA838" style="background:#EBA838">Gold #EBA838</button>
   </div>
-  <p class="todo">قيد الإكمال: التدرّج والألوان المساندة والتباين ومصادر كل لون.</p>
+  <h3 class="sub" id="colors-support">المساندة</h3>
+  <div class="minor">
+   <button type="button" data-c="#FFFDF9"><i style="background:#FFFDF9"></i>سطح البطاقة<br><span class="ltr">#FFFDF9</span></button>
+   <button type="button" data-c="#6E6A62"><i style="background:#6E6A62"></i>النص الثانوي<br><span class="ltr">#6E6A62</span></button>
+   <button type="button" data-c="#2F6B3D"><i style="background:#2F6B3D"></i>«مفتوح»، مع الكلمة<br><span class="ltr">#2F6B3D</span></button>
+   <button type="button" data-c="#8A4B16"><i style="background:#8A4B16"></i>«تقديري» و«يقفل قريباً»<br><span class="ltr">#8A4B16</span></button>
+   <button type="button" data-c="#F8CB6E"><i style="background:linear-gradient(#F8CB6E,#EBA838)"></i>العلامة المحددة على الخريطة<br><span class="ltr">#F8CB6E → #EBA838</span></button>
+  </div>
+  <h3 class="sub" id="colors-gradient">التدرّج واحد</h3>
+  <p class="intro">من <span class="ltr">#2B2E5C</span> إلى <span class="ltr">#17193A</span> من الأعلى للأسفل، للزر الرئيسي والشريحة المختارة وأيقونة التطبيق الداكنة، ولا يُفرش خلفيةً لشاشة.</p>
+  <div class="gradband"><button class="btn s" type="button" data-c="linear-gradient(180deg,#2B2E5C,#17193A)">انسخ التدرّج</button></div>
+  <h3 class="sub" id="colors-use">الاستخدام</h3>
+  <div class="dodont">
+   <div><h4>افعل</h4><ul class="do"><li>كحلي للإجراء الرئيسي والعنصر المختار.</li><li>عاجي واسع حول الصورة.</li><li>تباين النص لا يقل عن ٤٫٥ إلى ١.</li><li>اكتب كلمة الحالة مع لونها.</li></ul></div>
+   <div><h4>لا تفعل</h4><ul class="dont"><li>أزرار بألوان متعددة، أو تدرّج بنفسجي.</li><li>ذهبي في الأزرار أو النصوص الطويلة.</li><li>تدرّج أو قناع يبهّت صورة المكان.</li><li>خلفية ليلية لشاشات التصفح.</li></ul></div>
+  </div>
  </div>
 </section>
 
@@ -124,32 +194,116 @@
  </div>
 </section>
 
-<section id="logo" class="navy" data-title="الشعار والأيقونة" data-k="الشعار الأيقونة النجمة المدار">
- <div class="wrap dock">
-  <div>
-   <h2>الشعار <span class="sw">والأيقونة</span></h2>
-   <p style="font-size:19px;margin-top:28px;max-width:30em">نجمة سهيل ومعها اسمه ممدوداً بالكشيدة، يربطهما مدار ذهبي. الأيقونة هي النجمة نفسها على العاجي، لا تُرسم من جديد ولا تُلوَّن.</p>
-   <img src="{{a:logo-ivory|900}}" alt="شعار سهيل" style="width:min(420px,100%);margin-top:48px">
-   <p class="todo">قيد الإكمال: التركيبات والمساحة الحرة والمقاسات والاستخدام الخاطئ.</p>
+<section id="logo" data-title="الشعار والأيقونة" data-k="الشعار الأيقونة النجمة المدار المساحة الحرة المقاسات">
+ <div class="wrap">
+  <div class="head"><h2>الشعار <span class="sw">والأيقونة</span></h2><p>نجمة سهيل ومعها اسمه ممدوداً بالكشيدة، يربطهما مدار ذهبي: النجم يدلّ، والخط يمشي معك.</p></div>
+  <figure class="stage hero" data-reveal><img src="{{a:logo-navy|1500}}" alt="شعار سهيل"><figcaption>الشعار الأساسي</figcaption></figure>
+  <div class="rules">
+   <div><h4>النجمة</h4><p>يمين الاسم حيث تبدأ القراءة. تُستعمل كما هي: لا تُرسم من جديد ولا تُلوَّن.</p></div>
+   <div><h4>الاسم</h4><p>«سهيـــل» رسم ثابت من خط ثمانية سيرف. لا يُعاد صفّه ولا يُطوَّل ولا يُقصَّر.</p></div>
+   <div><h4>المدار</h4><p>خيط ذهبي رفيع حول النجمة ثم تحت الاسم، ويبقى جزءاً من الشعار الكامل.</p></div>
   </div>
-  <figure data-reveal>
+  <h3 class="sub" id="logo-colors">على الألوان</h3>
+  <div class="three">
+   <figure class="stage"><img src="{{a:logo-navy|900}}" alt=""><figcaption>على العاجي</figcaption></figure>
+   <figure class="stage dark"><img src="{{a:logo-ivory|900}}" alt=""><figcaption>على الكحلي</figcaption></figure>
+   <figure class="stage dark"><img class="bgp" src="{{a:p-riyadh_visit_kafd.jpg|900}}" alt=""><img src="{{a:logo-ivory|900}}" alt="" style="position:relative"><figcaption>على صورة هادئة</figcaption></figure>
+  </div>
+  <h3 class="sub" id="logo-space">التركيبات والمساحة الحرة</h3>
+  <div class="three lockups">
+   <figure class="stage"><div class="clear"><div><img src="{{a:logo-navy|900}}" alt=""></div></div><figcaption>أفقي، وهو الأساس. المساحة الحرة نصف ارتفاع الشعار من كل جهة</figcaption></figure>
+   <figure class="stage"><div class="stack"><img src="{{a:star}}" alt="" style="width:120px"><img src="{{a:word-navy|600}}" alt="سهيل" style="width:150px"></div><figcaption>عمودي، للمساحات المربعة (مقترح)</figcaption></figure>
+   <figure class="stage"><img src="{{a:star}}" alt="" style="width:120px"><figcaption>النجمة وحدها</figcaption></figure>
+  </div>
+  <h3 class="sub" id="logo-misuse">الاستخدام الخاطئ</h3>
+  <div class="three misuse"><figure><div class="stage"><img src="{{a:logo-navy|600}}" alt="" style="transform:scale(1.15,.7)"></div><figcaption>✕ لا تمدّده ولا تضغطه</figcaption></figure><figure><div class="stage"><img src="{{a:logo-navy|600}}" alt="" style="transform:rotate(-16deg)"></div><figcaption>✕ لا تدوّره</figcaption></figure><figure><div class="stage"><img src="{{a:logo-navy|600}}" alt="" style="filter:hue-rotate(140deg) saturate(2.4) brightness(1.2)"></div><figcaption>✕ لا تلوّن النجمة ولا الاسم</figcaption></figure><figure><div class="stage"><img src="{{a:logo-navy|600}}" alt="" style="filter:drop-shadow(10px 12px 3px rgba(0,0,0,.5))"></div><figcaption>✕ لا تضف له ظلاً</figcaption></figure><figure><div class="stage"><img class="bgp" src="{{a:p-riyadh_najdvillage_takhassusi.jpg|600}}" alt=""><img src="{{a:logo-navy|600}}" alt="" style="position:relative"></div><figcaption>✕ لا تضعه فوق صورة مزدحمة</figcaption></figure><figure><div class="stage"><div class="swap"><img src="{{a:star}}" alt=""><img src="{{a:word-navy|400}}" alt=""></div></div><figcaption>✕ لا تنقل النجمة إلى يسار الاسم</figcaption></figure></div>
+  <div class="minsize">
+   <div><h4>أصغر حجم</h4><p>الشعار الكامل لا يقل عن ١٢٠ بكسل عرضاً (٣٠ مم طباعةً)، مقترح يُعتمد. أصغر من ذلك تُستعمل النجمة وحدها.</p></div>
+   <figure><img src="{{a:logo-navy|360}}" alt="" style="width:120px"><figcaption>١٢٠</figcaption></figure>
+   <figure><img src="{{a:logo-navy|600}}" alt="" style="width:200px"><figcaption>٢٠٠</figcaption></figure>
+  </div>
+  <h3 class="sub" id="logo-icon">أيقونة التطبيق</h3>
+  <div class="dock">
+   <div><p>النجمة نفسها على العاجي، بانحناء زوايا ٢٣٪ من المقاس، وتشغل ثلاثة أرباعه.</p><div class="icons"><figure><div class="appicon " style="--s:190px"><img src="{{a:star}}" alt=""></div><figcaption>الأساسية</figcaption></figure></div></div>
+   <figure data-reveal>
    <button class="zoom" type="button" data-zoom aria-label="كبّر موك أب الأيقونة">{{img:icon-dock-mockup-FINAL.webp|1200|أيقونة سهيل في شريط تطبيقات iOS الزجاجي}}</button>
    <figcaption><b>الأيقونة في شريط التطبيقات</b>مشهد مولّد بـChatGPT للتوضيح، وليس إثبات نشر في متجر التطبيقات.</figcaption>
   </figure>
+  </div>
+  <h3 class="sub" id="logo-alt">أيقونات بديلة</h3>
+  <div class="icons"><figure><div class="appicon n" style="--s:150px"><img src="{{a:star}}" alt=""></div><figcaption>على التدرّج الكحلي</figcaption></figure><figure><div class="appicon w" style="--s:150px"><img src="{{a:star}}" alt=""></div><figcaption>على الأبيض</figcaption></figure><figure><div class="appicon g" style="--s:150px"><img src="{{a:star}}" alt=""></div><figcaption>للمناسبات، على الذهبي</figcaption></figure></div>
+  <h3 class="sub" id="logo-sizes">المقاسات</h3>
+  <div class="icons sizes"><figure><img src="{{a:star|32}}" alt="" width="16"><figcaption>١٦</figcaption></figure><figure><img src="{{a:star|64}}" alt="" width="32"><figcaption>٣٢</figcaption></figure><figure><div class="appicon " style="--s:48px"><img src="{{a:star|96}}" alt=""></div><figcaption>٤٨</figcaption></figure><figure><div class="appicon " style="--s:76px"><img src="{{a:star|160}}" alt=""></div><figcaption>٧٦</figcaption></figure><figure><div class="appicon " style="--s:120px"><img src="{{a:star}}" alt=""></div><figcaption>١٢٠</figcaption></figure><figure><div class="appicon " style="--s:156px"><img src="{{a:star}}" alt=""></div><figcaption>١٥٦</figcaption></figure></div>
+  <p class="made">تحت ٤٨ بكسل: النجمة وحدها بلا خلفية، لأيقونة المتصفح.</p>
  </div>
 </section>
 
-<section id="ui" data-title="عناصر الواجهة" data-k="الأزرار الشرائح البطاقات الزجاج الحركة">
+<section id="ui" data-title="عناصر الواجهة" data-k="الأزرار الفلاتر الشرائح البطاقات الشبكة المسافات الزوايا الأيقونات الزجاج الحركة المحادثة">
  <div class="wrap">
-  <div class="head"><h2>عناصر <span class="sw">الواجهة</span></h2><p>أيقونات خطية، وزجاج هادئ للتحكم، وكحلي لفعل واحد في كل شاشة.</p></div>
-  <p class="todo">قيد الإكمال: الأزرار والشرائح والبطاقات والشبكة والزجاج وحركة التطبيق.</p>
+  <div class="head"><h2>عناصر <span class="sw">الواجهة</span></h2><p>أيقونات خطية من مجموعة واحدة، وزجاج هادئ للتحكم، وكحلي لفعل واحد في كل شاشة.</p></div>
+  <h3 class="sub" id="ui-buttons">الأزرار</h3>
+  <p class="intro">ارتفاع ٥٢، كبسولة، واسم الزر يقول وش يصير.</p>
+  <div class="demo">
+   <figure><button class="btn p" type="button"><svg class="i"><use href="#go"/></svg>دلّني</button><figcaption>رئيسي، واحد بكل شاشة</figcaption></figure>
+   <figure><button class="btn s glass" type="button">أضف لمشواري</button><figcaption>ثانوي من زجاج</figcaption></figure>
+   <figure><div class="ibs"><button class="ib glass" type="button" aria-label="رجوع"><svg class="i"><use href="#back"/></svg></button><button class="ib glass" type="button" aria-label="احفظ"><svg class="i"><use href="#save"/></svg></button><button class="ib glass" type="button" aria-label="الخريطة"><svg class="i"><use href="#pin"/></svg></button></div><figcaption>أيقونة، دائرة ٤٤</figcaption></figure>
+   <figure><button class="btn off" type="button" disabled>عرض النتائج</button><figcaption>معطّل</figcaption></figure>
+  </div>
+  <h3 class="sub" id="ui-filters">الفلاتر</h3>
+  <p class="intro">عائلة شرائح واحدة: ارتفاع ٣٦، وأيقونة ١٨، والمختارة بالتدرّج.</p>
+  <div class="demo chips"><button class="chip on" type="button"><svg class="i"><use href="#near"/></svg>الأقرب</button><button class="chip glass" type="button"><svg class="i"><use href="#sort"/></svg>الأوفر</button><button class="chip glass" type="button"><svg class="i"><use href="#filter"/></svg>تصفية</button><button class="chip glass" type="button">أبغى أوفر</button><button class="chip glass" type="button">للعائلة</button><button class="chip glass" type="button" style="opacity:.4" disabled>فاتح الحين</button></div>
+  <h3 class="sub" id="ui-card">بطاقة المكان والمحادثة</h3>
+  <div class="cardrow">
+   <div class="pcard">
+    <div class="ph"><img src="{{a:p-riyadh_bateel_kafd.jpg|700}}" alt="كافيه بتيل"></div>
+    <div class="bd"><b class="name">كافيه بتيل</b><span class="meta">كافيه · كافد · يناسب الأصحاب</span>
+     <div class="facts"><span><b>≈ ٤ د</b> بالسيارة</span><span><b>≈ ١٠٠–١٤٠ ر.س</b> للشخص</span></div>
+     <div class="acts"><button class="btn s glass" type="button">عرض المزيد<svg class="i"><use href="#down"/></svg></button><button class="btn p" type="button">التفاصيل</button></div></div>
+   </div>
+   <div>
+    <table class="tbl">
+     <tr><td>زاوية البطاقة</td><td>٢٤، وسطحها <span class="ltr">#FFFDF9</span></td></tr>
+     <tr><td>صورة القائمة</td><td>ارتفاع ١٤٨ بعرض البطاقة، بلا تدرّج</td></tr>
+     <tr><td>السعر والوقت</td><td>بلون الحبر، ومسبوقان بـ«≈» لأنهما تقدير</td></tr>
+     <tr><td>المعلومة الغائبة</td><td>تُخفى أو يقال «غير مؤكد»، ولا تُخمَّن</td></tr>
+    </table>
+    <p class="bubble">ابغا قهوة هادية</p>
+    <p class="say"><img src="{{a:star|64}}" alt="">أبشر. أرشّح لك كافيه بتيل، يمدحون فيه هدوء المكان. وهو الوحيد المطابق عندي في الرياض.</p>
+    <p class="made">كلامك في فقاعة كحلية، ورد سهيل بلا فقاعة تسبقه نجمته.</p>
+   </div>
+  </div>
+  <h3 class="sub" id="ui-grid">الشبكة والمسافات</h3>
+  <div class="cardrow">
+   <div class="screen-grid" aria-hidden="true"><i style="height:18px;width:60%"></i><i style="height:34px;border-radius:99px"></i><i style="height:86px"></i><i style="height:86px"></i><i style="height:30px;border-radius:99px;margin-top:auto;background:var(--grad)"></i></div>
+   <div>
+    <p>عمود واحد يملأ عرض الجوال من ٣٦٠ إلى ٤٣٠، بهامش ٢٠ من كل جهة، دون تمرير أفقي. الشريط الذهبي في الرسم هو الهامش.</p>
+    <h4>سلّم المسافات</h4><div class="sbars"><span><i style="width:4px"></i>4</span><span><i style="width:8px"></i>8</span><span><i style="width:12px"></i>12</span><span><i style="width:16px"></i>16</span><span><i style="width:24px"></i>24</span><span><i style="width:32px"></i>32</span></div>
+    <h4>الزوايا</h4><div class="radii"><span><i style="border-radius:12px"></i>12 صغير</span><span><i style="border-radius:16px"></i>16 صورة</span><span><i style="border-radius:20px"></i>20 حقل</span><span><i style="border-radius:24px"></i>24 بطاقة</span><span><i style="border-radius:28px"></i>28 ورقة</span><span><i style="border-radius:999px"></i>كبسولة</span></div>
+    <h4>الأيقونات والزجاج</h4><p>الأيقونة ١٦ في النص، و١٨ في الشرائح، و٢٠ في الأزرار، و٢٤ في الشريط السفلي، بسماكة ١٫٧٥ وأطراف مستديرة، ولا إيموجي. الزجاج أبيض ٦٢٪ مع تمويه ١٦ ولمعة قطرية، للتحكم والتنقل فقط، ولا زجاج تحت نص طويل.</p>
+   </div>
+  </div>
+  <h3 class="sub" id="ui-motion">الحركة في التطبيق</h3>
+  <div class="motion"><div><h4><span class="ltr">0.16s</span> للضغطة</h4><div class="track" style="--t:0.16s"><i></i></div><button class="chip glass" type="button" data-play>شغّل</button></div><div><h4><span class="ltr">0.3s</span> للبطاقة</h4><div class="track" style="--t:0.3s"><i></i></div><button class="chip glass" type="button" data-play>شغّل</button></div><div><h4><span class="ltr">0.5s</span> للورقة السفلية</h4><div class="track" style="--t:0.5s"><i></i></div><button class="chip glass" type="button" data-play>شغّل</button></div></div>
+  <p class="made">المنحنى <span class="ltr">cubic-bezier(.23, 1, .32, 1)</span>، وانتقال الشاشة <span class="ltr">0.36s</span>. ومع «تقليل الحركة» يتوقف كل شيء. هذه حركة التطبيق، لا حركة هذا الدليل.</p>
  </div>
 </section>
 
-<section id="photography" data-title="الصور" data-k="التصوير الإضاءة">
+<section id="photography" data-title="الصور" data-k="التصوير الإضاءة الزوايا الخامات المشاهد المولدة">
  <div class="wrap">
-  <div class="head"><h2><span class="sw">الصور</span></h2><p>المكان الحقيقي هو البطل: ضوء طبيعي، وخامات واضحة، بلا تدرّج يبهّته داخل التطبيق.</p></div>
-  <p class="todo">قيد الإكمال: أمثلة صحيحة وخاطئة، والفرق بين التصوير الفعلي والمشاهد المولّدة.</p>
+  <div class="head"><h2><span class="sw">الصور</span></h2><p>المكان الحقيقي هو البطل: ضوؤه الطبيعي، وتفصيلة واحدة واضحة، وبلا فلتر ثقيل ولا وجوه.</p></div>
+  <h3 class="sub" id="photo-places">تصوير الأماكن</h3>
+  <div class="shotgrid"><figure data-reveal><div><img src="{{a:p-riyadh_visit_turaif.jpg|700}}" alt="المعلم من زاوية تعرّف به" loading="lazy"></div><figcaption><b>المعلم من زاوية تعرّف به</b>{{credit:riyadh_visit_turaif}}</figcaption></figure><figure data-reveal><div><img src="{{a:p-riyadh_roka_midtown.jpg|700}}" alt="الطبق قريب على خلفية هادئة" loading="lazy"></div><figcaption><b>الطبق قريب على خلفية هادئة</b>{{credit:riyadh_roka_midtown}}</figcaption></figure><figure data-reveal><div><img src="{{a:p-riyadh_bateel_kafd.jpg|700}}" alt="المكان من الداخل بإضاءته" loading="lazy"></div><figcaption><b>المكان من الداخل بإضاءته</b>{{credit:riyadh_bateel_kafd}}</figcaption></figure><figure data-reveal><div><img src="{{a:p-riyadh_najdvillage_takhassusi.jpg|700}}" alt="السفرة من فوق، للجمعة" loading="lazy"></div><figcaption><b>السفرة من فوق، للجمعة</b>{{credit:riyadh_najdvillage_takhassusi}}</figcaption></figure></div>
+  <h3 class="sub" id="photo-rules">الصحيح والخاطئ</h3>
+  <div class="three">
+   <figure class="ex"><div><img src="{{a:p-jeddah_visit_albalad.jpg|700}}" alt=""></div><figcaption>✓ الصورة صافية، والكلام تحتها</figcaption></figure>
+   <figure class="ex veil"><div><img src="{{a:p-jeddah_visit_albalad.jpg|700}}" alt=""></div><figcaption>✕ لا قناع يبهّت المكان داخل التطبيق</figcaption></figure>
+   <figure class="ex crop"><div><img src="{{a:p-jeddah_visit_albalad.jpg|700}}" alt=""></div><figcaption>✕ لا قصّ يضيّع الموضوع</figcaption></figure>
+  </div>
+  <div class="dodont">
+   <div><h4>داخل التطبيق</h4><ul class="do"><li>صورة المكان نفسه، لا صورة عامة تشبهه.</li><li>قصّ يحفظ الموضوع في الوسط.</li><li>أدوات الحفظ والخريطة دوائر زجاج أعلى يسار الصورة.</li></ul></div>
+   <div><h4>في الإعلان</h4><ul class="do"><li>ضوء دافئ وخامات واضحة: خشب وقماش وحجر.</li><li>الجوال والنجمة داخل مشهد استعمال حقيقي المنطق.</li><li>تدرّج المنشور قاعدة منفصلة، لحماية العنوان فقط.</li></ul></div>
+  </div>
+  <p class="made">صور هذا القسم تصوير فعلي لأماكن. أما مشاهد تطبيقات الهوية والمنشورات فمولّدة بـChatGPT، ولا تُقدَّم على أنها أماكن حقيقية.</p>
  </div>
 </section>
 
@@ -160,12 +314,22 @@
    <button class="zoom" type="button" data-zoom aria-label="كبّر لوحة الشاشات">{{img:final-images/mockups/01-screen-showcase.png|2200|خمس شاشات من سهيل على خلفية كحلية}}</button>
    <figcaption><b>لوحة الشاشات</b>الأجهزة والخلفية مولّدة بـChatGPT، والشاشات داخلها لقطات التطبيق الأصلية.</figcaption>
   </figure>
-  <div class="shots">
-   <figure data-reveal>{{phone:onb-1-welcome|230}}<figcaption><b>الترحيب</b>تختار مدينتك.</figcaption></figure>
-   <figure data-reveal>{{phone:home|230}}<figcaption><b>الرئيسية</b>اوصف طلعتك.</figcaption></figure>
-   <figure data-reveal>{{phone:place|230}}<figcaption><b>صفحة المكان</b>الوقت والصرف تقديرياً.</figcaption></figure>
-   <figure data-reveal>{{phone:map|230}}<figcaption><b>الخريطة</b>خريطة توضيحية في النسخة التجريبية.</figcaption></figure>
-  </div>
+  <h3 class="sub" id="screens-wire">الهيكل قبل اللون</h3>
+  <p class="intro">كل شاشة فيها فعل رئيسي واحد في مكانه. المخططات أدناه توضيحية مشتقة من الشاشات النهائية، وليست مسودات من مرحلة سابقة.</p>
+  <div class="wires"><figure><div class="wire"><i class="x" style="height:190px"></i><i class="t" style="width:80%"></i><i class="t" style="width:55%"></i><i class="l" style="width:45%"></i><i class="cta"></i></div><figcaption>الترحيب</figcaption></figure>
+<figure><div class="wire"><i class="x" style="height:90px"></i><i style="height:30px;border-radius:99px"></i><div class="r"><i class="x" style="height:56px"></i><i class="x" style="height:56px"></i><i class="x" style="height:56px"></i></div><i class="t" style="width:45%"></i><i class="x" style="height:60px"></i><i style="height:34px;border-radius:99px;margin-top:auto"></i></div><figcaption>الرئيسية</figcaption></figure>
+<figure><div class="wire"><i style="height:30px;border-radius:99px"></i><i class="t" style="width:40%;height:22px"></i><i class="l"></i><i class="l" style="width:70%"></i><i class="x" style="height:90px"></i><i class="l" style="width:60%"></i><div class="r"><i style="height:28px"></i><i style="height:28px;background:#111"></i></div><i style="height:30px;border-radius:99px;margin-top:auto"></i></div><figcaption>المحادثة</figcaption></figure>
+<figure><div class="wire"><i class="x" style="height:150px"></i><i class="t" style="width:60%"></i><i class="l"></i><i class="l" style="width:85%"></i><i style="height:28px;border-radius:99px"></i><i style="height:40px"></i><i class="cta"></i></div><figcaption>صفحة المكان</figcaption></figure>
+<figure><div class="wire"><i class="t" style="width:55%"></i><i style="height:44px"></i><i class="cta" style="margin-top:0"></i><div class="r"><i style="height:24px"></i><i style="height:24px"></i><i style="height:24px"></i></div><i style="height:48px"></i><i style="height:48px"></i><i style="height:48px"></i></div><figcaption>كمّل مشوارك</figcaption></figure></div>
+  <h3 class="sub" id="screens-start">من أول فتح إلى أول ترشيح</h3>
+  <div class="shots"><figure data-reveal>{{phone:onb-1-welcome|230}}<figcaption><b>الترحيب</b>تختار مدينتك.</figcaption></figure><figure data-reveal>{{phone:home|230}}<figcaption><b>الرئيسية</b>اوصف طلعتك.</figcaption></figure><figure data-reveal>{{phone:chat-reply|230}}<figcaption><b>سهيل يرشّح</b>ترشيح بسببه.</figcaption></figure><figure data-reveal>{{phone:place|230}}<figcaption><b>صفحة المكان</b>الوقت والصرف تقديرياً.</figcaption></figure></div>
+  <h3 class="sub" id="screens-trip">أثناء المشوار</h3>
+  <div class="shots"><figure data-reveal>{{phone:search-results|230}}<figcaption><b>نتائج بكلامك</b>أقربها، ولماذا.</figcaption></figure><figure data-reveal>{{phone:mishwar|230}}<figcaption><b>كمّل مشوارك</b>المحطة الجاية.</figcaption></figure><figure data-reveal>{{phone:map|230}}<figcaption><b>الخريطة</b>خريطة توضيحية في النسخة التجريبية.</figcaption></figure><figure data-reveal>{{phone:list|230}}<figcaption><b>قوائم التصنيف</b>رتّب بالأقرب أو الأوفر.</figcaption></figure></div>
+  <h3 class="sub" id="screens-after">بعد الرحلة</h3>
+  <div class="shots"><figure data-reveal>{{phone:khotak|230}}<figcaption><b>خطاك</b>رحلاتك، كل مدينة بغلافها.</figcaption></figure><figure data-reveal>{{phone:recap-5-spend|230}}<figcaption><b>كم صرفت؟</b>ما سجلته أنت فقط.</figcaption></figure><figure data-reveal>{{phone:recap-finale|230}}<figcaption><b>كوكبة رحلتك</b>نجمة لكل زيارة مؤكدة.</figcaption></figure><figure data-reveal>{{phone:guide|230}}<figcaption><b>دلّ غيرك</b>مبالغك مخفية ما لم تفعّلها.</figcaption></figure></div>
+  <p class="made">رحلة جدة في «بعد الرحلة» بيانات تجريبية.</p>
+  <h3 class="sub" id="screens-settings">البداية والإعدادات</h3>
+  <div class="shots"><figure data-reveal>{{phone:splash|230}}<figcaption><b>الافتتاح</b>النجمة على الكحلي.</figcaption></figure><figure data-reveal>{{phone:onb-0-hello|230}}<figcaption><b>أهلاً، أنا سهيل</b>تعريف بجملتين وزر.</figcaption></figure><figure data-reveal>{{phone:plan|230}}<figcaption><b>مشوارك اليوم</b>متى ناوي تبدأ؟</figcaption></figure><figure data-reveal>{{phone:profile|230}}<figcaption><b>ملفي</b>محفوظاتك ومسح بياناتك.</figcaption></figure></div>
  </div>
 </section>
 
@@ -197,15 +361,34 @@
    <div><h3>المواضع</h3><p>العنوان أعلى اليمين، والكبسولة البيضاء أسفل اليسار، والشعار العاجي أسفل اليمين.</p></div>
    <div><h3>الممنوع</h3><p>لا وجوه ولا نساء ولا معالم دينية، ولا نص زائد، ولا ادعاء توفر في المتاجر.</p></div>
   </div>
+  <h3 class="sub" id="social-method">طريقة إنتاج المنشور</h3>
+  <div class="rules">
+   <div><h4>ثلاث قطع</h4><p>وصف المشهد، ثم النص العربي حرفياً، ثم الستايل الثابت: صورة كاملة ٤:٥، وتدرّج كحلي من الأعلى، وعنوان أبيض أعلى اليمين، وكبسولة أسفل اليسار، وشعار أسفل اليمين، بلا وجوه ولا نص زائد.</p></div>
+   <div><h4>المشهد يُولَّد فارغاً</h4><p>ChatGPT يولّد المشهد وشاشة الجهاز فارغة، ثم تُركَّب لقطة التطبيق الأصلية والشعار الأصلي والنص بثمانية سانس Medium.</p></div>
+   <div><h4>المراجعة</h4><p>يُقرأ النص حرفاً حرفاً، ولا يُعتمد أي نص أو شعار رسمه المولّد.</p></div>
+  </div>
   <p class="made">المشاهد مولّدة بـChatGPT، وليست توثيقاً لمقهى أو مكان. النصوص والشاشات والشعار رُكّبت فوقها من ملفات سهيل.</p>
  </div>
 </section>
 
-<section id="voice" data-title="أسلوب الكتابة" data-k="النبرة اللهجة">
+<section id="voice" data-title="أسلوب الكتابة" data-k="النبرة اللهجة الأرقام الأزرار الأخطاء">
  <div class="wrap">
-  <div class="head"><h2>أسلوب <span class="sw">الكتابة</span></h2><p>لهجة سعودية بيضاء، قريبة وواضحة وهادية. وإذا ما تأكد، يقول.</p></div>
-  <p class="origin" data-reveal>«معلومة المواقف غير متوفرة عندي، فما أقدر أأكدها لك.»</p>
-  <p class="todo">قيد الإكمال: أمثلة المواقف كلها من التطبيق.</p>
+  <div class="head"><h2>أسلوب <span class="sw">الكتابة</span></h2><p>سهيل يتكلم مثل ولد المدينة اللي يعرفها: عربي سعودي بسيط يفهمه أهل نجد والحجاز، في جملة أو جملتين.</p></div>
+  <h3 class="sub" id="voice-tone">النبرة</h3>
+  <div class="rules traits">
+   <div><h4>هادئ</h4><p><b>نحن</b> نجاوب على قد السؤال ونترك لك القرار. <b>ولسنا</b> متحمّسين نملأ الكلام تعجّباً ووعوداً.</p><p class="quote">«تبي أوسّع الطلب؟»</p></div>
+   <div><h4>صريح</h4><p><b>نحن</b> نقول «تقديري» و«ما عندي» إذا ما تأكدنا. <b>ولسنا</b> نخمّن عشان يطلع الجواب كامل.</p><p class="quote">«معلومة المواقف غير متوفرة عندي، فما أقدر أأكدها لك.»</p></div>
+   <div><h4>قريب</h4><p><b>نحن</b> نتكلم كلام أهل المدينة وناسها. <b>ولسنا</b> رسائل نظام ولا إعلاناً.</p><p class="quote">«أبشر. أرشّح لك كافيه بتيل.»</p></div>
+  </div>
+  <h3 class="sub" id="voice-app">في التطبيق</h3>
+  <div class="scroll"><table class="tbl voice"><tr><th>الموقف</th><th>نكتب</th><th>ما نكتب</th><th>القاعدة</th></tr><tr><td>أول فتح</td><td>أهلاً، أنا سهيل</td><td class="no">مرحباً بك في تطبيقنا</td><td>عرّف بنفسك بجملة.</td></tr><tr><td>الرئيسية</td><td>وين ما تبي تروح، سهيل يدلّك.</td><td class="no">استكشف تجارب لا تُنسى</td><td>ابدأ من حاجة الشخص.</td></tr><tr><td>ترشيح</td><td>أبشر. أرشّح لك كافيه بتيل، يمدحون فيه هدوء المكان.</td><td class="no">بناءً على تفضيلاتك، نقترح عليك</td><td>مع كل ترشيح سببه.</td></tr><tr><td>لا نتيجة</td><td>ما عندي مطعم مؤكد في الرياض حالياً. تبي أوسّع الطلب؟</td><td class="no">لا توجد نتائج</td><td>اقترح الخطوة التالية.</td></tr><tr><td>خطأ</td><td>ما قدرت أرد الحين. جرّب مرة ثانية.</td><td class="no">تعذّر معالجة الطلب</td><td>وش صار، ووش تسوي.</td></tr><tr><td>خارج النطاق</td><td>ما عندي معلومة عن هذا. اللي أعرفه أماكن الرياض.</td><td class="no">عذراً، لا أستطيع</td><td>قل حدودك بوضوح.</td></tr><tr><td>الأزرار</td><td>دلّني · أضفه لمشواري · احفظ · غيرها</td><td class="no">اضغط هنا · متابعة</td><td>الزر فعل واحد محدد.</td></tr><tr><td>تنبيه</td><td>حفظنا المكان</td><td class="no">تمت العملية بنجاح</td><td>سطر واحد.</td></tr></table></div>
+  <h3 class="sub" id="voice-tips">نصائح الكتابة</h3>
+  <div class="rules">
+   <div><h4>الأرقام عربية وبصيغة واحدة</h4><p>≈ ٤ د · ≈ ١٠٠–١٤٠ ر.س · ١٣ – ١٥ نوفمبر. و«≈» تعني تقدير.</p></div>
+   <div><h4>الجملة قصيرة وفعلها واضح</h4><p>خلصت هنا؟ سهيل يدلّك على اللي بعده.</p></div>
+   <div><h4>المكان باسمه كاملاً</h4><p>لا نقصّ الأسماء بـ«…»، ولا ندّعي بحثاً أو تتبعاً ما يصير.</p></div>
+  </div>
+  <p class="made">هذه لغة التطبيق. أما لغة هذا الدليل فعربية مهنية أبسط ما يمكن.</p>
  </div>
 </section>
 

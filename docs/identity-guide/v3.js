@@ -17,6 +17,20 @@
     $$('[data-reveal]').forEach(el => io.observe(el));
   }
 
+  /* ---- second level under the current section ---- */
+  const subs = $$('main .sub[id]').map(h => {
+    const top = $(`#toc a[href="#${h.closest('main > section').id}"]`);
+    if (!top) return null;
+    let list = top.nextElementSibling;
+    if (!list?.classList.contains('subs')) { list = document.createElement('div'); list.className = 'subs'; top.after(list); }
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    list.append(a);
+    return [h, a];
+  }).filter(Boolean);
+  $$('[data-play]').forEach(b => b.addEventListener('click', () => b.parentNode.querySelector('.track').classList.toggle('go')));
+
   /* ---- navigation, hash links, scroll-spy ---- */
   let active = '';
   function spy() {
@@ -24,6 +38,8 @@
     let now = sections[0];
     for (const s of sections) if (s.getBoundingClientRect().top <= line) now = s;
     if (innerHeight + scrollY >= root.scrollHeight - 4) now = sections[sections.length - 1];
+    const under = subs.filter(([h]) => now.contains(h) && h.getBoundingClientRect().top <= line).pop();
+    subs.forEach(([h, a]) => a.classList.toggle('on', h === under?.[0]));
     if (now.id === active) return;
     active = now.id;
     links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + active));
@@ -35,7 +51,7 @@
   }
   function go(el, push, instant) {
     const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2;
-    if (push) history.pushState(null, '', '#' + el.closest('main > section').id);
+    if (push) history.pushState(null, '', '#' + (el.matches('.sub') ? el.id : el.closest('main > section').id));
     el.scrollIntoView({ behavior: instant || calm || far ? 'instant' : 'smooth' });
     if (far && !instant && !calm) main.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
     spy();

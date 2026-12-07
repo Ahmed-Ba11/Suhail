@@ -10,7 +10,8 @@ import io, pathlib, re, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-HTML = pathlib.Path(__file__).resolve().parents[1] / 'build/suhail-identity.html'
+V3 = '--v3' in sys.argv   # the interactive guide: its sections stand in for the plates
+HTML = pathlib.Path(__file__).resolve().parents[1] / ('build/suhail-identity-v3.html' if V3 else 'build/suhail-identity.html')
 
 COLLECT = '''(pl)=>{const o=pl.getBoundingClientRect(),out=[],w=document.createTreeWalker(pl,NodeFilter.SHOW_TEXT);
  while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||e.closest('style,script,:disabled'))continue;  // WCAG exempts disabled controls
@@ -39,12 +40,16 @@ def main():
     fails, total = [], 0
     with sync_playwright() as p:
         b = p.chromium.launch()
-        pg = b.new_page(viewport={'width': 1200, 'height': 850})
+        pg = b.new_page(viewport={'width': 1440 if V3 else 1200, 'height': 850}, reduced_motion='reduce')
         pg.goto(HTML.as_uri())
         pg.evaluate('document.fonts.ready')
-        pg.emulate_media(media='print')
+        if V3:
+            pg.add_style_tag(content='#side,#reopen,#bar{display:none!important}')
+            pg.evaluate("async()=>{const im=[...document.images].filter(i=>i.src);im.forEach(i=>i.loading='eager');await Promise.all(im.map(i=>i.decode().catch(()=>{})))}")
+        else:
+            pg.emulate_media(media='print')
         pg.wait_for_timeout(800)
-        plates = pg.query_selector_all('.plate')
+        plates = pg.query_selector_all('main > section' if V3 else '.plate')
         runs = [pl.evaluate(COLLECT) for pl in plates]
         pg.add_style_tag(content=HIDE)
         for i, (pl, items) in enumerate(zip(plates, runs), 1):

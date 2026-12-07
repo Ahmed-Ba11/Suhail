@@ -6,7 +6,8 @@
 Source: guide.src.html + guide.css. Fonts, photos, screens and the logo files are embedded at build time only,
 so none of them is committed a second time (build/ and pdf/ are git-ignored; the repo is public).
 """
-import base64, io, pathlib, re, subprocess, sys
+import base64, io, json, pathlib, re, subprocess, sys
+from html import escape
 from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -134,6 +135,11 @@ def page_html(v3=False):
     if v3:
         src = src.replace('/*JS*/', (HERE / 'v3.js').read_text(encoding='utf-8'))
         src = re.sub(r'\{\{img:([^}]+)\}\}', lambda m: v3img(m.group(1)), src)
+        places = json.loads((ROOT / 'data/places/suhail-places.json').read_text(encoding='utf-8'))
+        places = places if isinstance(places, list) else places['places']
+        by_id = {p['id']: p for p in (places.values() if isinstance(places, dict) else places)}
+        # the photo's own credit line, as recorded with the place data
+        src = re.sub(r'\{\{credit:([^}]+)\}\}', lambda m: escape(by_id[m.group(1)]['photos_selected'][0]['credit_ar']), src)
     src = re.sub(r'\{\{phone:([^}]+)\}\}', lambda m: phone(m.group(1)), src)
     # photos used as CSS backgrounds are declared once, as custom properties
     src = re.sub(r'\{\{a:([^}]+)\}\}', lambda m: asset(m.group(1)), src)
@@ -163,11 +169,43 @@ def pdf(html_path, out):
     print('spills:', spills or 'none')
 
 
+def pdf_v3(html_path, out):
+    """A4 landscape from the same page: print styles, no motion, every image loaded."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={'width': 1123, 'height': 794}, reduced_motion='reduce')
+        errors = []
+        pg.on('pageerror', lambda e: errors.append(str(e)))
+        pg.goto(html_path.as_uri())
+        pg.emulate_media(media='print', reduced_motion='reduce')
+        pg.evaluate("""async()=>{const im=[...document.images].filter(i=>i.src);im.forEach(i=>i.loading='eager');
+            await Promise.all(im.map(i=>i.decode().catch(()=>{})));await document.fonts.ready}""")
+        pg.wait_for_timeout(500)
+        pg.pdf(path=str(out), print_background=True, prefer_css_page_size=True)
+        b.close()
+    print('page errors:', errors or 'none')
+
+
+def png(pdf_path, folder):
+    import pymupdf
+    d = pymupdf.open(pdf_path)
+    folder.mkdir(exist_ok=True)
+    for f in folder.glob('*.png'):
+        f.unlink()
+    for i, pg in enumerate(d):
+        pg.get_pixmap(dpi=64).save(folder / f'p{i + 1:02d}.png')
+    print('pages', len(d), 'pdf', round(pdf_path.stat().st_size / 1e6, 2), 'MB')
+
+
 if __name__ == '__main__':
     if '--v3' in sys.argv:
         html = page_html(v3=True)
         (BUILD / 'suhail-identity-v3.html').write_text(html, encoding='utf-8')
         print('html', round(len(html.encode()) / 1e6, 2), 'MB')
+        (HERE / 'pdf').mkdir(exist_ok=True)
+        pdf_v3(BUILD / 'suhail-identity-v3.html', HERE / 'pdf/suhail-identity-v3.pdf')
+        png(HERE / 'pdf/suhail-identity-v3.pdf', BUILD / 'pages-v3')
         sys.exit()
     html = page_html()
     out = BUILD / 'suhail-identity.html'
