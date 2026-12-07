@@ -33,10 +33,10 @@ renderPlace=function(k){
    ((d.fit.length||d.items.length)?'<section class="dp-fit">'+(d.fit.length?'<p><b>يناسب:</b> '+esc(d.fit.join('، '))+'</p>':'')+(d.items.length?'<p><b>'+itemsLabel(d)+':</b> '+esc(d.items.join('، '))+'</p>':'')+'</section>':'')+
    '<div id="dpAsk"></div>'+
    ((E.like||E.dis)?'<section class="dp-vox"><h4>وش يقول الزوار</h4><dl class="dp-voxc">'+(E.like?'<div><dt>يمدحون</dt><dd>'+esc(E.like)+'</dd></div>':'')+(E.dis?'<div><dt>ينتقدون</dt><dd>'+esc(E.dis)+'</dd></div>':'')+'</dl></section>':'')+
-   ((hv||links.length||d.phone)?'<section class="dp-prac"><h4>معلومات المكان</h4><dl class="dp-dl">'+
+   ((hv||links.length||d.phone)?'<section class="dp-prac"><h4>معلومات المكان</h4>'+((hv||d.phone)?'<dl class="dp-dl">':'')+
      (hv?'<div class="dp-hrow"><dt>'+hv.label+'</dt><dd>'+hv.value+(lines.length?'<span id="dpWk" class="dp-wk" hidden>'+lines.map(l=>'<span>'+l+'</span>').join('')+'</span>':'')+'</dd>'+(lines.length?'<button type="button" class="dp-copy press" aria-expanded="false" aria-controls="dpWk" data-dpweek>الأسبوع</button>':'')+'</div>':'')+
      (d.phone?'<div class="dp-hrow"><dt>الهاتف</dt><dd><a href="tel:'+String(d.phone).replace(/[^\d+]/g,'')+'"><bdi class="num">'+esc(d.phone)+'</bdi></a></dd></div>':'')+
-     '</dl>'+(links.length?'<div class="dp-lk">'+links.map(a=>'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">'+icon(SV[a.k],'s16')+(a.k==='web'?'الموقع الرسمي':a.label)+'</a>').join('')+'</div>':'')+'</section>':'')+
+     ((hv||d.phone)?'</dl>':'')+(links.length?'<div class="dp-lk">'+links.map(a=>'<a href="'+esc(a.href)+'" target="_blank" rel="noopener">'+icon(SV[a.k],'s16')+(a.k==='web'?'الموقع الرسمي':a.label)+'</a>').join('')+'</div>':'')+'</section>':'')+
    (sim.length?'<section class="dp-sim"><h4>أماكن تشبهه</h4>'+rail(sim.map(s=>window.__r&&__r.hc?__r.hc(s,simReason(d,model(s))):placeCard(s,'tile',{why:simReason(d,model(s))})).join(''))+'</section>':'')+
    '</div>';
   $('#plBody').innerHTML=html;$('#dpAsk').replaceWith(aq);

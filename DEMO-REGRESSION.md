@@ -246,3 +246,15 @@
 | `n03_names.mjs`، `n01_onboarding.mjs`، `n04_bar_scroll.mjs` | PASS |
 | `audit.py` (3 مدن × جديد/عائد) | PASS: 0 مشاكل. شغّله على `127.0.0.1:8797`؛ `localhost:8797` يرد عليه خادم آخر بـ404 |
 | جهاز حقيقي، العودة من الخرائط داخل Claude، Claude حي | PENDING |
+
+## D3 QA المستقل (2026-12-07، WebKit + Chromium محلياً)
+التفاصيل والأرقام: `docs/d3-qa-report.md`.
+| الفحص | النتيجة |
+|---|---|
+| R05، R06، R07، R09، R10، R11، N01–N04 | PASS محلياً |
+| R04 | PASS في Chromium (أقصى 89ms)؛ WebKit البرمجي 150–190ms للانتقالات |
+| R03، R08 | لم يُختبر (يحتاج النشر وClaude الحي) |
+| `d3_qa.mjs` (جديد) | PASS 118/0 |
+| `d2_journey` / `d2_agent` / `n03_map` / `n03_names` / `audit.py` | PASS: 135/0، 35/0، 93/0، 0، 0 |
+| تذبذب `n03_map` | أُصلح: ضغطة ماوس عالقة بعد الإفلات خارج الخريطة |
+| جوال حقيقي، Claude حي | PENDING |

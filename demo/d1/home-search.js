@@ -184,12 +184,14 @@ function brainRun(query,base){const id=++S.reqId;clearPending();ta.blur();setVie
     const items=r.ids.map(k=>({p:P2(k),lab:null,why:r.why[k]}));
     Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:r.text,partial:'',trace:r.trace,note:''});renderRes();});}
 function run(query,sortBy=null,base=null){
+  /* «آخر طلباتك» = what this person really asked in this visit, per city (kept in memory only) */
+  if(!base&&query){const c=cityId(),R=S.recent||(S.recent={});R[c]=[query].concat((R[c]||[]).filter(q=>q!==query)).slice(0,3);}
   if(window.__brain&&__brain.live())return brainRun(query,base);
   return runLocal(query,sortBy,base);}
 function runLocal(query,sortBy,base,sameId){
   const id=sameId||++S.reqId;clearPending();const city=cityId(),it=base?base.it:intent(query,city);
   const lc=!base&&it.kind!=='name'&&window.__brain?__brain.local(query,city):null;
-  if(lc&&lc.constrained){ta.blur();setView("results");S.res={query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;
+  if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy:null,follow:null};renderRes();syncBar();resEl.scrollTop=0;
     setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map(k=>({p:P2(k),lab:null,why:lc.why[k]}));
       Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:lc.note});renderRes();},700);return;}
   ta.blur();setView("results");
@@ -215,7 +217,7 @@ const opt=(act,val,inner,label)=>`<button type="button" class="hs-it" role="opti
 const img=id=>'img/'+AGP[id].img+'.jpg';
 function renderSugg(){const city=cityId(),Sg=suggest(S.q,city),typed=Sg.t;let h;
   if(!typed)h=`<p class="hs-gt">جرّب تسأل سهيل في ${esc(cityName(city))}</p><div class="hs-grp">${IDEAS[city].map(s=>opt('idea',s,Spark+esc(s))).join('')}</div>
-    <p class="hs-gt">آخر طلباتك</p><div class="hs-grp">${["مطعم نجدي قريب","كافيه بجلسات خارجية"].map(s=>opt('idea',s,Clock+esc(s))).join('')}</div>`;
+    ${(S.recent&&S.recent[city]||[]).length?`<p class="hs-gt">آخر طلباتك</p><div class="hs-grp">${S.recent[city].map(s=>opt('idea',s,Clock+esc(s))).join('')}</div>`:''}`;
   else if(Sg.long)h=`<p class="hs-hint">اكتب طلبك مثل ما تقوله لصاحبك، واضغط إرسال وسهيل يفهمه.</p>`;
   else h=(Sg.places.length?`<p class="hs-gt">أماكن</p><div class="hs-grp">${Sg.places.map(p=>opt('open',p.id,`<img class="th" src="${img(p.id)}" alt=""><span>${Mark(p.n,typed)}<small>${p.cat==="cafe"?"كافيه":"مطعم"} · ${esc(p.addr.split("،")[0])}</small></span>`)).join('')}</div>`:'')+
     (Sg.phrases.length?`<p class="hs-gt">إكمال</p><div class="hs-grp">${Sg.phrases.map(s=>opt('fill',s,Search+'<span>'+Mark(s,typed)+'</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg>',"إكمال: "+s)).join('')}</div>`:'')+

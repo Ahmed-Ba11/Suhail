@@ -85,3 +85,11 @@
 
 /* owner decision (final, M03): the «التفاصيل» arrow points LEFT (‹ = forward in RTL). The shared #i-back glyph is › (used unmirrored by the real back buttons), so only this forward arrow is flipped */
 .lca .cacts button[data-place] svg{transform:scaleX(-1)}
+
+/* D3: the textarea's intrinsic width pushed the filter button off the screen */
+.hs-ask,.hs-ask textarea{min-width:0}
+
+/* D3: the visitor popup sat on clear photo glass with white text — unreadable over the light home page */
+.r-card.gphoto{background:rgba(250,247,242,.96);color:var(--ink)}
+.r-card.gphoto h2{color:var(--ink)}
+.r-card.gphoto p,.r-card.gphoto .r-later{color:var(--muted);text-shadow:none}

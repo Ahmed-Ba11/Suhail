@@ -94,7 +94,8 @@ function end(e){if(!P.has(e.pointerId))return;const was=g;const p=P.get(e.pointe
     if(!onPin){if(now-lastTap.t<320&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<30){zoomAt(p.x,p.y,1.8,260);lastTap.t=0;}else lastTap={t:now,x:p.x,y:p.y};}}
   if(!P.size&&was&&was.mode==='drag'&&e.type==='pointerup')glide();else samples=[];
   if(P.size===1){const q=[...P.values()][0];g={mode:'drag',x0:q.x,y0:q.y,tx0:st.tx,ty0:st.ty};}else if(!P.size){g=null;root.classList.remove('dragging');}}
-root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);
+/* on window: a mouse released outside the map before the drag threshold must still end the press, or it stays «held» */
+window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
 root.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e);cancelAnimationFrame(anim);const f=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018));
   const s2=Math.min(MAXS,Math.max(minS(),st.s*f)),wx=(p.x-st.tx)/st.s,wy=(p.y-st.ty)/st.s;st.s=s2;st.tx=p.x-wx*s2;st.ty=p.y-wy*s2;clampS(st);sched();},{passive:false});
 for(const ev of ['gesturestart','gesturechange'])root.addEventListener(ev,e=>e.preventDefault());

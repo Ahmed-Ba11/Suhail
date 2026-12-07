@@ -4,7 +4,7 @@
 const cityId=()=>CITIES[WL.ci].id;
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 /* M02/M13: category tile photos are chosen per city and category from the approved set (never a religious building). Cafe/restaurant fall back to the city's first place of that type. */
-const CATIMG={riyadh:{event:'p-riyadh_event_battlekart',tourism:'p-riyadh_visit_turaif'},jeddah:{event:'p-jeddah_event_derby',tourism:'p-jeddah_visit_waterfront'},makkah:{event:'p-makkah_marathon_2026',tourism:'p-makkah_hira_district'}};
+const CATIMG={riyadh:{event:'p-riyadh_event_battlekart',tourism:'p-riyadh_visit_turaif'},jeddah:{event:'cat-events-jeddah',tourism:'p-jeddah_visit_waterfront'},makkah:{event:'p-makkah_marathon_2026',tourism:'p-makkah_hira_district'}};
 const CATS=[['cafe','قهوة','وحلا'],['restaurant','مطاعم','قريبة'],['event','فعاليات','وأنشطة'],['tourism','معالم','وتجارب']];
 const CATN={cafe:'قهوة وحلا',restaurant:'مطاعم',event:'فعاليات',tourism:'معالم وتجارب'};
 const keys=(c,cat)=>Object.keys(X).filter(k=>X[k].real&&X[k].city===c&&(!cat||(Array.isArray(cat)?cat.includes(X[k].cat):X[k].cat===cat))).sort((a,b)=>AGP[a].t-AGP[b].t||a.localeCompare(b));
