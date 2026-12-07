@@ -67,6 +67,14 @@ for (const [name, b] of [['webkit', wk], ['chromium', cr]]) {
   await p.ctx.close();
 }
 
+/* A5 (owner screenshot): nothing shows above or behind the chat header while the log scrolls */
+{
+  const p = await open(wk); await p.evaluate(() => __brain.go('chat')); await wait(p);
+  const c = await p.evaluate(() => { const v = document.querySelector('[data-view=chat]'), a = getComputedStyle(v, '::after'), h = v.querySelector('.ag-head'); return { h: parseFloat(a.height) || 0, content: a.content, z: +a.zIndex, hz: +getComputedStyle(h).zIndex, bottom: h.getBoundingClientRect().bottom }; });
+  ok(c.content !== 'none' && c.h >= c.bottom + 8 && c.z < c.hz, `A5 chat: an opaque cover sits under the header and above the messages (${c.h}px vs header bottom ${c.bottom})`);
+  await p.ctx.close();
+}
+
 /* A6: back always returns to the previous screen */
 {
   const p = await open(wk, 'riyadh', { 'suhail.saved': '["riyadh_roka_midtown"]', 'suhail.mish.riyadh': '["riyadh_roka_midtown"]' });

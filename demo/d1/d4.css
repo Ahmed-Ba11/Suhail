@@ -9,3 +9,5 @@
 /* a list opened from elsewhere (saved, filter) has one header: its own */
 [data-view=home].hs-list .hs-controls{visibility:hidden}
 [data-view=home].hs-list .hs-res{top:0}
+/* D4-A5 (owner screenshot): chat messages scrolled above and behind the floating «سهيل» header; an opaque cover ends just under it */
+[data-view=chat]::after{content:"";position:absolute;z-index:5;pointer-events:none;top:0;inset-inline:0;height:calc(env(safe-area-inset-top,0px) + 88px);background:linear-gradient(180deg,var(--bg) calc(100% - 20px),rgba(244,239,230,0))}
