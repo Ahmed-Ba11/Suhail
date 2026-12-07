@@ -80,7 +80,7 @@ const MK=()=>'suhail.mish.'+cityId();
 const MISH={ids:[],visited:[]};
 function mishLoad(){try{MISH.ids=JSON.parse(store.get(MK())||'[]').filter(k=>X[k]&&X[k].real&&X[k].city===cityId());}catch(e){MISH.ids=[];}MISH.visited=[];}
 function mishSave(){try{store.set(MK(),JSON.stringify(MISH.ids));}catch(e){}}
-function renderMish(){const pv=$('[data-view=plan]');if(!pv)return;let box=$('#brMish');
+function renderMish(){try{jRender();}catch(e){}const pv=$('[data-view=plan]');if(!pv)return;let box=$('#brMish');
   if(!box){const tl=pv.querySelector('.tl');if(!tl)return;box=document.createElement('section');box.id='brMish';box.className='br-mish';tl.insertAdjacentElement('afterend',box);}
   box.hidden=!MISH.ids.length;if(!MISH.ids.length){box.innerHTML='';return;}
   box.innerHTML='<h2 class="t-sub sw">أضفتها لمشوارك</h2><p class="t-cap muted">بطلبك أنت. الإضافة مو زيارة ولا صرف.</p>'+MISH.ids.map(k=>'<div class="br-mi"><button class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt"><b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc((X[k].sub&&X[k].sub[0])||CATK[X[k].cat])+(X[k].d?' · '+esc(X[k].d):'')+'</span></span></button><button class="chip" data-brrm="'+k+'" aria-label="أزل '+esc(AGP[k].n)+' من مشواري">إزالة</button></div>').join('');}
@@ -122,7 +122,7 @@ function mkTools(ctx){const T=ctx.trace,L=ctx.later;
    execute:()=>{const planned=MISH.ids.map(k=>({id:k,name:AGP[k].n,زيارة_مؤكدة:MISH.visited.includes(k)}));const left=MISH.ids.filter(k=>!MISH.visited.includes(k));
      let next=left[0]||null,why='محطة أضفتها قبل';
      if(!next){const hasFood=MISH.ids.some(k=>X[k].cat==='restaurant'),hasCafe=MISH.ids.some(k=>X[k].cat==='cafe');const want=hasCafe&&!hasFood?'restaurant':'cafe';const pool=keysOf().filter(k=>X[k].cat===want&&!MISH.ids.includes(k));next=pool[0]||null;why='ما فيه محطات مضافة بعد، فهذا اقتراح مكمّل';}
-     ctx.journey=next;T.push({tool:'continue_journey',label:next?'جهّزت محطتك الجاية: '+AGP[next].n:'ما فيه محطة جاية بعد',id:next});L.push(()=>{if(current!=='journey')show('journey');});
+     ctx.journey=next;ctx.jcalled=true;T.push({tool:'continue_journey',label:next?'جهّزت محطتك الجاية: '+AGP[next].n:'ما فيه محطة جاية بعد',id:next});L.push(()=>{if(current!=='journey')show('journey');});
      return{محطات_المشوار:planned,المحطة_المقترحة:next?Object.assign(rec(next,false),{سبب:why}):null,ملاحظة:'ما فيه تتبع لموقع المستخدم: الزيارة ما تتأكد إلا بإقراره.'};}}
   ];}
 
@@ -135,6 +135,7 @@ function stateBlock(surf,place,lastIds){const lines=[];
   if(lastIds&&lastIds.length)lines.push('آخر ما عرضته عليه بالترتيب: '+lastIds.map((k,i)=>AR(i+1)+'. '+AGP[k].n+' ('+k+')').join('، '));
   lines.push('نقطة انطلاق المستخدم: غير محددة. السطح الحالي: '+({home:'شريط البحث في الرئيسية',chat:'محادثة سهيل',place:'سؤال عن المكان',journey:'كمّل المشوار'}[surf]||surf));
   return lines.join('\n');}
+const clean=t=>String(t).replace(/\*\*|__|`/g,'').replace(/^[ \t]*[-*][ \t]+/gm,'• ').replace(/^#+[ \t]*/gm,'').trim();
 const mentioned=(text,pool)=>{const t=nz(text),hits=[];pool.forEach(k=>{const n=nz(AGP[k].n);if(n.length<2)return;const i=t.indexOf(n);if(i>=0)hits.push([i,k]);});return hits.sort((a,b)=>a[0]-b[0]).map(h=>h[1]);};
 const ERR={rate_limited:'كثرت الطلبات علينا. جرّب بعد شوي.',session_expired:'انتهت جلستك في Claude. سجّل دخولك مرة ثانية.',upstream_error:'انقطع الاتصال أثناء الرد. جرّب مرة ثانية.',empty_completion:'ما وصلني رد. جرّب تصيغ السؤال بشكل ثاني.',refused:'ما أقدر أجاوب على هذا.',prompt_too_large:'الطلب طويل. اختصره.'};
 
@@ -146,15 +147,16 @@ async function brainAsk(o){const surf=o.surface,hk=surf+':'+cityId()+(o.place?':
   /* the leading turn and the first history turn are both «user»: the platform reads consecutive user turns as one */
   BR.last={surf,text:o.text,at:Date.now()};
   try{
-    const r=await BR.sample(turns,{signal:ctl.signal,cache:false,modelTier:BR.tier,tools:mkTools(ctx),onText:u=>{if(u.text&&u.text!=='Thinking...'&&o.onText)o.onText(u.text);}});
+    const r=await BR.sample(turns,{signal:ctl.signal,cache:false,modelTier:BR.tier,tools:mkTools(ctx),onText:u=>{if(u.text&&u.text!=='Thinking...'&&o.onText)o.onText(clean(u.text));}});
     if(BR.ctl[surf]!==ctl)return{cancelled:true};
-    const text=r.text.trim();h.turns.push({role:'user',content:o.text},{role:'assistant',content:text});
+    const text=clean(r.text);h.turns.push({role:'user',content:o.text},{role:'assistant',content:text});
     const pool=ctx.search?ctx.search.ids:keysOf();let ids=mentioned(text,keysOf());
     if(!ids.length&&ctx.about)ids=[ctx.about];
     ids=ids.slice(0,3);h.lastIds=ids.length?ids:h.lastIds;
     const why={};ids.forEach(k=>{why[k]=whyOf(k,ctx.search&&ctx.search.a);});
     ctx.later.forEach(f=>{try{f();}catch(e){}});
-    return{text,ids,why,trace:ctx.trace,truncated:r.truncated,journey:ctx.journey,search:ctx.search&&ctx.search.a};
+    if(ctx.jcalled)jOut(text,ctx.journey,ctx.trace);
+    return{text,ids,why,trace:ctx.trace,truncated:r.truncated,journey:ctx.journey,jcalled:ctx.jcalled,search:ctx.search&&ctx.search.a};
   }catch(e){
     if(e&&e.code==='cancelled')return{cancelled:true};
     if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='not_declared'||e.code==='capability_disabled'||e.code==='tools_unavailable')){BR.sample=null;return{unavailable:true,text:e.text||''};}
@@ -227,7 +229,11 @@ function hasSample(){return BR.sample!==null;}
   if(/عايل|عائل|اطفال|اولاد/.test(n)){const f=(E.feats||[]).some(x=>/عائل|اطفال/.test(nz(x)));return f?{t:'إيه، مسجل إنه يناسب العائلات.',s:['بيانات المكان'],c:'حسب المسجل'}:{t:'ما عندي ما يؤكد إنه يناسب العائلات.',s:['بيانات المكان'],c:'غير مؤكد'};}
   if(/حجز|احجز/.test(n))return E.reserveUrl?{t:'فيه رابط حجز رسمي.',s:['بيانات المكان'],c:'حسب المسجل',a:['افتح صفحة الحجز','data-toast="يفتح الصفحة الرسمية خارج سهيل"','ticket']}:{t:'ما عندي رابط حجز لهذا المكان.',s:['بيانات المكان'],c:'غير متوفر'};
   return{t:'ما أدري. هذا خارج اللي عندي عن المكان.',s:['بيانات المكان'],c:'غير متوفر'};};
- const aqNote='أجاوبك من معلومات المكان اللي عندي، وأقول لك لو شي غير متوفر.';
+ questions=function(k){const E=X[k],c=E.cat;const sp=spendOf(k);
+  if(c==='cafe')return[sp?'كم الصرف تقريباً؟':'كم الصرف؟','يناسب المذاكرة؟','متى يقفل؟','وش أبرز ما فيه؟'];
+  if(c==='restaurant')return[sp?'كم الصرف تقريباً؟':'كم الصرف؟',E.reserveUrl?'أقدر أحجز؟':'يقبل حجز؟','يناسب العائلة؟','متى يقفل؟'];
+  return['كم سعر الدخول؟','متى يفتح؟','يناسب الأطفال؟','فيه تذكرة؟'];};
+const aqNote='أجاوبك من معلومات المكان اللي عندي، وأقول لك لو شي غير متوفر.';
  const _r=renderPlace;renderPlace=function(k){_r(k);const p=document.querySelector('#aq .aq-head p');if(p)p.textContent=aqNote;
   const w=document.querySelector('#aq');if(w&&!live()&&!w.querySelector('.br-note'))w.querySelector('.aq-chips').insertAdjacentHTML('beforebegin','<p class="br-note t-cap muted">'+NOTE_LIVE_OFF+'</p>');};
  ask=function(q){q=(q||'').trim();if(!q)return;const k=PL.k,card=$('#aq'),log=$('#aqLog');
@@ -247,19 +253,32 @@ function hasSample(){return BR.sample!==null;}
   fin('<div class="aq-a"><p>'+esc(r.text).replace(/\n/g,'<br>')+'</p>'+traceHTML(r.trace)+'</div>');}
 }
 
-/* journey: «كمّل مشواري» */
+/* journey: one state (MISH) drives plan, chat and the journey screen. The journey screen lists only the user's own stops; nothing is «visited» until the user says so (no canned «done» stop). */
+const KIND=k=>(X[k].sub&&X[k].sub[0])||CATK[X[k].cat];
+const defNext=()=>MISH.ids.find(k=>!MISH.visited.includes(k))||null;
+function jRender(next){const J=$('[data-view=journey]');if(!J)return;if(next===undefined)next=defNext();
+  const sh=J.querySelector('.sheet'),sub=sh&&sh.querySelector('.t-body'),tl=sh&&sh.querySelector('.tl'),imgs=J.querySelectorAll('.map img');
+  if(sub)sub.textContent=next?'المحطة الجاية: '+AGP[next].n+'.':(MISH.ids.length?'كل محطاتك مؤكدة الزيارة.':'ما عندك محطات بعد. اطلب من سهيل يضيف لك أو يقترح.');
+  if(imgs[0])imgs[0].style.display='none';
+  if(imgs[1]){imgs[1].style.display=next?'':'none';if(next)imgs[1].src='img/'+AGP[next].img+'.jpg';}
+  const lab=[...J.querySelectorAll('.map span')].find(s=>/·/.test(s.textContent)&&/د$/.test(s.textContent.trim()));if(lab)lab.style.display='none';
+  const pill=[...J.querySelectorAll('span,div,b')].find(s=>s.children.length===0&&/^المحطة\s/.test(s.textContent.trim())&&/من/.test(s.textContent));if(pill)pill.textContent=MISH.ids.length?'مشوارك: '+AR(MISH.ids.length)+(MISH.ids.length===1?' محطة':' محطات'):'مشوارك فاضي';
+  if(tl)tl.innerHTML=MISH.ids.map(k=>{const on=k===next;return '<div class="stop"><span class="dot" style="'+(on?'background:#fff;border:2px solid var(--navy)':'')+'"></span><button class="li press" data-place="'+k+'"><img src="img/'+AGP[k].img+'.jpg" alt=""><span class="txt">'+(on?'<span class="t-cap muted">المحطة الجاية</span>':'')+'<b class="t-sub sw">'+esc(AGP[k].n)+'</b><span class="t-cap muted">'+esc(KIND(k))+(X[k].d?' · '+esc(X[k].d):'')+'</span></span></button></div>';}).join('')+
+   '<div class="stop row between" style="min-height:24px"><span class="dot" style="background:transparent;border:2px dashed rgba(29,31,66,.35)"></span><span class="faint t-body" style="font-size:14px">'+(MISH.ids.length?'بعده؟':'ابدأ مشوارك')+'</span><button class="navy" data-go="plan" style="border:none;background:none;font-weight:700;cursor:pointer;font-size:13px;min-height:44px">رتّب باقي المشوار</button></div>';
+  const jb=sh&&sh.querySelector(':scope > div:last-child');if(jb&&window.__dp)jb.innerHTML=next?'<a class="bp" style="display:flex;justify-content:center;width:100%" href="'+esc(__dp.nav(next))+'" target="_blank" rel="noopener">دلّني على '+esc(AGP[next].n)+'</a>':'';}
+function jOut(say,next,trace,note){const out=$('#brJ .br-jo');if(!out)return;
+  out.innerHTML='<div class="ag-say"><img src="img/suhail-star.png" alt=""><span>'+esc(say).replace(/\n/g,'<br>')+'</span></div>'+traceHTML(trace)+(note?'<p class="br-note t-cap muted">'+esc(note)+'</p>':'');jRender(next);}
 function mountJourney(){const J=$('[data-view=journey]');if(!J||$('#brJ'))return;const sh=J.querySelector('.sheet');if(!sh)return;
   const box=document.createElement('section');box.id='brJ';box.className='br-j';box.innerHTML='<button class="bp br-jgo" type="button"><img src="img/suhail-star.png" alt="">كمّل مشواري مع سهيل</button><div class="br-jo" aria-live="polite"></div>';
   const tl=sh.querySelector('.tl');tl?tl.insertAdjacentElement('beforebegin',box):sh.appendChild(box);
   box.querySelector('.br-jgo').addEventListener('click',async()=>{const out=box.querySelector('.br-jo');
    out.innerHTML='<p class="br-wait shimmer">سهيل يفكّر…</p>';
-   const show1=(say,next,trace,note)=>{out.innerHTML='<div class="ag-say"><img src="img/suhail-star.png" alt=""><span>'+esc(say).replace(/\n/g,'<br>')+'</span></div>'+traceHTML(trace)+(next?'<button class="li press" data-place="'+next+'"><img src="img/'+AGP[next].img+'.jpg" alt=""><span class="txt"><b class="t-sub sw">'+esc(AGP[next].n)+'</b><span class="t-cap muted">'+esc((X[next].sub&&X[next].sub[0])||CATK[X[next].cat])+(X[next].d?' · '+esc(X[next].d):'')+'</span></span></button><a class="bp" style="display:flex;justify-content:center" href="'+esc(__dp.nav(next))+'" target="_blank" rel="noopener">دلّني على '+esc(AGP[next].n)+'</a>':'')+(note?'<p class="br-note t-cap muted">'+esc(note)+'</p>':'');};
    if(live()){const r=await brainAsk({surface:'journey',text:'كمّل مشواري',onText:t=>{const wt=out.querySelector('.br-wait');if(wt)wt.textContent=t.length>50?'سهيل يكتب…':t;}});
-    if(r.cancelled)return;if(r.error)return show1(r.text||r.msg,null,r.trace);if(!r.unavailable)return show1(r.text,r.journey,r.trace);}
-   const nx=MISH.ids.find(k=>!MISH.visited.includes(k))||keysOf().find(k=>X[k].cat==='cafe'&&!MISH.ids.includes(k))||null;
-   show1(nx?(MISH.ids.length?'محطتك الجاية من مشوارك: '+AGP[nx].n+'.':'ما عندك محطات مضافة بعد. اقتراح مكمّل: '+AGP[nx].n+'.'):'ما عندي محطة أقترحها الحين.',nx,[],NOTE_LIVE_OFF);});}
+    if(r.cancelled)return;if(r.error)return jOut(r.text||r.msg,undefined,r.trace);if(!r.unavailable){if(!r.jcalled)jOut(r.text,undefined,r.trace);return;}}
+   const nx=defNext()||keysOf().find(k=>X[k].cat==='cafe'&&!MISH.ids.includes(k))||null;
+   jOut(nx?(MISH.ids.length?'محطتك الجاية من مشوارك: '+AGP[nx].n+'.':'ما عندك محطات مضافة بعد. اقتراح مكمّل: '+AGP[nx].n+'.'):'ما عندي محطة أقترحها الحين.',nx,[],NOTE_LIVE_OFF);});}
 
-const _ac=applyCity;applyCity=function(){_ac();mishLoad();renderMish();BR.hist={};};
-mishLoad();renderMish();mountJourney();
+const _ac=applyCity;applyCity=function(){_ac();mishLoad();renderMish();BR.hist={};const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';};
+mountJourney();mishLoad();renderMish();{const ip=document.querySelector('#chatIntro p');if(ip)ip.textContent='أدلّك على الأنسب لك في '+cityN()+'، وأرتّب معك مشوارك.';}
 window.__brain={open:k=>openPlace(k),go:v=>show(v),live,ask:brainAsk,local,search,parse,reset,MISH,knowledge,INSTR,LEGEND,rec,mkTools,whyOf,renderMish,get BR(){return BR;},setSample(s,t){BR.sample=s;BR.tools=t!==false;BR.ready=true;},hasSample,traceHTML,NOTE_LIVE_OFF};
 }

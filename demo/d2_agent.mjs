@@ -117,6 +117,14 @@ const waitRes = (p, ms = 6000) => p.waitForFunction(() => { const r = window.__h
   await p.fill('#agQ', 'ضيف مد لمشواري'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
   const m = await p.evaluate(() => ({ ids: __brain.MISH.ids, log: document.querySelector('#chatLog').innerText }));
   ok(m.ids.includes('makkah_medd') && /أضفت مدّ لمشوارك/.test(m.log) && /أضفت مدّ لمشوارك|مدّ/.test(m.log), 'المحادثة: الأداة تغيّر المشوار فعلاً: ' + m.ids);
+  // journey screen follows the real mishwar, never canned «done» stops, and the tool shows the journey
+  await p.evaluate(() => { __mock.next = async (input, opts) => { opts.tools.find(t => t.name === 'continue_journey').execute({}); return 'محطتك الجاية مدّ. دلّني عليه؟'; }; __brain.go('chat'); });
+  await p.waitForTimeout(500);
+  await p.fill('#agQ', 'كمّل مشواري'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
+  const jv = await p.evaluate(() => ({ view: document.querySelector('.view.on')?.dataset.view, tl: document.querySelector('[data-view=journey] .sheet .tl').innerText, out: document.querySelector('#brJ .br-jo').innerText }));
+  ok(jv.view === 'journey' && /مدّ/.test(jv.tl) && !/كافيه نبيل|روكا|بينيدكت/.test(jv.tl), 'continue_journey يفتح شاشة المشوار وتعرض محطاته الحقيقية فقط: ' + jv.tl.replace(/\n/g, ' ').slice(0, 60));
+  ok(/محطتك الجاية مدّ/.test(jv.out), 'رد سهيل يظهر في لوحة المشوار');
+  await p.evaluate(() => __brain.go('chat')); await p.waitForTimeout(500);
   // stale / errors
   await p.evaluate(() => { __mock.next = async () => { throw { code: 'rate_limited', message: 'x' }; }; });
   await p.fill('#agQ', 'قهوة'); await p.keyboard.press('Enter'); await p.waitForTimeout(800);

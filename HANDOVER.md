@@ -64,7 +64,8 @@
 **DO NOT TOUCH:** الإنتاج، خطاك الجديدة، `src/`، مكتبات جديدة.
 
 ## 6. بعد اعتماد D1
-- **D2 عقل سهيل:** من `spike/claude-test.html`؛ برومتات المعسكر حرفياً؛ المعرفة من بيانات المدينة؛ الأدوات `add_to_mishwar`، `save_place`، `open_place`، `search_places`، `ask_about_place`، `continue_journey`. لاحظ: يجب تمرير سياق المحادثة (السبب المثبت في D0). declare_capabilities `{sample:{}}`.
+- **D2 Agent ✅ محلياً (2026-12-07، فرع hackathon-demo):** `demo/d1/brain.js` + `brain.css` + `brain-prompts.md`؛ `claude.use('sample')` مع برومتات المعسكر ص14 حرفياً (N05) والأدوات الست؛ M09/M14/M18 مُصلحة؛ وضع محلي موسوم عند غياب Claude؛ اختبار `demo/d2_agent.mjs` 35/35، `audit.py` 0؛ السجل `docs/d2-agent-transcripts.md`. **PENDING:** إعادة تجربة حية للنسخة الأخيرة، جهاز حقيقي، سلوك غير المسجّل بـClaude (محاكى فقط)، وإعلان `capabilities:{sample:{}}` عند نشر الـArtifact العام.
+- **D2 عقل سهيل (الخطة الأصلية):** من `spike/claude-test.html`؛ برومتات المعسكر حرفياً؛ المعرفة من بيانات المدينة؛ الأدوات `add_to_mishwar`، `save_place`، `open_place`، `search_places`، `ask_about_place`، `continue_journey`. لاحظ: يجب تمرير سياق المحادثة (السبب المثبت في D0). declare_capabilities `{sample:{}}`.
 - **D3:** QA ونشر الرابط. ثم PRD والهوية والعرض حسب دليل المعسكر.
 - **D4 خطاك:** فقط بموافقة صريحة.
 

@@ -226,7 +226,7 @@ function card(r){const p=r.p,s=spend(p);
   return `<button type="button" class="hs-card" data-hs="open" data-v="${p.id}" aria-label="${esc((r.lab?r.lab+": ":"")+p.n)}">
     <div class="hs-ph"><img src="${img(p.id)}" alt="" loading="lazy">${r.lab?`<span class="hs-lab">${r.lab}</span>`:''}</div>
     <div class="hs-cb"><h3>${esc(p.n)}</h3><p class="hs-why">${esc(r.why||why(p,r.lab))}</p>
-      <div class="hs-meta"><span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
+      <div class="hs-meta">${r.why?'':`<span>${Car}${AR(mins(p))} د <span class="hs-est">تقديري</span></span>`}${s?`<span>${Wallet}${s} ر.س للشخص <span class="hs-est">تقديري</span></span>`:''}<span>${esc(p.addr.split("،")[0])}</span></div></div></button>`;}
 function renderRes(){const r=S.res;if(!r){resEl.innerHTML='';return;}
   let b='';
   const tr=(r.trace&&r.trace.length)?`<div class="br-tr" aria-label="ما نفّذه سهيل">${r.trace.map(x=>`<span>${I('<path d="M5 12l4 4 10-10"/>')}${esc(x.label)}</span>`).join('')}</div>`:'';

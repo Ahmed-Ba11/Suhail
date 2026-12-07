@@ -227,3 +227,11 @@
 | زخم بعد الإفلات: يستمر، يتوقف باللمس، لا يخرج من العالم | PASS |
 | `n03_map.mjs` 93 فحصاً، `n03_names.mjs` 0، `audit.py` 0 | PASS |
 
+
+## D2 Agent (عقل سهيل)
+| الفحص | الحالة |
+|---|---|
+| `node demo/d2_agent.mjs`: 35 فحصاً (M09 مكة/جدة، M14، M18، التعليمات حرفياً، المعرفة للمدينة فقط، الأدوات الست، سياق المحادثة، التحقق من ids، `save_place`، `add_to_mishwar`، `search_places`، `continue_journey`، فشل Claude ورفض الصلاحية) | PASS |
+| `audit.py` (3 مدن × fresh/returning) | PASS: 0 مشاكل |
+| تجربة Claude الحقيقي (Artifact خاص) على نسخة سابقة | PASS يدوياً (انظر `docs/d2-agent-transcripts.md`) |
+| إعادة التجربة الحية للنسخة الأخيرة، جهاز حقيقي، غير مسجّل بـClaude | PENDING |
