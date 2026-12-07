@@ -1,57 +1,48 @@
-/* هوية ورقية من DESIGN-SYSTEM.md: عاجي، كحلي، ذهب النجمة. التوقيع: خيط المشوار. */
-@page{size:A4;margin:12mm 14mm 14mm;background:#F4EFE6;
-  @bottom-left{content:counter(page);font:700 9pt "Thmanyah Sans";color:#1D1F42}
-  @bottom-right{content:"سهيل";font:700 9pt "Thmanyah Sans";color:#6E6A62}}
-:root{--bg:#F4EFE6;--surface:#FFFDF9;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--line:rgba(29,31,66,.12);--gold:#EBA838;--gold-soft:#F8CB6E}
+/* من DESIGN-SYSTEM.md: عاجي، كحلي، ذهب النجمة. الفصل بالمسافة، بلا مربعات (§١٤). */
+@page{size:A4;margin:12mm 15mm 14mm;background:#F4EFE6;
+  @bottom-left{content:counter(page);font:700 8.5pt "Thmanyah Sans";color:#6E6A62}}
+:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--line:rgba(31,29,26,.1);--gold:#EBA838}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font:400 10pt/1.7 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max-width:182mm;margin:0 auto}
+body{font:400 10pt/1.7 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max-width:180mm;margin:0 auto}
 @media screen{body{padding:24px 16px}}
 
-.cover{display:flex;justify-content:space-between;align-items:center;gap:8mm;color:#fff;
-  background:linear-gradient(160deg,#2B2E5C,#17193A);border-radius:7mm;padding:8mm 9mm;border-bottom:1.4mm solid var(--gold)}
-.cover h1{font:700 34pt/1.3 "Thmanyah Serif Display",serif;font-feature-settings:"swsh"}
-.cover p{color:#E9E6F2;font-size:11pt}
-.cover img{width:27mm;height:27mm;object-fit:contain;margin:3mm 5mm;flex:none}
+.cover{display:flex;justify-content:space-between;align-items:center;gap:10mm;color:#fff;
+  background:linear-gradient(160deg,#2B2E5C,#17193A);border-radius:7mm;padding:8mm 9mm}
+.cover h1{font:700 25pt/1.45 "Thmanyah Serif Display",serif;font-feature-settings:"swsh";text-wrap:balance}
+.cover img{width:24mm;height:24mm;object-fit:contain;margin:6mm;flex:none}
 
-h2{font:700 18pt/1.35 "Thmanyah Serif Display",serif;color:var(--navy);font-feature-settings:"swsh";
-  margin:7mm 0 3mm;display:flex;align-items:center;gap:4mm;break-after:avoid}
-h2::after{content:"";flex:1;height:.5mm;background:linear-gradient(to left,var(--gold),rgba(235,168,56,0))}
-h3{font-size:12.5pt;line-height:1.5;color:var(--navy);font-weight:700;margin-bottom:1.5mm;break-after:avoid}
-p+p,p+ul,ul+p,table+p{margin-top:2mm}
+section{break-inside:avoid;margin-top:8mm}
+section.flow{break-inside:auto;break-before:page;margin-top:0}
+h2{font:700 17pt/1.35 "Thmanyah Serif Display",serif;color:var(--navy);margin-bottom:3mm;break-after:avoid}
+h3{font-size:11.5pt;line-height:1.5;color:var(--navy);font-weight:700;margin-bottom:1mm;break-after:avoid}
+p+p,p+ul,ul+p,table+p,.cols+p,p+.cols{margin-top:2mm}
 ul,ol{padding-inline-start:5mm}
 li{margin-bottom:.8mm}
-li::marker{color:var(--navy);font-weight:700}
 b{color:var(--navy)}
-
-.lead{font-size:12.5pt;line-height:1.85;margin-top:5mm}
+.lead{font-size:12.5pt;line-height:1.85}
 .note{color:var(--muted);font-size:8.5pt;line-height:1.6}
-.card{background:var(--surface);border-radius:4mm;padding:4mm 5mm;break-inside:avoid;box-shadow:0 0 0 .25mm var(--line)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
-.three{grid-template-columns:repeat(3,1fr)}
-.big{font:700 24pt/1.3 "Thmanyah Serif Display",serif;color:var(--navy)}
+a{color:inherit}
 
-.say{display:inline-block;background:var(--navy);color:#fff;border-radius:4mm;padding:1mm 4mm}
-.reply{border-inline-start:1mm solid var(--gold);padding-inline-start:3mm;margin-top:2mm}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
+.two{grid-template-columns:1fr 1fr}
+.big{font:700 22pt/1.4 "Thmanyah Serif Display",serif;color:var(--navy)}
 
-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);font-size:9.2pt;line-height:1.6;
-  border-radius:4mm;overflow:hidden;box-shadow:0 0 0 .25mm var(--line)}
-th,td{padding:2.2mm 3.5mm;text-align:start;vertical-align:top;border-top:.25mm solid var(--line)}
-th{background:var(--navy);color:#fff;font-weight:700;border:0}
+table{width:100%;border-collapse:collapse;font-size:9.2pt;line-height:1.6;break-inside:avoid}
+th,td{padding:1.8mm 0 1.8mm 5mm;text-align:start;vertical-align:top;border-bottom:.25mm solid var(--line)}
+tr>:last-child{padding-inline-end:0}
+th{color:var(--muted);font-weight:700;font-size:8.5pt;border-bottom:.4mm solid var(--navy)}
 td:first-child{font-weight:700;color:var(--navy)}
-tr{break-inside:avoid}
+tr:last-child td{border-bottom:0}
 
-/* خيط المشوار: محطات متصلة */
 .path{list-style:none;padding:0}
-.path li{position:relative;padding:0 8mm 3mm 0;margin:0;break-inside:avoid}
-.path li::before{content:"";position:absolute;right:0;top:1.8mm;width:3mm;height:3mm;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1mm rgba(248,203,110,.4)}
-.path li:not(:last-child)::after{content:"";position:absolute;right:1.35mm;top:6mm;bottom:-.8mm;border-right:.35mm dashed var(--gold)}
+.path li{position:relative;padding:0 8mm 2.4mm 0;margin:0}
+.path li::before{content:"";position:absolute;right:0;top:2.2mm;width:2.6mm;height:2.6mm;border-radius:50%;background:var(--gold)}
+.path li:not(:last-child)::after{content:"";position:absolute;right:1.15mm;top:6mm;bottom:-1mm;border-right:.35mm dashed var(--gold)}
 
-.feature{margin-bottom:3.5mm}
-.feature dl{display:grid;grid-template-columns:30mm 1fr;gap:1.2mm 3mm}
+.feature{break-inside:avoid;margin-top:5.5mm}
+.feature dl{display:grid;grid-template-columns:30mm 1fr;gap:1mm 3mm}
 .feature dt{font-weight:700;color:var(--muted)}
-.later{border:.4mm dashed var(--navy);border-radius:4mm;padding:4mm 5mm;break-inside:avoid}
-.sign{margin-top:6mm;text-align:center;color:var(--navy);font:700 13pt "Thmanyah Serif Display",serif;break-inside:avoid}
-a{color:var(--navy);overflow-wrap:anywhere}
-.page{break-before:page}
-@media screen and (max-width:600px){.grid,.three,.feature dl{grid-template-columns:1fr}.cover h1{font-size:24pt}.cover img{width:18mm;height:18mm}}
+.quote{margin-bottom:2mm;font-size:11pt}
+.sign{margin-top:6mm;text-align:center;color:var(--navy);font:700 12.5pt "Thmanyah Serif Display",serif;break-inside:avoid}
+@media screen and (max-width:600px){.cols,.feature dl{grid-template-columns:1fr}.cover h1{font-size:19pt}.cover img{width:16mm;height:16mm;margin:2mm}}
