@@ -232,7 +232,7 @@ console.log('\n--- العقل: «كمّل مشواري»');
   await go(p, 'journey');
   ok(/ما عندك محطات/.test(await txt(p, '[data-view=journey]')), 'مشوار فاضي: حالة واضحة');
   await tap(p, '.br-jgo');
-  ok(/بدون عقل Claude/.test(await txt(p, '#brJ .br-jo')) && (await ids(p)).length === 0, 'بدون Claude: اقتراح موسوم، ولا يضيف من عنده');
+  ok(/من بيانات المدينة المحفوظة/.test(await txt(p, '#brJ .br-jo')) && (await ids(p)).length === 0, 'بدون Claude: اقتراح موسوم، ولا يضيف من عنده');
   await go(p, 'chat');
   await p.fill('#agQ', 'رتّب لي مشواري'); await p.keyboard.press('Enter'); await p.waitForTimeout(1200);
   ok(await view(p) === 'plan', 'المحادثة بدون Claude: «رتّب مشواري» يفتح الترتيب');
