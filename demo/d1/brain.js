@@ -75,9 +75,9 @@ const arV=v=>AR(String(v).replace('–',' إلى '));
 function whyOf(k,a){a=a||{};const E=X[k],p=[],s=spendOf(k);
   if(a.cuisine&&E.sub&&E.sub.length)p.push('مطبخ '+E.sub.slice(0,2).join(' و'));
   if(a.max_spend!=null&&a.max_spend!==''&&s)p.push((s.lab==='سعر_الدخول'?'الدخول ':'صرف الشخص ')+arV(s.v)+' ('+s.st+')');
-  if(a.fits&&E.feats&&E.feats.length)p.push('يناسب '+(E.feats.find(f=>nz(f).includes(nz(a.fits).replace(/^ال/,'').slice(0,4)))||E.feats[0]));
+  if(a.fits&&E.feats&&E.feats.length)p.push('يناسب '+__fit(E.feats.find(f=>nz(f).includes(nz(a.fits).replace(/^ال/,'').slice(0,4)))||E.feats[0]));
   if(a.open_late&&E.hours)p.push('دوامه المعلن يمتد متأخر');
-  if(!p.length){if(E.pos&&E.pos.length)p.push('يمدحون فيه '+E.pos.slice(0,2).join(' و'));else if(E.feats&&E.feats.length)p.push('يناسب '+E.feats.slice(0,2).join(' و'));else if(E.sub&&E.sub.length)p.push(E.sub.slice(0,2).join(' · '));}
+  if(!p.length){if(E.pos&&E.pos.length)p.push('يمدحون فيه '+E.pos.slice(0,2).join(' و'));else if(E.feats&&E.feats.length)p.push('يناسب '+E.feats.slice(0,2).map(__fit).join(' و'));else if(E.sub&&E.sub.length)p.push(E.sub.slice(0,2).join(' · '));}
   return p.join(' · ');}
 
 /* ---------- mishwar state: one list owned by journey.js ---------- */
@@ -173,7 +173,7 @@ async function brainAsk(o){if(BR.state==='connecting')await BR.p;if(!BR.sample)r
     if(e&&e.code==='tools_unavailable'&&BR.tools){BR.tools=false;console.info('[suhail] sample without tools');return brainAsk(o);}
     console.info('[suhail] sample failed: '+((e&&e.code)||e));
     if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='not_declared'||e.code==='capability_disabled'||e.code==='tools_unavailable')){off('sample:'+e.code);return{unavailable:true,text:e.text||''};}
-    return{error:true,text:(e&&e.text)||'',msg:ERR[e&&e.code]||'تعذّر الرد الحين. جرّب مرة ثانية.',trace:ctx.trace};}
+    return{error:true,text:(e&&e.text)||'',msg:ERR[e&&e.code]||'ما قدرت أرد الحين. جرّب مرة ثانية.',trace:ctx.trace};}
 }
 
 /* ---------- local understanding: intent is parsed, remembered per surface, and resolved from the city data ---------- */
@@ -193,7 +193,7 @@ function parse(t){let n=dg(nz(t));const a={};const no=n.match(NOT);if(no){const 
   else{const cat=['event','tourism'].find(x=>CATA[x].test(n));if(cat)a.category=cat;}
   if(a.not&&!a.category&&!a.meal)a.category='restaurant';
   const m=n.match(/(?:اقل من|اقل|تحت|حدود|ما يزيد عن|لا يزيد عن|اكثر من|ميزانيتي|max)\s*(\d{2,4})/)||n.match(/(\d{2,4})\s*(?:ريال|ر\.?س|sar)?\s*(?:او اقل|فاقل|للشخص)/);if(m)a.max_spend=+m[1];
-  if(/عايل|عائل|عوايل|عوائل|اطفال|اولاد|عيال|اهلي/.test(n))a.fits='العائلات';else if(/اصدقاء|شله|ربع|اخوياي/.test(n))a.fits='الأصدقاء';else if(/مذاكر|اذاكر|دراس|شغل|اشتغل|عمل/.test(n))a.fits='المذاكرة';
+  if(/عايل|عائل|عوايل|عوائل|اطفال|اولاد|عيال|اهلي/.test(n))a.fits='العائلات';else if(/اصدقاء|اصحاب|صحابي|شله|ربع|اخوياي/.test(n))a.fits='الأصدقاء';else if(/مذاكر|اذاكر|دراس|شغل|اشتغل|عمل/.test(n))a.fits='المذاكرة';
   if(/متاخر|بعد 12|اخر الليل|سهر/.test(n))a.open_late=true;
   if(/فاتح|مفتوح|فاتحين/.test(n))a.open_now=true;
   if(/اقرب|قريب|جنبي|حولي/.test(n))a.sort='near';else if(/رخيص|ارخص|اوفر|معقول|اقتصادي/.test(n))a.sort='cheap';
@@ -203,7 +203,7 @@ const MEM={},memKey=surf=>(surf||'chat')+':'+cityId();
 function merge(prev,a){if(!prev)return a;if(a.cuisine)return Object.assign({},prev,{meal:undefined,mood:undefined,not:undefined},a);if(a.category||a.meal||a.mood)return a;return Object.assign({},prev,a);}
 const hasAny=a=>!!(a.mood||a.not||a.category||a.cuisine||a.meal||a.max_spend!=null||a.fits||a.open_late||a.open_now||a.sort);
 const CATW={cafe:'قهوة',restaurant:'مطعم',event:'فعالية',tourism:'معلم'};
-const whatOf=a=>(a.meal?'مكان '+a.meal:CATW[a.category]||'مكان')+(a.cuisine?' '+a.cuisine:'')+(a.fits==='العائلات'?' يناسب العائلة':a.fits==='الأصدقاء'?' يناسب الربع':a.fits==='المذاكرة'?' للمذاكرة':'')+(a.mood?' '+MOODS[a.mood][2]:'')+(a.not?' غير '+a.not:'');
+const whatOf=a=>(a.meal?'مكان '+a.meal:CATW[a.category]||'مكان')+(a.cuisine?' '+a.cuisine:'')+(a.fits==='العائلات'?' يناسب العائلة':a.fits==='الأصدقاء'?' يناسب الأصحاب':a.fits==='المذاكرة'?' للمذاكرة':'')+(a.mood?' '+MOODS[a.mood][2]:'')+(a.not?' غير '+a.not:'');
 const NEARCU={'إيطالي':['متوسطي','فرنسي'],'فرنسي':['متوسطي','إيطالي'],'نجدي':['سعودي','حجازي'],'حجازي':['سعودي'],'لبناني':['شرق أوسطي','تركي'],'ستيك':['مشاوي'],'مشاوي':['ستيك','تركي']};
 const priceOr=k=>{const s=spendOf(k);return s?s.low:1e6;};
 function sortBy(ids,sort){if(sort==='near')return ids.slice().sort((x,y)=>AGP[x].t-AGP[y].t);if(sort==='cheap')return ids.slice().sort((x,y)=>priceOr(x)-priceOr(y)||AGP[x].t-AGP[y].t);return ids;}
@@ -253,6 +253,25 @@ function cheaperThan(k){const s=k&&spendOf(k),cu=(MEM[memKey('chat')]||{}).cuisi
   ids.forEach(x=>why[x]=whyOf(x,{max_spend:s.low}));
   return{ids,why,text:ids.length?'هذي أوفر من '+AGP[k].n+':':'ما عندي أوفر من '+AGP[k].n+' بسعر معروف في '+cityN()+'.'};}
 
+/* ---------- follow-ups: what makes sense to ask next, in order of relevance. A chip is offered only if the data answers it. ---------- */
+function followUps(ids){const cn_=cityN(),mem=MEM[memKey('chat')]||{},out=[],ico={add:'route',near:'near',cheap:'asc',open:'moon',family:'user',like:'updown',events:'ticket',cafe:'cup',food:'dish',plan:'route'};
+  const put=(i,label,q,k)=>out.push('<button type="button" class="chip" '+(k?'data-bf="add" data-k="'+k+'"':'data-bf="'+(i==='cheap'?'cheaper':'say')+'" data-send="'+q+'"')+'>'+icon(ico[i],'')+label+'</button>');
+  const has=x=>{const r=resolve(x,cn_);return !r.lead&&r.ids.length>0;},events=keysOf().some(k=>X[k].cat==='event'),night=(()=>{const h=new Date().getHours();return h>=16||h<3;})();
+  if(ids&&ids.length){const k=ids[0],cat=X[k].cat,eat=cat==='cafe'||cat==='restaurant',base=Object.assign({},mem.category||mem.meal?mem:{category:cat}),s=spendOf(k);
+    if(!MISH.ids.includes(k))put('add','أضفه لمشواري','',k);
+    if(base.sort!=='near'&&has(Object.assign({},base,{sort:'near'})))put('near','الأقرب','الأقرب');
+    if(s&&keysOf().some(x=>x!==k&&X[x].cat===cat&&spendOf(x)&&spendOf(x).low<s.low&&(!base.cuisine||cuisineOk(x,base.cuisine))))put('cheap','أبغى أوفر','أبغى أوفر');
+    if(!base.open_now&&has(Object.assign({},base,{open_now:true})))put('open','فاتح الحين','فاتح الحين');
+    if(eat&&!base.fits&&has(Object.assign({},base,{fits:'العائلات'})))put('family','للعائلة','للعائلة');
+    if(resolve(base,cn_).ids.some(x=>!ids.includes(x)))put('like','غيرها','غيرها');
+    if(events&&cat!=='event'){const chip=()=>put('events',night?'فعاليات الليلة':'وش فيه فعاليات؟','فعاليات');chip();if(night&&out.length>4)out.splice(3,0,out.pop());}
+    return out.slice(0,6).join('');}
+  if(MISH.ids.length)put('plan','كمّل مشواري','كمل مشواري');
+  put('cafe','قهوة هادية','قهوة هادية');put('food','عشا قريب','عشا قريب');
+  if(events)put('events','وش فيه فعاليات؟','فعاليات');
+  if(!MISH.ids.length)put('plan','رتّب مشواري','رتب مشواري');
+  return out.join('');}
+
 /* ---------- shared UI helpers ---------- */
 const traceHTML=t=>t&&t.length?'<div class="br-tr" aria-label="ما نفّذه سهيل">'+t.map(x=>'<span><svg class="ic s16" aria-hidden="true"><use href="#i-check"/></svg>'+esc(x.label)+'</span>').join('')+'</div>':'';
 function hasSample(){return BR.sample!==null;}
@@ -269,7 +288,8 @@ function hasSample(){return BR.sample!==null;}
   const done=(say,ids,why,trace,note)=>{const w=$('#agWorking');if(w)w.remove();AG.busy=false;form.classList.remove('busy');
    let h='<div class="stack g3" data-force="1">'+bubble(say)+traceHTML(trace);
    if(ids&&ids.length){h+=heroCard(ids[0],why[ids[0]]||'','الأنسب لك');if(ids.length>1)h+='<div class="ag-alts">'+ids.slice(1).map((k,i)=>altCard(k,why[k]||'بديل',i)).join('')+'</div>';
-    h+='<div class="ag-follow ag-in"><button class="chip" data-bf="cheaper">أبغى أوفر</button><button class="chip" data-bf="add" data-k="'+ids[0]+'">أضفه لمشواري</button></div>';}
+}
+   log.querySelectorAll('.ag-follow').forEach(x=>x.remove());const fu=followUps(ids);if(fu)h+='<div class="ag-follow ag-in" role="group" aria-label="اقتراحات للمتابعة">'+fu+'</div>';
    if(note)h+='<p class="br-note t-cap muted">'+esc(note)+'</p>';
    log.insertAdjacentHTML('beforeend',h+'</div>');log.lastElementChild.querySelectorAll('.ag-facts>span,.ag-alt .num').forEach(e=>e.textContent=AR(e.textContent));if(ids&&ids.length){AG.lastBest=ids[0];window.__mind.shown(ids);}setState('done','جاهز');setTimeout(()=>{if(!AG.busy)setState('','جاهز يساعدك');},1500);reveal(log.lastElementChild);};
   if(live()){const r=await brainAsk({surface:'chat',text,onText:t=>{const w=$('#agWT');if(w)w.textContent=t.length>60?'سهيل يكتب…':t;}});
@@ -278,8 +298,8 @@ function hasSample(){return BR.sample!==null;}
    if(!r.unavailable)return done(r.text,r.ids,r.why,r.trace,null);}
   {const m=window.__mind.reply(text);setTimeout(()=>{done(m.say,m.ids||[],m.why||{},m.trace||[],m.quiet?null:noteOnce());if(m.go)setTimeout(m.go,600);},350);}};
  log.addEventListener('click',e=>{const b=e.target.closest('[data-bf]');if(!b)return;
-  if(b.dataset.bf==='cheaper')agAsk('أبغى أوفر');
-  else if(b.dataset.bf==='add'){const k=b.dataset.k;J.add(k);if(!MISH.ids.includes(k)){toast('هذا المكان من مدينة ثانية');return;}toast('أضفنا '+AGP[k].n+' لمشوارك');b.disabled=true;b.textContent='أُضيف';}},true);
+  if(b.dataset.bf==='cheaper'||b.dataset.bf==='say')agAsk(b.dataset.send||'أبغى أوفر');
+  else if(b.dataset.bf==='add'){const k=b.dataset.k;J.add(k);if(!MISH.ids.includes(k)){toast('هذا المكان من مدينة ثانية');return;}toast('أضفنا '+AGP[k].n+' لمشوارك');b.disabled=true;b.innerHTML=icon('check','')+'أُضيف';}},true);
  /* the baseline starter chips and follow chips send their text through the brain, never to canned replies */
  bindChat=function(b){b.addEventListener('click',()=>agAsk(b.textContent.trim()));};
  document.querySelectorAll('[data-chat]').forEach(b=>{if(!b.dataset.brb){b.dataset.brb=1;b.addEventListener('click',e=>{e.stopImmediatePropagation();agAsk(b.textContent.trim());},true);}});

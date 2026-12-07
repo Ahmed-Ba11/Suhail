@@ -55,7 +55,7 @@ function answer(q){const n=nz(q),city=/جده/.test(n)?'jeddah':/رياض/.test(
     const ids=base?R.keys(c,X[base].cat).filter(k=>!seen.has(k)).slice(0,3):[];
     return{text:ids.length?'لأن '+nm(base)+' أعجبك، جرّب في '+CN[c]+':':'ما عندي اقتراح مشابه ما زرته.',ids};}
   if(/رجع|مره ثانيه|اعيد|من جديد/.test(n)){const ids=uniq(vs.filter(v=>v.again));return{text:ids.length?'أماكن تزورها من جديد'+where+':':'ما علّمت على مكان ترجع له'+where+'.',ids};}
-  if(/عجب|احلي|افضل|ممتاز/.test(n)){const ids=uniq(vs.filter(v=>v.mood==='liked'));return{text:ids.length?'أماكن أعجبتك'+where+':':'ما سجلت إعجاب بمكان'+where+'.',ids};}
+  if(/عجب|احلي|افضل|ممتاز/.test(n)){const ids=uniq(vs.filter(v=>v.mood==='liked'));return{text:ids.length?'أماكن أعجبتك'+where+':':'ما علّمت على مكان أعجبك'+where+'.',ids};}
   if(/كم/.test(n))return{text:'عندك'+where+' '+nVisits(vs.length)+' مؤكدة، في '+nPlaces(uniq(vs).length)+'.',ids:[]};
   if(/وين|رحت|زرت|اخر|متي/.test(n))return{text:'آخر زياراتك'+where+':',ids:uniq(vs.slice().reverse()).slice(0,3)};
   return{text:'أقدر أجاوبك عن مصاريفك المسجلة، والأماكن اللي أعجبتك، ووين رحت.',ids:[]};}

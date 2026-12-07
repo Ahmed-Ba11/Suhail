@@ -1,3 +1,26 @@
+/* ===== سهيل: the single source of design tokens. Documented in DESIGN-SYSTEM.md. =====
+   base (colour, space, radius, control height, easing) -> primitive/semantic/component -> ds layer. Loaded after the screen CSS. */
+:root{
+ color-scheme:light;
+ --ground:#E8E2D6;--bg:#F4EFE6;--sheet:#F7F3EC;--surface:#FFFFFF;--panel:#FBF8F2;
+ --ink:#1F1D1A;--muted:#6E6A62;--subtle:#5A564E;--faint:#706B62;--line:rgba(31,29,26,.08);
+ --navy:#1D1F42;--navy-top:#2B2E5C;--navy-bot:#17193A;--tint:rgba(29,31,66,.07);
+ --ok:#3F9A55;--ok-ink:#2F6B3D;--warn:#C8783A;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+ --m:20px;               /* screen margin */
+ --r-s:12px;--r-m:20px;--r-l:28px;--pill:999px;
+ --h-btn:52px;--h-ctl:44px;--h-chip:36px;
+ --spring:cubic-bezier(.34,1.42,.55,1);--ease:cubic-bezier(.3,.7,.4,1);
+}
+:root{
+ /* primitive */
+ --indigo-900:#1D1F42;--indigo-50:rgba(29,31,66,.07);--sand-50:#F4EFE6;--sand-0:#FFFFFF;--ink-900:#1F1D1A;--ink-600:#5A564E;--ink-500:#6E6A62;--green-700:#2F6B3D;--amber-800:#8A4B16;
+ /* semantic */
+ --surface-page:var(--sand-50);--surface-card:var(--sand-0);--text-primary:var(--ink-900);--text-secondary:var(--ink-500);--action-primary:var(--indigo-900);--state-open:var(--green-700);--state-soon:var(--amber-800);
+ /* component */
+ --card-radius:var(--r-l);--card-inset:6px;--card-photo-radius:22px;--card-shadow:0 10px 28px rgba(31,29,26,.09);
+ --word-font:"Thmanyah Serif",serif;
+}
 /* ===== D1 design-system layer (derived from DESIGN.md + the approved v4 references; unifies, invents nothing) =====
    primitives -> semantic -> component. Loaded LAST so one set of values wins over the scattered ones.
    Base v24 tokens (--ink --muted --navy --line --s1..s8) are reused, never redefined. */
@@ -7,7 +30,7 @@
   /* radii */
   --ds-r-card:24px;--ds-r-media:16px;--ds-r-pill:999px;
   /* surfaces */
-  --ds-surface:#FFFDF9;--ds-navy-top:#2B2E5C;--ds-navy-bot:#17193A;
+  --ds-surface:#FFFDF9;--ds-navy-top:var(--navy-top);--ds-navy-bot:var(--navy-bot);
   /* shadows */
   --ds-sh-card:inset 0 0 0 .5px rgba(31,29,26,.08),0 12px 30px -16px rgba(31,29,26,.28);
   --ds-sh-ctl:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px -4px rgba(31,29,26,.2);
@@ -23,6 +46,9 @@
   /* motion */
   --ds-ease:cubic-bezier(.23,1,.32,1);--ds-ease-std:cubic-bezier(.2,0,0,1);--ds-t-fast:.16s;--ds-t-med:.3s;--ds-t-view:.36s;
 }
+
+/* the one glass recipe */
+:root{--ds-glass-bg:rgba(255,255,255,.62);--ds-glass-hl:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);--ds-glass-sh:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
 
 /* ---- button family ---- */
 /* 1) primary navy: the one main action of a surface (دلّني dock, apply filter) */
@@ -65,7 +91,6 @@
 @media (prefers-reduced-motion:reduce){.lca .more{transition:none}}
 
 /* ---- ONE glass recipe (from glisse: frost + highlight + rim, no library), shared by every secondary control ---- */
-:root{--ds-glass-bg:rgba(255,255,255,.62);--ds-glass-hl:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,0) 55%);--ds-glass-sh:inset 0 0 0 .5px rgba(31,29,26,.14),inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -8px rgba(31,29,26,.25)}
 /* variants: secondary glass (.bs, sheet buttons, icon buttons on ivory) and glass chip (.chip off) */
 :is(.bs,.chip:not(.on),.ib:not(.gphoto)):not(:disabled){background-color:var(--ds-glass-bg);background-image:var(--ds-glass-hl);-webkit-backdrop-filter:var(--ds-blur);backdrop-filter:var(--ds-blur);box-shadow:var(--ds-glass-sh);border-color:transparent;color:var(--ink)}
 .bs:not(:disabled){color:var(--navy)}
@@ -78,10 +103,15 @@
 .r-lh{align-items:center}
 .r-lt{flex:1;display:grid;gap:0;min-width:0}
 .r-lt h1{margin:0}
-.r-sort .r-fb{margin-inline-start:auto;width:var(--h-chip);padding:0;justify-content:center;border-radius:50%}
-.r-sort .r-fb .ic{width:20px;height:20px}
+.r-sort .r-fb{margin-inline-start:auto}
 .r-fb .r-bd{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--navy);color:#fff;font:700 11px/18px sans-serif;text-align:center;font-style:normal}
-.r-sort .r-fb::after{inset:-4px}
+
+/* ---- ONE chip family (filters, sort, map categories, follow-ups): 36px, 14px sides, 18px icon at 2px, pill; selected = navy ---- */
+.chip,.ag-follow .chip,.alt .chip,.notice .chip{height:var(--h-chip);padding-inline:14px;border-radius:var(--ds-r-pill);font-size:var(--ds-fs-btn);gap:6px}
+.chip .ic,.chip svg{flex:none;width:18px;height:18px;stroke-width:2}
+/* follow-ups: one calm line that scrolls; the fade at the end says there is more */
+.ag-follow{display:flex;flex-wrap:nowrap;gap:var(--ds-2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:var(--ds-1) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
+.ag-follow::-webkit-scrollbar{display:none}
 
 /* owner decision (final, M03): the «التفاصيل» arrow points LEFT (‹ = forward in RTL). The shared #i-back glyph is › (used unmirrored by the real back buttons), so only this forward arrow is flipped */
 .lca .cacts button[data-place] svg{transform:scaleX(-1)}
@@ -93,3 +123,5 @@
 .r-card.gphoto{background:rgba(250,247,242,.96);color:var(--ink)}
 .r-card.gphoto h2{color:var(--ink)}
 .r-card.gphoto p,.r-card.gphoto .r-later{color:var(--muted);text-shadow:none}
+.dp-rate>span{display:inline-flex;align-items:center;gap:4px}
+.dp-rate .ic{width:14px;height:14px;fill:currentColor}

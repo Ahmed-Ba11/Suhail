@@ -114,6 +114,8 @@ def ds_layer(s):
 PATCHES = [a23_shell, a01_a03_home_search, a08_a10_a18_place, a11_a22_glass, a04_a06_cards, a12_a17_ux, r_patch, r_fonts, ds_layer, d4_patch]
 
 s = (here / 'base.html').read_text(encoding='utf-8')
+# D5: demo/d1/ds.css is the only place tokens are defined; base.html is local (gitignored) and may be regenerated with its own :root blocks
+s = re.sub(r'(?m)^:root\{[^}]*\}[ 	]*$', '/* tokens: demo/d1/ds.css */', s)
 for p in PATCHES:
     s = p(s)
 (here / 'index.html').write_text(s, encoding='utf-8', newline='\n')

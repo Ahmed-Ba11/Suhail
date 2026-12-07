@@ -18,7 +18,7 @@ function tools(k){const gm=window.__dp&&__dp.nav?__dp.nav(k):null,n=SAVED.has(k)
     (gm?'<a class="ib gphoto rim press" href="'+esc(gm)+'" target="_blank" rel="noopener" data-cp="'+esc(gm)+'" aria-label="افتح '+esc(AGP[k].n)+' في خرائط قوقل">'+icon('pin','s20')+'</a>':'')+'</span>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   const k=b.dataset.sv,on=!SAVED.has(k);on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));
-  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');},true);
+  document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'شلناه من المحفوظات');},true);
 
 window.__r.save=(k,on)=>{if(on===SAVED.has(k))return;on?SAVED.add(k):SAVED.delete(k);store.set('suhail.saved',JSON.stringify([...SAVED]));document.querySelectorAll('[data-sv="'+k+'"]').forEach(x=>{x.setAttribute('aria-pressed',on);x.innerHTML=saveIc(on);});toast(on?'حفظنا المكان':'تمت إزالته من المحفوظات');};
 /* home card: natural photo, light info strip attached, دلّني on the image */
@@ -54,8 +54,8 @@ function renderList(){const pg=views.section.querySelector('.page');let ks=lpool
   if(L.sort==='cheap')ks=ks.slice().sort((a,b)=>(AGP[a].p||9999)-(AGP[b].p||9999)||AGP[a].t-AGP[b].t);
   const n=fcount();
   pg.innerHTML='<div class="row g3 r-lh"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><div class="r-lt"><h1 class="t-head sw">'+CATN[L.cat]+'</h1><span class="muted t-cap">'+AR(ks.length)+' مكان</span></div></div>'+
-    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">الأوفر</button>'+
-    '<button class="chip r-fb" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','s20')+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
+    '<div class="row g2 r-sort" role="group" aria-label="الترتيب"><button class="chip'+(L.sort==='near'?' on':'')+'" aria-pressed="'+(L.sort==='near')+'" data-ls="near">'+icon('near','')+'الأقرب</button><button class="chip'+(L.sort==='cheap'?' on':'')+'" aria-pressed="'+(L.sort==='cheap')+'" data-ls="cheap">'+icon('asc','')+'الأوفر</button>'+
+    '<button class="chip r-fb'+(n?' on':'')+'" data-sheet="filter" aria-label="التصفية'+(n?'، '+AR(n)+' مفعّلة':'')+'">'+icon('filter','')+'تصفية'+(n?'<i class="r-bd">'+AR(n)+'</i>':'')+'</button></div>'+
     (ks.length?'<div class="stack g3">'+ks.map(k=>placeCard(k,'feature')).join('')+'</div>':'<div class="empty"><p class="t-body">ما فيه أماكن بهالتصفية.</p><button class="chip on" data-lclear>امسح التصفية</button></div>');}
 function openList(cat){L.cat=cat;L.sort='near';L.F={type:[],open:false,cheap:false};renderList();show('section');const s=views.section.querySelector('.scroll');if(s)s.scrollTop=0;}
 L.render=renderList;L.pool=lpool;
@@ -76,7 +76,7 @@ function renderMap(){const c=cityId(),J=window.__j,all=J?J.MISH.ids:[];if(MAPCAT
   window.__map&&__map.set(ks.map(k=>({n:AGP[k].n,p:AGP[k].p||0,cat:X[k].cat,state:stOf(k),slot:mish?slots.indexOf(k):null})),mish?{route:true,sel:Math.max(0,ks.indexOf(nx))}:null);
   $('#nearLbl').textContent=mish?'مشوارك: '+AR(ks.length)+(ks.length===1?' محطة':' محطات'):ks.length?'في '+CITIES[WL.ci].n+': '+AR(ks.length)+' أماكن':'ما فيه أماكن';
   const tip=$('#tip');if(tip)tip.textContent=mish?'الخط يوريك ترتيب محطاتك، مو طريق السيارة.':ks.length?'اختر علامة أو بطاقة، وأفتح لك المكان.':'جرّب تصنيف ثاني.';
-  $('#mapChips').innerHTML=(all.length?'<button class="chip'+(mish?' on glass-off':' glass rim')+'" style="border:none" data-mc="mish">'+icon('route','s16')+'مشواري</button>':'')+CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
+  $('#mapChips').innerHTML=(all.length?'<button class="chip'+(mish?' on glass-off':' glass rim')+'" style="border:none" data-mc="mish">'+icon('route','')+'مشواري</button>':'')+CATS.map(([cat,a,b])=>'<button class="chip'+(MAPCAT===cat?' on glass-off':' glass rim')+'" style="border:none" data-mc="'+cat+'">'+a+' '+b+'</button>').join('');}
 window.__rmap={refresh:renderMap,mish(){MAPCAT='mish';show('map');renderMap();}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;MAPCAT=b.dataset.mc;renderMap();});
 const _ac=applyCity;applyCity=function(){_ac();renderMap();renderList();};

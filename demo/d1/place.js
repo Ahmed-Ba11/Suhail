@@ -17,6 +17,8 @@ const CN={riyadh:'الرياض',jeddah:'جدة',makkah:'مكة'};
 function navUrl(k){const E=X[k],P=AGP[k];return E.nav||mapsUrl({n:P.n,gpid:E.gpid})||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P.n+' '+(CN[E.city]||'مكة'));}
 directions=function(k){window.open(navUrl(k),'_blank','noopener');};
 window.__dp={nav:navUrl,state:(k,d)=>openState(X[k].hours,d).state,model,facts:factsHTML,itemsLabel,open:k=>openState(X[k].hours,new Date()).state==='open'};
+/* D5 copy: friends are «الأصحاب», and the object of «يناسب» takes the ي form. Display only: matching still reads the stored data. */
+window.__fit=f=>String(f).replace(/^الأصدقاء/,'الأصحاب').replace(/^أصدقاء/,'أصحاب').replace(/محبو(?= )/g,'محبي');
 const prevRender=renderPlace;
 renderPlace=function(k){
   if(PL.k&&$('#aqLog'))LOGS[PL.k]=$('#aqLog').innerHTML;
@@ -26,11 +28,11 @@ renderPlace=function(k){
   const sim=(E.sim||[]).map(s=>s[0]).filter(s=>AGP[s]&&X[s]);
   const one=P.type.split(' · ')[0],hood=E.d||'';
   const html=
-   '<div class="pl-hero dp-gal"><img src="img/'+P.img+'.jpg" alt="صورة '+esc(P.n)+'" class="ph" decoding="async">'+(rt?'<span class="dp-rate gphoto rim" aria-label="التقييم '+rt+' من ٥"><span aria-hidden="true">★ '+rt+'</span></span>':'')+'</div>'+
+   '<div class="pl-hero dp-gal"><img src="img/'+P.img+'.jpg" alt="صورة '+esc(P.n)+'" class="ph" decoding="async">'+(rt?'<span class="dp-rate gphoto rim" aria-label="التقييم '+rt+' من ٥"><span aria-hidden="true">'+icon('star','s16')+rt+'</span></span>':'')+'</div>'+
    '<div class="dp-pb">'+
    '<section class="dp-top"><h1 class="pl-title sw">'+esc(P.n)+'</h1><p class="dp-addr">'+esc(one)+(hood?' · '+esc(hood):'')+'</p>'+(d.about?'<p class="dp-about">'+esc(d.about)+'</p>':'')+'</section>'+
    '<section class="dp-facts" aria-label="قبل ما تطلع">'+factsHTML(d)+'</section>'+
-   ((d.fit.length||d.items.length)?'<section class="dp-fit">'+(d.fit.length?'<p><b>يناسب:</b> '+esc(d.fit.join('، '))+'</p>':'')+(d.items.length?'<p><b>'+itemsLabel(d)+':</b> '+esc(d.items.join('، '))+'</p>':'')+'</section>':'')+
+   ((d.fit.length||d.items.length)?'<section class="dp-fit">'+(d.fit.length?'<p><b>يناسب:</b> '+esc(d.fit.map(__fit).join('، '))+'</p>':'')+(d.items.length?'<p><b>'+itemsLabel(d)+':</b> '+esc(d.items.join('، '))+'</p>':'')+'</section>':'')+
    '<div id="dpAsk"></div>'+
    ((E.like||E.dis)?'<section class="dp-vox"><h4>وش يقول الزوار</h4><dl class="dp-voxc">'+(E.like?'<div><dt>يمدحون</dt><dd>'+esc(E.like)+'</dd></div>':'')+(E.dis?'<div><dt>ينتقدون</dt><dd>'+esc(E.dis)+'</dd></div>':'')+'</dl></section>':'')+
    ((hv||links.length||d.phone)?'<section class="dp-prac"><h4>معلومات المكان</h4>'+((hv||d.phone)?'<dl class="dp-dl">':'')+
