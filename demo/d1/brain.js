@@ -132,8 +132,9 @@ function stateBlock(surf,place,lastIds){const lines=[];
   const sv=(()=>{try{return JSON.parse(store.get('suhail.saved')||'[]').filter(inCity);}catch(e){return[];}})();
   lines.push('المحفوظات: '+(sv.map(k=>AGP[k].n+' ('+k+')').join('، ')||'لا شيء'));
   if(place)lines.push('المستخدم يتصفح الآن صفحة المكان: '+AGP[place].n+' ('+place+')، فأي «هو/هذا/المكان» يقصد به هذا المكان.');
+  if((surf==='khotak'||surf==='chat')&&window.__kh)lines.push(__kh.facts());
   if(lastIds&&lastIds.length)lines.push('آخر ما عرضته عليه بالترتيب: '+lastIds.map((k,i)=>AR(i+1)+'. '+AGP[k].n+' ('+k+')').join('، '));
-  lines.push('نقطة انطلاق المستخدم: غير محددة. السطح الحالي: '+({home:'شريط البحث في الرئيسية',chat:'محادثة سهيل',place:'سؤال عن المكان',journey:'كمّل المشوار'}[surf]||surf));
+  lines.push('نقطة انطلاق المستخدم: غير محددة. السطح الحالي: '+({home:'شريط البحث في الرئيسية',chat:'محادثة سهيل',place:'سؤال عن المكان',journey:'كمّل المشوار',khotak:'سؤال عن خطاه (سجل زياراته)'}[surf]||surf));
   return lines.join('\n');}
 const clean=t=>String(t).replace(/\*\*|__|`/g,'').replace(/^[ \t]*[-*][ \t]+/gm,'• ').replace(/^#+[ \t]*/gm,'').trim();
 const mentioned=(text,pool)=>{const t=nz(text),hits=[];pool.forEach(k=>{const n=nz(AGP[k].n);if(n.length<2)return;const i=t.indexOf(n);if(i>=0)hits.push([i,k]);});return hits.sort((a,b)=>a[0]-b[0]).map(h=>h[1]);};
@@ -254,6 +255,7 @@ function hasSample(){return BR.sample!==null;}
    if(r.error){done(r.text||r.msg,[],{},r.trace,null);return;}
    if(!r.unavailable)return done(r.text,r.ids,r.why,r.trace,null);}
   {const q=nz(text);if(/(رتب|سو|خطط).{0,12}مشوار/.test(q)||/كمل.{0,8}مشوار/.test(q)){const to=/كمل/.test(q)?'journey':'plan';done(to==='plan'?'أبشر، نرتّبه سوا.':'أبشر، هذي محطتك الجاية.',[],{},[],NOTE_LIVE_OFF);return setTimeout(()=>show(to),500);}}
+  if(window.__kh&&/صرفت|خطاي|اعجبتني|وين رحت|زرتها/.test(nz(text))){const a=__kh.answer(text),w={};a.ids.forEach(k=>w[k]='من خطاك');return setTimeout(()=>done(a.text,a.ids,w,[],NOTE_DEMO),350);}
   if(/اوفر|ارخص/.test(nz(text))&&parse(text).max_spend==null){const c=cheaperThan(AG.lastBest);return setTimeout(()=>done(c.text,c.ids,c.why,[],NOTE_DEMO),350);}
   const l=local(text,cityId(),'chat');
   if(l.constrained)return setTimeout(()=>done(l.text,l.ids,l.why,[],l.note),350);

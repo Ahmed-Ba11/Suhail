@@ -66,6 +66,16 @@ async function run(browser, name) {
   lat.journey = await tap(p, '#jBar [data-j=begin]', 'journey'); await p.waitForTimeout(500);
   await startFrames(p); await p.click('#jNext [data-j=ask]'); await p.waitForTimeout(600); await p.click('[data-j=vyes]'); await p.waitForTimeout(400); await p.click('[data-j=fskip]'); await p.waitForTimeout(400); await p.click('[data-j=sskip]'); await p.waitForTimeout(400); await p.click('[data-j=done]'); await p.waitForTimeout(500);
   console.log('journey visit sheet: ' + await stopFrames(p));
+  await p.evaluate(() => { location.hash = 'khutak'; }); await p.waitForTimeout(1200);
+  await startFrames(p);
+  await p.evaluate(async () => { const s = document.querySelector('[data-view=khutak] .scroll'); for (let i = 0; i <= 60; i++) { s.scrollTop = i * 16; await new Promise(r => requestAnimationFrame(r)); } for (let i = 60; i >= 0; i--) { s.scrollTop = i * 16; await new Promise(r => requestAnimationFrame(r)); } });
+  console.log('khotak scroll: ' + await stopFrames(p));
+  await startFrames(p); await p.evaluate(() => document.querySelector('[data-view=khutak] .kh-pc').click()); await p.waitForTimeout(700); await p.evaluate(() => document.querySelector('.kh-focus [data-ke=close]').click()); await p.waitForTimeout(500);
+  console.log('khotak card open+close: ' + await stopFrames(p));
+  await p.evaluate(() => __recap.open(__kh.trips().find(t => t.ended))); await p.waitForTimeout(1500);
+  await startFrames(p); for (let i = 0; i < 9; i++) { await p.evaluate(() => document.querySelector('.rc [data-rc=next]').click()); await p.waitForTimeout(900); }
+  console.log('recap all scenes: ' + await stopFrames(p));
+  await p.evaluate(() => __recap.close());
   console.log('tap→painted: ' + Object.entries(lat).map(([k, v]) => `${k}=${v}ms`).join(' '));
   console.log(`brain first reply (local mode, includes the 350ms thinking pause): ${brain}ms`);
   if (name === 'chromium') { const r = await p.evaluate(() => ({ lt: __lt.slice(), ls: __ls.reduce((a, b) => a + b, 0) })); console.log(`while using: long tasks=${r.lt.length} worst=${Math.max(0, ...r.lt)}ms [${r.lt}] unexpected layout shift=${r.ls.toFixed(3)}`); console.log(await p.evaluate(() => (window.__lsn || []).join(' | '))); }

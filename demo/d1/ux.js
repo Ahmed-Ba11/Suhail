@@ -44,10 +44,6 @@ document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
   else if(t('[data-fapply]')){const l=LS();if(l){closeSheets();l.render();}else{const ks=pool();closeSheets();window.__hs&&__hs.showList&&__hs.showList(ks,'نتائج التصفية في '+cname(WL.ci));}}
 },true);
 
-/* A16: خطاك is not part of this demo; its tab says so instead of opening a dead screen */
-document.addEventListener('click',e=>{const b=e.target.closest('#nav [data-go="khutak"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();toast('خطاك جاية بعد العرض');},true);
-const kt=$('#nav [data-go="khutak"]');if(kt){kt.setAttribute('aria-disabled','true');kt.classList.add('d1-soon');}
-
 /* A17: back closes the open layer first, then restores the previous context */
 document.addEventListener('click',e=>{if(!e.target.closest('[data-back]'))return;if($('.sheet-layer.on')){e.preventDefault();e.stopImmediatePropagation();closeSheets();}},true);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('.sheet-layer.on')){closeSheets();return;}const bk=views[current]&&views[current].querySelector('[data-back]');if(bk)bk.click();});
