@@ -97,12 +97,15 @@ def phone(spec):
     top = im.crop((0, 0, im.width, 6)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
     bot = im.crop((0, im.height - 6, im.width, im.height)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
     lum = lambda c: .299 * c[0] + .587 * c[1] + .114 * c[2]
-    ink = '#fff' if lum(top) < 140 else '#1F1D1A'
+    # clock side of the first rows: dark or busy photos get a white clock, busy ones a scrim too
+    lo, hi = im.crop((int(im.width * .06), 0, int(im.width * .24), 3)).convert('L').getextrema()
+    ink = '#fff' if lo < 170 else '#1F1D1A'
+    scrim = 'linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.52)),' if lo < 170 and hi > 110 else ''
     home = '#fff' if lum(bot) < 140 else '#1F1D1A'
     strip = encode(im.crop((0, 0, im.width, 3)).resize((402, 54)), 0, 90)
     key = f'shot:{shot}|{min(1206, max(603, w * 3))}'
     return (f'<div class="phone" style="--w:{w}px"><div class="ph-scr">'
-            f'<div class="ph-bar" style="color:{ink};background-image:url({strip})"><b>9:41</b><i></i><span>{ICONS["signal"]}{ICONS["batt"]}</span></div>'
+            f'<div class="ph-bar" style="color:{ink};background-image:{scrim}url({strip})"><b>9:41</b><i></i><span>{ICONS["signal"]}{ICONS["batt"]}</span></div>'
             f'<img src="{asset(key)}" alt="">'
             f'<div class="ph-home" style="background:{home}"></div></div></div>')
 

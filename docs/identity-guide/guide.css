@@ -81,8 +81,8 @@ img.cover-img{width:100%;height:100%;object-fit:cover;display:block}
 .stations h3{margin-bottom:6px}
 .stations ol{padding-inline-start:20px;color:var(--ink);margin-top:10px}
 .promise{font-size:44px;color:var(--navy);line-height:1.45}
-.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:auto;height:172px}
-.cities figure{position:relative;border-radius:20px;overflow:hidden;height:172px}
+.cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:auto;height:128px}
+.cities figure{position:relative;border-radius:20px;overflow:hidden;height:128px}
 .cities img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .cities figcaption{position:absolute;right:18px;bottom:8px;margin:0;font:700 28px/1.5 'TSD';color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 
@@ -262,3 +262,16 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
  .plate{zoom:1!important;break-after:page;page-break-after:always}
  .glass{backdrop-filter:none}
 }
+
+/* AA: 12–13px grey text sits on shadows too, so it takes a darker mix of the two tokens */
+.foot,.muted,figcaption,.radii span,.sbars span,.scale td:first-child{color:color-mix(in srgb,var(--muted) 55%,var(--ink))}
+.dark .muted,.dark .foot{color:rgba(255,255,255,.72)}
+.stage.navy>figcaption,.stage.photo>figcaption{color:rgba(255,255,255,.85)}
+.mosaic figcaption,.cities figcaption{color:#fff}
+.screens figcaption{color:var(--ink)}
+.dark .screens figcaption{color:#F4EFE6}
+/* scrim under captions set on photos */
+.cities figure{position:relative}
+.cities figure::after,.mosaic figure::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(to top,rgba(0,0,0,.82) 0,rgba(0,0,0,.7) 50%,transparent)}
+.cities figure::after{height:80px}
+.cities figcaption{z-index:1}
