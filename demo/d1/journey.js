@@ -18,7 +18,9 @@ const IK=()=>'suhail.mish.'+cityId(),JK=()=>'suhail.jour.'+cityId();
 function load(){const a=read(IK(),[]);ids=Array.isArray(a)?[...new Set(a.filter(inCity))]:[];
   const j=read(JK(),null),o=j&&typeof j==='object'?j:{};
   J={start:STARTS[o.start]?o.start:null,manual:!!o.manual,st:{},pend:o.pend&&inCity(o.pend.id)?{id:o.pend.id,asked:!!o.pend.asked}:null};
-  for(const k of ids)if(o.st&&o.st[k]&&o.st[k].s)J.st[k]=o.st[k];
+  /* a visit deleted from خطاك is no longer a visit here either */
+  const have=new Set(visits().map(v=>v.vid));
+  for(const k of ids)if(o.st&&o.st[k]&&o.st[k].s&&!(o.st[k].s==='visited'&&!have.has(o.st[k].vid)))J.st[k]=o.st[k];
   PROP=null;WANT=null;ADD=null;SHEET=null;tried={};}
 function save(){store.set(IK(),JSON.stringify(ids));store.set(JK(),JSON.stringify(J));}
 const visits=()=>{const v=read('suhail.visits',[]);return Array.isArray(v)?v.filter(x=>x&&x.id):[];};

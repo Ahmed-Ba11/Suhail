@@ -57,16 +57,17 @@ for (const city of ['riyadh', 'jeddah', 'makkah']) {
   ok(intro.h.startsWith(intro.hour >= 4 && intro.hour < 12 ? 'صباح الخير' : 'مساء الخير'), `${city}: greeting follows the clock («${intro.h}»)`);
   ok(!/فندقك|من مكانك/.test(intro.t), `${city}: no hotel / location claim in the chat intro`);
   await shot(p, city + '-chat-intro');
-  // D04: every starter suggestion answers, and the demo mode is labelled
+  // D04: every starter suggestion answers; D4: one quiet source line, never a «وضع تجريبي» banner
   const starters = await p.evaluate(() => [...document.querySelectorAll('#sugg [data-chat]')].map(b => b.textContent.trim()));
   for (const s of starters) {
     await p.evaluate(s => [...document.querySelectorAll('#sugg [data-chat]')].find(b => b.textContent.trim() === s).click(), s); await p.waitForTimeout(900);
     const r = await last(p);
     ok(r.ids.length > 0 && !GENERIC.test(r.say), `${city}: starter «${s}» returns places («${r.say.slice(0, 50)}»)`);
-    ok(/وضع تجريبي/.test(r.text), `${city}: starter «${s}» is labelled وضع تجريبي`);
+    ok(!/تجريبي/.test(r.text), `${city}: starter «${s}» has no demo banner`);
   }
   const free = await ask(p, 'كيف الحال');
-  ok(/وضع تجريبي/.test(free.text), `${city}: off-topic reply is labelled وضع تجريبي`);
+  const lines = await p.evaluate(() => (document.querySelector('#chatLog').innerText.match(/من بيانات المدينة المحفوظة/g) || []).length);
+  ok(lines <= 1 && !/تجريبي/.test(free.text), `${city}: at most one source line in the conversation (${lines})`);
   // D05: «أبغى أوفر» gives a cheaper option of the same kind, or says there is none
   const first = await ask(p, 'مطعم');
   const cheaper = await ask(p, 'أبغى أوفر');

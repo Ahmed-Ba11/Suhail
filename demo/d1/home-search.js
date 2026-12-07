@@ -196,7 +196,7 @@ function runLocal(query,sortBy,base,sameId){
   const lc=it.kind!=='name'&&window.__brain?__brain.local(query,city,'home'):null;
   if(lc&&lc.constrained&&!lc.loose){ta.blur();setView("results");S.res={query:base?base.query:query,status:"loading",it:{kind:'describe'},items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
     setTimeout(()=>{if(id!==S.reqId||!S.res)return;const items=lc.ids.map((k,i)=>({p:P2(k),lab:i||lc.alt?null:lc.a.sort==='near'?'الأقرب':lc.a.sort==='cheap'?'الأوفر':null,why:lc.why[k]}));
-      Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:lc.note});renderRes();},700);return;}
+      Object.assign(S.res,{status:items.length?'done':'empty',items,shown:items.length,reply:lc.text,note:__brain.noteOnce()});renderRes();},700);return;}
   ta.blur();setView("results");
   S.res={query:base?base.query:query,status:"loading",it,items:[],shown:0,reply:"",sortBy,follow:base?query:null};renderRes();syncBar();resEl.scrollTop=0;
   setTimeout(()=>{if(id!==S.reqId)return; /* stale reply ignored */

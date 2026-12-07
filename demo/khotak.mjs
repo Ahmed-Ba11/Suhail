@@ -134,6 +134,53 @@ const AR = s => +String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.index
   ok(/طلعاتك/.test(await text(r, '[data-view=khutak]')), 'a resident sees «طلعاتك», not trips');
   await r.ctx.close();
 }
+/* code-review findings */
+{
+  const day = 864e5, iso = ago => new Date(Date.now() - ago * day).toISOString();
+  const mine = [{ vid: 'm1', id: 'riyadh_roka_midtown', city: 'riyadh', at: iso(1), mood: null, spend: 10.1 }, { vid: 'm2', id: 'riyadh_bateel_kafd', city: 'riyadh', at: iso(0.5), mood: null, spend: 20.2 }];
+  const p = await open({ 'suhail.visits': JSON.stringify(mine), 'suhail.khEnded': '{}', 'suhail.jour.riyadh': JSON.stringify({ ids: ['riyadh_roka_midtown'], st: { riyadh_roka_midtown: { s: 'visited', vid: 'm1' } } }) });
+  await tap(p, '#nav [data-go=khutak]', 900);
+  ok(!p.errs.length, 'a stored value of the wrong type does not break خطاك');
+  const t = await p.evaluate(() => __kh.trips().map(t => ({ demo: t.demo, mine: t.visits.filter(v => !v.demo).length, all: t.visits.length, spend: t.spend })));
+  const own = t.find(x => x.mine);
+  ok(own.mine === own.all && t.some(x => x.demo), 'demo visits never join the user’s own trip');
+  ok(own.spend === 30.3, `decimal amounts add up cleanly (${own.spend})`);
+  const a = await p.evaluate(() => __kh.answer('كم صرفت؟').text);
+  ok(/٣٠[.٫]٣/.test(a), 'questions count only the user’s own visits once they have some: ' + a);
+  ok(await p.evaluate(() => /تجريبي/.test(__kh.facts())), 'the facts sent to the brain mark demo rows');
+  // end the trip, then go again: the new visit starts a new trip
+  await tap(p, '[data-view=khutak] [data-kend="riyadh:m1"]'); await tap(p, '[data-view=khutak] [data-kend-yes]');
+  const two = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('suhail.visits')); v.push({ vid: 'm3', id: 'riyadh_visit_turaif', city: 'riyadh', at: new Date().toISOString(), mood: null, spend: null }); localStorage.setItem('suhail.visits', JSON.stringify(v)); return __kh.trips().filter(t => !t.demo).map(t => [t.visits.length, t.ended]); });
+  ok(JSON.stringify(two) === '[[1,false],[2,true]]', 'a visit after «انتهت» starts a new trip: ' + JSON.stringify(two));
+  // delete the first visit of the open trip
+  await tap(p, '[data-view=khutak] [data-ktrip="riyadh:m1"]', 700);
+  await tap(p, '[data-view=trip] .kh-pc[data-kv=m1]', 600);
+  await tap(p, '.kh-focus [data-ke=edit]'); await tap(p, '.kh-focus [data-ke=del]'); await tap(p, '.kh-focus [data-ke=del]', 700);
+  const after = await p.evaluate(() => ({ view: document.querySelector('.view.on').dataset.view, back: !!document.querySelector('[data-view=trip] [data-back]'), cards: document.querySelectorAll('[data-view=trip] .kh-pc').length, ended: __kh.trips().find(t => !t.demo && t.visits.some(v => v.vid === 'm2')).ended }));
+  ok(after.view === 'trip' && after.back && after.cards === 1 && after.ended, 'deleting a trip’s first visit keeps the page and its «انتهت» mark: ' + JSON.stringify(after));
+  const j = await p.evaluate(() => { const id = __kh.visits().find(v => v.demo && v.city === 'riyadh').id; const vid = __j.confirm(id); const was = __j.status(id); localStorage.setItem('suhail.visits', JSON.stringify(JSON.parse(localStorage.getItem('suhail.visits')).filter(v => v.vid !== vid))); __j.reload(); return [was, __j.status(id)]; });
+  ok(j[0] === 'visited' && j[1] !== 'visited', 'a deleted visit no longer counts as visited in the journey: ' + j.join(' → '));
+  await tap(p, '[data-view=trip] .kh-pc[data-kv=m2]', 600);
+  await tap(p, '.kh-focus [data-ke=edit]'); await tap(p, '.kh-focus [data-ke=del]'); await tap(p, '.kh-focus [data-ke=del]', 700);
+  ok(await view(p) === 'khutak', 'deleting a trip’s last visit returns to خطاك');
+  // Escape closes the overlay only
+  await tap(p, '[data-view=khutak] [data-ktrip][data-ended="1"]', 700);
+  await tap(p, '[data-view=trip] [data-krecap]', 700); await p.keyboard.press('Escape'); await wait(p);
+  ok(await view(p) === 'trip', 'Escape in the recap stays on the trip');
+  await tap(p, '[data-view=trip] [data-kguide]', 900); await p.keyboard.press('Escape'); await wait(p);
+  ok(await view(p) === 'trip', 'Escape in the guide stays on the trip');
+  ok(!p.errs.length, 'no page errors ' + (p.errs[0] || ''));
+  await p.ctx.close();
+}
+{
+  const p = await open({ 'suhail.who': 'local' });
+  await tap(p, '#nav [data-go=khutak]', 900);
+  await tap(p, '[data-view=khutak] [data-krecap]', 900);
+  let all = '';
+  for (let i = 0; i < 14; i++) { const s = await p.evaluate(() => ({ t: document.querySelector('.rc-scene.on').innerText, last: document.querySelector('.rc').dataset.last === '1' })); all += s.t; if (s.last) break; await tap(p, '.rc [data-rc=next]', 250); }
+  ok(!/رحلتك|الرحلة/.test(all) && /طلعاتك/.test(all), 'a resident’s recap talks about outings, not a trip');
+  await p.ctx.close();
+}
 /* slow first load: options changed while the first pages are still being drawn */
 {
   const p = await open();

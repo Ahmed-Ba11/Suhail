@@ -14,7 +14,10 @@ const plural=(n,one,two,few,many)=>n===1?one:n===2?two:AR(n)+' '+(n<11?few:many)
 const nVisits=n=>plural(n,'زيارة وحدة','زيارتين','زيارات','زيارة'),nDays=n=>plural(n,'يوم واحد','يومين','أيام','يوم'),nPlaces=n=>plural(n,'مكان واحد','مكانين','أماكن','مكان');
 const date=(d,o)=>new Date(d).toLocaleDateString('ar-EG',o||{day:'numeric',month:'long'});
 const time=d=>new Date(d).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-const total=vs=>{const r=vs.filter(v=>typeof v.spend==='number');return r.length?r.reduce((a,v)=>a+v.spend,0):null;};
+const total=vs=>{const r=vs.filter(v=>typeof v.spend==='number');return r.length?Math.round(r.reduce((a,v)=>a+v.spend,0)*100)/100:null;};
+/* «انتهت» is remembered on the trip's last visit, so it survives edits and the next visit starts a new trip */
+const endMarks=()=>{const v=read('suhail.khEnded',[]);return Array.isArray(v)?v:[];};
+const monthOf=at=>{const d=new Date(at);return d.getFullYear()*12+d.getMonth();};
 const local=()=>state.who==='local';
 
 /* ---------- demo memory (labelled, removable), seeded on the first open only ---------- */
@@ -27,22 +30,22 @@ function seed(){if(store.get('suhail.khseed'))return;store.set('suhail.khseed','
   put(J.visits().concat(S.filter(s=>X[s[0]]).map((s,i)=>({vid:'demo'+i,id:s[0],city:X[s[0]].city,at:at(s[1],s[2]),mood:s[3],spend:s[4],again:!!s[5],note:s[6]||'',demo:1}))));}
 
 /* ---------- trips: one city, no gap longer than 4 days (a resident gets outings per month) ---------- */
-function trips(){const out=[],by={};visits().forEach(v=>(by[v.city]=by[v.city]||[]).push(v));
-  const ended=read('suhail.khEnded',[]),res=local();
-  Object.keys(by).forEach(city=>{let cur=null;by[city].forEach(v=>{const prev=cur&&cur[cur.length-1];
-    const cut=!prev||(res?v.at.slice(0,7)!==prev.at.slice(0,7):Date.parse(v.at)-Date.parse(prev.at)>4*DAY);
+function trips(){const out=[],by={};visits().forEach(v=>{const g=v.city+(v.demo?'|demo':'');(by[g]=by[g]||[]).push(v);});
+  const ended=endMarks(),res=local();
+  Object.keys(by).forEach(g=>{let cur=null;by[g].forEach(v=>{const prev=cur&&cur[cur.length-1];
+    const cut=!prev||ended.includes(prev.vid)||(res?monthOf(v.at)!==monthOf(prev.at):Date.parse(v.at)-Date.parse(prev.at)>4*DAY);
     if(cut){cur=[];out.push(cur);}cur.push(v);});});
   return out.map(vs=>{const first=vs[0],last=vs[vs.length-1],days=[];vs.forEach(v=>{const d=new Date(v.at).toDateString();let g=days[days.length-1];if(!g||g.d!==d)days.push(g={d,at:v.at,visits:[]});g.visits.push(v);});
-    const key=first.city+':'+first.vid,done=ended.includes(key)||Date.now()-Date.parse(last.at)>5*DAY;
-    const period=res?date(first.at,{month:'long',year:'numeric'}):days.length===1?date(first.at):date(first.at,first.at.slice(5,7)===last.at.slice(5,7)?{day:'numeric'}:undefined)+' – '+date(last.at);
+    const key=first.city+':'+first.vid,done=ended.includes(last.vid)||Date.now()-Date.parse(last.at)>5*DAY;
+    const period=res?date(first.at,{month:'long',year:'numeric'}):days.length===1?date(first.at):date(first.at,monthOf(first.at)===monthOf(last.at)?{day:'numeric'}:undefined)+' – '+date(last.at);
     return{key,city:first.city,visits:vs,days,first:first.at,last:last.at,ended:done,period,spend:total(vs),places:new Set(vs.map(v=>v.id)).size,demo:vs.every(v=>v.demo)};}).sort((a,b)=>a.last<b.last?1:-1);}
 const trip=key=>trips().find(t=>t.key===key);
-const facts=()=>'خطاه (زياراته المؤكدة فقط، والمجاميع محسوبة في التطبيق فلا تعيد حسابها): '+(trips().map(t=>CN[t.city]+' ('+t.period+'): '+t.visits.map(v=>nm(v.id)+(v.mood?' ['+MOOD[v.mood]+']':'')+(typeof v.spend==='number'?' '+v.spend+' ر.س':'')+(v.again?' [يبغى يرجع له]':'')).join('، ')+'. المصروف المسجل: '+(t.spend==null?'غير مسجل':t.spend+' ر.س')).join(' | ')||'ما عنده زيارات مؤكدة.');
+const facts=()=>'خطاه (زياراته المؤكدة فقط، والمجاميع محسوبة في التطبيق فلا تعيد حسابها): '+(trips().map(t=>CN[t.city]+' ('+t.period+'): '+t.visits.map(v=>nm(v.id)+(v.demo?' [تجريبي للعرض]':'')+(v.mood?' ['+MOOD[v.mood]+']':'')+(typeof v.spend==='number'?' '+v.spend+' ر.س':'')+(v.again?' [يبغى يرجع له]':'')).join('، ')+'. المصروف المسجل: '+(t.spend==null?'غير مسجل':t.spend+' ر.س')).join(' | ')||'ما عنده زيارات مؤكدة.');
 
 /* ---------- questions about the memory (numbers by code) ---------- */
 const nz=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 function answer(q){const n=nz(q),city=/جده/.test(n)?'jeddah':/رياض/.test(n)?'riyadh':/مكه/.test(n)?'makkah':null;
-  const vs=visits().filter(v=>!city||v.city===city),where=city?' في '+CN[city]:'';
+  const all=visits(),own=all.filter(v=>!v.demo),vs=(own.length?own:all).filter(v=>!city||v.city===city),where=city?' في '+CN[city]:'';
   if(!vs.length)return{text:'ما عندي زيارات مؤكدة'+where+' بعد.',ids:[]};
   const uniq=a=>[...new Set(a.map(v=>v.id))];
   if(/صرف|دفعت|كلف|مصاري|فلوس/.test(n)){const t=total(vs),rec=vs.filter(v=>typeof v.spend==='number').length;
@@ -97,7 +100,11 @@ function render(){const box=$('#khPage');if(!box)return;const ts=trips(),res=loc
   else h+='<section class="stack g3" aria-labelledby="khT"><h2 class="kh-h sw" id="khT">'+(res?'طلعاتك':'رحلاتك')+'</h2>'+ts.map((t,i)=>'<div class="stack g2">'+cover(t,i<2)+actions(t)+'</div>').join('')+'</section>'+places()+askBox();
   if(ts.some(t=>t.visits.some(v=>v.demo)))h+='<div class="kh-demo"><span>فيه زيارات تجريبية للعرض.</span><button type="button" class="j-link" data-kclear>امسحها</button></div>';
   box.innerHTML=h;}
-function renderTrip(){const t=trip(CUR),box=$('#khTrip');if(!t){box.innerHTML='';return;}const res=local();
+let CURV=[];
+function renderTrip(){let t=trip(CUR);const box=$('#khTrip');
+  if(!t){t=trips().find(x=>x.visits.some(v=>CURV.includes(v.vid)));if(t)CUR=t.key;}
+  if(!t){box.innerHTML='';CUR=null;if(current==='trip')show('khutak',false);return;}
+  CURV=t.visits.map(v=>v.vid);const res=local();
   const ord=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
   box.innerHTML='<div class="row g3"><button class="ib glass rim press" data-back aria-label="رجوع">'+icon('back','s20')+'</button><h1 class="t-head sw">'+(res?'طلعاتك في ':'رحلتك في ')+CK[t.city]+'</h1></div>'+
     '<div class="stack g2">'+cover(t,true).replace(/<button type="button" class="kh-hit"[^>]*><\/button>/,'')+
@@ -118,7 +125,7 @@ function vBlock(v){
     '<div class="row g2"><button type="button" class="kh-b main" data-ke="save">احفظ</button><button type="button" class="kh-b" data-ke="cancel">إلغاء</button><button type="button" class="kh-b danger" data-ke="del">'+(FS.del?'أكّد الحذف':'احذف الزيارة')+'</button></div></form>';
   return '<div class="kh-v"><p class="kh-when">'+date(v.at,{weekday:'long',day:'numeric',month:'long'})+' · '+time(v.at)+(v.demo?' <em>تجريبية</em>':'')+'</p><dl><div><dt>صرفت</dt><dd>'+(typeof v.spend==='number'?(v.spend===0?'ما صرفت شي':AR(v.spend)+' ر.س'):'<span>ما سجلت مبلغ</span>')+'</dd></div><div><dt>رأيك</dt><dd>'+(v.mood?MOOD[v.mood]:'<span>ما سجلت رأي</span>')+'</dd></div></dl>'+
     (v.again?'<p class="kh-again">ودك تزوره من جديد</p>':'')+(v.note?'<blockquote>'+esc(v.note)+'</blockquote>':'')+'<button type="button" class="kh-b" data-ke="edit" data-vid="'+v.vid+'">عدّل</button></div>';}
-function drawFocus(){const k=FS.k,all=visits().filter(v=>v.id===k).reverse(),vs=FS.only?all.filter(v=>v.vid===FS.only):all;
+function drawFocus(){if(!FS)return;const k=FS.k,all=visits().filter(v=>v.id===k).reverse(),vs=FS.only?all.filter(v=>v.vid===FS.only):all;
   if(!vs.length){closeFocus();return;}
   F.innerHTML='<div class="kh-scrim" data-ke="close"></div><div class="kh-card" role="dialog" aria-modal="true" aria-labelledby="khFn"><div class="kh-fph"><img src="'+img(k)+'" alt=""><h2 class="sw" id="khFn">'+esc(nm(k))+'</h2><button type="button" class="kh-x gp" data-ke="close" aria-label="إغلاق">'+icon('close','s16')+'</button></div>'+
     '<div class="kh-fb"><p class="kh-kind">'+esc(kind(k))+(X[k].d?' · '+esc(X[k].d):'')+(all.length>1&&!FS.only?' · '+nVisits(all.length):'')+'</p>'+vs.map(vBlock).join('')+
@@ -138,10 +145,12 @@ F.addEventListener('click',e=>{const b=e.target.closest('[data-ke]');if(!b||!FS)
   if(a==='place'){const k=FS.k;closeFocus();return openPlace(k);}
   if(a==='mood'){const on=b.getAttribute('aria-pressed')!=='true';form.querySelectorAll('[data-ke=mood]').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});if(on){b.classList.add('on');b.setAttribute('aria-pressed','true');}return;}
   const vid=form.dataset.vid,all=J.visits(),v=all.find(x=>x.vid===vid);if(!v)return;
-  if(a==='del'){if(!FS.del){FS.del=true;b.textContent='أكّد الحذف';return;}put(all.filter(x=>x.vid!==vid));toast('حذفنا الزيارة');FS.edit=null;J.reload();J.render();refresh();return drawFocus();}
+  if(a==='del'){if(!FS.del){FS.del=true;b.textContent='أكّد الحذف';return;}
+    const marks=endMarks();if(marks.includes(vid)){const t=trips().find(x=>x.visits.some(y=>y.vid===vid)),i=t?t.visits.findIndex(y=>y.vid===vid):-1;if(i>0)store.set('suhail.khEnded',JSON.stringify(marks.concat(t.visits[i-1].vid)));}
+    ANS=null;put(all.filter(x=>x.vid!==vid));toast('حذفنا الزيارة');FS.edit=null;J.reload();J.render();refresh();return drawFocus();}
   if(a==='save'){const raw=form.elements.spend.value.trim(),s=raw===''?null:J.parseSpend(raw);
     if(raw!==''&&s===null){form.querySelector('.kh-err').textContent='اكتب رقم بالريال، مثل ٨٥.';form.elements.spend.setAttribute('aria-invalid','true');form.elements.spend.setAttribute('aria-describedby','khErr');form.elements.spend.focus();return;}
-    const m=form.querySelector('[data-ke=mood][aria-pressed=true]');v.spend=s;v.mood=m?m.dataset.w:null;v.note=form.elements.note.value.trim().slice(0,140);v.again=form.elements.again.checked;
+    ANS=null;const m=form.querySelector('[data-ke=mood][aria-pressed=true]');v.spend=s;v.mood=m?m.dataset.w:null;v.note=form.elements.note.value.trim().slice(0,140);v.again=form.elements.again.checked;
     put(all);FS.edit=null;J.render();refresh();drawFocus();toast('حفظنا تعديلك');F.querySelector('.kh-x').focus({preventScroll:true});}});
 document.addEventListener('keydown',e=>{if(!FS)return;if(e.key==='Escape'){e.stopImmediatePropagation();closeFocus();return;}
   if(e.key==='Tab'){const f=[...F.querySelectorAll('button,input,textarea')];if(!f.length)return;const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}},true);
@@ -150,7 +159,7 @@ document.addEventListener('keydown',e=>{if(!FS)return;if(e.key==='Escape'){e.sto
 async function ask(q){q=q.trim();if(!q)return;
   const show1=a=>{ANS=a;render();const el=document.querySelector('.kh-answer');el&&el.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'});};
   if(window.__brain&&__brain.live()){show1({text:'سهيل يفكّر…',ids:[]});const r=await __brain.ask({surface:'khotak',text:q});if(r.cancelled)return;if(!r.unavailable)return show1({text:r.error?(r.text||r.msg):r.text,ids:r.ids||[]});}
-  show1(Object.assign(answer(q),{note:'وضع تجريبي: الجواب محسوب من سجلك بدون عقل Claude.'}));}
+  show1(answer(q));}
 
 /* ---------- wiring ---------- */
 V.addEventListener('submit',e=>{e.preventDefault();const i=e.target.elements.q;ask(i.value);});
@@ -164,7 +173,7 @@ document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
   else if(b=t('[data-kf]')){stop();FILTER=b.dataset.kf;render();document.querySelector('[data-kf="'+FILTER+'"]')?.focus({preventScroll:true});}
   else if(b=t('[data-kend]')){stop();ENDQ=b.dataset.kend;refresh();}
   else if(t('[data-kend-no]')){stop();ENDQ=null;refresh();}
-  else if(b=t('[data-kend-yes]')){stop();ENDQ=null;store.set('suhail.khEnded',JSON.stringify(read('suhail.khEnded',[]).concat(b.dataset.kendYes)));refresh();toast('ملخص رحلتك جاهز');}
+  else if(b=t('[data-kend-yes]')){stop();ENDQ=null;const t=trip(b.dataset.kendYes);if(t)store.set('suhail.khEnded',JSON.stringify(endMarks().concat(t.visits[t.visits.length-1].vid)));refresh();toast('ملخص رحلتك جاهز');}
   else if(b=t('[data-kconfirm]')){stop();J.ask(b.dataset.kconfirm);}
   else if(b=t('[data-kq]')){stop();ask(b.dataset.kq);}
   else if(b=t('[data-kopen]')){stop();openPlace(b.dataset.kopen);}

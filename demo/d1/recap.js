@@ -11,8 +11,8 @@ const liked=t=>{const m=new Map();t.visits.forEach(v=>{if(v.mood==='liked'||v.ag
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
 
 /* ---------- scenes: only those the data can fill ---------- */
-function scenes(t){const s=[],city=K.CK[t.city];
-  s.push({k:'open',h:'<div class="rc-photo"><img src="img/hero-'+t.city+'.jpg" alt=""></div><div class="rc-txt"><p class="rc-kick">ملخص رحلتك</p><h2 class="rc-city sw">'+city+'</h2><p class="rc-sub">'+t.period+'</p></div>'});
+function scenes(t){const s=[],city=K.CK[t.city],res=state.who==='local';
+  s.push({k:'open',h:'<div class="rc-photo"><img src="img/hero-'+t.city+'.jpg" alt=""></div><div class="rc-txt"><p class="rc-kick">'+(res?'ملخص طلعاتك':'ملخص رحلتك')+'</p><h2 class="rc-city sw">'+city+'</h2><p class="rc-sub">'+t.period+'</p></div>'});
   s.push({k:'count',h:'<div class="rc-txt low"><p class="rc-num sw">'+AR(t.visits.length)+'</p><h2 class="rc-title sw">'+(t.visits.length===1?'زيارة وحدة':t.visits.length===2?'زيارتين':t.visits.length<11?'زيارات':'زيارة')+'</h2><p class="rc-sub">'+K.nPlaces(t.places)+' في '+K.nDays(t.days.length)+'. المس أي نجمة تشوف مكانها.</p></div>'});
   t.days.forEach((d,i)=>{const shown=d.visits.slice(0,4);
     s.push({k:'day',day:i,h:'<div class="rc-txt top"><p class="rc-kick">'+K.date(d.at,{weekday:'long',day:'numeric',month:'long'})+'</p><h2 class="rc-title sw">'+(t.days.length===1?'يومك':'اليوم '+(ORD[i]||AR(i+1)))+'</h2></div>'+
@@ -22,7 +22,7 @@ function scenes(t){const s=[],city=K.CK[t.city];
     s.push({k:'spend',h:'<div class="rc-txt mid"><p class="rc-kick">اللي سجلته في الأماكن</p><p class="rc-num sw">'+AR(t.spend)+'<small> ر.س</small></p><div class="rc-bar" aria-hidden="true">'+parts.map(([c,v])=>'<i style="flex:'+v+';background:'+L[c][1]+'"></i>').join('')+'</div><ul class="rc-leg">'+parts.map(([c,v])=>'<li><i style="background:'+L[c][1]+'"></i>'+L[c][0]+'<b>'+AR(v)+' ر.س</b></li>').join('')+'</ul><p class="rc-sub">من '+K.nVisits(rec)+' سجلت مبلغها. ما نحسب الطيران ولا السكن.</p></div>'});}
   const lk=liked(t);
   if(lk.length)s.push({k:'liked',h:'<div class="rc-txt top"><p class="rc-kick">من رأيك أنت</p><h2 class="rc-title sw">أعجبتك</h2></div><div class="rc-fan n'+Math.min(lk.length,4)+'">'+lk.slice(0,4).map((p,i)=>'<figure style="--d:'+(i*110)+'ms"><img src="'+K.img(p.id)+'" alt=""><figcaption><b class="sw">'+esc(nm(p.id))+'</b>'+(p.again?'<span>تزوره من جديد</span>':'')+'</figcaption></figure>').join('')+'</div>'+(lk.length>4?'<p class="rc-more">'+(lk.length===5?'ومكان ثاني':'و'+K.nPlaces(lk.length-4)+' غيرها')+'</p>':'')});
-  s.push({k:'end',h:'<div class="rc-txt low"><h2 class="rc-title sw">انتهت الرحلة، وبقيت خطاك.</h2><p class="rc-sub">'+K.CN[t.city]+' · '+K.nVisits(t.visits.length)+' · '+t.period+'</p><div class="rc-acts"><button type="button" class="kh-b main" data-rc="guide">دلّ غيرك</button><button type="button" class="kh-b" data-rc="again">أعد المشاهدة</button></div></div>'});
+  s.push({k:'end',h:'<div class="rc-txt low"><h2 class="rc-title sw">'+(res?'طلعاتك محفوظة في خطاك.':'انتهت الرحلة، وبقيت خطاك.')+'</h2><p class="rc-sub">'+K.CN[t.city]+' · '+K.nVisits(t.visits.length)+' · '+t.period+'</p><div class="rc-acts"><button type="button" class="kh-b main" data-rc="guide">دلّ غيرك</button><button type="button" class="kh-b" data-rc="again">أعد المشاهدة</button></div></div>'});
   return s;}
 
 /* ---------- where every star sits in a scene: x,y = fraction of the stage, s = size, z = depth ---------- */
@@ -79,7 +79,7 @@ el.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=
 el.addEventListener('pointercancel',()=>{sx=null;});
 /* a little depth on the constellation under the finger */
 let raf=0;el.addEventListener('pointermove',e=>{if(raf||matchMedia('(prefers-reduced-motion: reduce)').matches)return;raf=requestAnimationFrame(()=>{raf=0;const st=el.querySelector('.rc-stars');if(st)st.style.perspectiveOrigin=(50-(e.clientX/innerWidth-.5)*40)+'% '+(36-(e.clientY/innerHeight-.5)*30)+'%';});});
-document.addEventListener('keydown',e=>{if(!el.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(I+1);else if(e.key==='ArrowRight')go(I-1);},true);
+document.addEventListener('keydown',e=>{if(!el.classList.contains('on'))return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close();}else if(e.key==='ArrowLeft')go(I+1);else if(e.key==='ArrowRight')go(I-1);},true);
 window.addEventListener('resize',()=>{if(el.classList.contains('on')){const r=el.getBoundingClientRect();W=r.width;H=r.height;lines();place();}});
 window.__recap={open,close,go};
 }

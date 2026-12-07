@@ -33,7 +33,7 @@ const waitRes = (p, ms = 6000) => p.waitForFunction(() => { const r = window.__h
   let r = await p.evaluate(() => ({ st: __hs.S.res.status, reply: __hs.S.res.reply, n: __hs.S.res.items.length, note: __hs.S.res.note, txt: document.querySelector('#hsRes').innerText }));
   /* D4-A2: the owner asked for a clearly labelled alternative instead of a dead end */
   ok(/ما عندي خيار إيطالي مؤكد في مكة حالياً/.test(r.reply) && /مو إيطالي/.test(r.reply), 'M09/D4: يقول ما عنده إيطالي ويسمّي البديل: ' + r.reply);
-  ok(/وضع تجريبي/.test(r.txt), 'الفرز المحلي موسوم «وضع تجريبي» لا ينتحل Claude');
+  ok(/من بيانات المدينة المحفوظة/.test(r.txt) && !/تجريبي/.test(r.txt), 'الفرز المحلي يذكر مصدره بسطر هادئ ولا ينتحل Claude');
   await p.close();
 }
 {
@@ -133,7 +133,7 @@ const waitRes = (p, ms = 6000) => p.waitForFunction(() => { const r = window.__h
   await p.evaluate(() => { __mock.next = async () => { throw { code: 'not_granted', message: 'x' }; }; });
   await p.fill('#agQ', 'مطعم إيطالي'); await p.keyboard.press('Enter'); await p.waitForTimeout(1000);
   const g = await p.evaluate(() => ({ live: __brain.live(), log: document.querySelector('#chatLog').innerText }));
-  ok(!g.live && /ما عندي خيار إيطالي مؤكد في مكة/.test(g.log) && /مو إيطالي/.test(g.log) && /وضع تجريبي|بدون عقل Claude/.test(g.log), 'رفض الصلاحية: يتحول لمحلي موسوم، والشرط محفوظ');
+  ok(!g.live && /ما عندي خيار إيطالي مؤكد في مكة/.test(g.log) && /مو إيطالي/.test(g.log) && /من بيانات المدينة المحفوظة/.test(g.log), 'رفض الصلاحية: يتحول لمحلي موسوم، والشرط محفوظ');
   await p.close();
 }
 console.log(`\nD2 agent plumbing: ${pass} passed, ${fail} failed`);

@@ -143,5 +143,26 @@ const homeAsk = async (p, t) => { await p.evaluate(t => { const ta = document.qu
   await p.ctx.close();
 }
 
+/* owner screenshot (second pass): no empty-data chips, nothing of the conversation shows above the header, and the time-of-day chip */
+{
+  const p = await open(wk, 'riyadh', {}, 700);
+  await tap(p, '#nav [data-go=chat]');
+  const cap = await p.evaluate(() => { const c = document.querySelector('.sugg-cap'), i = c.querySelector('svg'); return { h: c.getBoundingClientRect().height, i: i.getBoundingClientRect().width, glyph: i.querySelector('use').getAttribute('href'), hour: new Date().getHours() }; });
+  ok(cap.h >= 32 && cap.i >= 20, `time chip is a real chip with a 20px icon (${Math.round(cap.h)}px / ${Math.round(cap.i)}px)`);
+  ok(cap.glyph === (cap.hour >= 5 && cap.hour < 18 ? '#i-sun' : '#i-moon'), `icon follows the time of day (${cap.glyph} at ${cap.hour}:00)`);
+  for (const q of ['معلم يستاهل الزيارة', 'ابغا قهوة']) { await p.evaluate(q => { document.querySelector('#agQ').value = q; document.querySelector('#agForm').requestSubmit(); }, q); await wait(p, 1100); }
+  const noise = await p.evaluate(() => (document.querySelector('#chatLog').innerText.match(/السعر غير متوفر|الدوام غير مؤكد|بدون سعر مؤكد/g) || []).length);
+  ok(noise === 0, `chat cards hide missing fields instead of «غير متوفر» chips (${noise})`);
+  await p.addStyleTag({ content: '[data-view=chat]::after{pointer-events:auto!important}' }); /* so hit-testing sees what the eye sees */
+  const over = await p.evaluate(async () => { const s = document.querySelector('#chatScroll'), head = document.querySelector('[data-view=chat] .ag-head').getBoundingClientRect(); let bad = 0;
+    for (const f of [0, .25, .5, .75, 1]) { s.scrollTop = (s.scrollHeight - s.clientHeight) * f; await new Promise(r => setTimeout(r, 80));
+      for (let y = 4; y < head.bottom; y += 8) for (const x of [40, 120, 195, 270, 350]) { const e = document.elementFromPoint(x, y); if (e && e.closest('#chatLog')) bad++; } }
+    s.scrollTop = 0; await new Promise(r => setTimeout(r, 80));
+    return { bad, first: document.querySelector('#chatLog').firstElementChild.getBoundingClientRect().top, bottom: head.bottom, cover: getComputedStyle(document.querySelector('[data-view=chat]'), '::after').height }; });
+  ok(over.bad === 0 && over.first >= over.bottom, `nothing of the conversation is on top of or above the header (${over.bad}), first message starts below it (${Math.round(over.first)} ≥ ${Math.round(over.bottom)})`);
+  if (process.env.SHOTS) { await p.evaluate(() => { document.querySelector('#chatScroll').scrollTop = 120; }); await wait(p, 300); await p.screenshot({ path: process.env.SHOTS + '/chat-head.png' }); await p.evaluate(() => { document.querySelector('#chatScroll').scrollTop = 0; }); }
+  await p.ctx.close();
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await wk.close(); await cr.close(); process.exit(fail ? 1 : 0);

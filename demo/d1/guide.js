@@ -104,6 +104,6 @@ const count=()=>{el.querySelector('#gdN').textContent='('+AR(O.pick.size)+')';};
 function close(){if(!el.classList.contains('on'))return;run++;el.classList.remove('on');el.hidden=true;el.innerHTML='';$$('[data-gd-inert]').forEach(c=>{c.removeAttribute('inert');delete c.dataset.gdInert;});FROM&&FROM.isConnected&&FROM.focus({preventScroll:true});}
 el.addEventListener('change',e=>{const i=e.target;if(i.dataset.gp){i.checked?O.pick.add(i.dataset.gp):O.pick.delete(i.dataset.gp);count();}else if(i.name==='spend'||i.name==='mood')O[i.name]=i.checked;else return;draw();});
 el.addEventListener('click',e=>{const b=e.target.closest('[data-gd]');if(!b)return;e.stopPropagation();const a=b.dataset.gd;if(a==='close')close();else save(a==='share');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('on'))close();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('on')){e.stopImmediatePropagation();e.preventDefault();close();}},true);
 window.__guide={open,close,pdf,words:()=>pagesNow().flatMap(c=>c.words)};
 }
