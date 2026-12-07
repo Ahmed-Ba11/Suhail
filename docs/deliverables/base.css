@@ -1,7 +1,7 @@
-/* من DESIGN-SYSTEM.md: عاجي، كحلي، ذهب النجمة. الفصل بالمسافة، بلا مربعات (§١٤). */
+/* من DESIGN-SYSTEM.md: عاجي، كحلي، ذهب النجمة. بطاقات هادئة تجمع الكتل (§١٤، استثناء المالكة). */
 @page{size:A4;margin:12mm 15mm 14mm;background:#F4EFE6;
   @bottom-left{content:counter(page);font:700 8.5pt "Thmanyah Sans";color:#6E6A62}}
-:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--line:rgba(31,29,26,.1);--gold:#EBA838}
+:root{--bg:#F4EFE6;--ink:#1F1D1A;--muted:#6E6A62;--navy:#1D1F42;--line:rgba(31,29,26,.08);--surface:#FFFDF9;--gold:#EBA838;--r-card:4mm}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:400 10pt/1.7 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max-width:180mm;margin:0 auto}
@@ -15,7 +15,8 @@ body{font:400 10pt/1.7 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max
 section{break-inside:avoid;margin-top:8mm}
 section.flow{break-inside:auto}
 .keep{break-inside:avoid}
-h2{font:700 17pt/1.35 "Thmanyah Serif Display",serif;color:var(--navy);margin-bottom:3mm;break-after:avoid}
+h2{font:700 17pt/1.35 "Thmanyah Serif Display",serif;color:var(--navy);font-feature-settings:"swsh";margin-bottom:3mm;display:flex;align-items:center;gap:4mm;break-after:avoid}
+h2::after{content:"";flex:1;height:.5mm;border-radius:1mm;background:linear-gradient(to left,var(--navy),var(--gold) 45%,rgba(235,168,56,0))}
 h3{font-size:11.5pt;line-height:1.5;color:var(--navy);font-weight:700;margin-bottom:1mm;break-after:avoid}
 p+p,p+ul,ul+p,table+p,.cols+p,p+.cols{margin-top:2mm}
 ul,ol{padding-inline-start:5mm}
@@ -25,25 +26,27 @@ b{color:var(--navy)}
 .note{color:var(--muted);font-size:8.5pt;line-height:1.6}
 a{color:inherit}
 
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
 .two{grid-template-columns:1fr 1fr}
 .big{font:700 22pt/1.4 "Thmanyah Serif Display",serif;color:var(--navy)}
 
-table{width:100%;border-collapse:collapse;font-size:9.2pt;line-height:1.6;break-inside:avoid}
-th,td{padding:1.8mm 0 1.8mm 5mm;text-align:start;vertical-align:top;border-bottom:.25mm solid var(--line)}
-tr>:last-child{padding-inline-end:0}
-th{color:var(--muted);font-weight:700;font-size:8.5pt;border-bottom:.4mm solid var(--navy)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);font-size:9.2pt;line-height:1.6;
+  border-radius:var(--r-card);overflow:hidden;box-shadow:0 0 0 .25mm var(--line);break-inside:avoid}
+th,td{padding:1.8mm 3.5mm;text-align:start;vertical-align:top;border-top:.25mm solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:700;border:0}
 td:first-child{font-weight:700;color:var(--navy)}
-tr:last-child td{border-bottom:0}
 
 .path{list-style:none;padding:0}
 .path li{position:relative;padding:0 8mm 2.4mm 0;margin:0}
-.path li::before{content:"";position:absolute;right:0;top:2.2mm;width:2.6mm;height:2.6mm;border-radius:50%;background:var(--gold)}
+.path li::before{content:"";position:absolute;right:0;top:2.2mm;width:2.8mm;height:2.8mm;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1mm rgba(235,168,56,.3)}
 .path li:not(:last-child)::after{content:"";position:absolute;right:1.15mm;top:6mm;bottom:-1mm;border-right:.35mm dashed var(--gold)}
 
 .feature{break-inside:avoid;margin-top:5.5mm}
 .feature dl{display:grid;grid-template-columns:30mm 1fr;gap:1mm 3mm}
 .feature dt{font-weight:700;color:var(--muted)}
-.quote{margin-bottom:2mm;font-size:11pt}
+.quote{margin-bottom:2mm;font-size:10.5pt}
+.quote b{display:inline-block;background:var(--navy);color:#fff;border-radius:4mm;padding:.4mm 3.5mm;margin-bottom:1mm}
+.card,.feature,.cols>div{background:var(--surface);border-radius:var(--r-card);padding:3.5mm 4.5mm;box-shadow:0 0 0 .25mm var(--line);break-inside:avoid}
+.later{border:.4mm dashed var(--navy);border-radius:var(--r-card);padding:3.5mm 4.5mm}
 .sign{margin-top:6mm;text-align:center;color:var(--navy);font:700 12.5pt "Thmanyah Serif Display",serif;break-inside:avoid}
 @media screen and (max-width:600px){.cols,.feature dl{grid-template-columns:1fr}.cover h1{font-size:19pt}.cover img{width:16mm;height:16mm;margin:2mm}}
