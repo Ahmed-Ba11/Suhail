@@ -14,6 +14,8 @@ with sync_playwright() as pw:
     b = pw.webkit.launch()
     def ctx():
         c = b.new_context(viewport={'width': W, 'height': H_}, device_scale_factor=3, has_touch=True, is_mobile=True)
+        # the events tile photo is a concert crowd; the guide shows no photos of people, so an events photo without people stands in
+        c.route('**/cat-events-*.jpg', lambda r: r.fulfill(path=str(ROOT / 'demo/img/p-riyadh_event_wonder.jpg'), content_type='image/jpeg'))
         p = c.new_page(); p.on('pageerror', lambda e: print('PAGEERR', e)); return c, p
     def home(city='riyadh', who='visitor'):
         c, p = ctx(); p.goto(URL, wait_until='domcontentloaded')
