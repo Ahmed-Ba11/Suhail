@@ -13,7 +13,8 @@ body{font:400 10pt/1.7 "Thmanyah Sans",system-ui,sans-serif;color:var(--ink);max
 .cover img{width:24mm;height:24mm;object-fit:contain;margin:6mm;flex:none}
 
 section{break-inside:avoid;margin-top:8mm}
-section.flow{break-inside:auto;break-before:page;margin-top:0}
+section.flow{break-inside:auto}
+.keep{break-inside:avoid}
 h2{font:700 17pt/1.35 "Thmanyah Serif Display",serif;color:var(--navy);margin-bottom:3mm;break-after:avoid}
 h3{font-size:11.5pt;line-height:1.5;color:var(--navy);font-weight:700;margin-bottom:1mm;break-after:avoid}
 p+p,p+ul,ul+p,table+p,.cols+p,p+.cols{margin-top:2mm}
