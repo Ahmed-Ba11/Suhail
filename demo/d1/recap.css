@@ -6,34 +6,51 @@
 .rc-bg i:nth-child(1){width:130%;aspect-ratio:1;top:-48%;right:-52%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.98),rgba(255,255,255,0))}
 .rc-bg i:nth-child(2){width:110%;aspect-ratio:1;top:30%;left:-62%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,205,.7),rgba(255,236,205,0))}
 .rc-bg i:nth-child(3){inset:auto -20% -4% -20%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))}
-/* the light path is painted on a canvas; the camera drifts the path, the stars and the heart together */
+/* the opening wave is painted on a canvas */
 .rc-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s ease}
-.rc[data-k=open] .rc-lines,.rc[data-k=end] .rc-lines{opacity:1}
-.rc[data-k=end] :is(.rc-lines,.rc-stars){animation:rcdrift 7s cubic-bezier(.23,1,.32,1) both}
-@keyframes rcdrift{from{transform:translate3d(0,16px,0)}}
+.rc[data-k=open] .rc-lines{opacity:1}
 .rc-pulse{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,#fff,rgba(255,226,160,.9) 25%,rgba(235,168,56,0))}
-.rc-pulse:nth-child(2){width:24px;height:24px;left:-12px;top:-12px}
-.rc-pulse:nth-child(3){width:16px;height:16px;left:-8px;top:-8px}
-/* depth: far motes move less and the other way */
 .rc-dust{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
 .rc-dust i{position:absolute;width:6px;height:6px;border-radius:50%;opacity:var(--z);transform:scale(var(--z));background:radial-gradient(closest-side,#fff,rgba(255,255,255,0))}
-.rc[data-k=open] .rc-dust,.rc[data-k=end] .rc-dust{opacity:1}
-.rc[data-k=end] .rc-dust{animation:rcfar 9s cubic-bezier(.23,1,.32,1) both}
-@keyframes rcfar{from{transform:translate3d(0,-22px,0)}}
-/* each star lights as the path reaches it */
-.rc[data-k=end] .rc-star img{animation:rclit .7s cubic-bezier(.23,1,.32,1) var(--l) both}
-@keyframes rclit{from{opacity:.45;transform:scale(.7)}60%{opacity:1;transform:scale(1.22)}}
-/* the real Suhail star resolves at the heart once the path is complete */
-.rc-heart{position:absolute;opacity:0;transform:scale(.4) rotate(-40deg);transition:opacity .3s ease,transform .5s cubic-bezier(.32,.72,0,1);pointer-events:none}
-.rc-heart::before{content:"";position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,226,160,.45) 45%,rgba(255,226,160,0))}
-.rc-heart img{position:relative;width:100%;height:100%;display:block}
-.rc[data-k=end] .rc-heart{opacity:1;transform:none;transition:opacity .8s ease 2.7s,transform 1.3s cubic-bezier(.23,1,.32,1) 2.7s}
-/* the closing line, word by word */
+.rc[data-k=open] .rc-dust{opacity:1}
+/* ---- the closing shot: a lit studio, the constellation painted on its own canvas ---- */
+/* the light lives in the existing backdrop layer: no extra full-screen layer to composite */
+.rc[data-k=end] .rc-bg{background:radial-gradient(90% 60% at 78% 12%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(80% 50% at 4% 62%,rgba(255,231,188,.55),rgba(255,231,188,0) 70%),radial-gradient(120% 70% at 50% 108%,rgba(43,46,92,.16),rgba(43,46,92,0) 70%)}
+.rc[data-k=end] .rc-bg i{display:none}
+.rc>:is(.rc-bg){z-index:0}
+.rc>:is(.rc-sky,.rc-stage,.rc-stars,.rc-tags,.rc-mem){z-index:1}
+.rc>:is(.rc-top,.rc-nav,.rc-pick){z-index:2}
+.rc-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.rc[data-k=end] .rc-sky{opacity:1}
+/* the star buttons stay for touch and keyboard; the canvas draws what you see */
+.rc[data-k=end] .rc-star span{opacity:0}
+.rc-star span{transition:opacity .35s ease}
+.rc-mem,.rc-tag{position:absolute;display:flex;align-items:center;direction:rtl;pointer-events:none;color:#1D1F42}
+.rc-mem{left:50%;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(255,255,255,.86);box-shadow:0 10px 30px rgba(29,31,66,.16);white-space:nowrap;opacity:0;transform:translate3d(-50%,8px,0);transition:opacity .18s ease,transform .18s ease}
+.rc-mem.on{opacity:1;transform:translate3d(-50%,0,0)}
+.rc-mem img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.rc-mem span{display:flex;flex-direction:column;line-height:1.35}
+.rc-mem b{font-size:16px}.rc-mem small{font-size:12px;color:#5A5D7A}
+.rc-tag{gap:6px;padding:3px 3px 3px 10px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 6px 18px rgba(29,31,66,.12);white-space:nowrap;animation:rctag .6s cubic-bezier(.23,1,.32,1) calc(var(--n)*.14s) both}
+.rc-tag img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.rc-tag b{font-size:12px}
+.rc:not([data-k=end]) .rc-tags,.rc:not([data-k=end]) .rc-mem{visibility:hidden}
+@keyframes rctag{from{opacity:0;transform:translate3d(0,6px,0) scale(.94)}}
+/* the closing line, word by word, once the figure is whole */
 .rc-w{display:inline-block;opacity:0;transform:translate3d(0,16px,0) scale(.96);transition:opacity .2s ease,transform .2s ease}
-.rc-scene.on .rc-w{opacity:1;transform:none;transition:opacity .6s ease calc(3s + var(--w)*.18s),transform .8s cubic-bezier(.23,1,.32,1) calc(3s + var(--w)*.18s)}
-.rc-scene[data-k=end] :is(.rc-sub,.rc-acts,.rc-hint){opacity:0}
-.rc-scene.on[data-k=end] :is(.rc-sub,.rc-acts,.rc-hint){opacity:1;transition:opacity .5s ease 3.8s}
-.rc-hint{margin:10px 0 0!important;font-size:13px;color:#474a66;text-align:center}
+.rc-scene.on .rc-w{opacity:1;transform:none;transition:opacity .6s ease calc(var(--t,3s) + var(--w)*.18s),transform .8s cubic-bezier(.23,1,.32,1) calc(var(--t,3s) + var(--w)*.18s)}
+.rc-scene[data-k=end] :is(.rc-kick,.rc-sub,.rc-acts,.rc-hint){opacity:0}
+.rc-scene.on[data-k=end] :is(.rc-kick,.rc-sub,.rc-acts,.rc-hint){opacity:1;transition:opacity .5s ease calc(var(--t,3s) + .8s)}
+.rc.skip .rc-scene.on[data-k=end] :is(.rc-w,.rc-kick,.rc-sub,.rc-acts,.rc-hint){transition:none!important}
+.rc-hint{margin:8px 0 0!important;font-size:12px;color:#474a66}
+.rc-scene[data-k=end] .rc-title{text-wrap:balance}
+/* one composition: the sentence sits on the studio floor, one action is a button and the other a quiet link */
+.rc .rc-scene[data-k=end] .rc-txt{bottom:calc(env(safe-area-inset-bottom,0px) + 26px)}
+.rc .rc-scene[data-k=end] .rc-acts{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin-top:14px}
+.rc .rc-scene[data-k=end] .rc-acts .kh-b{flex:0 0 auto;min-height:48px}
+.rc .rc-scene[data-k=end] .rc-acts .kh-b.main{padding-inline:30px}
+.rc .rc-scene[data-k=end] .rc-acts [data-rc=again]{background:none;border:0;box-shadow:none;padding-inline:14px}
+.rc[data-k=end] .rc-nav{visibility:hidden}
 .rc-stage{position:absolute;inset:0}
 .rc-scene{position:absolute;inset:0;opacity:0;transform:translate3d(0,22px,0);transition:opacity .3s ease,transform .5s cubic-bezier(.32,.72,0,1);pointer-events:none}
 .rc-scene.past{transform:translate3d(0,-18px,0)}
@@ -94,5 +111,5 @@
 .rc-g:active{transform:scale(.94)}.rc-g:disabled{opacity:.3}
 .rc-g.next svg{transform:scaleX(-1)}
 .rc-g:focus-visible{outline:2px solid #1D1F42;outline-offset:3px}
-@media (max-height:680px){.rc-num{font-size:104px}.rc-city{font-size:78px}.rc[data-k] .rc-scene[data-k=end] .rc-title{font-size:28px}.rc-hint{display:none}}
+@media (max-height:680px){.rc-num{font-size:104px}.rc-city{font-size:78px}.rc[data-k] .rc-scene[data-k=end] .rc-title{font-size:30px}.rc-hint{display:none}}
 @media (prefers-reduced-motion:reduce){.rc *,.rc *::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}

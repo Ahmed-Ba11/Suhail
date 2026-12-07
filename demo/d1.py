@@ -96,6 +96,7 @@ def d4_patch(s):
     s = sub(s, 'style="position:absolute;top:172px;right:var(--m);left:var(--m)', 'style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 128px);right:var(--m);left:var(--m)')
     s = sub(s, 'style="padding-top:116px;padding-bottom:150px"', 'style="padding-top:calc(env(safe-area-inset-top,0px) + 80px);padding-bottom:150px"')
     s = addjs(s, 'mind.js')
+    s = addjs(s, 'finale.js')
     for n in ('khotak', 'recap', 'guide'):
         s = addjs(addcss(s, n + '.css'), n + '.js')
     return addcss(s, 'd4.css')
