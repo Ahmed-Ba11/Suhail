@@ -31,8 +31,6 @@ with sync_playwright() as p:
     for name, out in DOCS.items():
         html = (HERE / f"{name}.html").read_text(encoding="utf-8")
         html = html.replace("<!--BASE-->", style).replace("__STAR__", star)
-        for img in (HERE / "img").glob("*.jpg"):
-            html = html.replace(f"img/{img.name}", uri(img, "image/jpeg"))
         built = HERE / "dist" / f"{name}.html"
         built.write_text(html, encoding="utf-8")
         page.goto(built.as_uri())
