@@ -110,15 +110,30 @@ def phone(spec):
             f'<div class="ph-home" style="background:{home}"></div></div></div>')
 
 
-def page_html():
-    src = (HERE / 'guide.src.html').read_text(encoding='utf-8')
-    css = (HERE / 'guide.css').read_text(encoding='utf-8')
+V3 = ROOT / 'references/local/v3'   # approved posters and mockups: local only, never committed
+
+
+def v3img(spec):
+    """{{img:path|width|alt}} — a display-size copy of an approved image; the original is not touched."""
+    path, width, alt = spec.split('|')
+    im = Image.open(V3 / path).convert('RGB')
+    w = min(int(width), im.width)
+    h = round(im.height * w / im.width)
+    return f'<img src="{encode(im, w, 86)}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
+
+
+def page_html(v3=False):
+    src = (HERE / ('v3.src.html' if v3 else 'guide.src.html')).read_text(encoding='utf-8')
+    css = (HERE / ('v3.css' if v3 else 'guide.css')).read_text(encoding='utf-8')
     fonts = ''
     for fam, file, wt in [('TS', 'thmanyahsans-Regular', 400), ('TS', 'thmanyahsans-Medium', 500), ('TS', 'thmanyahsans-Bold', 700),
                           ('TSD', 'thmanyahserifdisplay-Bold', 700), ('TSD', 'thmanyahserifdisplay-Black', 900)]:
         data = (ROOT / f'assets/fonts/{file}.woff2').read_bytes()
         fonts += f"@font-face{{font-family:'{fam}';src:url({uri(data, 'font/woff2')}) format('woff2');font-weight:{wt};font-display:block}}\n"
     src = src.replace('/*CSS*/', fonts + css)
+    if v3:
+        src = src.replace('/*JS*/', (HERE / 'v3.js').read_text(encoding='utf-8'))
+        src = re.sub(r'\{\{img:([^}]+)\}\}', lambda m: v3img(m.group(1)), src)
     src = re.sub(r'\{\{phone:([^}]+)\}\}', lambda m: phone(m.group(1)), src)
     # photos used as CSS backgrounds are declared once, as custom properties
     src = re.sub(r'\{\{a:([^}]+)\}\}', lambda m: asset(m.group(1)), src)
@@ -149,6 +164,11 @@ def pdf(html_path, out):
 
 
 if __name__ == '__main__':
+    if '--v3' in sys.argv:
+        html = page_html(v3=True)
+        (BUILD / 'suhail-identity-v3.html').write_text(html, encoding='utf-8')
+        print('html', round(len(html.encode()) / 1e6, 2), 'MB')
+        sys.exit()
     html = page_html()
     out = BUILD / 'suhail-identity.html'
     out.write_text(html, encoding='utf-8')

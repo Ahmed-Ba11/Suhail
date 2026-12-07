@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل هوية سهيل</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+
+<header id="bar">
+ <button class="icon" id="menu" type="button" aria-label="افتح الأقسام" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+ <div class="who"><b>سُهيل</b></div>
+ <a class="icon" href="#cover" aria-label="إلى الغلاف"><img src="{{a:star|96}}" alt="" width="30"></a>
+</header>
+
+<nav id="side" aria-label="أقسام الدليل">
+ <div class="who">
+  <img src="{{a:star|96}}" alt="">
+  <div><b>سُهيل</b><span>دليل الهوية</span></div>
+  <button class="icon" id="collapse" type="button" aria-label="اطوِ القائمة" aria-expanded="true" aria-controls="side"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+ </div>
+ <div class="find">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="بحث" aria-label="ابحث في الدليل" autocomplete="off">
+ </div>
+ <div id="results" hidden aria-live="polite"></div>
+ <p id="noresult" hidden>ما لقينا شي بهالكلمة. جرّب «اللون» أو «النجمة».</p>
+ <div id="toc">
+  <a data-top href="#cover">الغلاف</a>
+  <a data-top href="#story">قصة العلامة</a>
+  <a data-top href="#inspiration">لوحة الإلهام</a>
+  <a data-top href="#colors">الألوان</a>
+  <a data-top href="#typography">الخطوط</a>
+  <a data-top href="#logo">الشعار والأيقونة</a>
+  <a data-top href="#ui">عناصر الواجهة</a>
+  <a data-top href="#photography">الصور</a>
+  <a data-top href="#screens">الشاشات</a>
+  <a data-top href="#applications">تطبيقات الهوية</a>
+  <a data-top href="#social">منشورات السوشيال</a>
+  <a data-top href="#voice">أسلوب الكتابة</a>
+ </div>
+ <small>نموذج V3 للاعتماد، ٧ ديسمبر ٢٠٢٦</small>
+</nav>
+<button class="icon" id="reopen" type="button" aria-label="افتح القائمة" aria-expanded="true" aria-controls="side"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+<div id="veil"></div>
+
+<main>
+
+<section id="cover" data-title="الغلاف" data-k="دليل الهوية البصرية النجمة">
+ <img class="city" src="{{a:W2-RUH.webp|900}}" alt="">
+ <div class="wrap">
+  <img class="logo" src="{{a:logo-ivory|1100}}" alt="سهيل">
+  <h1>دليل الهوية <span class="sw">البصرية</span></h1>
+  <p>الإصدار الثالث، ٧ ديسمبر ٢٠٢٦</p>
+ </div>
+ <svg class="path" viewBox="0 0 1200 160" aria-hidden="true"><path d="M1210 40C980 10 900 150 660 120S300 20 -10 100"/></svg>
+</section>
+
+<section id="story" data-title="قصة العلامة" data-k="الاسم المشكلة الحل الجمهور الرحلة النجم">
+ <div class="wrap">
+  <div class="head"><h2>قصة <span class="sw">العلامة</span></h2></div>
+  <p class="origin" data-reveal>كان نجم سهيل يدلّ المسافرين في الليل، وسهيل اليوم يدلّك في المدينة.</p>
+  <div class="pair" data-reveal>
+   <p><b>المشكلة.</b> لقهوة أو عشا أو فعالية، تلفّ بين الخرائط والمقاطع القصيرة ورسائل الأصحاب، وما تدري هل المكان يناسب ميزانيتك ومزاجك ومن معك.</p>
+   <p><b>الحل.</b> رفيق مشوار للي يزور مدينة سعودية أو يسكنها. تقول له وش تبي بكلامك، يرشّح لك مكان ويقول لك ليش، ويرتّب معك اللي بعده، ويحفظ لك وين رحت.</p>
+  </div>
+  <div class="journey">
+   <div class="stop" data-reveal>
+    <div><h3>قبل المشوار: اختر مكانك</h3><p>تكتب طلبك بكلامك، ويرد سهيل بمكان واحد وسبب الترشيح، ثم «دلّني».</p></div>
+    {{phone:chat-reply|270}}
+   </div>
+   <div class="stop" data-reveal>
+    <div><h3>أثناء المشوار: كمّل مشوارك</h3><p>المحطات مرتبة، والمحطة الجاية فوق. تأكّد «رحت؟» فتتقدم اللي بعدها.</p></div>
+    {{phone:mishwar|270}}
+   </div>
+   <div class="stop" data-reveal>
+    <div><h3>بعد المشوار: ارجع لخطاك</h3><p>رحلاتك وما سجلته من صرف، و«دلّ غيرك» بدليل من تجربتك.</p><p class="note">الرحلات الظاهرة في اللقطة بيانات تجريبية.</p></div>
+    {{phone:khotak|270}}
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="inspiration" data-title="لوحة الإلهام">
+ <div class="wrap">
+  <div class="head"><h2>لوحة <span class="sw">الإلهام</span></h2><p>طين نجدي ورواشين الحجاز، قهوة على خشب، وضوء آخر النهار. الإحساس: هادي ودليل.</p></div>
+  <p class="todo">قيد الإكمال في النسخة الكاملة: لوحة من ١٠ إلى ١٥ صورة حقيقية بمصادرها، تضم المدينة المعاصرة والتنقل.</p>
+ </div>
+</section>
+
+<section id="colors" data-title="الألوان" data-k="اللون كحلي عاجي ذهبي حبر Navy Ivory Gold Ink">
+ <div class="wrap">
+  <div class="head"><h2><span class="sw">الألوان</span></h2><p>العاجي يملأ، والكحلي يفعل، والحبر يُقرأ، والذهبي للنجمة. اضغط اللون لنسخ رمزه.</p></div>
+  <div class="swatches">
+   <button type="button" data-c="#F4EFE6" style="background:#F4EFE6;box-shadow:inset 0 0 0 1px rgba(31,29,26,.12)">Ivory #F4EFE6</button>
+   <button type="button" data-c="#1D1F42" style="background:#1D1F42;color:#fff">Navy #1D1F42</button>
+   <button type="button" data-c="#1F1D1A" style="background:#1F1D1A;color:#fff">Ink #1F1D1A</button>
+   <button type="button" data-c="#EBA838" style="background:#EBA838">Gold #EBA838</button>
+  </div>
+  <p class="todo">قيد الإكمال: التدرّج والألوان المساندة والتباين ومصادر كل لون.</p>
+ </div>
+</section>
+
+<section id="typography" data-title="الخطوط" data-k="خط ثمانية Thmanyah Serif Display Sans الكشيدة المقاسات">
+ <div class="wrap">
+  <div class="head"><h2><span class="sw">الخطوط</span></h2><p>خط ثمانية بعائلتيه: السيرف للعناوين وأسماء الأماكن، والسانس لكل ما يُقرأ أو يُضغط.</p></div>
+  <p class="giant" data-reveal>كافيه <span class="sw">بتيل</span></p>
+  <div class="fam"><b>ثمانية سيرف ديسبلاي</b><span class="ltr">Thmanyah Serif Display Bold</span></div>
+  <p class="sans" data-reveal>تبي قهوة هادية؟</p>
+  <div class="fam"><b>ثمانية سانس: ‏Regular وMedium وBold</b><span class="ltr">Thmanyah Sans</span></div>
+  <table class="scale">
+   <tr><td><b>عنوان الشاشة</b><span class="ltr">28 / 1.2</span>، سيرف Bold</td><td style="font:700 52px/1.5 'TSD'">نوّرت <span class="sw">جدة</span></td></tr>
+   <tr><td><b>عنوان القسم</b><span class="ltr">22 / 1.25</span>، سيرف Bold</td><td style="font:700 40px/1.5 'TSD'">قريبة منك</td></tr>
+   <tr><td><b>العنوان الفرعي</b><span class="ltr">17 / 1.35</span>، سانس Medium</td><td style="font-size:30px;font-weight:500">رتّب مشوارك كامل</td></tr>
+   <tr><td><b>النص</b><span class="ltr">15 / 1.5</span>، سانس Regular</td><td style="font-size:24px">أدلّك على الأنسب لك في الرياض، وأرتّب معك مشوارك.</td></tr>
+   <tr><td><b>التسمية</b><span class="ltr">12 / 1.4</span>، سانس Regular</td><td style="font-size:18px">≈ ٤ د بالسيارة · ≈ ١٠٠–١٤٠ ر.س للشخص</td></tr>
+  </table>
+  <div class="rules">
+   <div><h3>الكشيدة</h3><p>مرة واحدة في العنوان، في الكلمة المحورية، وبالسيرف فقط. لا كشيدة في النص ولا الأزرار.</p></div>
+   <div><h3>داخل التطبيق</h3><p>المقاسات بالنقاط كما في الجدول، والأمثلة هنا مكبّرة. أصغر مقاس لمعلومة ١٢.</p></div>
+   <div><h3>في المنشورات</h3><p>عنوان المنشور بثمانية سانس Medium أبيض، في سطرين أو ثلاثة أعلى اليمين.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="logo" class="navy" data-title="الشعار والأيقونة" data-k="الشعار الأيقونة النجمة المدار">
+ <div class="wrap dock">
+  <div>
+   <h2>الشعار <span class="sw">والأيقونة</span></h2>
+   <p style="font-size:19px;margin-top:28px;max-width:30em">نجمة سهيل ومعها اسمه ممدوداً بالكشيدة، يربطهما مدار ذهبي. الأيقونة هي النجمة نفسها على العاجي، لا تُرسم من جديد ولا تُلوَّن.</p>
+   <img src="{{a:logo-ivory|900}}" alt="شعار سهيل" style="width:min(420px,100%);margin-top:48px">
+   <p class="todo" style="color:rgba(244,239,230,.7);border-color:rgba(255,255,255,.2)">قيد الإكمال: التركيبات والمساحة الحرة والمقاسات والاستخدام الخاطئ.</p>
+  </div>
+  <figure data-reveal>
+   <button class="zoom" type="button" data-zoom aria-label="كبّر موك أب الأيقونة">{{img:icon-dock-mockup-FINAL.webp|1200|أيقونة سهيل في شريط تطبيقات iOS الزجاجي}}</button>
+   <figcaption><b>الأيقونة في شريط التطبيقات</b>مشهد مولّد بـChatGPT للتوضيح، وليس إثبات نشر في متجر التطبيقات.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="ui" data-title="عناصر الواجهة" data-k="الأزرار الشرائح البطاقات الزجاج الحركة">
+ <div class="wrap">
+  <div class="head"><h2>عناصر <span class="sw">الواجهة</span></h2><p>أيقونات خطية، وزجاج هادئ للتحكم، وكحلي لفعل واحد في كل شاشة.</p></div>
+  <p class="todo">قيد الإكمال: الأزرار والشرائح والبطاقات والشبكة والزجاج وحركة التطبيق.</p>
+ </div>
+</section>
+
+<section id="photography" data-title="الصور" data-k="التصوير الإضاءة">
+ <div class="wrap">
+  <div class="head"><h2><span class="sw">الصور</span></h2><p>المكان الحقيقي هو البطل: ضوء طبيعي، وخامات واضحة، بلا تدرّج يبهّته داخل التطبيق.</p></div>
+  <p class="todo">قيد الإكمال: أمثلة صحيحة وخاطئة، والفرق بين التصوير الفعلي والمشاهد المولّدة.</p>
+ </div>
+</section>
+
+<section id="screens" data-title="الشاشات" data-k="لقطات الترحيب الرئيسية الترشيح المكان الخريطة">
+ <div class="wrap">
+  <div class="head"><h2><span class="sw">الشاشات</span></h2><p>من أول فتح إلى خطاك. اللقطات المفردة من التطبيق كما هي.</p></div>
+  <figure class="show" data-reveal>
+   <button class="zoom" type="button" data-zoom aria-label="كبّر لوحة الشاشات">{{img:final-images/mockups/01-screen-showcase.png|2200|خمس شاشات من سهيل على خلفية كحلية}}</button>
+   <figcaption><b>لوحة الشاشات</b>الأجهزة والخلفية مولّدة بـChatGPT، والشاشات داخلها لقطات التطبيق الأصلية.</figcaption>
+  </figure>
+  <div class="shots">
+   <figure data-reveal>{{phone:onb-1-welcome|230}}<figcaption><b>الترحيب</b>تختار مدينتك.</figcaption></figure>
+   <figure data-reveal>{{phone:home|230}}<figcaption><b>الرئيسية</b>اوصف طلعتك.</figcaption></figure>
+   <figure data-reveal>{{phone:place|230}}<figcaption><b>صفحة المكان</b>الوقت والصرف تقديرياً.</figcaption></figure>
+   <figure data-reveal>{{phone:map|230}}<figcaption><b>الخريطة</b>خريطة توضيحية في النسخة التجريبية.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="applications" data-title="تطبيقات الهوية" data-k="موك أب حقيبة كوب أكواب سفر">
+ <div class="wrap">
+  <div class="head"><h2>تطبيقات <span class="sw">الهوية</span></h2><p>سهيل يطلع معك: على الطاولة، وفي شنطة السفر، ومع قهوتك.</p></div>
+  <div class="gallery">
+   <figure class="g7" data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر الصورة">{{img:final-images/mockups/04-tote-bag.png|1300|حقيبة قماش بشعار سهيل على كرسي خشبي}}</button><figcaption><b>حقيبة المشوار</b>الشعار الكحلي على قماش طبيعي.</figcaption></figure>
+   <figure class="g5 down" data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر الصورة">{{img:final-images/mockups/03-lifestyle-assistant.png|1100|يد رجل تمسك الجوال وعليه رد سهيل}}</button><figcaption><b>على طاولة القهوة</b>سؤال وجواب بسببه.</figcaption></figure>
+   <figure class="g4" data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر الصورة">{{img:final-images/mockups/05-travel-tumbler.png|900|كوب حراري كحلي بشعار سهيل}}</button><figcaption><b>الكوب الحراري</b>الشعار العاجي على الكحلي.</figcaption></figure>
+   <figure class="g4" data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر الصورة">{{img:final-images/mockups/02-lifestyle-welcome.png|900|جوال على حقيبة سفر وعليه شاشة الترحيب}}</button><figcaption><b>أول المشوار</b>شاشة الترحيب فوق شنطة السفر.</figcaption></figure>
+   <figure class="g4" data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر الصورة">{{img:final-images/mockups/07-paper-cups.png|900|أكواب ورقية بشعار سهيل ونجمته}}</button><figcaption><b>أكواب القهوة</b>الشعار الكامل، والنجمة وحدها.</figcaption></figure>
+  </div>
+  <p class="made">المشاهد والمنتجات مولّدة بـChatGPT للتوضيح، وليست تصويراً لمنتجات مصنّعة. الشعارات والشاشات فيها من ملفات سهيل الأصلية.</p>
+ </div>
+</section>
+
+<section id="social" class="navy" data-title="منشورات السوشيال" data-k="البوسترات إعلانات حملة">
+ <div class="wrap">
+  <div class="head"><h2>منشورات <span class="sw">السوشيال</span></h2><p>حملة واحدة بأربع لحظات من المشوار. كلها ٤:٥، والزر «جرّب سهيل».</p></div>
+  <div class="posters">
+   <figure data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر المنشور">{{img:final-images/posters/01-smart-recommendation.png|1200|منشور: قل لسهيل وش تبي ويدلك على اللي يناسبك}}</button><figcaption><b>الحيرة</b>تقول طلبك، ويرجع لك مكان بسببه.</figcaption></figure>
+   <figure data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر المنشور">{{img:final-images/posters/02-city-discovery.png|1200|منشور: وين ما تبي تروح سهيل يدلك}}</button><figcaption><b>الوصول</b>مدينة جديدة، وبداية واضحة.</figcaption></figure>
+   <figure data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر المنشور">{{img:final-images/posters/03-continue-journey.png|1200|منشور: خلصت هنا سهيل يدلك على اللي بعدها}}</button><figcaption><b>المحطة الجاية</b>المشوار ما يوقف عند أول مكان.</figcaption></figure>
+   <figure data-reveal><button class="zoom" type="button" data-zoom aria-label="كبّر المنشور">{{img:final-images/posters/04-khotak-sharing.png|1200|منشور: صاحبك رايح جدة دله من تجربتك}}</button><figcaption><b>المشاركة</b>تجربتك تصير دليلاً لغيرك.</figcaption></figure>
+  </div>
+  <div class="rules">
+   <div><h3>التكوين</h3><p>صورة كاملة، وتدرّج داكن من الأعلى يحمي العنوان، ولون كحلي مسيطر.</p></div>
+   <div><h3>المواضع</h3><p>العنوان أعلى اليمين، والكبسولة البيضاء أسفل اليسار، والشعار العاجي أسفل اليمين.</p></div>
+   <div><h3>الممنوع</h3><p>لا وجوه ولا نساء ولا معالم دينية، ولا نص زائد، ولا ادعاء توفر في المتاجر.</p></div>
+  </div>
+  <p class="made">المشاهد مولّدة بـChatGPT، وليست توثيقاً لمقهى أو مكان. النصوص والشاشات والشعار رُكّبت فوقها من ملفات سهيل.</p>
+ </div>
+</section>
+
+<section id="voice" data-title="أسلوب الكتابة" data-k="النبرة اللهجة">
+ <div class="wrap">
+  <div class="head"><h2>أسلوب <span class="sw">الكتابة</span></h2><p>لهجة سعودية بيضاء، قريبة وواضحة وهادية. وإذا ما تأكد، يقول.</p></div>
+  <p class="origin" data-reveal>«معلومة المواقف غير متوفرة عندي، فما أقدر أأكدها لك.»</p>
+  <p class="todo">قيد الإكمال: أمثلة المواقف كلها من التطبيق.</p>
+ </div>
+</section>
+
+<section id="closing" class="navy" data-title="الختام" data-k="الأدوات المستخدمة ChatGPT مصادر">
+ <div class="wrap">
+  <img src="{{a:star}}" alt="">
+  <h2>مشوارك يبدأ من <span class="sw">هنا</span></h2>
+  <p style="margin-top:18px">وين ما تبي تروح، سهيل يدلّك.</p>
+  <div class="tools">
+   <h3>الأدوات المستخدمة</h3>
+   <p>المنشورات ومشاهد الموك أب: ChatGPT. الشاشات المفردة: لقطات حقيقية من التطبيق. الشعار والنجمة: الملفات الأصلية. الخط: ثمانية.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<dialog id="lb" aria-label="عارض الصورة">
+ <form method="dialog"><button class="icon" aria-label="أغلق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+ <img alt="">
+</dialog>
+
+<script>/*JS*/</script>
+</body>
+</html>
