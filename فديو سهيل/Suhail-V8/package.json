@@ -1,0 +1,1 @@
+{"name":"suhail-v8","version":"1.0.0","private":true,"scripts":{"studio":"remotion studio src/index.ts","render":"remotion render src/index.ts Suhail16x9 out/Suhail-V8.mp4"},"dependencies":{"@remotion/cli":"^4.0.550","@remotion/media":"^4.0.550","@types/react":"^19.3.4","react":"^19.3.1","react-dom":"^19.3.1","remotion":"^4.0.550","typescript":"^7.0.2"}}
