@@ -36,6 +36,9 @@ export const Film: React.FC<{voice: boolean}> = ({voice}) => {
   const wipe = tw(t, 11.3, 12.35);
   const m = wipe < 1 ? `radial-gradient(circle at ${STAR.x}px ${STAR.y}px, #000 ${Math.max(0, wipe * 1750 - 260)}px, transparent ${wipe * 1750}px)` : undefined;
   const old = tw(t, 53.2, 54.1) * (1 - tw(t, 56.1, 56.9)), end = tw(t, 56.0, 56.8);
+  // the logo lands, then the navy dunes of the features open out from it and the film ends on them
+  const fin = tw(t, 56.95, 58.15);
+  const fm = fin < 1 ? `radial-gradient(circle at 960px 300px, #000 ${Math.max(0, fin * 2400 - 520)}px, transparent ${fin * 2400}px)` : undefined;
   return (
     <AbsoluteFill style={{background: '#080A18', overflow: 'hidden'}}>
       {t < 12.4 && (
@@ -55,6 +58,12 @@ export const Film: React.FC<{voice: boolean}> = ({voice}) => {
       <Plate src="plates/old.png" o={old} s={1.02 + 0.05 * tw(t, 53, 57.2, 0, 1, LIN)} />
       <Plate src="plates/night.png" o={end} s={1.02 + 0.04 * tw(t, 56, 60, 0, 1, LIN)} y={20} />
       {end > 0 && <AbsoluteFill style={{background: 'linear-gradient(180deg,rgba(8,10,24,.55),rgba(8,10,24,.35) 60%,rgba(8,10,24,.1))', opacity: end}} />}
+      {t > 56.9 && (
+        <div style={{position: 'absolute', inset: 0, WebkitMaskImage: fm, maskImage: fm}}>
+          <Backdrop />
+          <Stars />
+        </div>
+      )}
       <Pages />
       <Phone />
       <Three />
@@ -69,6 +78,8 @@ export const Film: React.FC<{voice: boolean}> = ({voice}) => {
       <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${Math.round(t * fps) % 2 ? 0.004 : 0.008})`}} />
       {/* opening sound: the advice crowding in, the hush, the star (scripts/sfx.py) */}
       <Audio src={staticFile('sfx/opening.wav')} />
+      {/* soft effects for the whole film: lifts, taps, stars, the logo (scripts/fx.py) */}
+      <Audio src={staticFile('sfx/fx.wav')} />
       {voice && LINES.map((l, i) => (
         <Sequence key={i} from={Math.round(l.at * fps)} name={`VO ${i + 1}`}><Audio src={staticFile(`vo/${String(i + 1).padStart(2, '0')}.wav`)} /></Sequence>
       ))}

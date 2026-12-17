@@ -2,7 +2,7 @@
 export type Line = {at: number; dur: number; text: string; pos: 'low' | 'mid' | 'star' | 'alone' | 'side' | 'top' | 'end' | 'tag'; until: number};
 export const LINES: Line[] = [
   {at: 1.6, dur: 2.69, until: 4.7, pos: 'low', text: 'تسأل وين تروح، والكل عنده رأي.'},
-  {at: 5.5, dur: 2.76, until: 9.1, pos: 'mid', text: 'ترشيحات كثيرة، ولا واحد يعرف ذوقك.'},
+  {at: 5.5, dur: 3.21, until: 9.1, pos: 'mid', text: 'ترشيحات كثيرة، ولا واحد يعرف ذوقك.'},
   {at: 9.45, dur: 1.21, until: 11.35, pos: 'star', text: 'بس فيه نجم يدلّك.'},
   {at: 11.75, dur: 0.6, until: 0, pos: 'star', text: ''},
   {at: 13.0, dur: 2.25, until: 16.3, pos: 'alone', text: 'اختر مدينتك، وقل له وش بخاطرك.'},
