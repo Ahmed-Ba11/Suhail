@@ -15,8 +15,8 @@ export const LINES: Line[] = [
   {at: 42.5, dur: 3.12, until: 45.65, pos: 'side', text: 'وفي خطاك، كل رحلاتك ومصروفها.'},
   {at: 46.0, dur: 3.48, until: 49.55, pos: 'side', text: 'وكل مكان زرته، يصير نجمة في رحلتك.'},
   {at: 49.8, dur: 3.35, until: 53.2, pos: 'side', text: 'سوّ منها دليلك، وشاركه مع غيرك.'},
-  {at: 53.7, dur: 2.84, until: 56.6, pos: 'end', text: 'من زمان، وسهيل يدلّ المسافر.'},
-  {at: 57.0, dur: 2.5, until: 99, pos: 'tag', text: 'وين ما تبي تروح، سهيل يدلّك.'},
+  {at: 53.7, dur: 3.15, until: 56.85, pos: 'end', text: 'من زمان، ونجم سهيل يدلّ المسافر.'},
+  {at: 57.05, dur: 1.83, until: 99, pos: 'tag', text: 'واليوم، سهيل يدلّك.'},
 ];
 // t, centre x, centre y, scale, then tilt in degrees: x, y, z
 export const POSES: number[][] = [

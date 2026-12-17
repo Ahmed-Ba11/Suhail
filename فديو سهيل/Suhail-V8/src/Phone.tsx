@@ -1,5 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
+import {Glass} from 'glisse';
 import {LIFTS, Lift, SCREENS, TAPS} from './timeline';
 import {B, P, PH, PW, U, at, pose} from './pose';
 import {GOLD, IVORY, LIN, NAVY, OUT, tw, useT} from './lib';
@@ -103,10 +104,16 @@ const LiftCard: React.FC<{l: Lift}> = ({l}) => {
   const k = tw(t, l.t0, l.t0 + 0.7) * (1 - tw(t, l.t1, l.t1 + 0.5));
   const a = at(t, l.box[0] + l.box[2] / 2, l.box[1] + l.box[3] / 2), w0 = l.box[2] * a.k;
   const w = (w0 + (l.w - w0) * k) * (1 + 0.012 * tw(t, l.t0 + 0.7, l.t1, 0, 1, LIN) * k), h = (w * l.box[3]) / l.box[2];
+  const cx = a.x + (l.cx - a.x) * k, cy = a.y + (l.cy - a.y) * k - Math.sin(k * Math.PI) ** 2 * 40, r = ((l.r ?? 26) * w) / l.box[2];
+  const pad = 16 * k, g = tw(t, l.t0 + 0.15, l.t0 + 0.7) * (1 - tw(t, l.t1, l.t1 + 0.3));
   return (
-    <div style={{position: 'absolute', left: a.x + (l.cx - a.x) * k - w / 2, top: a.y + (l.cy - a.y) * k - h / 2 - Math.sin(k * Math.PI) ** 2 * 40, width: w, height: h, borderRadius: ((l.r ?? 26) * w) / l.box[2], overflow: 'hidden', opacity: Math.min(1, k * 30), transform: `perspective(${P}px) rotateZ(${a.p.rz * (1 - k)}deg) rotateY(${a.p.ry * (1 - k) - 3 * k * Math.sin(t * 0.8)}deg) rotateX(${a.p.rx * (1 - k) + 2 * k}deg)`, boxShadow: `0 ${50 * k}px ${110 * k}px -20px rgba(10,8,35,${0.55 * k})`}}>
-      <Img src={f(`cards/${l.img}.png`)} style={{width: '100%', height: '100%', display: 'block'}} />
-    </div>
+    <>
+      {/* the card rests on a slab of clear liquid glass that grows out of the screen with it */}
+      {g > 0 && <Glass variant="clear" style={{position: 'absolute', left: cx - w / 2 - pad, top: cy - h / 2 - pad, width: w + 2 * pad, height: h + 2 * pad, borderRadius: r + pad, opacity: g, boxShadow: `0 ${50 * k}px ${110 * k}px -20px rgba(10,8,35,${0.5 * k})`}} />}
+      <div style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: r, overflow: 'hidden', opacity: Math.min(1, k * 30), transform: `perspective(${P}px) rotateZ(${a.p.rz * (1 - k)}deg) rotateY(${a.p.ry * (1 - k) - 1.5 * k * Math.sin(t * 0.8)}deg) rotateX(${a.p.rx * (1 - k) + 1 * k}deg)`, boxShadow: `0 ${12 * k}px ${30 * k}px -10px rgba(10,8,35,${0.35 * k})`}}>
+        <Img src={f(`cards/${l.img}.png`)} style={{width: '100%', height: '100%', display: 'block'}} />
+      </div>
+    </>
   );
 };
 export const Lifts: React.FC = () => <>{LIFTS.map((l) => <LiftCard key={l.img} l={l} />)}</>;
@@ -160,8 +167,9 @@ export const Tap: React.FC = () => {
         const o = tw(t, tt - 0.75, tt - 0.45) * (1 - tw(t, tt + 0.1, tt + 0.4));
         return (
           <React.Fragment key={tt}>
-            <div style={{position: 'absolute', left: a.x - 60, top: a.y - 60, width: 120, height: 120, boxSizing: 'border-box', borderRadius: 99, border: `4px solid ${GOLD}`, transform: `scale(${0.2 + r * 0.8})`, opacity: t > tt ? 1 - r : 0}} />
-            <Img src={f('plates/star.png')} style={{position: 'absolute', left: a.x + 190 * (1 - k) - 34, top: a.y - 90 * (1 - k * k) - 34, width: 68, opacity: o, transform: `scale(${1 - 0.16 * tw(t, tt - 0.1, tt) * (1 - tw(t, tt, tt + 0.15))})`, filter: 'drop-shadow(0 6px 14px rgba(242,181,68,.75))'}} />
+            {/* a drop of liquid glass swells where the screen is pressed, as iOS 26 controls do */}
+            {t > tt && r < 1 && <div data-theme="light"><Glass variant="clear" style={{position: 'absolute', left: a.x - 56, top: a.y - 56, width: 112, height: 112, borderRadius: '50%', transform: `scale(${0.35 + r * 0.65})`, opacity: 1 - r * r}} /></div>}
+            <Img src={f('plates/star.png')} style={{position: 'absolute', left: a.x + 190 * (1 - k) - 34, top: a.y - 90 * (1 - k * k) - 34, width: 68, opacity: o, transform: `scale(${1 - 0.16 * tw(t, tt - 0.1, tt) * (1 - tw(t, tt, tt + 0.15))})`, filter: 'drop-shadow(0 6px 14px rgba(216,198,168,.55))'}} />
           </React.Fragment>
         );
       })}
@@ -180,7 +188,7 @@ export const MyStars: React.FC = () => {
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
         {SKY.slice(1).map((s, i) => {
           const a = SKY[i], k = tw(t, s0(i) + 0.35, s0(i) + 0.8);
-          return <line key={i} x1={a[0]} y1={a[1]} x2={a[0] + (s[0] - a[0]) * k} y2={a[1] + (s[1] - a[1]) * k} stroke={GOLD} strokeWidth={2.5} opacity={k ? 0.75 : 0} />;
+          return <line key={i} x1={a[0]} y1={a[1]} x2={a[0] + (s[0] - a[0]) * k} y2={a[1] + (s[1] - a[1]) * k} stroke="#D8C6A8" strokeWidth={2.2} opacity={k ? 0.6 : 0} />;
         })}
       </svg>
       {SKY.map(([x, y, n], i) => {

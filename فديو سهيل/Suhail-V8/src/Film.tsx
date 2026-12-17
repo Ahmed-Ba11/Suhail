@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {LINES, Line} from './timeline';
-import {IVORY, LIN, NAVY, OUT, retry, tw, useT} from './lib';
+import {IVORY, LIN, OUT, retry, tw, useT} from './lib';
 import {GuideStar, Logo, Opening, Plate, STAR, Stars} from './World';
 import {Backdrop} from './Backdrop';
 import {Ask, Lifts, MyStars, Pages, Phone, Tap, Three} from './Phone';
@@ -16,21 +16,16 @@ Promise.all(FONTS.map(async ([fam, file, weight]) => {
   document.fonts.add(await retry(() => new FontFace(fam, `url(${staticFile(`fonts/${file}.woff2`)})`, {weight}).load()));
 })).then(() => continueRender(hold));
 
-// One style for all words; they appear as they are spoken.
+// One style for all words. Apple-like: the whole line rises out of a soft blur as it is spoken, so it never reads half-cut.
 const POS = {low: [960, 905, 60, 1500], mid: [960, 470, 88, 1500], star: [960, 640, 88, 1500], alone: [1290, 500, 84, 900], side: [1300, 205, 66, 900], top: [960, 190, 84, 1600], end: [960, 520, 78, 1500], tag: [960, 665, 62, 1500]} as const;
 const Words: React.FC<{l: Line}> = ({l}) => {
   const t = useT();
   if (!l.text || t < l.at - 0.2 || t > l.until + 0.3) return null;
-  const [x, y, fs, w] = POS[l.pos], night = l.at < 25 || l.at > 42, out = tw(t, l.until, l.until + 0.28);
-  let c = 0;
+  const [x, y, fs, w] = POS[l.pos], out = tw(t, l.until, l.until + 0.28);
+  const k = tw(t, l.at - 0.12, l.at + 0.55, 0, 1, OUT);
   return (
-    <div dir="rtl" lang="ar" style={{position: 'absolute', left: x - w / 2, width: w, top: y, transform: `translateY(-50%) translateY(${-14 * out}px)`, textAlign: 'center', fontFamily: 'SuhailSerif', fontWeight: 700, fontSize: fs, lineHeight: 1.42, color: night ? IVORY : NAVY, opacity: 1 - out, textWrap: 'balance', textShadow: night ? '0 2px 30px rgba(8,10,24,.8)' : undefined}}>
-      {l.text.split(' ').map((s, i) => {
-        const a = l.at - 0.06 + (c / l.text.length) * l.dur * 0.9;
-        c += s.length + 1;
-        const k = tw(t, a, a + 0.38, 0, 1, OUT);
-        return <React.Fragment key={i}><span style={{display: 'inline-block', opacity: k, transform: `translateY(${(1 - k) * 22}px)`}}>{s}</span>{' '}</React.Fragment>;
-      })}
+    <div dir="rtl" lang="ar" style={{position: 'absolute', left: x - w / 2, width: w, top: y, transform: `translateY(-50%) translateY(${(1 - k) * 26 - 14 * out}px)`, textAlign: 'center', fontFamily: 'SuhailSerif', fontWeight: 700, fontSize: fs, lineHeight: 1.42, color: IVORY, opacity: k * (1 - out), filter: k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, textWrap: 'balance', textShadow: '0 2px 30px rgba(8,10,24,.8)'}}>
+      {l.text}
     </div>
   );
 };
@@ -72,6 +67,8 @@ export const Film: React.FC<{voice: boolean}> = ({voice}) => {
       {LINES.map((l) => <Words key={l.at} l={l} />)}
       {/* forces Chrome to repaint the whole picture every frame: without it a removed layer can stay on screen */}
       <div style={{position: 'absolute', inset: 0, background: `rgba(0,0,0,${Math.round(t * fps) % 2 ? 0.004 : 0.008})`}} />
+      {/* opening sound: the advice crowding in, the hush, the star (scripts/sfx.py) */}
+      <Audio src={staticFile('sfx/opening.wav')} />
       {voice && LINES.map((l, i) => (
         <Sequence key={i} from={Math.round(l.at * fps)} name={`VO ${i + 1}`}><Audio src={staticFile(`vo/${String(i + 1).padStart(2, '0')}.wav`)} /></Sequence>
       ))}
