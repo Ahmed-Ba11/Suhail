@@ -14,6 +14,12 @@ def env_peak(x):
     e = np.convolve(np.abs(x).mean(1), np.ones(480) / 480, 'same'); return int(np.argmax(e))
 
 W, T, S, G = load('whoosh'), load('tap'), load('shimmer'), load('swell')
+SW, TR, TY, OK, PIN = load('swipe'), load('trans'), load('typing'), load('success'), load('pin')
+
+def cut(x, a, b, fade=0.08):
+    y = x[int(a * SR):int(b * SR)].copy(); k = int(fade * SR)
+    y[:k] *= np.linspace(0, 1, k)[:, None]; y[-k:] *= np.linspace(1, 0, k)[:, None]
+    return y
 def put(x, t, db, align=0, pan=0.0):
     i = int(t * SR) - align; x = x * 10 ** (db / 20)
     if i < 0: x = x[-i:]; i = 0
@@ -31,6 +37,16 @@ for t0, pan in [(18.4, .3), (27.1, .3), (29.95, .3), (33.75, .3), (35.85, .3), (
 for t in [14.35, 16.1, 17.4, 35.25, 39.75, 41.85, 43.35, 45.5, 49.45]: put(T, t, -27, 0, -.15)
 # the guiding star, and the trip turning into stars
 put(S, 9.25, -27); put(S, 46.05, -29, 0, .25)
+# every feature gets its own entrance: a polished whoosh cresting just as its words appear
+for at in [13.0, 17.6, 21.9, 25.4, 29.4, 33.5, 37.7, 42.5, 46.0, 49.8]: put(TR, at - 0.1, -25, env_peak(TR))
+# every page the phone moves to slides in with a light swipe
+for t in [12.7, 14.45, 16.2, 17.5, 21.2, 24.8, 26.5, 29.2, 33.2, 35.35, 37.55, 41.95, 43.45, 45.6, 49.55]: put(SW, t, -27, 0, -.2)
+# typing the wish, typing the amount
+put(cut(TY, 0.3, 1.5), 16.25, -28, 0, -.2); put(cut(TY, 1.6, 2.6), 40.45, -28, 0, .2)
+# good news: added to the trip, the visit confirmed
+put(OK, 30.15, -26, 0, .2); put(OK, 39.8, -27, 0, -.1)
+# the route appears on the map
+put(PIN, 36.1, -25, 0, .2)
 # a warm swell into the logo, cresting as the navy opens from it
 put(G, 56.95, -21, env_peak(G))
 
