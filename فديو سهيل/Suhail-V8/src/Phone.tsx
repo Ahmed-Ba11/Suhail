@@ -103,14 +103,15 @@ const LiftCard: React.FC<{l: Lift}> = ({l}) => {
   if (t < l.t0 || t > l.t1 + 0.5) return null;
   const k = tw(t, l.t0, l.t0 + 0.7) * (1 - tw(t, l.t1, l.t1 + 0.5));
   const a = at(t, l.box[0] + l.box[2] / 2, l.box[1] + l.box[3] / 2), w0 = l.box[2] * a.k;
-  const w = (w0 + (l.w - w0) * k) * (1 + 0.012 * tw(t, l.t0 + 0.7, l.t1, 0, 1, LIN) * k), h = (w * l.box[3]) / l.box[2];
-  const cx = a.x + (l.cx - a.x) * k, cy = a.y + (l.cy - a.y) * k - Math.sin(k * Math.PI) ** 2 * 40, r = ((l.r ?? 26) * w) / l.box[2];
+  const w = w0 + (l.w - w0) * k, h = (w * l.box[3]) / l.box[2];
+  // once it has landed the card holds perfectly still: whole pixels, no sway, no slow growth (they read as a shake)
+  const rest = k >= 0.999, cx = rest ? l.cx : a.x + (l.cx - a.x) * k, cy = rest ? l.cy : a.y + (l.cy - a.y) * k - Math.sin(k * Math.PI) ** 2 * 40, r = ((l.r ?? 26) * w) / l.box[2];
   const pad = 16 * k, g = tw(t, l.t0 + 0.15, l.t0 + 0.7) * (1 - tw(t, l.t1, l.t1 + 0.3));
   return (
     <>
       {/* the card rests on a slab of clear liquid glass that grows out of the screen with it */}
       {g > 0 && <Glass variant="clear" style={{position: 'absolute', left: cx - w / 2 - pad, top: cy - h / 2 - pad, width: w + 2 * pad, height: h + 2 * pad, borderRadius: r + pad, opacity: g, boxShadow: `0 ${50 * k}px ${110 * k}px -20px rgba(10,8,35,${0.5 * k})`}} />}
-      <div style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: r, overflow: 'hidden', opacity: Math.min(1, k * 30), transform: `perspective(${P}px) rotateZ(${a.p.rz * (1 - k)}deg) rotateY(${a.p.ry * (1 - k) - 1.5 * k * Math.sin(t * 0.8)}deg) rotateX(${a.p.rx * (1 - k) + 1 * k}deg)`, boxShadow: `0 ${12 * k}px ${30 * k}px -10px rgba(10,8,35,${0.35 * k})`}}>
+      <div style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, borderRadius: r, overflow: 'hidden', opacity: Math.min(1, k * 30), transform: rest ? undefined : `perspective(${P}px) rotateZ(${a.p.rz * (1 - k)}deg) rotateY(${a.p.ry * (1 - k)}deg) rotateX(${a.p.rx * (1 - k)}deg)`, boxShadow: `0 ${12 * k}px ${30 * k}px -10px rgba(10,8,35,${0.35 * k})`}}>
         <Img src={f(`cards/${l.img}.png`)} style={{width: '100%', height: '100%', display: 'block'}} />
       </div>
     </>

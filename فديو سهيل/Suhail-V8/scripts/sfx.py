@@ -1,7 +1,8 @@
-# Opening sound, made in code (no library files): soft message taps that crowd in, a phone buzz,
-# a hush when the advice turns into stars, and one low, soft tone for the guiding star. No dings, no music.
+# Opening sound: one real message chime made in ElevenLabs Sound Effects (eleven/chime-1.mp3),
+# placed here as three clear replies, then a crowd of replies that pile up faster and faster,
+# a hush when the advice turns into stars, and one low, soft tone for the guiding star. No music.
 # Timings follow src/World.tsx (Opening) and src/timeline.ts.
-import numpy as np, wave, os
+import numpy as np, wave, os, subprocess
 SR = 48000; DUR = 12.5
 L = np.zeros(int(SR * DUR)); R = np.zeros_like(L)
 rng = np.random.default_rng(4)
@@ -58,15 +59,23 @@ q = 'وصلت الرياض، وين أروح؟'
 for i in range(5, len(q)):
     put(key(), (i - 5) / (len(q) - 5) * 1.15 + rng.random() * 0.02, pan=0.05, gain=0.10)
 put(air(0.35, 0.05, 0.3), 1.32, gain=0.05)
-# three clear replies
-for tt, pan in [(1.75, 0.35), (2.45, -0.4), (3.1, 0.3)]:
-    put(tap(1.0 + 0.04 * rng.standard_normal()), tt, pan, 0.33)
-# the crowd: 46 replies, faster and faster, all around
-for i in range(46):
-    tt = 3.55 + i * 0.026 + rng.random() * 0.05
-    put(tap(0.85 + 0.35 * rng.random()), tt, pan=rng.uniform(-0.85, 0.85), gain=0.10 + 0.14 * rng.random())
-put(buzz(0.5), 3.75, gain=0.06)
-put(buzz(0.45), 4.35, gain=0.07)
+CH = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'eleven/chime-1.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(float) / 32768
+CH = CH[:int(0.95 * SR)]; CH /= np.max(np.abs(CH))
+
+def chime(semi=0.0, keep=0.95):
+    # the same chime, a little higher or lower, cut short and faded so many can overlap without mud
+    x = np.interp(np.arange(0, len(CH) - 1, 2 ** (semi / 12)), np.arange(len(CH)), CH)[:int(keep * SR)]
+    f = np.ones(len(x)); k = min(len(x), int(0.12 * SR)); f[-k:] = np.linspace(1, 0, k) ** 2
+    return x * f
+
+# three clear replies, one per bubble
+for tt, pan, semi in [(1.75, 0.3, 0), (2.45, -0.35, 2), (3.1, 0.25, -1)]:
+    put(chime(semi), tt, pan, 0.42)
+# the crowd: replies pile up faster and faster, from all sides, a touch quieter and further away
+tt = 3.5
+for i in range(34):
+    put(chime(rng.choice([-5, -3, -2, 0, 2, 3, 5, 7]), keep=0.5), tt, pan=rng.uniform(-0.9, 0.9), gain=(0.12 + 0.12 * rng.random()) * (1 - 0.4 * i / 34))
+    tt += max(0.022, 0.16 * 0.9 ** i) + rng.random() * 0.015
 # the advice turns into stars: a soft airy breath that fades to silence
 put(air(1.6, 0.25, 1.3), 4.6, gain=0.035)
 # hush, then the one star

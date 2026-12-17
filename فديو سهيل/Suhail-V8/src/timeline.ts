@@ -1,22 +1,22 @@
 // The single source of timing (seconds). Picture, words and voice all read from here.
 export type Line = {at: number; dur: number; text: string; pos: 'low' | 'mid' | 'star' | 'alone' | 'side' | 'top' | 'end' | 'tag'; until: number};
 export const LINES: Line[] = [
-  {at: 1.6, dur: 2.98, until: 4.7, pos: 'low', text: 'تسأل وين تروح، والكل عنده رأي.'},
-  {at: 5.5, dur: 3.57, until: 9.1, pos: 'mid', text: 'ترشيحات كثيرة، ولا واحد يعرف ذوقك.'},
-  {at: 9.45, dur: 1.85, until: 11.35, pos: 'star', text: 'بس فيه نجم يدلّك.'},
+  {at: 1.6, dur: 2.69, until: 4.7, pos: 'low', text: 'تسأل وين تروح، والكل عنده رأي.'},
+  {at: 5.5, dur: 2.76, until: 9.1, pos: 'mid', text: 'ترشيحات كثيرة، ولا واحد يعرف ذوقك.'},
+  {at: 9.45, dur: 1.21, until: 11.35, pos: 'star', text: 'بس فيه نجم يدلّك.'},
   {at: 11.75, dur: 0.6, until: 0, pos: 'star', text: ''},
-  {at: 13.0, dur: 3.22, until: 16.3, pos: 'alone', text: 'اختر مدينتك، وقل له وش بخاطرك.'},
-  {at: 17.6, dur: 3.74, until: 21.45, pos: 'side', text: 'يرشّح لك مكان على ذوقك، ويقول لك ليه.'},
-  {at: 21.9, dur: 2.91, until: 24.95, pos: 'top', text: 'الأنسب لك، والأقرب، والأوفر.'},
-  {at: 25.4, dur: 3.5, until: 29.05, pos: 'side', text: 'شوف تفاصيل المكان، واسأله عن اللي يهمّك.'},
-  {at: 29.4, dur: 3.58, until: 33.1, pos: 'side', text: 'عجبك؟ قل له يضيفه لمشوارك.'},
-  {at: 33.5, dur: 3.75, until: 37.4, pos: 'side', text: 'يجمع محطّاتك، ويدلّك عليها وحدة وحدة.'},
-  {at: 37.7, dur: 4.22, until: 42.0, pos: 'side', text: 'وصلت؟ أكّد زيارتك، وسجّل كم صرفت.'},
-  {at: 42.5, dur: 3.12, until: 45.65, pos: 'side', text: 'وفي خطاك، كل رحلاتك ومصروفها.'},
-  {at: 46.0, dur: 3.48, until: 49.55, pos: 'side', text: 'وكل مكان زرته، يصير نجمة في رحلتك.'},
-  {at: 49.8, dur: 3.35, until: 53.2, pos: 'side', text: 'سوّ منها دليلك، وشاركه مع غيرك.'},
-  {at: 53.7, dur: 3.15, until: 56.85, pos: 'end', text: 'من زمان، ونجم سهيل يدلّ المسافر.'},
-  {at: 57.05, dur: 1.83, until: 99, pos: 'tag', text: 'واليوم، سهيل يدلّك.'},
+  {at: 13.0, dur: 2.25, until: 16.3, pos: 'alone', text: 'اختر مدينتك، وقل له وش بخاطرك.'},
+  {at: 17.6, dur: 2.76, until: 21.45, pos: 'side', text: 'يرشّح لك مكان على ذوقك، ويقول لك ليه.'},
+  {at: 21.9, dur: 2.81, until: 24.95, pos: 'top', text: 'الأنسب لك، والأقرب، والأوفر.'},
+  {at: 25.4, dur: 2.55, until: 29.05, pos: 'side', text: 'شوف تفاصيل المكان، واسأله عن اللي يهمّك.'},
+  {at: 29.4, dur: 2.19, until: 33.1, pos: 'side', text: 'عجبك؟ قل له يضيفه لمشوارك.'},
+  {at: 33.5, dur: 3.01, until: 37.4, pos: 'side', text: 'يجمع محطّاتك، ويدلّك عليها وحدة وحدة.'},
+  {at: 37.7, dur: 2.85, until: 42.0, pos: 'side', text: 'وصلت؟ أكّد زيارتك، وسجّل كم صرفت.'},
+  {at: 42.5, dur: 2.5, until: 45.65, pos: 'side', text: 'وفي خطاك، كل رحلاتك ومصروفها.'},
+  {at: 46.0, dur: 2.82, until: 49.55, pos: 'side', text: 'وكل مكان زرته، يصير نجمة في رحلتك.'},
+  {at: 49.8, dur: 2.16, until: 53.2, pos: 'side', text: 'سوّ منها دليلك، وشاركه مع غيرك.'},
+  {at: 53.7, dur: 2.68, until: 56.85, pos: 'end', text: 'من زمان، ونجم سهيل يدلّ المسافر.'},
+  {at: 57.05, dur: 1.87, until: 99, pos: 'tag', text: 'واليوم، سهيل يدلّك.'},
 ];
 // t, centre x, centre y, scale, then tilt in degrees: x, y, z
 export const POSES: number[][] = [
