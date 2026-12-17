@@ -57,32 +57,48 @@ def star(d=3.2):
 # typing the question (0 -> 1.15 s), then it is sent
 q = 'وصلت الرياض، وين أروح؟'
 for i in range(5, len(q)):
-    put(key(), (i - 5) / (len(q) - 5) * 1.15 + rng.random() * 0.02, pan=0.05, gain=0.10)
+    put(key(), (i - 5) / (len(q) - 5) * 1.15 + rng.random() * 0.02, pan=0.05, gain=0.06)
 put(air(0.35, 0.05, 0.3), 1.32, gain=0.05)
 CH = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'eleven/chime-1.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout, np.int16).astype(float) / 32768
 CH = CH[:int(0.95 * SR)]; CH /= np.max(np.abs(CH))
 
-def chime(semi=0.0, keep=0.95):
-    # the same chime, a little higher or lower, cut short and faded so many can overlap without mud
+def lowpass(x, fc):
+    f = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR)
+    f /= np.sqrt(1 + (fr / fc) ** 4)
+    return np.fft.irfft(f, len(x))
+
+def chime(semi=0.0, keep=0.95, fc=1800):
+    # the same chime, muffled like a phone in a pocket, never higher than the original, faded so they overlap softly
     x = np.interp(np.arange(0, len(CH) - 1, 2 ** (semi / 12)), np.arange(len(CH)), CH)[:int(keep * SR)]
-    f = np.ones(len(x)); k = min(len(x), int(0.12 * SR)); f[-k:] = np.linspace(1, 0, k) ** 2
+    x = lowpass(np.concatenate([x, np.zeros(int(0.05 * SR))]), fc)
+    f = np.ones(len(x)); k = min(len(x), int(0.2 * SR)); f[-k:] = np.linspace(1, 0, k) ** 2
     return x * f
 
-# three clear replies, one per bubble
-for tt, pan, semi in [(1.75, 0.3, 0), (2.45, -0.35, 2), (3.1, 0.25, -1)]:
-    put(chime(semi), tt, pan, 0.42)
-# the crowd: replies pile up faster and faster, from all sides, a touch quieter and further away
+# the chimes go on their own layer, set in absolute level (about -25 dBFS at most), far under the voice
+CL = np.zeros_like(L); CR = np.zeros_like(L)
+def cput(sig, t, pan, gain):
+    i = int(t * SR); n = min(len(sig), len(L) - i)
+    l = np.cos((pan + 1) * np.pi / 4); r = np.sin((pan + 1) * np.pi / 4)
+    CL[i:i + n] += sig[:n] * gain * l; CR[i:i + n] += sig[:n] * gain * r
+
+# three soft replies, one per bubble
+for tt, pan, semi in [(1.75, 0.25, 0), (2.45, -0.3, -2), (3.1, 0.2, -3)]:
+    cput(chime(semi), tt, pan, 0.09)
+# then a few more, further away and lower, piling up gently (no fast machine-gun run)
 tt = 3.5
-for i in range(34):
-    put(chime(rng.choice([-5, -3, -2, 0, 2, 3, 5, 7]), keep=0.5), tt, pan=rng.uniform(-0.9, 0.9), gain=(0.12 + 0.12 * rng.random()) * (1 - 0.4 * i / 34))
-    tt += max(0.022, 0.16 * 0.9 ** i) + rng.random() * 0.015
+for i in range(14):
+    cput(chime(rng.choice([-7, -5, -4, -3, -2]), keep=0.7, fc=1300), tt, pan=rng.uniform(-0.8, 0.8), gain=0.055 * (1 - 0.5 * i / 14))
+    tt += max(0.07, 0.2 * 0.88 ** i) + rng.random() * 0.03
+
 # the advice turns into stars: a soft airy breath that fades to silence
 put(air(1.6, 0.25, 1.3), 4.6, gain=0.035)
 # hush, then the one star
 put(star(), 8.75, gain=0.26)
 
 mix = np.stack([L, R], 1)
-mix /= max(1e-9, np.max(np.abs(mix))) / 0.5     # peak about -6 dBFS: it sits under the voice
+mix /= max(1e-9, np.max(np.abs(mix))) / 0.5     # keys, air and star: peak about -6 dBFS, as before
+mix += np.stack([CL, CR], 1)                     # chimes at their own absolute level
+print('chime peak dBFS', round(20 * np.log10(np.max(np.abs(np.stack([CL, CR], 1))) + 1e-9), 1))
 os.makedirs('public/sfx', exist_ok=True)
 with wave.open('public/sfx/opening.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
